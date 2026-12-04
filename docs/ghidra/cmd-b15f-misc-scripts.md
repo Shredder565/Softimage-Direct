@@ -607,3 +607,8 @@ argument check). Every other failure is a message box or a log line and the comm
 | Q4 | Color→scalar port transfer in UpgradeShaders always fails as shipped (reversed test) | golden with a sib_color_X_scalar driven by a color-to-scalar connection |
 | Q5 | Exact text of the `XSIPLUGINUI` / `EXTSYFLEX` / `XSIACTION2` messages | read the dictionaries |
 | Q6 | Plug-in Wizard layout items `Url` / `Email` refer to undefined parameters: hidden or error? | open the wizard in a golden |
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

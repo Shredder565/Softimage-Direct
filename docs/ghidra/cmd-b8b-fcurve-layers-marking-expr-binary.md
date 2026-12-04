@@ -424,3 +424,8 @@ No decompiler output or disassembly is reproduced.
    `0x18001f270` were not read line by line; argument names there are taken from the registry.
 9. Layer Clip Helper internals not read: `0x180031810` (called with the model and the clip around the layer
    rebuild) and its Undo / Redo slots.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

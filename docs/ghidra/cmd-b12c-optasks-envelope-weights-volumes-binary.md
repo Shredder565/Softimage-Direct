@@ -320,3 +320,8 @@ Wire contract:
 6. `TogglePropVolume` parameter id 2 and initialisation values.
 7. `GenerateAutomaticUVs` UV computation and default property name.
 8. Message texts `XSIOPTASKS 0x428`–`0x42c`, `0x29`, `0x1d0`, `0x1e`, `0x111`, `0x112`, `0x162`.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

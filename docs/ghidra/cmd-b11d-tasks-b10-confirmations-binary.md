@@ -297,3 +297,8 @@ steps pass `0xffff` = any), next sibling, parent; "no such element" is `0x800200
 `NavigateNode` stays **SPEC** (polarity, leaf / same-depth rules, wrap and root-level filter now
 attested). `MoveToFolder` stays **SPEC-PARTIAL** (membership call body outside `tasks.dll`).
 `Tag` / `Untag` SPEC (record and messages corrected).
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

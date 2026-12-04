@@ -1659,3 +1659,8 @@ files. The script-level behaviour of all 29 commands has been read in full.
 | `PPGLayoutControl` | `Addons\sdkui\Application\Plugins\PPGLayoutControl.js` | `PPGLayoutControl_Execute` | CMD-B7c | [cmd-b7c-addon-scripts.md](../ghidra/cmd-b7c-addon-scripts.md) | SPEC |
 | `SDKGetScriptGenerator` | `Addons\sdkui\Application\Plugins\SDKScriptGenerator.js` | `SDKGetScriptGenerator_Execute` | CMD-B7c | [cmd-b7c-addon-scripts.md](../ghidra/cmd-b7c-addon-scripts.md) | SPEC |
 | `Create_Polygonizer_Polymesh` | `Addons\Polygonizer\Application\Plugins\Create_Polygonizer_PolymeshPlugin.vbs` | `Create_Polygonizer_Polymesh_Execute` | CMD-B7c | [cmd-b7c-addon-scripts.md](../ghidra/cmd-b7c-addon-scripts.md) | SPEC |
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

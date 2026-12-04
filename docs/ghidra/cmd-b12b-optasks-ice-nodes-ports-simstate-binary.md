@@ -272,3 +272,8 @@ excludes Geometry `0x400`, Execute `0x1000` and Reference `0x2000` (inferred).
 Still SPEC-PARTIAL: `RemovePortFromICENode` (last-instance rule), `SetICESimInitState`,
 `RemoveICESimInitState`. `TransferICETree` stays SPEC with the Mode / Branch / Value rules above
 replacing the `(inferred)` text.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

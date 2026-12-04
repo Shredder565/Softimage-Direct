@@ -247,3 +247,8 @@ for its inputs through generator slot `0x20`, flag 1 through slot `0x18`, each i
 is appended to `OutputObjs` in operator order. The value is read only after the whole input list
 resolved (a failing item returns `0x80070057` before the mode is looked at).
 No promotion in this row from this answer (`GetGeneratorInputsForDisposal` was already SPEC).
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

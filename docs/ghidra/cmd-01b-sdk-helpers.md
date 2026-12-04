@@ -592,3 +592,8 @@ otherwise adds the property to the **first** selected object and inspects it.
 | Q10 | **Closed 2026-11-16** ([cmd-01-addondoc-wizardhelper.md](./cmd-01-addondoc-wizardhelper.md)): detail file `netview_<N>.xml` (root `xsi_file`, `type="AddonInfo"`, `xsi_version`, `syntax_version="1.0"`, one child element per key, no escaping), description file `netview_<N>.txt` (plain text); `<N>` is the path text after the first `\Addons\` | - |
 
 No XSIBATCH golden was run for this row.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

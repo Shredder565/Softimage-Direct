@@ -179,3 +179,8 @@ is interactive in the failure case only.
 | Q4 | How the clip deletion helper (`0x180004d50`) deletes: `DeleteObj` per clip or once for the list; what the cleanup after `ApplyAction` (`0x180004e40`) does | read both |
 | Q5 | Output-argument position of `GetPrimCameraWithoutInterest` and its other arguments | `DSScripts\primitives.vbs` (in this run's script batch) |
 | Q6 | No golden | XSIBATCH: two cameras, two sequencer clips, run `PlotSequencerCamera` both ways and dump the result |
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

@@ -693,3 +693,8 @@ fallback (logged, answered OK) besides the `Align` warning.
 Q1 is the only point where the script-level behaviour of a command of this
 row is not fully determined by what was read; the others concern values or
 delegated commands outside this script.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

@@ -304,3 +304,8 @@ SPEC; the one-name "rename back to empty" path stands as written).
 **Promoted SPEC-PARTIAL → SPEC:** `GetICECompoundPortProperties`, `EditExposedParamInICECompoundNode`,
 `HideAllPortValues`. Still SPEC-PARTIAL: `MoveICECompoundPortsAndLayoutGroups` (Q1),
 `AddExposedParamToICECompoundNode`, `ReplaceICECompoundNode`.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.
