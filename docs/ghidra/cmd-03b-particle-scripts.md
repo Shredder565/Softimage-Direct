@@ -407,3 +407,8 @@ create commands log warnings and return nothing on a bad primitive name.
 | Q3 | Are the legacy particle operators still creatable in 2015 SP2 (the legacy particle system was retired from the UI), or do the create commands fail at `ApplyOp`? | XSIBATCH golden: call `CreateParticleCloud , "Sphere"` and report the error or the cloud type |
 | Q4 | Exact ids for prompts 1098 to 1101 (paired by order) | parse the dictionary records once TOOL-01 is fixed |
 | Q5 | Default names of objects from `SIGetPrim(…, "PEmitter" / "FluidEmitter" / "ExplosionEmitter")` when the name is taken, and the names of the resulting clouds | golden |
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

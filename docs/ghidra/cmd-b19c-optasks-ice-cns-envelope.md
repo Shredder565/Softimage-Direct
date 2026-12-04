@@ -335,3 +335,8 @@ Run: 2026-11-20, si-analyst worker batch 19 (binary first, REA + Ghidra 12.1.4 o
     `0x5f` (nothing swapped) exist.
 14. `GetConstrainedObjects` (`viewEditPropertyMore.ts:237`): output should be an `OutputObjs` collection in the
     kinematics' order; matches otherwise.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

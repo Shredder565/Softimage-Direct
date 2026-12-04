@@ -306,3 +306,8 @@ Time, optionally at a given global position, as a locked or normal key; undoable
 14. `SaveKeyOnPath` (`src/commands/anim.ts` 308): add optional `X`, `Y`, `Z`; Time is required and in frames; the
     second registry entry ("Save Locked Key on Path") defaults `Locked` to true; key every input object, not only the
     first.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

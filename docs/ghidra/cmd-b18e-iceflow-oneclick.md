@@ -233,3 +233,8 @@ Arg `RemoteApp` (string; default empty). No return value. Compares the text exac
   sending the whole scene.
 - `OneClickSendTo` dispatches by name to the *Update* variant (Mudbox / ICE) or to SendBack for `"3ds Max"`.
 - `OneClickSetup` creates/inspects `ICEFlowState` on the scene root; it does not set a status string.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

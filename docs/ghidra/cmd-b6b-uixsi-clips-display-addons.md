@@ -593,3 +593,8 @@ XSIBATCH run)*.
 
 Q3 to Q10 concern values or delegated commands outside these procedures; the
 script-level behaviour of the 27 SPEC commands is fully read.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

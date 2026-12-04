@@ -836,3 +836,8 @@ normally.
 
 Q1 to Q12 concern delegated commands, undecoded texts or shipped defects; the
 script-level behaviour of 23 of the 24 commands is fully read.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

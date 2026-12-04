@@ -202,3 +202,8 @@ from `data/command_registry.json` / `data/spdl/spdl.json`.
 ### Status
 
 - `PlotCamSeqShape`: **SPEC** (Mode parameter name and the one-key clip helper `(inferred)`).
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

@@ -495,3 +495,8 @@ this class's visible code and presumably happens in the set-filter task.
   `siActionWhenLocalMaterialsOverlap` are taken as the numbers the handlers
   compare against; the name ↔ number mapping is not in these DLLs.
 - **Q8** `simeshtasks.dll` (11 commands) not analysed in this run.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

@@ -307,3 +307,8 @@ when it adds port-group instances, so connect commands run a cycle check per new
 
 **Promoted SPEC-PARTIAL → SPEC:** `UpdateConnectOnOp`. Status line recounted from the headings (the batch-12 line said 12 / 4; the headings give 13 SPEC names and 3 SPEC-PARTIAL names), now 14 / 2. Still SPEC-PARTIAL: `GetConnectionSet`,
 `GetSurfaceFromCurvesConnectionSet`.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

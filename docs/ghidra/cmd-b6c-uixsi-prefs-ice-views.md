@@ -673,3 +673,8 @@ None of the commands has a registry enable condition.
 Q2 to Q6 and Q8 to Q12 concern values or delegated commands outside the
 script; the script-level behaviour of 26 commands is fully read. Q1 and Q7
 are the reasons for the two SPEC-PARTIAL entries.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

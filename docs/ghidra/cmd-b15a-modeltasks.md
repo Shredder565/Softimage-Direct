@@ -302,3 +302,8 @@ See 2. CLSIDs absent from the `DllGetClassObject` chain; contracts remain open (
 4. Commands behind CLSIDs `990e7241-6266-11d4-b98d-009027bc3e07` and `d8b3c0e0-49cf-4f6c-b008-3c24ee218e1b`
    (served here, not in the registry).
 5. `XSIMODELTASKS` message texts (ids 0x10–0x17, 0x1c, 0x33, 0x38, 0x51, 0xa0, 0x11c).
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.

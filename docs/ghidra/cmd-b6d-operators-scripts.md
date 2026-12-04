@@ -802,3 +802,8 @@ exercised *(inferred; no XSIBATCH run)*.
 Q1 to Q11 concern registration details, dictionary gaps, enum values or
 delegated commands; the script-level behaviour of all 19 commands is fully
 read.
+
+## Addendum 2026-12-04 (batch 21)
+
+Dictionary texts for the message ids of this note (TOOL-01 fixed, full decode of `data/si/dict/`) are in
+[cmd-b21-dictionary-texts.md](./cmd-b21-dictionary-texts.md); questions that asked only for those texts are closed there.
