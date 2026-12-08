@@ -18,5 +18,5 @@ async def main():
         await pg.mouse.move(bb['x']+40,bb['y']+60); await pg.mouse.down(); await pg.mouse.move(bb['x']+bb['width']-40,bb['y']+bb['height']-30,steps=5); await pg.mouse.up()
         print(await pg.evaluate("[sels.length,objs.map(o=>o.name+':'+o.pos.map(x=>+x.toFixed(1))+'/'+o.scl.map(x=>+x.toFixed(2))).join(' ; '),$('#say').textContent]"))
         await pg.keyboard.press('v'); await pg.evaluate("()=>{setMode(V[1],'Shaded');draw()}"); await pg.wait_for_timeout(100)
-        await pg.screenshot(path='/home/claude/table-in-kestrel.png'); print(errs[:3]); await b.close()
+        await pg.screenshot(path='/home/claude/table-in-afterimage.png'); print(errs[:3]); await b.close()
 asyncio.run(main())

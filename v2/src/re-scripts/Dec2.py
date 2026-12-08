@@ -1,4 +1,4 @@
-#@category kestrel
+#@category afterimage
 # create (if needed) and decompile functions at given addresses; write each to the dump folder
 import os
 from ghidra.app.decompiler import DecompInterface

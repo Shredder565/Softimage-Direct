@@ -1,4 +1,4 @@
-#@category kestrel
+#@category afterimage
 import struct
 from ghidra.app.decompiler import DecompInterface
 mem = currentProgram.getMemory(); fm = currentProgram.getFunctionManager()

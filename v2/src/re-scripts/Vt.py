@@ -1,4 +1,4 @@
-#@category kestrel
+#@category afterimage
 from ghidra.app.decompiler import DecompInterface
 fm = currentProgram.getFunctionManager(); mem = currentProgram.getMemory(); args = getScriptArgs()
 target = toAddr(args[0]); slots = [int(x, 16) for x in args[1:]]

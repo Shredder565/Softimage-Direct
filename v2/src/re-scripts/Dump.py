@@ -1,4 +1,4 @@
-#@category kestrel
+#@category afterimage
 # Decompile every function of the program into one text file per function, for reading and searching offline.
 import os
 from ghidra.app.decompiler import DecompInterface

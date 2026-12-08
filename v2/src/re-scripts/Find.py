@@ -1,5 +1,5 @@
 # Ghidra script: print functions that reference strings matching a pattern, and their decompilation
-#@category kestrel
+#@category afterimage
 from ghidra.app.decompiler import DecompInterface
 from ghidra.program.model.data import StringDataInstance
 import re
