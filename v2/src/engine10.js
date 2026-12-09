@@ -131,3 +131,15 @@ const _ap10v=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycurve')return _ap10v
  const at=s=>{if(s<=0)return{p:c[0].map((x,k)=>x+T[0][k]*s),t:T[0],n:N[0]};if(s>=L)return{p:c[n-1].map((x,k)=>x+T[n-1][k]*(s-L)),t:T[n-1],n:N[n-1]};let i=1;while(S[i]<s)i++;const f=(s-S[i-1])/((S[i]-S[i-1])||1);
   return{p:c[i-1].map((x,k)=>x+(c[i][k]-x)*f),t:un(T[i-1].map((x,k)=>x+(T[i][k]-x)*f)),n:un(N[i-1].map((x,k)=>x+(N[i][k]-x)*f))}};
  return V0.map(q=>{const F=at(q[ax]*o.scl[ax]),B=cr(F.t,F.n),u=q[a1]*o.scl[a1],v=q[a2]*o.scl[a2];return toLocal(o,sub(F.p.map((x,k)=>x+F.n[k]*u+B[k]*v),o.pos))})};
+// ---------------------------------------------------------------- Randomize and Shape Jitter, set straight (the table-of-29 routine read earlier belongs to Shape Jitter, not Randomize)
+// Randomize (deformop.dll): the seed starts the C library's generator and every point, in order, draws four numbers between 0 and 1. The step that turns
+// them into a move runs on the graphics card and its text is not in the install, so the move is taken as (number - 0.5) x amplitude per axis, as Shape Jitter does.
+// Shape Jitter: one table of 29 values between -0.5 and 0.5 per frame; every point picks an entry for X, Y and Z and moves by entry x amplitude; with
+// Cumulative on, each frame's table adds to the one before.
+DEFS.jitter.params=[{id:'amplx',name:'Amplitude X',lo:0,hi:5,v:.1,stated:true},{id:'amply',name:'Amplitude Y',lo:0,hi:5,v:.1,stated:true},{id:'amplz',name:'Amplitude Z',lo:0,hi:5,v:.1,stated:true},{id:'seed',name:'Seed',lo:0,hi:999,v:17,int:1,stated:true},{id:'cumulative',name:'Cumulative',bool:true,v:false,stated:true}];
+const _ap10j=applyOp;applyOp=function(op,V0,o){const P=op.p,K=1/32767;
+ if(op.k==='randomize'){const r=msRand(P.seed==null?17:P.seed|0);return V0.map(p=>{const a=r()*K-.5,b=r()*K-.5,c=r()*K-.5;r();return[p[0]+a*(P.amplx||0),p[1]+b*(P.amply||0),p[2]+c*(P.amplz||0)]})}
+ if(op.k==='jitter'){const r=msRand(P.seed==null?17:P.seed|0),N=29,f=Math.max(0,Math.round(frame)),rows=[];for(let j=0;j<f+2;j++){const t=[];for(let i=0;i<N;i++)t.push(r()*K-.5+(P.cumulative&&j?rows[j-1][i]:0));rows.push(t)}
+  const T=rows[f],pick=()=>Math.max(0,Math.min(N-1,Math.floor(r()*K*N))),ax=P.amplx==null?(P.ampl||.1):P.amplx,ay=P.amply==null?(P.ampl||.1):P.amply,az=P.amplz==null?(P.ampl||.1):P.amplz;
+  return V0.map(p=>{const a=pick(),b=pick(),c=pick();return[p[0]+T[a]*ax,p[1]+T[b]*ay,p[2]+T[c]*az]})}
+ return _ap10j(op,V0,o)};
