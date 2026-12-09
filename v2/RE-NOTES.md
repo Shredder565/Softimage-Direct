@@ -131,16 +131,16 @@ Symmetry, Distance, 2 Points, N Points and Remove All Constraints. Select the ob
 
 `kinecns.dll` registers these constraints: Position, Orientation, Scaling, Pose, Direction, Distance, Two Points, Three Points,
 N Points, Symmetry, Line, Plane, Curve, Path, Trajectory, Surface, Bounding Volume, Bounding Plane, Object to Cluster, and an
-Up Vector that several of them share. Their parameter files were read; their code was not.
+Up Vector that several of them share. Their parameter files were read and six of their presets decoded (`factory-cns.json`); their code was not read.
 
 | Constraint | Original's settings (parameter file) | AfterImage |
 |---|---|---|
-| Position | Offsets on both objects, each optionally affected by orientation and scaling; coupling | Takes the driver's position; with CnsComp lit keeps the present offset. No attach-point offsets |
+| Position | Factory: both offsets 0, not affected by orientation or scaling, coupling 1, up vector off | Takes the driver's position; with CnsComp lit keeps the present offset. No attach-point offsets |
 | Orientation | Offset X, Y, Z | Takes the driver's rotation; no offset |
-| Scaling, Pose | Pose can switch position, orientation and scaling on and off, with offsets | Takes the driver's values; no switches |
-| Direction | An axis to align (stated as 0,0,0 in the file, so the real start is set in code) and a target offset; shares the Up Vector (active, roll 0) | X axis points at the driver. X is from memory, not confirmed. No up vector, roll or offset |
+| Scaling, Pose | Pose factory: constrain position, orientation and scaling all on, offsets 0 | Matches the starting state; the three switches and offsets are not built |
+| Direction | Factory settings (decoded from the constraint's preset): axis to align X (1, 0, 0), target offset 0, up vector off, up axis Y | Matches the starting state: X axis points at the driver, no up vector. X is now confirmed. Up vector, roll and target offset are not built |
 | Distance | Distance | Holds the distance it had when applied |
-| Two Points | Distance Percentage 50 | Corrected: sits half-way between the two drivers. Was: on the first, pointing at the second |
+| Two Points | Factory: Distance Percentage 50, up vector on (up axis Y), coupling 3 | Sits half-way between the two drivers (was: on the first, pointing at the second). The original also orients the object with its up vector; that part is not built |
 | N Points | none | Sits at the average of the drivers; the original also orients it |
 | Symmetry | Plane of Symmetry 2; constrain position, orientation, scaling | New: mirrors the driver across YZ. That plane 2 means YZ is assumed |
 | The others | | Not built |
