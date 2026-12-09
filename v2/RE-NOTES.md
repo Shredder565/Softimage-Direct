@@ -169,31 +169,36 @@ Not found: the numbers of subdivisions each primitive starts with. They are not 
 stated value is the mesh primitive node's own default of 8, 8 and 8 (U, V, base), which agrees with AfterImage's sphere (8 by 8) and grid (8 by 8).
 The per-primitive values are set in `nodeop.dll`, a 17 MB file not yet analysed. On the list below.
 
-## Questions only a running Softimage can settle
+## Measured in the running Softimage (WORK PC, 9 December)
 
-Each is one screenshot or one number read off a property page.
+Method: scripts typed into Softimage's own script editor create an object, apply the command at its starting settings and log the
+settings and the resulting point positions. The same set-up is then run in AfterImage and the numbers compared to three decimals.
 
-Answered from the original (screenshots, 9 December):
+| What | Softimage | AfterImage |
+|---|---|---|
+| Twist (sphere, defaults) | Twist on, Vortex off, angle 90, axis X; four test points | All four points identical |
+| Taper (sphere, defaults) | four test points | All identical |
+| Bulge (sphere, defaults) | four test points | Was off by up to 0.06; the profile curve's handles sit at 29.17 and 70.83, not at thirds. Fixed; now identical |
+| Shear (sphere, defaults) | four test points; the profile is a straight line | Was using a smooth curve (the preset marks this curve as linear). Fixed; now identical |
+| Bend (cube, Direction 20) | two test points | Identical, so the sign of Bend Direction is confirmed |
+| Fold (cube, Direction 20) | three test points | Identical, so the fold's axes and the sign of Direction are confirmed |
+| Lattice (sphere; centre lattice point raised 3, then another moved 2) | 125 lattice points (4 subdivisions each way), interpolation value 1 on all three axes, size 8; seven measured positions | Lattice now starts 5 by 5 by 5 (was 3 by 3 by 3); all seven positions identical. Curve blending as the starting mode is confirmed |
+| Smooth (cube) | Strength 1: corner 4 goes to 2.667; strength 2: 1.778; strength 1.5: 2.222 | Was 1.333 at strength 1. One pass moves each point half-way to the average of its neighbours, not all the way. Fixed; all three identical |
+| Randomize (sphere, defaults) | Seed 17, X 1, Y 0.5; largest move 0.477 in X, 0.243 in Y, none in Z | Range confirmed (half the amplitude either way). The individual numbers do not match: the routine that ran is not the one read from the code |
+| Primitive subdivisions | Cube 1,1,1 (8 points); Sphere 8,8 (58); Cylinder 8,2, base 2 (42); Cone 8,2, base 2 (26); Torus 8,8 (64); Disc 8,8 (72); Grid 8,8 (81) | Cube, sphere and grid were right. Cylinder, cone, torus and disc rebuilt; point counts now equal |
+| Deform by Curve | Axis starts on Y | Was X. Fixed |
+| Shrink Wrap | Projection 0, amplitude 1 | As assumed |
+| Bounding Volume constraint | Bounding Type starts at 0 (undefined), shape 1 | Now does nothing until a type is set with `SetBoundingType` (it started on Inside before) |
+| Symmetry constraint | Plane 2, which the parameter file names "YZ plane (x=0)" | As assumed |
 
-- Twist: "Twist" is ticked and "Vortex" is not, at the start. Matches what was assumed.
-- Bend (Y axis, Direction 0, angle 41.6, radius 2 on a cylinder): the lower half stays straight and the upper half leans over to the right along an arc, then runs straight. AfterImage gives the same picture with the same settings. Direction was 0 in the screenshot, so the sign of Bend Direction is still open.
-- Fold (Normal Y, Direction 41.6, Type Spherical, Angle 180, top view of a cylinder): the outline is stretched from lower left to upper right. AfterImage gives the same with the same settings. At an angle this close to 45 the two possible readings of the direction look nearly alike, so a second screenshot at Direction 20 would make it certain.
-- Both property pages show a Deformation Center group: Use Bounding Box Center (unticked) and Offset X, Y, Z. Added to both; Fold now works about the object's own centre unless the box is ticked (it used the bounding box centre before).
-- Fold's Type list calls value 1 "Spherical".
+## Still open
 
-Still open:
-
-2. Bend on a default cylinder with Bend Direction set to 20 (not 0): top view screenshot.
-3. Fold on a default cylinder with Direction set to 20: top view screenshot.
-4. Randomize on a default sphere, untouched settings: roughly how far do points move in X (about 0.5, or about 1)?
-5. Lattice: on the lattice's own property page, what do Interpolation X, Y and Z start on (Linear or Curve), and how many subdivisions?
-6. Deform by Curve: which Axis is selected at the start?
-7. Bounding Volume constraint just applied: what does Bounding Type show?
-8. Symmetry constraint just applied: what does Plane of Symmetry show?
-9. Get > Primitive > Polygon Mesh, each of Cube, Sphere, Cylinder, Cone, Torus, Disc, Grid: the U, V and Base subdivisions on the property page.
-10. Smooth on a default cube at Strength 1: where do the corners end up (a third of the way in, or somewhere else)?
-11. Local Subdivision Refinement on a default cube: a wireframe screenshot, to compare point positions.
-12. The Constrain menu on the main command panel: a screenshot of the whole menu, for the exact entries and their order.
+1. Randomize: the exact per-point numbers (only the range is settled).
+2. Local Subdivision Refinement on a cube: point positions, to check the subdivision rule.
+3. The Constrain menu on the main command panel: exact entries and order.
+4. Deform by Curve: how the cross-section is turned along a twisting curve.
+5. Extrude, bevel, weld, symmetrize, merge: resulting points and polygons against the original, not yet measured.
+6. Constraints: results against the original, not yet measured.
 
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.

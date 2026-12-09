@@ -86,18 +86,23 @@ const _ap10r=applyOp;applyOp=function(op,V0,o){if(op.k!=='randomize')return _ap1
  return V0.map(p=>{const a=pick(),b=pick(),c=pick();return[p[0]+T[a]*(P.amplx||0),p[1]+T[b]*(P.amply||0),p[2]+T[c]*(P.amplz||0)]})};
 // ---------------------------------------------------------------- Lattice, as the original blends it (deformop.dll): along each axis the lattice points act as the control
 // points of a smooth curve (uniform cubic B-spline), not as corners joined by straight lines; past the ends the row of points is continued in a straight line.
-const _ap10l=applyOp;applyOp=function(op,V0,o){if(op.k!=='bylattice'||op.p.interp==='linear')return _ap10l(op,V0,o);const P=op.p,L=objs.find(x=>x.name===P.ref);if(!L||!P.rest||L.v.length!==27)return _ap10l(op,V0,o);
- const WL=world(L),rv=ev(L).map(WL),W=world(o),lo=P.lo,hi=P.hi,raw=(i,j,m)=>{const n=i*9+j*3+m;return sub(rv[n],P.rest[n])},mix=(a,b,k)=>a.map((x,q)=>x+(x-b[q])*k);
- const gz=(i,j,m)=>m<0?mix(raw(i,j,0),raw(i,j,1),-m):m>2?mix(raw(i,j,2),raw(i,j,1),m-2):raw(i,j,m),gy=(i,j,m)=>j<0?mix(gz(i,0,m),gz(i,1,m),-j):j>2?mix(gz(i,2,m),gz(i,1,m),j-2):gz(i,j,m),G=(i,j,m)=>i<0?mix(gy(0,j,m),gy(1,j,m),-i):i>2?mix(gy(2,j,m),gy(1,j,m),i-2):gy(i,j,m);
- const bs=t=>[(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6];
- return V0.map(q=>{const p=W(q),u=p.map((x,j)=>(x-lo[j])/((hi[j]-lo[j])||1)*2),c=u.map(Math.floor),w=u.map((x,j)=>bs(x-c[j])),d=[0,0,0];
-  for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let e=0;e<4;e++){const k=w[0][a]*w[1][b]*w[2][e],g=G(c[0]+a-1,c[1]+b-1,c[2]+e-1);d[0]+=g[0]*k;d[1]+=g[1]*k;d[2]+=g[2]*k}
+const _ap10l=applyOp;applyOp=function(op,V0,o){if(op.k!=='bylattice'||(op.p.interp==='linear'&&!op.p.n))return _ap10l(op,V0,o);const P=op.p,L=objs.find(x=>x.name===P.ref),n=P.n||3;if(!L||!P.rest||L.v.length!==n*n*n)return _ap10l(op,V0,o);
+ const WL=world(L),rv=ev(L).map(WL),W=world(o),lo=P.lo,hi=P.hi,e=n-1,raw=(i,j,m)=>{const q=i*n*n+j*n+m;return sub(rv[q],P.rest[q])},mix=(a,b,k)=>a.map((x,q)=>x+(x-b[q])*k);
+ const gz=(i,j,m)=>m<0?mix(raw(i,j,0),raw(i,j,1),-m):m>e?mix(raw(i,j,e),raw(i,j,e-1),m-e):raw(i,j,m),gy=(i,j,m)=>j<0?mix(gz(i,0,m),gz(i,1,m),-j):j>e?mix(gz(i,e,m),gz(i,e-1,m),j-e):gz(i,j,m),G=(i,j,m)=>i<0?mix(gy(0,j,m),gy(1,j,m),-i):i>e?mix(gy(e,j,m),gy(e-1,j,m),i-e):gy(i,j,m);
+ const bs=P.interp==='linear'?t=>[0,1-t,t,0]:t=>[(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6];
+ return V0.map(q=>{const p=W(q),u=p.map((x,j)=>(x-lo[j])/((hi[j]-lo[j])||1)*e),c=u.map(Math.floor),w=u.map((x,j)=>bs(x-c[j])),d=[0,0,0];
+  for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let f=0;f<4;f++){const k=w[0][a]*w[1][b]*w[2][f],g=G(c[0]+a-1,c[1]+b-1,c[2]+f-1);d[0]+=g[0]*k;d[1]+=g[1]*k;d[2]+=g[2]*k}
   return toLocal(o,sub(p.map((x,j)=>x+d[j]),o.pos))})};
+// a new lattice starts with 4 subdivisions each way (5 points), as the original's does
+const _driven10=driven;driven=function(k,label){if(k!=='bylattice')return _driven10(k,label);if(!need(1))return;const o=sel,W=world(o),ee=ev(o).map(W),[lo,hi]=bbox({v:ee}),n=5,g=[...Array(n).keys()],v=[],f=[];for(let j=0;j<3;j++)if(hi[j]-lo[j]<1e-3){lo[j]-=1;hi[j]+=1}
+ g.forEach(i=>g.forEach(j=>g.forEach(m=>v.push([lo[0]+(hi[0]-lo[0])*i/(n-1),lo[1]+(hi[1]-lo[1])*j/(n-1),lo[2]+(hi[2]-lo[2])*m/(n-1)]))));g.forEach(a=>g.forEach(b=>{f.push(g.map(m=>a*n*n+b*n+m),g.map(m=>a*n*n+m*n+b),g.map(m=>m*n*n+a*n+b))}));
+ snap();const L={kind:'lattice',name:uniq('lattice'),v,f,open:true,pos:[0,0,0],rot:[0,0,0],scl:[1,1,1],stack:[]};objs.push(L);o.stack.push({k,p:{ref:L.name,rest:v.map(p=>p.slice()),lo,hi,n}});dirty(o);setSel([L]);setTool('tweak');changed();
+ say('Lattice '+L.name+' (4 subdivisions each way) now deforms '+o.name+': drag its points')};
 // ---------------------------------------------------------------- Smooth: Strength counts passes, as in the original (deformop.dll): its whole part is the number of times every
 // point is moved to the average of its neighbours; the result is then pushed (1 + Extrapolation) of the way from the old shape to the smoothed one.
 DEFS.smooth={file:'c3dsmoothop',params:[{id:'strength',name:'Strength',lo:0,hi:20,v:1,stated:true},{id:'extrapolation',name:'Extrapolation',lo:-1,hi:2,v:0,stated:true}]};
 const _ap10s=applyOp;applyOp=function(op,V0,o){if(op.k!=='smooth')return _ap10s(op,V0,o);const P=op.p,st=Math.max(0,P.strength==null?1:+P.strength),n=Math.floor(st),fr=st-n,nb=V0.map(()=>[]);edges(o).forEach(([a,b])=>{if(nb[a]&&nb[b]){nb[a].push(b);nb[b].push(a)}});
- const pass=(W,k)=>W.map((q,i)=>nb[i].length?q.map((x,c)=>x+(nb[i].reduce((s,j)=>s+W[j][c],0)/nb[i].length-x)*k):q);let W=V0;for(let i=0;i<n;i++)W=pass(W,1);if(fr>1e-9)W=pass(W,fr);
+ const pass=(W,k)=>W.map((q,i)=>nb[i].length?q.map((x,c)=>x+(nb[i].reduce((s,j)=>s+W[j][c],0)/nb[i].length-x)*k):q);let W=V0;for(let i=0;i<n;i++)W=pass(W,.5);if(fr>1e-9)W=pass(W,.5*fr);
  const e=1+(+P.extrapolation||0);return e===1?W:W.map((q,i)=>q.map((x,c)=>V0[i][c]+(x-V0[i][c])*e))};
 // ---------------------------------------------------------------- Shrink Wrap: the original's Projection choices and its starting one (Toward Inner Object)
 // 0 toward the inner (target) object's centre, 1 toward the wrapped object's own centre, 4 closest vertex, 5 closest surface. Amplitude 1 puts
@@ -122,9 +127,9 @@ const _ap10c=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycage')return _ap10c(
 // ---------------------------------------------------------------- Deform by Curve, as the original lays it out (deformop.dll): the object's chosen axis is laid along the curve by
 // real distance (its origin sits at the curve's start; it is not stretched to fit), the other two coordinates are carried in a frame that follows the curve,
 // and whatever runs past either end continues in a straight line.
-DEFS.bycurve.params=[{id:'axis',name:'Axis (0 X, 1 Y, 2 Z)',lo:0,hi:2,v:0,int:1,stated:true}];
+DEFS.bycurve.params=[{id:'axis',name:'Axis (0 X, 1 Y, 2 Z)',lo:0,hi:2,v:1,int:1,stated:true}];
 const _ap10v=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycurve')return _ap10v(op,V0,o);const P=op.p,R=byName(P.ref);if(!R||!R.f||!R.f[0])return _ap10v(op,V0,o);
- const WR=world(R),rv=ev(R).map(WR),c=resample(R.f[0].map(i=>rv[i]),129,!R.open),n=c.length,ax=Math.max(0,Math.min(2,P.axis|0)),a1=(ax+1)%3,a2=(ax+2)%3;
+ const WR=world(R),rv=ev(R).map(WR),c=resample(R.f[0].map(i=>rv[i]),129,!R.open),n=c.length,ax=Math.max(0,Math.min(2,P.axis==null?1:P.axis|0)),a1=(ax+1)%3,a2=(ax+2)%3;
  const un=a=>{const L=Math.hypot(...a);return L>1e-12?a.map(x=>x/L):[1,0,0]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  const T=c.map((p,i)=>un(sub(c[Math.min(n-1,i+1)],c[Math.max(0,i-1)]))),S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(...sub(c[i],c[i-1])));const L=S[n-1]||1;
  let N0=Math.abs(T[0][1])<.99?[0,1,0]:[0,0,1];N0=un(N0.map((x,k)=>x-T[0][k]*dot(N0,T[0])));const N=[N0];for(let i=1;i<n;i++){const p=N[i-1],k=dot(p,T[i]);N.push(un(p.map((x,j)=>x-T[i][j]*k)))}
@@ -154,7 +159,7 @@ function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).fo
   if(c.t==='2 Points'&&ts[1]){const k2=(c.perc==null?50:c.perc)/100;o.pos=t.pos.map((x,k)=>x+(ts[1].pos[k]-x)*k2)}
   if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[t.rot[0],-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
   if(c.t==='Distance'){const d=o.pos.map((x,k)=>x-t.pos[k]),L=Math.hypot(...d);o.pos=L>1e-9?t.pos.map((x,k)=>x+d[k]/L*c.len):[t.pos[0]+c.len,t.pos[1],t.pos[2]]}
-  if(c.t==='Bounding Volume'){const W=world(t),e=ev(t).map(W);if(e.length){const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];e.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));const cen=lo.map((x,k)=>(x+hi[k])/2),ball=/^sphere/i.test(t.name),R=Math.max(...hi.map((x,k)=>x-lo[k]))/2,mode=c.mode||'Inside',p=o.pos;
+  if(c.t==='Bounding Volume'){const W=world(t),e=ev(t).map(W);if(e.length){const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];e.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));const cen=lo.map((x,k)=>(x+hi[k])/2),ball=/^sphere/i.test(t.name),R=Math.max(...hi.map((x,k)=>x-lo[k]))/2,mode=c.mode,p=o.pos;if(!mode)return;
     if(ball){const d=p.map((x,k)=>x-cen[k]),L=Math.hypot(...d);if((mode==='Inside'&&L>R)||(mode==='Outside'&&L<R)||mode==='On Surface')o.pos=L>1e-9?cen.map((x,k)=>x+d[k]/L*R):[cen[0]+R,cen[1],cen[2]]}
     else{const inside=p.every((x,k)=>x>=lo[k]&&x<=hi[k]);if(mode==='Inside')o.pos=p.map((x,k)=>Math.max(lo[k],Math.min(hi[k],x)));else if(inside||mode==='On Surface'){const q=p.map((x,k)=>Math.max(lo[k],Math.min(hi[k],x)));let bk=0,bd=1e9,bv=0;for(let k=0;k<3;k++)[lo[k],hi[k]].forEach(v=>{const d=Math.abs(q[k]-v);if(d<bd){bd=d;bk=k;bv=v}});if(inside||mode==='On Surface'){q[bk]=bv;o.pos=q}}}}}
   if(c.t==='Bounding Plane'){const n=rotM(t)([0,1,0]),h=o.pos.reduce((s2,x,k)=>s2+(x-t.pos[k])*n[k],0);if(h<0)o.pos=o.pos.map((x,k)=>x-n[k]*h)}
@@ -177,10 +182,17 @@ const _anim10=applyAnim;applyAnim=function(){_anim10();applyCns()};const _draw10
 // ---------------------------------------------------------------- primitives: the original's factory sizes (decoded from the install's primitive presets)
 // Cube 8, sphere radius 4, grid 8 x 8, torus 3 and 1, disc 2 and 4, circle 4, square 8 were already right. Corrected here:
 // cylinder and cone radius 1 (height 4), the four regular solids radius 4, arc a quarter circle (0 to 90 degrees) of radius 4.
-const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply(this,arguments),o=sel;if(!o||before.has(o)||!o.v)return r;const N=String(n);
- if((N==='Cylinder'||N==='Cone')&&k!=='surfmsh'){o.v=o.v.map(p=>[p[0]*.5,p[1],p[2]*.5]);if(o.grid)o.grid=null;dirty(o);changed()}
+const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply(this,arguments),o=sel;if(!o||before.has(o)||!o.v)return r;const N=String(n),U=8,ring=(rad,y)=>[...Array(U).keys()].map(i=>{const a=i/U*2*Math.PI;return[rad*Math.cos(a),y,rad*Math.sin(a)]});
+ const build=(rings,caps)=>{const v=[],f=[],st=[];rings.forEach(R=>{st.push(v.length);R.forEach(p=>v.push(p))});for(let q=0;q<rings.length-1;q++){const A=st[q],B=st[q+1],na=rings[q].length,nb=rings[q+1].length;
+   for(let i=0;i<U;i++){const i2=(i+1)%U;if(na===1)f.push([A,B+i2,B+i]);else if(nb===1)f.push([A+i,A+i2,B]);else f.push([A+i,A+i2,B+i2,B+i])}}return{v,f}};
+ let m=null;
+ if(N==='Cylinder'&&k!=='surfmsh')m=build([[[0,-2,0]],ring(.5,-2),ring(1,-2),ring(1,0),ring(1,2),ring(.5,2),[[0,2,0]]]);
+ else if(N==='Cone'&&k!=='surfmsh')m=build([[[0,-2,0]],ring(.5,-2),ring(1,-2),ring(.5,0),[[0,2,0]]]);
+ else if(N==='Disc'&&k!=='surfmsh')m=build([...Array(9).keys()].map(q=>ring(2+q*.25,0)));
+ else if(N==='Torus'&&k!=='surfmsh'){const v=[],f=[];for(let i=0;i<U;i++)for(let j=0;j<U;j++){const a=i/U*2*Math.PI,b=j/U*2*Math.PI,R=3+Math.cos(b);v.push([R*Math.cos(a),Math.sin(b),R*Math.sin(a)])}for(let i=0;i<U;i++)for(let j=0;j<U;j++){const i2=(i+1)%U,j2=(j+1)%U;f.push([i*U+j,i*U+j2,i2*U+j2,i2*U+j])}m={v,f}}
+ if(m){o.v=m.v;o.f=m.f;if(o.grid)o.grid=null;if(typeof orient==='function')orient(o);dirty(o);changed()}
  else if(['Tetrahedron','Octahedron','Icosahedron','Dodecahedron'].includes(N)){const R=Math.max(...o.v.map(p=>Math.hypot(...p)))||1;o.v=o.v.map(p=>p.map(x=>x*4/R));dirty(o);changed()}
- else if(N==='Arc'&&o.f&&o.f.length===1){const m=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(m-1)*Math.PI/2;return[4*Math.cos(a),0,4*Math.sin(a)]});dirty(o);changed()}
+ else if(N==='Arc'&&o.f&&o.f.length===1){const mm=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(mm-1)*Math.PI/2;return[4*Math.cos(a),0,4*Math.sin(a)]});dirty(o);changed()}
  return r};
 // ---------------------------------------------------------------- Bend: Deformation Center (seen on the original's property page): the object's own centre unless
 // Use Bounding Box Center is ticked, plus an offset

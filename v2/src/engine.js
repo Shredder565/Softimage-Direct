@@ -58,10 +58,10 @@ function applyOp(op,V0,o){const P=op.p,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];V0.f
  return V0.map((q0,i)=>{let q=q0;let r=q.slice();
   // Twist, Taper, Bulge and Shear follow the original (deformop.dll): the position along the axis, as a share of the
   // object's extent, is fed to a profile curve; the factory curves are in the install's operator presets.
-  const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},U=t(q);
+  const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},U=t(q),bz=(x,p)=>{let lo=0,hi=1;for(let i=0;i<40;i++){const u=(lo+hi)/2,w=1-u;if(p[0]*w*w*w+3*p[1]*u*w*w+3*p[2]*u*u*w+p[3]*u*u*u<x)lo=u;else hi=u}return(lo+hi)/2};
   if(op.k==='twist'){const a=P.angle*Math.PI/180*(P.dotwist===false?1:ss(U))*(ax===1?1:-1);r[u]=q[u]*C(a)-q[v]*S(a);r[v]=q[u]*S(a)+q[v]*C(a)}
-  else if(op.k==='taper'||op.k==='bulge'){const pr=op.k==='taper'?-ss((U-.5)/.15):U<.5?ss(2*U):ss(2*(1-U)),k=1+P.ampl*pr;['defx','defy','defz'].forEach((d,i)=>{if(P[d])r[i]=q[i]*k})}
-  else if(op.k==='shear'){const o2=P.ampl*ss(U);['defx','defy','defz'].forEach((d,i)=>{if(P[d])r[i]=q[i]+o2})}
+  else if(op.k==='taper'||op.k==='bulge'){const pr=op.k==='taper'?-ss((U-.5)/.15):U<.5?ss(bz(U*100,[0,16.6667,29.1667,50])):1-ss(bz(U*100,[50,70.8333,83.3333,100])),k=1+P.ampl*pr;['defx','defy','defz'].forEach((d,i)=>{if(P[d])r[i]=q[i]*k})}
+  else if(op.k==='shear'){const o2=P.ampl*Math.max(0,Math.min(1,U));['defx','defy','defz'].forEach((d,i)=>{if(P[d])r[i]=q[i]+o2})}
   else if(op.k==='bend'){// as the original: only the side above the centre bends (below it with Bend Bottom); the bent part follows an arc of
    // the given radius until Angle is used up and runs straight after that; radius 0 is a plain hinge; Direction turns the bend about the axis
    const rad=(ax+2)%3,rotAx=(p,a)=>{const i=(ax+1)%3,j=(ax+2)%3,o=p.slice();o[i]=p[i]*C(a)-p[j]*S(a);o[j]=p[i]*S(a)+p[j]*C(a);return o};
