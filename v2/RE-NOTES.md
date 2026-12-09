@@ -127,7 +127,7 @@ starting behaviour is a plain chamfer. The routine that does the work was not fo
 ## Constraints (new; checked against the parameter files, not yet against the code)
 
 The main command panel's Constrain menu was missing altogether. It now offers Position, Orientation, Direction, Scaling, Pose,
-Symmetry, Distance, 2 Points, 3 Points, N Points and Remove All Constraints. Select the object, choose the constraint, click the driver.
+Symmetry, Distance, 2 Points, 3 Points, N Points, Bounding Volume, Bounding Plane and Remove All Constraints. Select the object, choose the constraint, click the driver.
 
 `kinecns.dll` registers these constraints: Position, Orientation, Scaling, Pose, Direction, Distance, Two Points, Three Points,
 N Points, Symmetry, Line, Plane, Curve, Path, Trajectory, Surface, Bounding Volume, Bounding Plane, Object to Cluster, and an
@@ -144,9 +144,10 @@ Up Vector that several of them share. Their parameter files were read and six of
 | Three Points | Factory: U, V and W each 33.33 percent, up vector on | New: sits at the weighted average of the three drivers (their centre at the starting values). Its orientation is not built |
 | N Points | none | Sits at the average of the drivers; the original also orients it |
 | Symmetry | Plane of Symmetry 2; constrain position, orientation, scaling | New: mirrors the driver across YZ. That plane 2 means YZ is assumed |
-| The others | | Not built |
+| Bounding Volume | Bounding Type: Outside, Inside, On Surface or Monitor Only (the preset holds 0, undefined, so the real start is set when it is applied); Constrained Shape Type starts on Surface Bounding Box; Threshold 0; a read-only Location reports where the object is | New: the object's centre is kept inside the driver's bounding box (inside its ball when the driver is a sphere). Inside is my choice of start; `SetBoundingType outside` or `on surface` changes it. Only the centre is tested, not the object's own box or surface; Monitor Only and Threshold are not built |
+| Bounding Plane | No settings | New: the object is kept on the upper side of the driver's own XZ plane. Which side and which plane are assumed |
+| The others (Line, Plane, Curve, Trajectory, Surface, Object to Cluster, Parent Pose) | | Not built |
 
-Bounding Volume starts with type 0, location 0, threshold 0, shape 1; what those numbers stand for was not decoded, so it is not built.
 Constraints here ignore parenting.
 
 ## Not yet read

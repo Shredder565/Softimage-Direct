@@ -154,6 +154,10 @@ function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).fo
   if(c.t==='2 Points'&&ts[1]){const k2=(c.perc==null?50:c.perc)/100;o.pos=t.pos.map((x,k)=>x+(ts[1].pos[k]-x)*k2)}
   if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[t.rot[0],-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
   if(c.t==='Distance'){const d=o.pos.map((x,k)=>x-t.pos[k]),L=Math.hypot(...d);o.pos=L>1e-9?t.pos.map((x,k)=>x+d[k]/L*c.len):[t.pos[0]+c.len,t.pos[1],t.pos[2]]}
+  if(c.t==='Bounding Volume'){const W=world(t),e=ev(t).map(W);if(e.length){const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];e.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));const cen=lo.map((x,k)=>(x+hi[k])/2),ball=/^sphere/i.test(t.name),R=Math.max(...hi.map((x,k)=>x-lo[k]))/2,mode=c.mode||'Inside',p=o.pos;
+    if(ball){const d=p.map((x,k)=>x-cen[k]),L=Math.hypot(...d);if((mode==='Inside'&&L>R)||(mode==='Outside'&&L<R)||mode==='On Surface')o.pos=L>1e-9?cen.map((x,k)=>x+d[k]/L*R):[cen[0]+R,cen[1],cen[2]]}
+    else{const inside=p.every((x,k)=>x>=lo[k]&&x<=hi[k]);if(mode==='Inside')o.pos=p.map((x,k)=>Math.max(lo[k],Math.min(hi[k],x)));else if(inside||mode==='On Surface'){const q=p.map((x,k)=>Math.max(lo[k],Math.min(hi[k],x)));let bk=0,bd=1e9,bv=0;for(let k=0;k<3;k++)[lo[k],hi[k]].forEach(v=>{const d=Math.abs(q[k]-v);if(d<bd){bd=d;bk=k;bv=v}});if(inside||mode==='On Surface'){q[bk]=bv;o.pos=q}}}}}
+  if(c.t==='Bounding Plane'){const n=rotM(t)([0,1,0]),h=o.pos.reduce((s2,x,k)=>s2+(x-t.pos[k])*n[k],0);if(h<0)o.pos=o.pos.map((x,k)=>x-n[k]*h)}
   if(c.t==='3 Points'&&ts[2]){const w=[c.u==null?33.33:c.u,c.v==null?33.33:c.v,c.w==null?33.33:c.w],sw=(w[0]+w[1]+w[2])||1;o.pos=[0,1,2].map(k=>(ts[0].pos[k]*w[0]+ts[1].pos[k]*w[1]+ts[2].pos[k]*w[2])/sw)}
   // aiming: X at the driver; with the up vector on, the object is rolled about X so its Y leans as far towards world Y as it can
   const aim=c.t==='Direction'?t.pos:c.t==='2 Points'&&ts[1]?ts[1].pos:null,up=c.up==null?c.t!=='Direction':c.up;
@@ -163,7 +167,7 @@ function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).fo
 function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if((type==='2 Points'&&last.refs.length>=2)||(type==='3 Points'&&last.refs.length>=3)){delete last.open;cnsPick=null}}
  else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=Math.hypot(...o.pos.map((x,k)=>x-target.pos[k]));if(type==='2 Points'||type==='3 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
  applyCns();fields&&fields();changed();say(type+' constraint: '+o.name+' is driven by '+(o.cns[o.cns.length-1].refs.join(', '))+(cnsPick?'. Click the next object, or press Esc to finish':''))}
-function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','3 Points','N Points',0,'Remove All Constraints'],t=>{if(!need(0))return;
+function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','3 Points','N Points',0,'Bounding Volume','Bounding Plane',0,'Remove All Constraints'],t=>{if(!need(0))return;
   if(t==='Remove All Constraints'){snap();let n=0;sels.forEach(o=>{n+=(o.cns||[]).length;delete o.cns});changed();return say('Removed '+n+' constraint(s)')}
   sels.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));cnsPick=t;say(t+' constraint: click the object that will drive '+sel.name+' (Esc cancels)')})}
 (()=>{const h=[...document.querySelectorAll('#right .h')].find(x=>x.textContent.includes('Constrain'));if(!h||!h.nextSibling)return;const b=document.createElement('button');b.textContent='Constrain ▾';b.title='Constraints';b.onclick=e=>{e.stopPropagation();cnsMenu(b)};h.nextSibling.prepend(b)})();
