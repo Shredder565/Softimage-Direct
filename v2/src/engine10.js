@@ -20,7 +20,7 @@ const _ap10=applyOp;applyOp=function(op,V0,o){if(op.k!=='fold')return _ap10(op,V
   return rot(p,-dr)})};
 // polygon commands: the amounts the original starts with
 if(typeof POLY!=='undefined'){
- POLY['dice polygons']=()=>meshOp('Diced once across each of X, Y and Z',o=>{const[lo,hi]=bbox(o);for(let ax=0;ax<3;ax++)if(hi[ax]-lo[ax]>1e-6)slicePlane(o,ax,(lo[ax]+hi[ax])/2)});
+ POLY['dice polygons']=()=>meshOp('Diced once across X and once across Z',o=>{const[lo,hi]=bbox(o);for(const ax of [0,2])if(hi[ax]-lo[ax]>1e-6)slicePlane(o,ax,(lo[ax]+hi[ax])/2)});
  POLY['offset polygons contour']=()=>extrude(0,.2);
  POLY['filter points']=()=>meshOp('Welded points closer than 0.01',o=>{const r=weld(o.v.map(p=>p.map(x=>Math.round(x*100)/100)),o.f);o.v=r[0];o.f=r[1]})}
 // ---------------------------------------------------------------- extrude, inset, duplicate: touching polygons go together
@@ -57,9 +57,11 @@ function catmullClark(v,f,only){const S=only&&only.size?only:null,inS=fi=>!S||S.
   else{const o2=[];l.forEach((a,i)=>{o2.push(a);const e=E.get(key(a,l[(i+1)%l.length]));if(e.id!=null)o2.push(e.id)});nf.push(o2)}});return[nv,nf]}
 function localSubdiv(){if(!need(1)||!isMesh(sel))return;snap();const only=comp==='polygon'&&cs.size?new Set(cs):null,r=catmullClark(sel.v,sel.f,only);sel.v=r[0];sel.f=r[1];cs.clear();dirty(sel);changed();say('Subdivided '+(only?only.size+' polygon(s) of ':'')+sel.name+' once with the Catmull-Clark rule: '+sel.v.length+' points, '+sel.f.length+' polygons')}
 // Symmetrize Polygons: mirror across YZ and weld what lies within 0.1 of the plane (the original's starting tolerance); with polygons selected, only those are mirrored
-function symmetrize10(){if(!need(1)||!isMesh(sel))return;snap();const o=sel,ids=comp==='polygon'&&cs.size?[...cs]:o.f.map((_,i)=>i),used=new Set(ids.flatMap(fi=>o.f[fi]));let snapped=0;
- used.forEach(i=>{if(Math.abs(o.v[i][0])<.1&&o.v[i][0]!==0){o.v[i]=[0,o.v[i][1],o.v[i][2]];snapped++}});const map=new Map(),v=o.v.slice();used.forEach(i=>{map.set(i,v[i][0]===0?i:v.push([-v[i][0],v[i][1],v[i][2]])-1)});
- const f=o.f.concat(ids.map(fi=>o.f[fi].map(i=>map.get(i)).reverse()).filter(l=>new Set(l).size>2));o.v=v;o.f=f;cs.clear();dirty(o);changed();say('Symmetrized '+(ids.length<o.f.length-ids.length?ids.length+' polygon(s) of ':'')+o.name+' across the YZ plane; '+snapped+' point(s) within 0.1 of the plane were welded onto it')}
+function symmetrize10(){if(!need(1)||!isMesh(sel))return;snap();const o=sel,ids=comp==='polygon'&&cs.size?[...cs]:o.f.map((_,i)=>i),used=new Set(ids.flatMap(fi=>o.f[fi])),dir=new Set();ids.forEach(fi=>{const l=o.f[fi];l.forEach((p,i)=>dir.add(p+'_'+l[(i+1)%l.length]))});
+ // measured in the original: only points on the open border of the mirrored polygons are welded to the plane; everything else is simply copied across
+ const border=new Set();dir.forEach(k=>{const[p,q]=k.split('_');if(!dir.has(q+'_'+p)){border.add(+p);border.add(+q)}});let snapped=0;
+ border.forEach(i=>{if(Math.abs(o.v[i][0])<.1){if(o.v[i][0]!==0)o.v[i]=[0,o.v[i][1],o.v[i][2]];snapped++}});const map=new Map(),v=o.v.slice();used.forEach(i=>{map.set(i,border.has(i)&&v[i][0]===0?i:v.push([-v[i][0],v[i][1],v[i][2]])-1)});
+ const f=o.f.concat(ids.map(fi=>o.f[fi].map(i=>map.get(i)).reverse()).filter(l=>new Set(l).size>2));o.v=v;o.f=f;cs.clear();dirty(o);changed();say('Symmetrized '+ids.length+' polygon(s) of '+o.name+' across the YZ plane; '+snapped+' border point(s) within 0.1 of the plane were welded')}
 // Merge: one new mesh from the selected ones; open-border points of different meshes that lie within 0.5 of each other are welded (the original's starting tolerance)
 function merge10(){const ms=sels.filter(isMesh);if(ms.length<2)return say('Select two or more meshes first (Shift-click)');const v=[],f=[],src=[];ms.forEach((o,oi)=>{const W=world(o),b=v.length;ev(o).forEach(p=>{v.push(W(p));src.push(oi)});o.f.forEach(l=>f.push(l.map(i=>i+b)))});
  const D=new Map();f.forEach(l=>l.forEach((a,i)=>D.set(a+'_'+l[(i+1)%l.length],1)));const bd=new Set();D.forEach((_,k)=>{const[a,b]=k.split('_');if(!D.has(b+'_'+a)){bd.add(+a);bd.add(+b)}});

@@ -47,8 +47,8 @@ function camIcon(n){const b=[[-.6,-.4,0],[.6,-.4,0],[.6,.4,0],[-.6,.4,0]],t=[0,0
 function lightIcon(n){const s=[];for(let i=0;i<6;i++){const a=i/6*Math.PI;s.push([[C(a)*.9,S(a)*.9,0],[-C(a)*.9,-S(a)*.9,0]])}s.push([[0,0,-.9],[0,0,.9]]);icon(n,s,[0,7,0],'light')}
 // ---------------------------------------------------------------- evaluation
 function edges(o){let c=CA.get(o)||{};CA.set(o,c);if(!c.e){const m=new Set();c.e=[];o.f.forEach(l=>{const n=l.length,end=o.open?n-1:n;for(let i=0;i<end;i++){const a=l[i],b=l[(i+1)%n],k=a<b?a+'_'+b:b+'_'+a;if(!m.has(k)){m.add(k);c.e.push([a,b])}}})}return c.e}
-function normals(v,f){const n=v.map(()=>[0,0,0]);f.forEach(l=>{if(l.length<3)return;const q=[0,0,0];for(let i=0;i<l.length;i++){const a=v[l[i]],b=v[l[(i+1)%l.length]];q[0]+=(a[1]-b[1])*(a[2]+b[2]);q[1]+=(a[2]-b[2])*(a[0]+b[0]);q[2]+=(a[0]-b[0])*(a[1]+b[1])}l.forEach(i=>{for(let k=0;k<3;k++)n[i][k]+=q[k]})});
- return n.map(q=>{const d=Math.hypot(...q)||1;return q.map(x=>x/d)})}
+function normals(v,f){const n=v.map(()=>[0,0,0]);f.forEach(l=>{if(l.length<3)return;const q=[0,0,0];for(let i=0;i<l.length;i++){const a=v[l[i]],b=v[l[(i+1)%l.length]];q[0]+=(a[1]-b[1])*(a[2]+b[2]);q[1]+=(a[2]-b[2])*(a[0]+b[0]);q[2]+=(a[0]-b[0])*(a[1]+b[1])}const L=Math.hypot(...q)||1;l.forEach(i=>{for(let k=0;k<3;k++)n[i][k]+=q[k]/L})});
+ return n.map(q=>{const d=Math.hypot(...q)||1;return q.map(x=>x/d)})}  // each polygon counts equally, as measured in the original
 function rnd(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280*2-1}}
 function applyOp(op,V0,o){const P=op.p,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];V0.forEach(q=>{for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],q[k]);hi[k]=Math.max(hi[k],q[k])}});
  const ax=Math.min(2,P.axis|0),[u,v]=[0,1,2].filter(k=>k!==ax),t=q=>(q[ax]-lo[ax])/Math.max(1e-9,hi[ax]-lo[ax]),R=rnd(P.seed||1);

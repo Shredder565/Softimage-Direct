@@ -201,14 +201,21 @@ settings and the resulting point positions. The same set-up is then run in After
 | N Points constraint | At the centre, no turning | Identical |
 | Distance constraint | The object jumps onto the driver (Distance starts at 0) | Was holding its present distance. Fixed (it still holds it when CnsComp is lit) |
 | Symmetry constraint | Position mirrored in X; rotation (rx, ry, rz) becomes (-rx, 180 - ry, -rz) | Rotation was wrong. Fixed; axes identical |
+| Push (sphere, amplitude 1) | three test points | Was off by up to 0.09: point normals in the original are the plain average of the surrounding polygons' normals, not weighted by polygon size. Fixed; identical |
+| Shrink Wrap (large sphere onto a cube, defaults) | three test points | Identical: "toward inner object" aims at the target's centre |
+| Dice Polygons (cube) | 18 points, 16 polygons: cut across X and Z only | Was cutting across Y too. Fixed; identical counts |
+| Slice Polygons (cube) | 12 points, 10 polygons: one cut across X at the middle | Identical counts |
+| Symmetrize Polygons (whole sphere) | 116 points, 128 polygons: everything is copied across, with no welding on a closed shape | Was welding every point near the plane. Now only open-border points are welded; identical counts |
+| Weld Points (two cube points) | 7 points, 6 polygons; the two meet half-way | Not compared yet |
+| Polygon Reduction (sphere, defaults) | 29 points, 43 polygons | Not matched: a different method here (58 / 64 unchanged at defaults) |
 
 ## Still open
 
 1. Randomize: the exact per-point numbers (only the range is settled).
 2. The Constrain menu on the main command panel: exact entries and order.
 3. Deform by Curve: how the cross-section is turned along a twisting curve.
-4. Weld, symmetrize, merge, dice, slice, polygon reduction: not yet measured.
-5. Push, Shrink Wrap, Cage, Shape Jitter: not yet measured.
+4. Polygon reduction (a different method here), weld and merge: not yet matched.
+5. Cage and Shape Jitter: not yet measured.
 6. Position, Orientation, Scaling, Pose and the bounding constraints: not yet measured.
 
 ## Not yet read
