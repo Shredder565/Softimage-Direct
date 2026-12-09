@@ -166,7 +166,26 @@ Constraints here ignore parenting.
 | Arc | Radius 4, from 0 to 90 degrees | Corrected (was a half circle) |
 | Spiral | Five values (1, 4, 2, 0, 540) whose names were not matched | Not changed |
 
-Not decoded: the numbers of subdivisions (they are in the geometry operators' own settings, not in these presets).
+Not found: the numbers of subdivisions each primitive starts with. They are not in the presets, the parameter files or the scripts. The one
+stated value is the mesh primitive node's own default of 8, 8 and 8 (U, V, base), which agrees with AfterImage's sphere (8 by 8) and grid (8 by 8).
+The per-primitive values are set in `nodeop.dll`, a 17 MB file not yet analysed. On the list below.
+
+## Questions only a running Softimage can settle
+
+Each is one screenshot or one number read off a property page.
+
+1. Twist on a default cylinder, untouched settings: are "Twist" and "Vortex" ticked?
+2. Bend on a default cylinder with Direction set to 45: which way does the bend swing, seen from the top view?
+3. Fold on a default grid with Direction set to 45: same question.
+4. Randomize on a default sphere, untouched settings: roughly how far do points move in X (about 0.5, or about 1)?
+5. Lattice: on the lattice's own property page, what do Interpolation X, Y and Z start on (Linear or Curve), and how many subdivisions?
+6. Deform by Curve: which Axis is selected at the start?
+7. Bounding Volume constraint just applied: what does Bounding Type show?
+8. Symmetry constraint just applied: what does Plane of Symmetry show?
+9. Get > Primitive > Polygon Mesh, each of Cube, Sphere, Cylinder, Cone, Torus, Disc, Grid: the U, V and Base subdivisions on the property page.
+10. Smooth on a default cube at Strength 1: where do the corners end up (a third of the way in, or somewhere else)?
+11. Local Subdivision Refinement on a default cube: a wireframe screenshot, to compare point positions.
+12. The Constrain menu on the main command panel: a screenshot of the whole menu, for the exact entries and their order.
 
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
