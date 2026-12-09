@@ -190,15 +190,26 @@ settings and the resulting point positions. The same set-up is then run in After
 | Shrink Wrap | Projection 0, amplitude 1 | As assumed |
 | Bounding Volume constraint | Bounding Type starts at 0 (undefined), shape 1 | Now does nothing until a type is set with `SetBoundingType` (it started on Inside before) |
 | Symmetry constraint | Plane 2, which the parameter file names "YZ plane (x=0)" | As assumed |
+| Extrude Along Axis (one cube polygon; two touching grid polygons) | Cube: 12 points, 10 polygons, the polygon moves 1 along its own normal. Grid: 6 new points and 6 new polygons | Identical counts and movement; touching polygons going as one piece is confirmed |
+| Inset Polygons (one cube polygon) | Corners move in by 0.2 | Identical |
+| Bevel Components (one cube polygon) | 12 points, 10 polygons; the polygon's corners move in by 0.707 and the old corners slide 0.707 down the sides | Was 0.5. Distance is measured from the old edge to the new flat face, so on a square corner each side is cut back 0.5 x 1.414. Fixed; identical |
+| Local Subdivision Refinement (whole cube) | 26 points, 24 polygons; face point (4,0,0), edge point (3,3,0), corner (2.222,2.222,2.222) | Identical: the textbook Catmull-Clark rule is confirmed |
+| Keys (two keys; four keys) | Values at seven in-between frames | Identical to four decimals |
+| Direction constraint | With no up vector the object takes the shortest turn that points X at the driver | Was a different roll. Fixed; axes identical |
+| Two Points constraint | Half-way between the drivers, X along the line from first to second, Y up | Identical |
+| Three Points constraint | At the centre; X points to the first driver, Y is the triangle's normal | Orientation added; identical |
+| N Points constraint | At the centre, no turning | Identical |
+| Distance constraint | The object jumps onto the driver (Distance starts at 0) | Was holding its present distance. Fixed (it still holds it when CnsComp is lit) |
+| Symmetry constraint | Position mirrored in X; rotation (rx, ry, rz) becomes (-rx, 180 - ry, -rz) | Rotation was wrong. Fixed; axes identical |
 
 ## Still open
 
 1. Randomize: the exact per-point numbers (only the range is settled).
-2. Local Subdivision Refinement on a cube: point positions, to check the subdivision rule.
-3. The Constrain menu on the main command panel: exact entries and order.
-4. Deform by Curve: how the cross-section is turned along a twisting curve.
-5. Extrude, bevel, weld, symmetrize, merge: resulting points and polygons against the original, not yet measured.
-6. Constraints: results against the original, not yet measured.
+2. The Constrain menu on the main command panel: exact entries and order.
+3. Deform by Curve: how the cross-section is turned along a twisting curve.
+4. Weld, symmetrize, merge, dice, slice, polygon reduction: not yet measured.
+5. Push, Shrink Wrap, Cage, Shape Jitter: not yet measured.
+6. Position, Orientation, Scaling, Pose and the bounding constraints: not yet measured.
 
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.

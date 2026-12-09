@@ -71,11 +71,12 @@ const _cmd10=cmd;cmd=function(P,label){const n=String(label).toLowerCase().repla
 // ---------------------------------------------------------------- Bevel Components on polygons: a plain chamfer of the outline, Distance 0.5 and no rounding (the original's starting values)
 // The outline of the selected polygons is cut back by Distance on both sides: on the selected side the piece shrinks within its own
 // surface, on the other side the old outline slides the same distance along the edges that lead away from it; a flat strip joins the two.
-function bevel10(){if(!need(1)||!isMesh(sel))return;if(comp!=='polygon'||!cs.size)return say('Select the polygons whose outline to bevel first');const o=sel,d=.5,ids=[...cs],own=new Set(),und=new Set(),key=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+function bevel10(){if(!need(1)||!isMesh(sel))return;if(comp!=='polygon'||!cs.size)return say('Select the polygons whose outline to bevel first');const o=sel,ids=[...cs],own=new Set(),und=new Set(),key=(a,b)=>a<b?a+'_'+b:b+'_'+a;let d=.5;
  ids.forEach(fi=>{const l=o.f[fi];l.forEach((a,i)=>{const b=l[(i+1)%l.length];own.add(a+'_'+b);und.add(key(a,b))})});const border=new Set();own.forEach(k=>{const[a,b]=k.split('_');if(!own.has(b+'_'+a)){border.add(+a);border.add(+b)}});
+ {const S2=new Set(ids),nrm=new Map();let sum=0,cnt=0;o.f.forEach((l,fi)=>l.forEach((a,i)=>{const b=l[(i+1)%l.length];if(own.has(b+'_'+a)&&!own.has(a+'_'+b)&&!S2.has(fi)){const n1=faceN(o.v,l),sf=ids.find(x=>{const q=o.f[x];return q.some((p,j)=>p===b&&q[(j+1)%q.length]===a)});if(sf!=null){const n2=faceN(o.v,o.f[sf]),c=Math.max(-1,Math.min(1,n1[0]*n2[0]+n1[1]*n2[1]+n1[2]*n2[2]));sum+=Math.acos(c);cnt++}}}));if(cnt){const h=Math.cos(sum/cnt/2);if(h>.2)d=.5/h}}
  const out=new Map();o.f.forEach(l=>l.forEach((a,i)=>{const b=l[(i+1)%l.length];if(und.has(key(a,b)))return;[[a,b],[b,a]].forEach(([p,q])=>{if(border.has(p))(out.get(p)||out.set(p,new Set()).get(p)).add(q)})}));
  const mv=new Map();out.forEach((xs,a)=>{const s=[0,0,0];xs.forEach(x=>{const e=sub(o.v[x],o.v[a]),L=Math.hypot(...e)||1;e.forEach((c,k)=>s[k]+=c/L)});const L=Math.hypot(...s);if(L>1e-6)mv.set(a,s.map(c=>c/L*d))});
- extrude(0,d);mv.forEach((m,a)=>{o.v[a]=o.v[a].map((c,k)=>c+m[k])});dirty(o);changed();say('Bevelled the outline of '+ids.length+' polygon(s) on '+o.name+' by 0.5')}
+ extrude(0,d);mv.forEach((m,a)=>{o.v[a]=o.v[a].map((c,k)=>c+m[k])});dirty(o);changed();say('Bevelled the outline of '+ids.length+' polygon(s) on '+o.name+' (Distance 0.5 from the old edge to the new face)')}
 const _cmd10b=cmd;cmd=function(P,label){const n=String(label).toLowerCase().replace(/\.\.\.$/,'').trim();if(/Modify > Poly\. Mesh$/.test(P)&&n==='bevel components')return bevel10;return _cmd10b(P,label)};
 // ---------------------------------------------------------------- Randomize, as the original builds it (deformop.dll): a table of 29 random values between -0.5 and 0.5 is
 // drawn from the seed with the C library's generator, then every point picks one table entry for each of X, Y and Z and moves by entry x amplitude.
@@ -157,20 +158,24 @@ function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).fo
   if(c.t==='Position'||c.t==='Pose')o.pos=t.pos.map((x,k)=>x+off[k]);if(c.t==='Orientation'||c.t==='Pose')o.rot=t.rot.slice();if(c.t==='Scaling'||c.t==='Pose')o.scl=t.scl.slice();
   if(c.t==='N Points')o.pos=[0,1,2].map(k=>ts.reduce((s,q)=>s+q.pos[k],0)/ts.length+off[k]);
   if(c.t==='2 Points'&&ts[1]){const k2=(c.perc==null?50:c.perc)/100;o.pos=t.pos.map((x,k)=>x+(ts[1].pos[k]-x)*k2)}
-  if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[t.rot[0],-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
+  if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[-t.rot[0],180-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
   if(c.t==='Distance'){const d=o.pos.map((x,k)=>x-t.pos[k]),L=Math.hypot(...d);o.pos=L>1e-9?t.pos.map((x,k)=>x+d[k]/L*c.len):[t.pos[0]+c.len,t.pos[1],t.pos[2]]}
   if(c.t==='Bounding Volume'){const W=world(t),e=ev(t).map(W);if(e.length){const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];e.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));const cen=lo.map((x,k)=>(x+hi[k])/2),ball=/^sphere/i.test(t.name),R=Math.max(...hi.map((x,k)=>x-lo[k]))/2,mode=c.mode,p=o.pos;if(!mode)return;
     if(ball){const d=p.map((x,k)=>x-cen[k]),L=Math.hypot(...d);if((mode==='Inside'&&L>R)||(mode==='Outside'&&L<R)||mode==='On Surface')o.pos=L>1e-9?cen.map((x,k)=>x+d[k]/L*R):[cen[0]+R,cen[1],cen[2]]}
     else{const inside=p.every((x,k)=>x>=lo[k]&&x<=hi[k]);if(mode==='Inside')o.pos=p.map((x,k)=>Math.max(lo[k],Math.min(hi[k],x)));else if(inside||mode==='On Surface'){const q=p.map((x,k)=>Math.max(lo[k],Math.min(hi[k],x)));let bk=0,bd=1e9,bv=0;for(let k=0;k<3;k++)[lo[k],hi[k]].forEach(v=>{const d=Math.abs(q[k]-v);if(d<bd){bd=d;bk=k;bv=v}});if(inside||mode==='On Surface'){q[bk]=bv;o.pos=q}}}}}
   if(c.t==='Bounding Plane'){const n=rotM(t)([0,1,0]),h=o.pos.reduce((s2,x,k)=>s2+(x-t.pos[k])*n[k],0);if(h<0)o.pos=o.pos.map((x,k)=>x-n[k]*h)}
-  if(c.t==='3 Points'&&ts[2]){const w=[c.u==null?33.33:c.u,c.v==null?33.33:c.v,c.w==null?33.33:c.w],sw=(w[0]+w[1]+w[2])||1;o.pos=[0,1,2].map(k=>(ts[0].pos[k]*w[0]+ts[1].pos[k]*w[1]+ts[2].pos[k]*w[2])/sw)}
-  // aiming: X at the driver; with the up vector on, the object is rolled about X so its Y leans as far towards world Y as it can
+  const un3=v=>{const L=Math.hypot(...v);return L>1e-9?v.map(x=>x/L):null},cr3=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],eul=(X,Y)=>{const Z=cr3(X,Y);return[Math.atan2(Y[2],Z[2]),-Math.asin(Math.max(-1,Math.min(1,X[2]))),Math.atan2(X[1],X[0])].map(x=>x*180/Math.PI)};
+  // Three Points (measured in the original): sits at the weighted centre; X points from there to the first driver, Y is the triangle's normal
+  if(c.t==='3 Points'&&ts[2]){const w=[c.u==null?33.33:c.u,c.v==null?33.33:c.v,c.w==null?33.33:c.w],sw=(w[0]+w[1]+w[2])||1;o.pos=[0,1,2].map(k=>(ts[0].pos[k]*w[0]+ts[1].pos[k]*w[1]+ts[2].pos[k]*w[2])/sw);
+   const X=un3(ts[0].pos.map((x,k)=>x-o.pos[k])),N=un3(cr3(ts[1].pos.map((x,k)=>x-ts[0].pos[k]),ts[2].pos.map((x,k)=>x-ts[0].pos[k])));if(X&&N){const Y=un3(N.map((x,k)=>x-X[k]*(N[0]*X[0]+N[1]*X[1]+N[2]*X[2])));if(Y)o.rot=eul(X,Y)}}
+  // aiming: X at the driver. Up vector on: rolled so Y leans towards world Y. Off (Direction's start, measured in the original): the shortest turn that takes X there
   const aim=c.t==='Direction'?t.pos:c.t==='2 Points'&&ts[1]?ts[1].pos:null,up=c.up==null?c.t!=='Direction':c.up;
-  if(aim){const d=aim.map((x,k)=>x-(c.t==='2 Points'?t.pos[k]:o.pos[k])),L=Math.hypot(...d);if(L>1e-9){const X=d.map(x=>x/L),b=-Math.asin(Math.max(-1,Math.min(1,X[2]))),cc=Math.atan2(X[1],X[0]);let a=0;
-    if(up){const k=X[1],Y=[-k*X[0],1-k*X[1],-k*X[2]],Ly=Math.hypot(...Y);if(Ly>1e-6){const Yn=Y.map(x=>x/Ly),Z=[X[1]*Yn[2]-X[2]*Yn[1],X[2]*Yn[0]-X[0]*Yn[2],X[0]*Yn[1]-X[1]*Yn[0]];a=Math.atan2(Yn[2],Z[2])}}
-    o.rot=[a,b,cc].map(x=>x*180/Math.PI)}}})})}
+  if(aim){const X=un3(aim.map((x,k)=>x-(c.t==='2 Points'?t.pos[k]:o.pos[k])));if(X){let Y=null;
+    if(up)Y=un3([-X[1]*X[0],1-X[1]*X[1],-X[1]*X[2]]);
+    if(!Y){const ax=un3([0,-X[2],X[1]]),co=X[0],si=Math.sqrt(Math.max(0,1-co*co));if(ax){const kv=cr3(ax,[0,1,0]),kd=ax[1];Y=un3([kv[0]*si+ax[0]*kd*(1-co),co+kv[1]*si+ax[1]*kd*(1-co),kv[2]*si+ax[2]*kd*(1-co)])}else Y=[0,co>0?1:-1,0]}
+    if(Y)o.rot=eul(X,Y)}}})})}
 function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if((type==='2 Points'&&last.refs.length>=2)||(type==='3 Points'&&last.refs.length>=3)){delete last.open;cnsPick=null}}
- else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=Math.hypot(...o.pos.map((x,k)=>x-target.pos[k]));if(type==='2 Points'||type==='3 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
+ else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=cnsOn()?Math.hypot(...o.pos.map((x,k)=>x-target.pos[k])):0;if(type==='2 Points'||type==='3 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
  applyCns();fields&&fields();changed();say(type+' constraint: '+o.name+' is driven by '+(o.cns[o.cns.length-1].refs.join(', '))+(cnsPick?'. Click the next object, or press Esc to finish':''))}
 function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','3 Points','N Points',0,'Bounding Volume','Bounding Plane',0,'Remove All Constraints'],t=>{if(!need(0))return;
   if(t==='Remove All Constraints'){snap();let n=0;sels.forEach(o=>{n+=(o.cns||[]).length;delete o.cns});changed();return say('Removed '+n+' constraint(s)')}
