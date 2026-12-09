@@ -174,3 +174,11 @@ function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Po
 window.addEventListener('mousedown',e=>{if(!cnsPick||e.button!==0)return;const v=V.find(q=>q.c===e.target);if(!v)return;e.stopImmediatePropagation();e.preventDefault();const o=pickObj(v,e.offsetX,e.offsetY)||pickObjFace(v,e.offsetX,e.offsetY);if(o&&o!==sel)addCns(cnsPick,o);else say('Click the object that will drive '+(sel?sel.name:'the selection')+' (Esc cancels)')},true);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&cnsPick){cnsPick=null;objs.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));say('Constraint picking finished')}},true);
 const _anim10=applyAnim;applyAnim=function(){_anim10();applyCns()};const _draw10=draw;draw=function(){if(objs.some(o=>o.cns&&o.cns.length))applyCns();return _draw10.apply(this,arguments)};
+// ---------------------------------------------------------------- primitives: the original's factory sizes (decoded from the install's primitive presets)
+// Cube 8, sphere radius 4, grid 8 x 8, torus 3 and 1, disc 2 and 4, circle 4, square 8 were already right. Corrected here:
+// cylinder and cone radius 1 (height 4), the four regular solids radius 4, arc a quarter circle (0 to 90 degrees) of radius 4.
+const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply(this,arguments),o=sel;if(!o||before.has(o)||!o.v)return r;const N=String(n);
+ if((N==='Cylinder'||N==='Cone')&&k!=='surfmsh'){o.v=o.v.map(p=>[p[0]*.5,p[1],p[2]*.5]);if(o.grid)o.grid=null;dirty(o);changed()}
+ else if(['Tetrahedron','Octahedron','Icosahedron','Dodecahedron'].includes(N)){const R=Math.max(...o.v.map(p=>Math.hypot(...p)))||1;o.v=o.v.map(p=>p.map(x=>x*4/R));dirty(o);changed()}
+ else if(N==='Arc'&&o.f&&o.f.length===1){const m=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(m-1)*Math.PI/2;return[4*Math.cos(a),0,4*Math.sin(a)]});dirty(o);changed()}
+ return r};

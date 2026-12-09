@@ -150,5 +150,23 @@ Up Vector that several of them share. Their parameter files were read and six of
 
 Constraints here ignore parenting.
 
+## Primitives: factory sizes (decoded from the install's primitive presets, `factory-prim.json`)
+
+| Primitive | Original | AfterImage |
+|---|---|---|
+| Cube | Length 8 | Was right |
+| Sphere | Radius 4 | Was right |
+| Grid | 8 by 8 | Was right |
+| Torus | Radius 3, section radius 1 | Was right |
+| Disc | Inner radius 2, outer radius 4 | Outer was right; inner not checked |
+| Circle, Square | Radius 4; length 8 | Were right |
+| Cylinder | Radius 1, height 4 | Corrected (radius was 2) |
+| Cone | Radius 1, height 4 | Corrected (radius was 2) |
+| Tetrahedron, Octahedron, Icosahedron, Dodecahedron | Radius 4 | Corrected (was 3.2) |
+| Arc | Radius 4, from 0 to 90 degrees | Corrected (was a half circle) |
+| Spiral | Five values (1, 4, 2, 0, 540) whose names were not matched | Not changed |
+
+Not decoded: the numbers of subdivisions (they are in the geometry operators' own settings, not in these presets).
+
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
