@@ -25,8 +25,20 @@ function selGroup(){const gs=objs.filter(g=>g.kind==='group'&&(sels.includes(g)|
 // ---------------------------------------------------------------- keys
 let loop=true;const range=()=>{const r=[...document.querySelectorAll('#range input')].map(i=>Math.round(+i.value)||1);return[Math.max(1,Math.min(r[0],r[1])),Math.min(100,Math.max(r[0],r[1]))]};
 function setKey(quiet){if(!sels.length)return say('Select an object to key');snap();sels.forEach(o=>{(o.keys=o.keys||{})[frame]={pos:o.pos.slice(),rot:o.rot.slice(),scl:o.scl.slice()}});if(!quiet)say('Key set at frame '+frame+' on '+sels.map(o=>o.name).join(', '));draw()}
-function applyAnim(){objs.forEach(o=>{if(!o.keys)return;const fs=Object.keys(o.keys).map(Number).sort((a,b)=>a-b);if(!fs.length)return;let a=fs[0],b=fs[fs.length-1];fs.forEach(f=>{if(f<=frame)a=f});b=fs.find(f=>f>=frame)??a;if(frame<fs[0])a=b=fs[0];
- const t=b===a?0:(frame-a)/(b-a);['pos','rot','scl'].forEach(k=>o[k]=o.keys[a][k].map((x,i)=>x+(o.keys[b][k][i]-x)*t))})}
+// Keys are joined the way the original's function curves are by default (gk10.dll): a cubic curve through the keys whose slope at
+// each key follows the line between its neighbours, flattened wherever that would carry the curve above or below those neighbours
+// (so a key that is a peak or a dip gets a flat top). Before the first key and after the last the value holds.
+function fcSlopes(T,Y){const n=T.length;return T.map((t,i)=>{const p=Math.max(0,i-1),q=Math.min(n-1,i+1);if(p===q)return 0;const lo=Math.min(Y[p],Y[q]),hi=Math.max(Y[p],Y[q]),y=Y[i];if(y<lo||y>hi)return 0;
+  let s=(Y[q]-Y[p])/(T[q]-T[p]);const dR=(i<n-1?T[i+1]-t:t-T[i-1])/3,dL=-(i>0?t-T[i-1]:T[i+1]-t)/3;[dL,dR].forEach(d=>{const h=y+d*s;if(h<lo&&Math.abs((lo-y)/d)<Math.abs(s))s=(lo-y)/d;else if(h>hi&&Math.abs((hi-y)/d)<Math.abs(s))s=(hi-y)/d});return s})}
+function fcEval(T,Y,f,kind,ext){const n=T.length;if(!n)return 0;
+ // outside the keys, as the original: hold (the default), carry on along the end slope, repeat, or repeat with each round starting where the last ended
+ if(n>1&&ext&&ext!=='constant'&&(f<T[0]||f>T[n-1])){const span=T[n-1]-T[0];
+  if(ext==='gradient'){const S=fcSlopes(T,Y);return f<T[0]?Y[0]+S[0]*(f-T[0]):Y[n-1]+S[n-1]*(f-T[n-1])}
+  const k=Math.floor((f-T[0])/span),g=f-k*span;if(g===T[0]&&f>T[n-1])return ext==='relcycle'?Y[n-1]+(k-1)*(Y[n-1]-Y[0]):Y[0];return fcEval(T,Y,g,kind)+(ext==='relcycle'?k*(Y[n-1]-Y[0]):0)}
+ if(f<=T[0])return Y[0];if(f>=T[n-1])return Y[n-1];let i=0;while(T[i+1]<=f)i++;const h=T[i+1]-T[i],u=(f-T[i])/h;
+ if(kind==='constant')return Y[i];if(kind==='linear')return Y[i]+(Y[i+1]-Y[i])*u;const S=fcSlopes(T,Y),a=S[i]*h,b=(Y[i+1]-S[i+1]*h/3-Y[i]-S[i]*h/3)*3;return(((Y[i+1]-Y[i]-b)*u+b-a)*u+a)*u+Y[i]}
+function applyAnim(){objs.forEach(o=>{if(!o.keys)return;const fs=Object.keys(o.keys).map(Number).sort((a,b)=>a-b);if(!fs.length)return;
+ ['pos','rot','scl'].forEach(k=>o[k]=[0,1,2].map(i=>fcEval(fs,fs.map(f=>o.keys[f][k][i]),frame,o.interp,o.extrap)))})}
 function stepKey(d){const fs=[...new Set(sels.flatMap(o=>Object.keys(o.keys||{}).map(Number)))].sort((a,b)=>a-b),f=d>0?fs.find(x=>x>frame):fs.reverse().find(x=>x<frame);if(f)setFrame(f);else say('No '+(d>0?'later':'earlier')+' key')}
 function removeKey(all){if(!sels.length)return;snap();sels.forEach(o=>{if(all)delete o.keys;else if(o.keys)delete o.keys[frame]});say(all?'Removed animation':'Removed the key at frame '+frame);draw()}
 // ---------------------------------------------------------------- explorer, tabs, command line
@@ -40,7 +52,9 @@ function tab(t){const alt=$('#alt');[...R.children].forEach(c=>{if(c.id!=='tabs'
   const b=el('b','','Visibility');alt.append(b);const l=el('label'),c=el('input');c.type='checkbox';c.checked=!sel.hidden;c.onchange=()=>{snap();sel.hidden=!c.checked;changed()};l.append(c,'View Visibility');alt.append(l)}
  else{alt.append(el('b','','Layers'));alt.append(el('div','','Layer_Default'));objs.forEach(o=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=!o.hidden;c.onchange=()=>{snap();o.hidden=!c.checked;changed()};l.append(c,o.name);alt.append(l)});
   alt.append(el('b','','Keying'));const k=el('button','','Key selection');k.onclick=()=>setKey();alt.append(k)}}
-function run(text){const t=text.trim(),a=[...t.matchAll(/"([^"]*)"|(-?\d+\.?\d*)/g)].map(m=>m[1]??+m[2]),c=(t.match(/^\w+/)||[''])[0].toLowerCase(),nums=a.filter(x=>typeof x==='number'),strs=a.filter(x=>typeof x==='string');
+function run(text){{const m=text.trim().match(/^Set(Extrapolation|Interpolation)\s*\(?\s*"?(\w+)"?/i);if(m){const ex=/extra/i.test(m[1]),w=m[2].toLowerCase(),ok=ex?{constant:'constant',gradient:'gradient',cycle:'cycle',relativecycle:'relcycle',relcycle:'relcycle'}[w]:{constant:'constant',linear:'linear',spline:null,cubic:null}[w];
+  if(ok===undefined||!sels.length)return say(sels.length?'Use '+(ex?'constant, gradient, cycle or relativecycle':'constant, linear or spline'):'Select an object first');snap();sels.forEach(o=>{if(ex)o.extrap=ok;else o.interp=ok});applyAnim();changed();return say((ex?'Extrapolation':'Interpolation')+' of '+sels.length+' object(s) set to '+w)}}
+const t=text.trim(),a=[...t.matchAll(/"([^"]*)"|(-?\d+\.?\d*)/g)].map(m=>m[1]??+m[2]),c=(t.match(/^\w+/)||[''])[0].toLowerCase(),nums=a.filter(x=>typeof x==='number'),strs=a.filter(x=>typeof x==='string');
  const pick=()=>{if(strs[0]){const o=objs.find(q=>q.name.toLowerCase()===strs[0].toLowerCase());if(o)setSel([o])}};
  if(c==='createprim'){const n=strs[0]&&Object.keys({...MESH,...CRV}).find(k=>k.toLowerCase()===strs[0].toLowerCase());if(!n)return say('CreatePrim: unknown shape '+strs[0]);return prim(n,/nurbs/i.test(strs[1]||'')?'surfmsh':'polymsh',/nurbs/i.test(strs[1]||'')?2:1)}
  if(c==='selectobj'){const o=objs.find(q=>q.name.toLowerCase()===(strs[0]||'').toLowerCase());if(!o)return say('SelectObj: no object named '+strs[0]);setSel([o]);changed();return say('Selected '+o.name)}

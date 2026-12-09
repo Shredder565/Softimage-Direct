@@ -17,10 +17,108 @@ Shared by all four below, read from the code:
 | Taper | Multiplies the enabled coordinates by 1 + Amplitude x profile | Amplitude 0.5, axis X, Y and Z enabled, profile 0 up to the middle then falling smoothly to -1 by 65% | Matches. Was: a straight-line narrowing over the whole length |
 | Bulge | Multiplies the enabled coordinates by 1 + Amplitude x profile | Amplitude 1, axis Y, X and Z enabled, profile a smooth bump: 0 at the ends, 1 in the middle | Matches. Was: amplitude 0.5 with a sine bump |
 | Shear | Adds Amplitude x profile to the enabled coordinates | Amplitude 1, axis Y, X enabled, profile rising smoothly from 0 to 1 | Matches. Was: a straight-line slant centred on the middle |
-| Bend | Not read yet | Angle 90, axis Y, radius 2 | Starting values updated; the maths is still AfterImage's own |
+| Bend | Only points above the object's centre along the axis move (below it with Bend Bottom). The moving part is wrapped onto an arc of the given Radius, one radian per radius of length, until Angle is used up; beyond that it continues straight. Radius 0 turns the whole moving part as a hinge. Bend Direction turns the bend about the axis. | Angle 90, axis Y, radius 2, direction 0, Bend Bottom off | Matches in form. Was: the whole object wrapped evenly end to end, radius worked out from the length. Not confirmed: which way positive Bend Direction turns (the sign depends on a matrix convention I could not test without running Softimage) |
 
+| Fold | Works about the centre of the object's bounding box, in a frame turned by Direction about the Normal axis. Type 0 creases: each side is lifted by a quarter of Angle, and Distortion does the same across the third direction. Type 1 rolls the object onto a cylinder of radius length / Angle; Distortion curls the third direction too. | Normal Y, Angle 180, Distortion 0, Type 1, Direction 0 | New in AfterImage, written to match. Not confirmed: the sign of Direction, and which of the two remaining axes the fold runs along when Normal is Y or Z (the original keeps that from an earlier state) |
+| Push | Each point moves along its own normal by Amplitude (times the weight map's value when one is connected). The normal is made unit length first. If no normal can be had, straight up is used. | Amplitude 0 | Matches (ours already moved points along unit normals; only the starting value was wrong). Weight maps are not supported here |
+| Randomize | A table of 29 random values from -0.5 to 0.5 is drawn from the seed with the C library's generator; each point then picks one entry for each of X, Y and Z and moves by entry x amplitude. An animated mode keeps one table row per frame and blends between rows. | X 1, Y 0.5, Z 0, seed 17 (the seed is also 17 in the code's own set-up, which confirms the preset decoding) | Matches in method and range: same generator, same table size, same picking. Not confirmed: the exact numbers, because how many table rows are drawn before the picks depends on a time value I could not trace (two rows assumed). The animated mode is not built |
+
+| Wave | Needs a separate wave control object. For each point: take its position relative to the wave's centre; measure a distance (within the wave's plane for a circular wave, along one direction for a planar wave, in all directions for a spherical one); look that distance up on the wave's profile curve and multiply by Amplitude; fade it out linearly between two heights above the wave's plane; then move the point along the plane's normal (or along a second axis, or outwards, depending on a mode). | Amplitude and spread 0 in the preset | Read and understood, not built: there is no wave control object here yet, and the travelling of the wave over time was not followed |
+
+| Lattice | The point's place inside the lattice is found per axis (cell number and position within the cell). Each axis is blended in one of two ways, chosen on the lattice object: straight-line between the two nearest lattice points, or as a smooth curve through four of them (uniform cubic B-spline, so a single moved lattice point pulls the surface towards it without the surface reaching it). Outside the lattice, and for the extra points the curve needs at the ends, the row of lattice points is continued in a straight line. | Scope 1, scale mode 1 | Curve blending now built to match and used by default; straight-line stays available. Checked: an untouched lattice changes nothing, a lattice moved bodily moves the object by the same amount, and raising the centre point by 3 lifts the object's centre by 0.889 (straight-line gave 3). Not confirmed: that Curve is the original's starting choice (it is a setting on the lattice object, whose preset I have not decoded), and the starting number of lattice points (3 per axis here). Falloff and scope are not built |
+| Smooth | A very large routine (about 1,600 decompiled lines); only its outline was read. Strength is used as a count: its whole part is the number of smoothing passes. Each point's result is then blended from the old position towards the smoothed one by a per-point weight (falloff radius and sharpness, weight map) times (1 + Extrapolation). Options exist to keep borders, hard edges and creases, to limit by normal or curvature, and to use a custom neighbourhood filter. | Strength 1, extrapolation 0, falloff radius 0, sharpness 3, all the keep and limit switches off | Strength now counts passes and starts at 1, Extrapolation added; AfterImage's own Repeat setting is gone. Was: strength as a 0 to 1 blend, 0.5 by default, repeated twice. Not confirmed: what one pass does exactly (taken as: move each point to the average of the points it shares an edge with), and what a fractional Strength does (taken as a final partial pass). Falloff and the keep and limit switches are not built |
 Assumed, not confirmed: Twist's "twist along the axis" switch starts on and "vortex" starts off (the two flags sit
 after the curve data in the preset and were not decoded).
 
+## Factory settings decoded from the install's operator presets
+
+The full list for 45 operators is in `factory.json` (made by `dec.py`). The preset format stores small numbers in a short form; the decoding of those was worked out from examples and a few values may be wrong (marked by eye below where they look odd).
+
+| Preset | Starting values | In AfterImage |
+|---|---|---|
+| BevelComponent | ratio 0.5 | Not applied yet: the command here uses its own fixed amounts or a different method |
+| DicePolygons | planeref 2, merge 1, style 2, tolerance 0.001, nbslicesx 1, nbslicesz 1, gridlike False, disconnectedges False | Matched: one cut across each axis (was two) |
+| ExtrudeComponentAxis | length 1.0, inset 0.0, insetlocked False, insetangle 45, x False, y True, z False, frame 1, merge True | Not applied yet: the command here uses its own fixed amounts or a different method |
+| ExtrudeComponentNormal | duplicate False, length 1.0, inset 0.0, insetlocked False, subdivs 0, orthogonal True, alongvertex False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| InsetPolygons | length 0.0, inset 0.2, insetlocked False, x False, y True, z False, frame 1, merge True, subdivs 0 | Not applied yet: the command here uses its own fixed amounts or a different method |
+| OffsetPolygons | offset 0.2 | Matched: 0.2 (was 0.25) |
+| MeshSubdivide | SubdivisionDepth 1, SubdivisionRule 0 | Not applied yet: the command here uses its own fixed amounts or a different method |
+| SubdivideEdge | subdivisions 2, paralleledgeloop False, connect True | Not applied yet: the command here uses its own fixed amounts or a different method |
+| SubdividePolygon | subdivisions 1, subdivtype 0, tile True | Not applied yet: the command here uses its own fixed amounts or a different method |
+| PolygonReduction | ratiomethod 0, ratio 50, wmapmultiplicator 1.0, metric 0, geomorph False, quadlineweight 0.0, enforcesymmetry True, usesymmetrymap True, fullquadloopcollapse False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| Quadrangulate | polygonanglethreshold 30, testcornerangle True, maxcornerrightangledeviation 45, testquadalignment True, maxalignmentangle 30, projectionplane 3, preservehardedge True | Not applied yet: the command here uses its own fixed amounts or a different method |
+| WeldPoints | distance 0.01, usedistance False, collapsedoubleedges True | Not applied yet: the command here uses its own fixed amounts or a different method |
+| WeldEdges | distance 1.0, target 0, oppositedirection True, growselection False, bridge False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| FilterPoints | distance 0.01, maxnormalangledifference 90, usemaxnormalangledifference False, autogrouptype 0, collapsedoubleedges True, deletedoublepolygons True, borderpointsonly False, usertargetcluster 0 | Matched: 0.01 (was 0.5) |
+| MeshMerge | tolerance 0.5, blend False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| SymmetrizePolygon | planeoffset 0.0, weld True, weldonlysym False, weldbridge False, welddo90degreescheck False, weldtolerance 0.1 | Not applied yet: the command here uses its own fixed amounts or a different method |
+| SplitEdge | ratioedge 50, paralleledgeloop False, connect True | Not applied yet: the command here uses its own fixed amounts or a different method |
+| SlicePolygons | sliceplane 0, planeoffset 0.0, planeoffsetbboxpercentage 50, tolerance 0.001, nbslices 1, slicespacing 0.5, slicescoverbbox False, usebbox True, planeposx 0.0 | Not applied yet: the command here uses its own fixed amounts or a different method |
+| Smooth | strength 1.0, falloffradius 0.0, falloffsharpness 3, extrapolation 0.0, considernonsmoothedneighbors True, restrictnormalvalue 0, restrictcurvaturevalue 0, preservebordervertices False, meshpreservehardedges False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| Relax | strength 20, falloffradius 0.0, falloffsharpness 3, extrapolation 0.0, considernonsmoothedneighbors True, restrictnormalvalue 0, restrictcurvaturevalue 0, preservebordervertices True, meshpreservehardedges False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| ShrinkWrap | rev False, ampl 1.0, proj 0, bboxctr False, alongx False, alongy False, alongz False | Not applied yet: the command here uses its own fixed amounts or a different method |
+| Lattice | scope 1, sclmode 1 | Not applied yet: the command here uses its own fixed amounts or a different method |
+| Wave | ampl 0.0, spread 0.0, Startoffset 33.366667, End -33.366667 | Not applied yet: the command here uses its own fixed amounts or a different method |
+
+Odd-looking and unconfirmed: Relax strength 20 against Smooth strength 1; Wave amplitude and spread both 0.
+
+## Animation: function curves (gk10.dll, class GkStdFCurve)
+
+Read: the evaluation routine, the segment routine, the two handle routines, the automatic-slope routine and the peak test.
+
+| What | What the code does | AfterImage |
+|---|---|---|
+| A segment between two keys | One of three kinds, stored on the earlier key: constant (holds the earlier value), linear, or a cubic Bezier curve in time and value with one handle on each key | Matches for all three. New keys are cubic, which is the original's usual setting (a preference; not read from the code) |
+| Automatic handles | Each handle sits a third of the way to the neighbouring key. The slope at a key is the line from the previous key's value to the next key's value, reduced or set to zero so that neither handle goes above or below those two neighbours. A key that is a peak or a dip gets a flat tangent. | Matches. Was: straight lines between keys. Two keys now give a slow start and a slow stop, as in the original |
+| Before the first and after the last key | Four choices: hold the end value, continue along the end slope, repeat the curve, or repeat it with each repeat starting where the last ended | All four now work. Hold is the default. There is no curve editor to pick them in, so they are set from the command line: `SetExtrapolation cycle` (or constant, gradient, relativecycle) on the selected object; `SetInterpolation linear` (or constant, spline) likewise |
+| A key with different values on its left and right | Supported by the original (a step at the key) | Not supported |
+| Hand-edited handles, locked or broken tangents | Stored per key with flags | Not supported: there is no curve editor here |
+
+Applies to position, rotation and scaling keys. Path animation, shape keys and the mixer still use straight-line blending.
+
+## Where the polygon tools are
+
+Extrude, bevel, inset, weld and the other polygon operators are in `topologyop.dll`, not `mopolymesh.dll` (which holds the mesh
+data structures and the subdivision surface code). Both files are analysed and saved in the work area (Ghidra projects `topo` and
+`poly`), ready to read; none of their functions has been read yet.
+
+## Extrude, inset, duplicate (from the factory settings, not yet from the code)
+
+The operator's main routine is one function of about 1,200 decompiled lines in `topologyop.dll` (at 18003aad0). Its set-up part
+has now been read; the mesh surgery itself is done through calls into the mesh library and has not been followed.
+
+Confirmed from the code: the extrusion is built in (subdivisions + 1) equal steps; each step moves by length / steps along every
+enabled axis of the frame, and applies the per-step scale, rotation and translation (each divided evenly over the steps unless the
+"per subdivision" switch is on); the inset is a distance, or, in angle mode, tan(angle) x length.
+
+Still from the settings only: What changed in AfterImage comes from the decoded starting values and their documented meaning:
+
+| Setting | Original | AfterImage |
+|---|---|---|
+| Merge on | Selected polygons that share an edge extrude as one piece with one wall round the outside | Matches. Was: every polygon extruded on its own, with walls between neighbours |
+| Along Axis, component frame, Y only, length 1 | The piece moves 1 unit along its own normal | Matches. Was: always straight up the world Y axis |
+| Along Normal, length 1 | Each point moves along its own normal | Matches for the points of the piece |
+| Inset 0.2 | The outline moves inwards by 0.2 units | Matches. Was: shrunk by a quarter of its size |
+| Subdivisions, per-step scale / rotate / translate, skirting, inset angle | Present in the original | Not built |
+
+## Local subdivision, symmetrize, merge (from the factory settings, not yet from the code)
+
+| Command | Original's starting behaviour | AfterImage |
+|---|---|---|
+| Local Subdivision Refinement | Level 1, rule 0 (Catmull-Clark): polygons become quads and the shape is rounded | Now the standard Catmull-Clark rules, on the whole mesh or on the selected polygons. Was: a flat split with no rounding. Not confirmed: that the original's rule 0 is the textbook rule in every detail (creases, borders); `subdivision.dll` has not been read |
+| Symmetrize Polygons | Plane YZ, weld on, weld tolerance 0.1 | Points within 0.1 of the plane are welded onto it; selected polygons only, when some are selected. Was: whole object, exact matches only |
+| Merge | Tolerance 0.5, blend off | Border points of different meshes within 0.5 are welded. Was: no welding |
+
+## Bevel Components (from the parameter file and factory settings, not from the code)
+
+The operator has 22 settings; the only one with a stated starting value is Distance 0.5, and rounding subdivisions start at 0, so the
+starting behaviour is a plain chamfer. The routine that does the work was not found (the function first taken for it only lists the settings).
+
+| | Original's starting behaviour | AfterImage |
+|---|---|---|
+| Polygons selected | The outline is cut back by 0.5 on both sides and joined by a flat strip | Matches for a simple corner (checked on a cube: top shrinks by 0.5, the old rim slides 0.5 down the sides). Where several edges lead away from one outline point it slides along their average, which is my own choice. Was: an inset and lift of my own sizes |
+| Edges or points selected | Bevelled directly | Not built |
+| Rounding, mitering, collision handling, hard-edge marking | Present | Not built |
+
 ## Not yet read
-Every other operator in deformop.dll, and all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
+Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, and Smooth in outline. Still unread there: the others just listed. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.

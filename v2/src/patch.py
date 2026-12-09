@@ -20,7 +20,7 @@ rep("function world(o){const R=rotM(o);return p=>{const q=R([p[0]*o.scl[0],p[1]*
 # cmd additions
 rep(" if(/^Edit/.test(P)){if(n==='undo')return undo;if(n==='redo')return redo;if(n==='delete selected')return del;if(n==='duplicate single'||n==='duplicate')return dup}",
     " if(/^Edit/.test(P)){if(n==='undo')return undo;if(n==='redo')return redo;if(n==='delete selected')return del;if(n==='duplicate single'||n==='duplicate')return dup;if(n==='select all')return()=>{setSel(objs.slice());changed();say('Selected all '+objs.length+' objects')}}\n"
-    " if(/Modify > Poly\\. Mesh$/.test(P)){const m={'extrude along normal':()=>extrude(1,0),'extrude along axis':()=>extrude(1,0,[0,1,0]),'inset polygons':()=>extrude(0,.25),'duplicate polygons':()=>extrude(.5,0,null,1),'delete components':delComp,'invert polygons':invert,'collapse components':collapse,'symmetrize polygons':symmetrize}[n];if(m)return m}\n"
+    " if(/Modify > Poly\\. Mesh$/.test(P)){const m={'extrude along normal':()=>extrude(1,0,'n'),'extrude along axis':()=>extrude(1,0),'inset polygons':()=>extrude(0,.2),'duplicate polygons':()=>extrude(.5,0,null,1),'delete components':delComp,'invert polygons':invert,'collapse components':collapse,'symmetrize polygons':symmetrize}[n];if(m)return m}\n"
     " if(/Create > (Poly|Surf)\\. Mesh$/.test(P)){const k=/Poly/.test(P)?'polymsh':'surfmsh';if(n==='merge'&&k==='polymsh')return merge;if(n==='extrusion along axis')return()=>fromCurve(k,0);if(n==='revolution around axis')return()=>fromCurve(k,1)}\n"
     " if(/Modify > Curve$/.test(P)){if(n==='inverse')return()=>curveOp(0);if(n==='open/close')return()=>curveOp(1)}\n"
     " if(/Get > Material$/.test(P)&&MAT[n])return()=>material(label,MAT[n]);\n"

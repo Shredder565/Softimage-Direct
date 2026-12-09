@@ -55,14 +55,19 @@ function applyOp(op,V0,o){const P=op.p,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];V0.f
  if(op.k==='smooth'||op.k==='relax'){let W=V0;const nb=V0.map(()=>[]);edges(o).forEach(([a,b])=>{nb[a].push(b);nb[b].push(a)});
   for(let it=0;it<(P.repeat|0||1);it++)W=W.map((q,i)=>nb[i].length?q.map((x,k)=>x+(nb[i].reduce((s,j)=>s+W[j][k],0)/nb[i].length-x)*P.strength):q);return W}
  const N=op.k==='push'?normals(V0,o.f):null,turn=(P.dir||0)*Math.PI/180,rot=(q,s)=>{const r=q.slice();r[u]=q[u]*C(turn)-s*q[v]*S(turn);r[v]=s*q[u]*S(turn)+q[v]*C(turn);return r};
- return V0.map((q0,i)=>{let q=q0;if(op.k==='bend'&&turn)q=rot(q0,-1);let r=q.slice();
+ return V0.map((q0,i)=>{let q=q0;let r=q.slice();
   // Twist, Taper, Bulge and Shear follow the original (deformop.dll): the position along the axis, as a share of the
   // object's extent, is fed to a profile curve; the factory curves are in the install's operator presets.
   const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},U=t(q);
   if(op.k==='twist'){const a=P.angle*Math.PI/180*(P.dotwist===false?1:ss(U))*(ax===1?1:-1);r[u]=q[u]*C(a)-q[v]*S(a);r[v]=q[u]*S(a)+q[v]*C(a)}
   else if(op.k==='taper'||op.k==='bulge'){const pr=op.k==='taper'?-ss((U-.5)/.15):U<.5?ss(2*U):ss(2*(1-U)),k=1+P.ampl*pr;['defx','defy','defz'].forEach((d,i)=>{if(P[d])r[i]=q[i]*k})}
   else if(op.k==='shear'){const o2=P.ampl*ss(U);['defx','defy','defz'].forEach((d,i)=>{if(P[d])r[i]=q[i]+o2})}
-  else if(op.k==='bend'){const ang=P.angle*Math.PI/180;if(Math.abs(ang)>1e-9){const Rr=(hi[ax]-lo[ax])/ang,a=ang*(t(q)-.5),rad=Rr-q[u];r[ax]=(lo[ax]+hi[ax])/2+rad*S(a);r[u]=Rr-rad*C(a)}if(turn)r=rot(r,1)}
+  else if(op.k==='bend'){// as the original: only the side above the centre bends (below it with Bend Bottom); the bent part follows an arc of
+   // the given radius until Angle is used up and runs straight after that; radius 0 is a plain hinge; Direction turns the bend about the axis
+   const rad=(ax+2)%3,rotAx=(p,a)=>{const i=(ax+1)%3,j=(ax+2)%3,o=p.slice();o[i]=p[i]*C(a)-p[j]*S(a);o[j]=p[i]*S(a)+p[j]*C(a);return o};
+   if(P.bottom?q[ax]<0:q[ax]>0){const dr=(P.dir||0)*Math.PI/180,a=(P.angle||0)*Math.PI/180,p=rotAx(q,-dr),x=p[ax],y=p[rad],R0=P.radius==null?2:P.radius;
+    if(!R0){p[ax]=x*C(a)-y*S(a);p[rad]=x*S(a)+y*C(a)}else{const Rs=a<0?-R0:R0,mx=Math.abs(a),th=Math.max(-mx,Math.min(mx,x/Rs)),left=x-Rs*th;p[ax]=(Rs-y)*S(th)+left*C(th);p[rad]=Rs-(Rs-y)*C(th)+left*S(th)}
+    r=rotAx(p,dr)}}
   else if(op.k==='push'){for(let k=0;k<3;k++)r[k]=q[k]+N[i][k]*P.ampl}
   else if(op.k==='randomize'){r[0]+=R()*P.amplx;r[1]+=R()*P.amply;r[2]+=R()*P.amplz}
   ['defx','defy','defz'].forEach((d,k)=>{if(P[d]===false)r[k]=q0[k]});return r})}
