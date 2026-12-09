@@ -127,7 +127,7 @@ starting behaviour is a plain chamfer. The routine that does the work was not fo
 ## Constraints (new; checked against the parameter files, not yet against the code)
 
 The main command panel's Constrain menu was missing altogether. It now offers Position, Orientation, Direction, Scaling, Pose,
-Symmetry, Distance, 2 Points, N Points and Remove All Constraints. Select the object, choose the constraint, click the driver.
+Symmetry, Distance, 2 Points, 3 Points, N Points and Remove All Constraints. Select the object, choose the constraint, click the driver.
 
 `kinecns.dll` registers these constraints: Position, Orientation, Scaling, Pose, Direction, Distance, Two Points, Three Points,
 N Points, Symmetry, Line, Plane, Curve, Path, Trajectory, Surface, Bounding Volume, Bounding Plane, Object to Cluster, and an
@@ -138,13 +138,15 @@ Up Vector that several of them share. Their parameter files were read and six of
 | Position | Factory: both offsets 0, not affected by orientation or scaling, coupling 1, up vector off | Takes the driver's position; with CnsComp lit keeps the present offset. No attach-point offsets |
 | Orientation | Offset X, Y, Z | Takes the driver's rotation; no offset |
 | Scaling, Pose | Pose factory: constrain position, orientation and scaling all on, offsets 0 | Matches the starting state; the three switches and offsets are not built |
-| Direction | Factory settings (decoded from the constraint's preset): axis to align X (1, 0, 0), target offset 0, up vector off, up axis Y | Matches the starting state: X axis points at the driver, no up vector. X is now confirmed. Up vector, roll and target offset are not built |
+| Direction | Factory settings (decoded from the constraint's preset): axis to align X (1, 0, 0), target offset 0, up vector off, up axis Y | Matches the starting state: X axis points at the driver, up vector off. X is confirmed. The up vector is now built (the object is rolled about X so its Y leans as far towards world Y as it can); with no property page for constraints it is switched from the command line: `SetUpVector on`. Roll, a separate up-vector object and the target offset are not built |
 | Distance | Distance | Holds the distance it had when applied |
-| Two Points | Factory: Distance Percentage 50, up vector on (up axis Y), coupling 3 | Sits half-way between the two drivers (was: on the first, pointing at the second). The original also orients the object with its up vector; that part is not built |
+| Two Points | Factory: Distance Percentage 50, up vector on (up axis Y), coupling 3 | Sits half-way between the two drivers, X along the line from the first to the second, Y kept up by the up vector. That X runs along the line is assumed |
+| Three Points | Factory: U, V and W each 33.33 percent, up vector on | New: sits at the weighted average of the three drivers (their centre at the starting values). Its orientation is not built |
 | N Points | none | Sits at the average of the drivers; the original also orients it |
 | Symmetry | Plane of Symmetry 2; constrain position, orientation, scaling | New: mirrors the driver across YZ. That plane 2 means YZ is assumed |
 | The others | | Not built |
 
+Bounding Volume starts with type 0, location 0, threshold 0, shape 1; what those numbers stand for was not decoded, so it is not built.
 Constraints here ignore parenting.
 
 ## Not yet read

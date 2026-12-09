@@ -154,11 +154,16 @@ function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).fo
   if(c.t==='2 Points'&&ts[1]){const k2=(c.perc==null?50:c.perc)/100;o.pos=t.pos.map((x,k)=>x+(ts[1].pos[k]-x)*k2)}
   if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[t.rot[0],-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
   if(c.t==='Distance'){const d=o.pos.map((x,k)=>x-t.pos[k]),L=Math.hypot(...d);o.pos=L>1e-9?t.pos.map((x,k)=>x+d[k]/L*c.len):[t.pos[0]+c.len,t.pos[1],t.pos[2]]}
-  const aim=c.t==='Direction'?t:null;if(aim){const d=aim.pos.map((x,k)=>x-o.pos[k]),L=Math.hypot(...d);if(L>1e-9)o.rot=[0,-Math.asin(Math.max(-1,Math.min(1,d[2]/L)))*180/Math.PI,Math.atan2(d[1],d[0])*180/Math.PI]}})})}
-function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if(type==='2 Points'&&last.refs.length>=2){delete last.open;cnsPick=null}}
- else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=Math.hypot(...o.pos.map((x,k)=>x-target.pos[k]));if(type==='2 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
+  if(c.t==='3 Points'&&ts[2]){const w=[c.u==null?33.33:c.u,c.v==null?33.33:c.v,c.w==null?33.33:c.w],sw=(w[0]+w[1]+w[2])||1;o.pos=[0,1,2].map(k=>(ts[0].pos[k]*w[0]+ts[1].pos[k]*w[1]+ts[2].pos[k]*w[2])/sw)}
+  // aiming: X at the driver; with the up vector on, the object is rolled about X so its Y leans as far towards world Y as it can
+  const aim=c.t==='Direction'?t.pos:c.t==='2 Points'&&ts[1]?ts[1].pos:null,up=c.up==null?c.t!=='Direction':c.up;
+  if(aim){const d=aim.map((x,k)=>x-(c.t==='2 Points'?t.pos[k]:o.pos[k])),L=Math.hypot(...d);if(L>1e-9){const X=d.map(x=>x/L),b=-Math.asin(Math.max(-1,Math.min(1,X[2]))),cc=Math.atan2(X[1],X[0]);let a=0;
+    if(up){const k=X[1],Y=[-k*X[0],1-k*X[1],-k*X[2]],Ly=Math.hypot(...Y);if(Ly>1e-6){const Yn=Y.map(x=>x/Ly),Z=[X[1]*Yn[2]-X[2]*Yn[1],X[2]*Yn[0]-X[0]*Yn[2],X[0]*Yn[1]-X[1]*Yn[0]];a=Math.atan2(Yn[2],Z[2])}}
+    o.rot=[a,b,cc].map(x=>x*180/Math.PI)}}})})}
+function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if((type==='2 Points'&&last.refs.length>=2)||(type==='3 Points'&&last.refs.length>=3)){delete last.open;cnsPick=null}}
+ else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=Math.hypot(...o.pos.map((x,k)=>x-target.pos[k]));if(type==='2 Points'||type==='3 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
  applyCns();fields&&fields();changed();say(type+' constraint: '+o.name+' is driven by '+(o.cns[o.cns.length-1].refs.join(', '))+(cnsPick?'. Click the next object, or press Esc to finish':''))}
-function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','N Points',0,'Remove All Constraints'],t=>{if(!need(0))return;
+function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','3 Points','N Points',0,'Remove All Constraints'],t=>{if(!need(0))return;
   if(t==='Remove All Constraints'){snap();let n=0;sels.forEach(o=>{n+=(o.cns||[]).length;delete o.cns});changed();return say('Removed '+n+' constraint(s)')}
   sels.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));cnsPick=t;say(t+' constraint: click the object that will drive '+sel.name+' (Esc cancels)')})}
 (()=>{const h=[...document.querySelectorAll('#right .h')].find(x=>x.textContent.includes('Constrain'));if(!h||!h.nextSibling)return;const b=document.createElement('button');b.textContent='Constrain ▾';b.title='Constraints';b.onclick=e=>{e.stopPropagation();cnsMenu(b)};h.nextSibling.prepend(b)})();
