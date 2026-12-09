@@ -31,8 +31,7 @@ Shared by all four below, read from the code:
 | Shrink Wrap | Not read: its routine is the largest in the file (over 12,000 bytes of code). The parameter file gives the Projection choices: Toward Inner Object, Toward Center, Parallel to Axes, Follow Vertex Normals, Closest Vertex, Closest Surface. | Amplitude 1, Projection Toward Inner Object, reverse off | Projection added with four of the six choices (inner object, centre, closest vertex, closest surface), starting on Toward Inner Object as the original does. Was: closest vertex only. Checked: a sphere wrapped onto a cube lands every point on the cube's surface in all four. Built from the settings' names, not from the code. Parallel to Axes, Follow Vertex Normals, Reverse and the two-direction option are not built |
 | Deform by Cage | Read in outline. For every cage point the routine builds a frame (three directions and a position, taken from the cage surface at that point), once for the cage at rest and once for the cage now. Each object point is carried from the old frames to the new ones and blended by per-point weights, the same way an envelope works with bones. The weights come from a separate assignment operator (not read). | No settings of its own | Now works this way: turning or moving the cage turns or moves what it holds. Checked: an untouched cage changes nothing, a cage moved by 2 moves the object by exactly 2, and a cage turned 90 degrees turns the object exactly with it (the old method could only slide points). Not confirmed: how the original picks each frame's directions (here: the cage point's normal and the direction to a neighbouring cage point), and the weights (here still my own falloff by distance) |
 | Deform by Curve | For each point, its coordinate along the chosen axis is divided by the curve's length to give a place along the curve. The curve is asked for its position, tangent, normal and binormal there. Inside the curve's span the point's axis coordinate is dropped and its other two coordinates are placed in that frame; past the end, the leftover distance continues straight. Extra settings shift, scale and roll the result along the curve (that part was not read). | Axis value 0 in the parameter file; the code's own set-up says Y | Rebuilt to match: distance along the axis is real distance along the curve, starting at the curve's start, with a frame that follows the curve and straight run-off at both ends. Was: the object stretched to fit the whole curve, with no turning of the cross-section. Checked: a straight curve along X leaves the object unchanged; on a quarter circle of radius 10 the point at distance 5 pi lands on the end of the arc and a point 4 further runs straight on. Not confirmed: the starting axis (X used), which way the frame's normal faces (the curve's own normal is used by the original; a steady up-vector frame here), and the translate, scale and roll settings are not built |
-Assumed, not confirmed: Twist's "twist along the axis" switch starts on and "vortex" starts off (the two flags sit
-after the curve data in the preset and were not decoded).
+Confirmed from the original's property page: Twist starts with "Twist" on and "Vortex" off.
 
 ## Factory settings decoded from the install's operator presets
 
@@ -174,9 +173,18 @@ The per-primitive values are set in `nodeop.dll`, a 17 MB file not yet analysed.
 
 Each is one screenshot or one number read off a property page.
 
-1. Twist on a default cylinder, untouched settings: are "Twist" and "Vortex" ticked?
-2. Bend on a default cylinder with Direction set to 45: which way does the bend swing, seen from the top view?
-3. Fold on a default grid with Direction set to 45: same question.
+Answered from the original (screenshots, 9 December):
+
+- Twist: "Twist" is ticked and "Vortex" is not, at the start. Matches what was assumed.
+- Bend (Y axis, Direction 0, angle 41.6, radius 2 on a cylinder): the lower half stays straight and the upper half leans over to the right along an arc, then runs straight. AfterImage gives the same picture with the same settings. Direction was 0 in the screenshot, so the sign of Bend Direction is still open.
+- Fold (Normal Y, Direction 41.6, Type Spherical, Angle 180, top view of a cylinder): the outline is stretched from lower left to upper right. AfterImage gives the same with the same settings. At an angle this close to 45 the two possible readings of the direction look nearly alike, so a second screenshot at Direction 20 would make it certain.
+- Both property pages show a Deformation Center group: Use Bounding Box Center (unticked) and Offset X, Y, Z. Added to both; Fold now works about the object's own centre unless the box is ticked (it used the bounding box centre before).
+- Fold's Type list calls value 1 "Spherical".
+
+Still open:
+
+2. Bend on a default cylinder with Bend Direction set to 20 (not 0): top view screenshot.
+3. Fold on a default cylinder with Direction set to 20: top view screenshot.
 4. Randomize on a default sphere, untouched settings: roughly how far do points move in X (about 0.5, or about 1)?
 5. Lattice: on the lattice's own property page, what do Interpolation X, Y and Z start on (Linear or Curve), and how many subdivisions?
 6. Deform by Curve: which Axis is selected at the start?

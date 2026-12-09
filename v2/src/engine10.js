@@ -8,10 +8,10 @@ const _setTool10=setTool;setTool=function(t){_setTool10(t);if(t==='tweak')say('T
  set('push',{ampl:0});set('randomize',{amplx:1,amply:.5,amplz:0,seed:17})})();
 // Fold, as the original does it (deformop.dll): type 0 creases the object about its middle, type 1 rolls it onto a cylinder whose
 // radius is the object's length divided by the angle; Distortion curls the third direction as well; Direction turns the fold about the normal
-DEFS.fold={file:'foldop',params:[{id:'normal',name:'Normal',lo:0,hi:2,v:1,int:1,stated:true},{id:'dir',name:'Direction',lo:-360,hi:360,v:0,stated:true},{id:'angle',name:'Angle',lo:-360,hi:360,v:180,stated:true},{id:'distortion',name:'Distortion',lo:0,hi:100,v:0,stated:true},{id:'type',name:'Type',lo:0,hi:1,v:1,int:1,stated:true}]};
+DEFS.fold={file:'foldop',params:[{id:'normal',name:'Normal',lo:0,hi:2,v:1,int:1,stated:true},{id:'dir',name:'Direction',lo:-360,hi:360,v:0,stated:true},{id:'angle',name:'Angle',lo:-360,hi:360,v:180,stated:true},{id:'distortion',name:'Distortion',lo:0,hi:100,v:0,stated:true},{id:'type',name:'Type (1 Spherical)',lo:0,hi:1,v:1,int:1,stated:true},{id:'usebbox',name:'Use Bounding Box Center',bool:true,v:false,stated:true},{id:'offx',name:'Offset X',lo:-10,hi:10,v:0,stated:true},{id:'offy',name:'Offset Y',lo:-10,hi:10,v:0,stated:true},{id:'offz',name:'Offset Z',lo:-10,hi:10,v:0,stated:true}]};
 const _ap10=applyOp;applyOp=function(op,V0,o){if(op.k!=='fold')return _ap10(op,V0,o);
  const P=op.p,B=Math.max(0,Math.min(2,P.normal|0)),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];V0.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));if(!V0.length)return V0;
- const c=lo.map((x,k)=>(x+hi[k])/2);let A=B===0?2:0,T=3-A-B;if(Math.abs(hi[A]-lo[A])<1e-6)[A,T]=[T,A];
+ const c=(P.usebbox?lo.map((x,k)=>(x+hi[k])/2):[0,0,0]).map((x,k)=>x+(+P['off'+'xyz'[k]]||0));let A=B===0?2:0,T=3-A-B;if(Math.abs(hi[A]-lo[A])<1e-6)[A,T]=[T,A];
  const ang=(P.angle||0)*Math.PI/180,D=(P.distortion||0)*.01,dr=(P.dir||0)*Math.PI/180,i=(B+1)%3,j=(B+2)%3;
  const rot=(p,a)=>{const q=p.slice(),x=p[i]-c[i],y=p[j]-c[j];q[i]=c[i]+x*Math.cos(a)-y*Math.sin(a);q[j]=c[j]+x*Math.sin(a)+y*Math.cos(a);return q};
  return V0.map(p0=>{const p=rot(p0,dr),dA=p[A]-c[A],dT=p[T]-c[T];
@@ -182,3 +182,8 @@ const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply
  else if(['Tetrahedron','Octahedron','Icosahedron','Dodecahedron'].includes(N)){const R=Math.max(...o.v.map(p=>Math.hypot(...p)))||1;o.v=o.v.map(p=>p.map(x=>x*4/R));dirty(o);changed()}
  else if(N==='Arc'&&o.f&&o.f.length===1){const m=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(m-1)*Math.PI/2;return[4*Math.cos(a),0,4*Math.sin(a)]});dirty(o);changed()}
  return r};
+// ---------------------------------------------------------------- Bend: Deformation Center (seen on the original's property page): the object's own centre unless
+// Use Bounding Box Center is ticked, plus an offset
+(()=>{const D=DEFS.bend;if(!D)return;[['usebbox','Use Bounding Box Center',false],['offx','Offset X',0],['offy','Offset Y',0],['offz','Offset Z',0]].forEach(([id,name,v])=>{if(!D.params.find(p=>p.id===id))D.params.push(typeof v==='boolean'?{id,name,bool:true,v,stated:true}:{id,name,lo:-10,hi:10,v,stated:true})})})();
+const _ap10b=applyOp;applyOp=function(op,V0,o){if(op.k!=='bend')return _ap10b(op,V0,o);const P=op.p;let c=[0,0,0];if(P.usebbox&&V0.length){const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];V0.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));c=lo.map((x,k)=>(x+hi[k])/2)}
+ c=c.map((x,k)=>x+(+P['off'+'xyz'[k]]||0));if(!c.some(x=>x))return _ap10b(op,V0,o);return _ap10b(op,V0.map(p=>p.map((x,k)=>x-c[k])),o).map(p=>p.map((x,k)=>x+c[k]))};
