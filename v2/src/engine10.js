@@ -119,3 +119,15 @@ const _ap10c=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycage')return _ap10c(
  const frames=V=>{const N=normals(V,R.f);return V.map((p,i)=>{const n=un(N[i]||[0,1,0])||[0,1,0];let t=nb[i]>=0?sub(V[nb[i]],p):[1,0,0];const k=dot(t,n);t=un(t.map((x,c)=>x-n[c]*k))||un(cr(n,[1,0,0]))||[0,0,1];return[t,n,cr(n,t)]})},F0=frames(rest),F1=frames(cur);
  return V0.map(q=>{const p=W(q),r=[0,0,0];let sw=0;rest.forEach((t,i)=>{const d=sub(p,t),w=1/(Math.hypot(...d)**3+1e-4),l=[dot(d,F0[i][0]),dot(d,F0[i][1]),dot(d,F0[i][2])];sw+=w;for(let c=0;c<3;c++)r[c]+=w*(cur[i][c]+l[0]*F1[i][0][c]+l[1]*F1[i][1][c]+l[2]*F1[i][2][c])});
   return toLocal(o,sub(r.map(x=>x/sw),o.pos))})};
+// ---------------------------------------------------------------- Deform by Curve, as the original lays it out (deformop.dll): the object's chosen axis is laid along the curve by
+// real distance (its origin sits at the curve's start; it is not stretched to fit), the other two coordinates are carried in a frame that follows the curve,
+// and whatever runs past either end continues in a straight line.
+DEFS.bycurve.params=[{id:'axis',name:'Axis (0 X, 1 Y, 2 Z)',lo:0,hi:2,v:0,int:1,stated:true}];
+const _ap10v=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycurve')return _ap10v(op,V0,o);const P=op.p,R=byName(P.ref);if(!R||!R.f||!R.f[0])return _ap10v(op,V0,o);
+ const WR=world(R),rv=ev(R).map(WR),c=resample(R.f[0].map(i=>rv[i]),129,!R.open),n=c.length,ax=Math.max(0,Math.min(2,P.axis|0)),a1=(ax+1)%3,a2=(ax+2)%3;
+ const un=a=>{const L=Math.hypot(...a);return L>1e-12?a.map(x=>x/L):[1,0,0]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const T=c.map((p,i)=>un(sub(c[Math.min(n-1,i+1)],c[Math.max(0,i-1)]))),S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(...sub(c[i],c[i-1])));const L=S[n-1]||1;
+ let N0=Math.abs(T[0][1])<.99?[0,1,0]:[0,0,1];N0=un(N0.map((x,k)=>x-T[0][k]*dot(N0,T[0])));const N=[N0];for(let i=1;i<n;i++){const p=N[i-1],k=dot(p,T[i]);N.push(un(p.map((x,j)=>x-T[i][j]*k)))}
+ const at=s=>{if(s<=0)return{p:c[0].map((x,k)=>x+T[0][k]*s),t:T[0],n:N[0]};if(s>=L)return{p:c[n-1].map((x,k)=>x+T[n-1][k]*(s-L)),t:T[n-1],n:N[n-1]};let i=1;while(S[i]<s)i++;const f=(s-S[i-1])/((S[i]-S[i-1])||1);
+  return{p:c[i-1].map((x,k)=>x+(c[i][k]-x)*f),t:un(T[i-1].map((x,k)=>x+(T[i][k]-x)*f)),n:un(N[i-1].map((x,k)=>x+(N[i][k]-x)*f))}};
+ return V0.map(q=>{const F=at(q[ax]*o.scl[ax]),B=cr(F.t,F.n),u=q[a1]*o.scl[a1],v=q[a2]*o.scl[a2];return toLocal(o,sub(F.p.map((x,k)=>x+F.n[k]*u+B[k]*v),o.pos))})};
