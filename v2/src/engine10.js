@@ -151,13 +151,14 @@ const cnsOn=()=>[...document.querySelectorAll('#right button')].some(b=>b.textCo
 function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).forEach(c=>{const ts=c.refs.map(byName).filter(Boolean);if(!ts.length||c.off)return;const t=ts[0],off=c.d||[0,0,0];
   if(c.t==='Position'||c.t==='Pose')o.pos=t.pos.map((x,k)=>x+off[k]);if(c.t==='Orientation'||c.t==='Pose')o.rot=t.rot.slice();if(c.t==='Scaling'||c.t==='Pose')o.scl=t.scl.slice();
   if(c.t==='N Points')o.pos=[0,1,2].map(k=>ts.reduce((s,q)=>s+q.pos[k],0)/ts.length+off[k]);
-  if(c.t==='2 Points'){o.pos=t.pos.slice()}
+  if(c.t==='2 Points'&&ts[1]){const k2=(c.perc==null?50:c.perc)/100;o.pos=t.pos.map((x,k)=>x+(ts[1].pos[k]-x)*k2)}
+  if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[t.rot[0],-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
   if(c.t==='Distance'){const d=o.pos.map((x,k)=>x-t.pos[k]),L=Math.hypot(...d);o.pos=L>1e-9?t.pos.map((x,k)=>x+d[k]/L*c.len):[t.pos[0]+c.len,t.pos[1],t.pos[2]]}
-  const aim=c.t==='Direction'?t:c.t==='2 Points'?ts[1]:null;if(aim){const d=aim.pos.map((x,k)=>x-o.pos[k]),L=Math.hypot(...d);if(L>1e-9)o.rot=[0,-Math.asin(Math.max(-1,Math.min(1,d[2]/L)))*180/Math.PI,Math.atan2(d[1],d[0])*180/Math.PI]}})})}
+  const aim=c.t==='Direction'?t:null;if(aim){const d=aim.pos.map((x,k)=>x-o.pos[k]),L=Math.hypot(...d);if(L>1e-9)o.rot=[0,-Math.asin(Math.max(-1,Math.min(1,d[2]/L)))*180/Math.PI,Math.atan2(d[1],d[0])*180/Math.PI]}})})}
 function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if(type==='2 Points'&&last.refs.length>=2){delete last.open;cnsPick=null}}
  else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=Math.hypot(...o.pos.map((x,k)=>x-target.pos[k]));if(type==='2 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
  applyCns();fields&&fields();changed();say(type+' constraint: '+o.name+' is driven by '+(o.cns[o.cns.length-1].refs.join(', '))+(cnsPick?'. Click the next object, or press Esc to finish':''))}
-function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose',0,'Distance','2 Points','N Points',0,'Remove All Constraints'],t=>{if(!need(0))return;
+function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','N Points',0,'Remove All Constraints'],t=>{if(!need(0))return;
   if(t==='Remove All Constraints'){snap();let n=0;sels.forEach(o=>{n+=(o.cns||[]).length;delete o.cns});changed();return say('Removed '+n+' constraint(s)')}
   sels.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));cnsPick=t;say(t+' constraint: click the object that will drive '+sel.name+' (Esc cancels)')})}
 (()=>{const h=[...document.querySelectorAll('#right .h')].find(x=>x.textContent.includes('Constrain'));if(!h||!h.nextSibling)return;const b=document.createElement('button');b.textContent='Constrain ▾';b.title='Constraints';b.onclick=e=>{e.stopPropagation();cnsMenu(b)};h.nextSibling.prepend(b)})();
