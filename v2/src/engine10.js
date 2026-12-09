@@ -143,3 +143,24 @@ const _ap10j=applyOp;applyOp=function(op,V0,o){const P=op.p,K=1/32767;
   const T=rows[f],pick=()=>Math.max(0,Math.min(N-1,Math.floor(r()*K*N))),ax=P.amplx==null?(P.ampl||.1):P.amplx,ay=P.amply==null?(P.ampl||.1):P.amply,az=P.amplz==null?(P.ampl||.1):P.amplz;
   return V0.map(p=>{const a=pick(),b=pick(),c=pick();return[p[0]+T[a]*ax,p[1]+T[b]*ay,p[2]+T[c]*az]})}
  return _ap10j(op,V0,o)};
+// ---------------------------------------------------------------- Constrain menu (main command panel): position, orientation, direction, scaling, pose, distance, 2 points, N points
+// Select the object to be constrained, choose the constraint, then click the object that drives it. With CnsComp lit the present offset is kept.
+// The list of entries is from memory of the original's panel; the install's menu data for this panel has not been read.
+let cnsPick=null;
+const cnsOn=()=>[...document.querySelectorAll('#right button')].some(b=>b.textContent==='CnsComp'&&b.classList.contains('on'));
+function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).forEach(c=>{const ts=c.refs.map(byName).filter(Boolean);if(!ts.length||c.off)return;const t=ts[0],off=c.d||[0,0,0];
+  if(c.t==='Position'||c.t==='Pose')o.pos=t.pos.map((x,k)=>x+off[k]);if(c.t==='Orientation'||c.t==='Pose')o.rot=t.rot.slice();if(c.t==='Scaling'||c.t==='Pose')o.scl=t.scl.slice();
+  if(c.t==='N Points')o.pos=[0,1,2].map(k=>ts.reduce((s,q)=>s+q.pos[k],0)/ts.length+off[k]);
+  if(c.t==='2 Points'){o.pos=t.pos.slice()}
+  if(c.t==='Distance'){const d=o.pos.map((x,k)=>x-t.pos[k]),L=Math.hypot(...d);o.pos=L>1e-9?t.pos.map((x,k)=>x+d[k]/L*c.len):[t.pos[0]+c.len,t.pos[1],t.pos[2]]}
+  const aim=c.t==='Direction'?t:c.t==='2 Points'?ts[1]:null;if(aim){const d=aim.pos.map((x,k)=>x-o.pos[k]),L=Math.hypot(...d);if(L>1e-9)o.rot=[0,-Math.asin(Math.max(-1,Math.min(1,d[2]/L)))*180/Math.PI,Math.atan2(d[1],d[0])*180/Math.PI]}})})}
+function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if(type==='2 Points'&&last.refs.length>=2){delete last.open;cnsPick=null}}
+ else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=Math.hypot(...o.pos.map((x,k)=>x-target.pos[k]));if(type==='2 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
+ applyCns();fields&&fields();changed();say(type+' constraint: '+o.name+' is driven by '+(o.cns[o.cns.length-1].refs.join(', '))+(cnsPick?'. Click the next object, or press Esc to finish':''))}
+function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose',0,'Distance','2 Points','N Points',0,'Remove All Constraints'],t=>{if(!need(0))return;
+  if(t==='Remove All Constraints'){snap();let n=0;sels.forEach(o=>{n+=(o.cns||[]).length;delete o.cns});changed();return say('Removed '+n+' constraint(s)')}
+  sels.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));cnsPick=t;say(t+' constraint: click the object that will drive '+sel.name+' (Esc cancels)')})}
+(()=>{const h=[...document.querySelectorAll('#right .h')].find(x=>x.textContent.includes('Constrain'));if(!h||!h.nextSibling)return;const b=document.createElement('button');b.textContent='Constrain ▾';b.title='Constraints';b.onclick=e=>{e.stopPropagation();cnsMenu(b)};h.nextSibling.prepend(b)})();
+window.addEventListener('mousedown',e=>{if(!cnsPick||e.button!==0)return;const v=V.find(q=>q.c===e.target);if(!v)return;e.stopImmediatePropagation();e.preventDefault();const o=pickObj(v,e.offsetX,e.offsetY)||pickObjFace(v,e.offsetX,e.offsetY);if(o&&o!==sel)addCns(cnsPick,o);else say('Click the object that will drive '+(sel?sel.name:'the selection')+' (Esc cancels)')},true);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&cnsPick){cnsPick=null;objs.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));say('Constraint picking finished')}},true);
+const _anim10=applyAnim;applyAnim=function(){_anim10();applyCns()};const _draw10=draw;draw=function(){if(objs.some(o=>o.cns&&o.cns.length))applyCns();return _draw10.apply(this,arguments)};

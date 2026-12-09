@@ -124,5 +124,20 @@ starting behaviour is a plain chamfer. The routine that does the work was not fo
 | Edges or points selected | Bevelled directly | Not built |
 | Rounding, mitering, collision handling, hard-edge marking | Present | Not built |
 
+## Constraints (new; not yet checked against the code)
+
+The main command panel's Constrain menu was missing altogether. It now offers Position, Orientation, Direction, Scaling, Pose,
+Distance, 2 Points, N Points and Remove All Constraints. Select the object, choose the constraint, click the object that drives it.
+
+| Constraint | AfterImage | Against the original |
+|---|---|---|
+| Position, Orientation, Scaling, Pose | The object takes the driver's position, rotation, scaling, or all three; with CnsComp lit, Position and Pose keep the present offset | Not read (`kinecns.dll`). The meaning is the documented one |
+| Direction | The object's X axis points at the driver | X is the original's usual starting axis (from memory); the up-vector options are not built |
+| Distance | The object stays at its present distance from the driver | Not read |
+| 2 Points, N Points | Sits on the first driver and points at the second; or sits at the average of all the drivers | Simplified; the original also orients the N Points case |
+
+The list of menu entries is from memory of the original's panel; the install's data for that panel has not been read, and entries such
+as Surface, Bounding Volume, Symmetry and the chain up-vector ones are absent. Constraints here ignore parenting.
+
 ## Not yet read
-Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: the others just listed. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
+Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
