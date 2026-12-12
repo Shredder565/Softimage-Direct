@@ -132,13 +132,17 @@ const _ap10c=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycage')return _ap10c(
 // and whatever runs past either end continues in a straight line.
 DEFS.bycurve.params=[{id:'axis',name:'Axis (0 X, 1 Y, 2 Z)',lo:0,hi:2,v:1,int:1,stated:true}];
 const _ap10v=applyOp;applyOp=function(op,V0,o){if(op.k!=='bycurve')return _ap10v(op,V0,o);const P=op.p,R=byName(P.ref);if(!R||!R.f||!R.f[0])return _ap10v(op,V0,o);
- const WR=world(R),rv=ev(R).map(WR),c=resample(R.f[0].map(i=>rv[i]),129,!R.open),n=c.length,ax=Math.max(0,Math.min(2,P.axis==null?1:P.axis|0)),a1=(ax+1)%3,a2=(ax+2)%3;
+ const WR=world(R),rv=ev(R).map(WR),c=(()=>{const P=R.f[0].map(i=>rv[i]),m=P.length;if(m<3)return resample(P,129,!R.open);const cl=!R.open,g=i=>cl?P[(i%m+m)%m]:i<0?P[0].map((x,k)=>3*x-3*P[1][k]+P[2][k]):i>=m?P[m-1].map((x,k)=>3*x-3*P[m-2][k]+P[m-3][k]):P[i],out=[],spans=cl?m:m-1;for(let i=0;i<spans;i++){const a=g(i-1),b=g(i),d=g(i+1),e=g(i+2);for(let q=0;q<8;q++){const t=q/8,t2=t*t,t3=t2*t;out.push(b.map((x,k)=>.5*(2*x+(d[k]-a[k])*t+(2*a[k]-5*x+4*d[k]-e[k])*t2+(3*x-a[k]-3*d[k]+e[k])*t3)))}}out.push(cl?P[0].slice():P[m-1].slice());return out})(),n=c.length,ax=Math.max(0,Math.min(2,P.axis==null?1:P.axis|0)),a1=(ax+1)%3,a2=(ax+2)%3;
  const un=a=>{const L=Math.hypot(...a);return L>1e-12?a.map(x=>x/L):[1,0,0]},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
- const T=c.map((p,i)=>un(sub(c[Math.min(n-1,i+1)],c[Math.max(0,i-1)]))),S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(...sub(c[i],c[i-1])));const L=S[n-1]||1;
- let N0=Math.abs(T[0][1])<.99?[0,1,0]:[0,0,1];N0=un(N0.map((x,k)=>x-T[0][k]*dot(N0,T[0])));const N=[N0];for(let i=1;i<n;i++){const p=N[i-1],k=dot(p,T[i]);N.push(un(p.map((x,j)=>x-T[i][j]*k)))}
+ const T=c.map((p,i)=>n>2&&i===0?un(c[0].map((x,k)=>-3*x+4*c[1][k]-c[2][k])):n>2&&i===n-1?un(c[n-1].map((x,k)=>3*x-4*c[n-2][k]+c[n-3][k])):un(sub(c[Math.min(n-1,i+1)],c[Math.max(0,i-1)]))),S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(...sub(c[i],c[i-1])));const L=S[n-1]||1;
+ // the frame's normal points to the inside of the bend, as the original's does (measured); where the curve is straight the last one is carried on
+ let N0=Math.abs(T[0][1])<.99?[0,1,0]:[0,0,1];N0=un(N0.map((x,k)=>x-T[0][k]*dot(N0,T[0])));const N=[];for(let i=0;i<n;i++){if(i===0||i===n-1){N.push(null);continue}const d=c[i].map((x,j)=>c[i+1][j]-2*x+c[i-1][j]),k=dot(d,T[i]),e=d.map((x,j)=>x-T[i][j]*k);N.push(Math.hypot(...e)>1e-9*(1+Math.hypot(...sub(c[i+1],c[i-1]))**2)?un(e):null)}
+ if(n>2){const fix=(i,j)=>{if(N[j]){const k=dot(N[j],T[i]);N[i]=un(N[j].map((x,q)=>x-T[i][q]*k))}};fix(0,1);fix(n-1,n-2)}
+ {let first=N.find(x=>x)||N0;for(let i=0;i<n;i++){if(!N[i]){const p=i?N[i-1]:first,k=dot(p,T[i]);N[i]=un(p.map((x,j)=>x-T[i][j]*k))}}}
  const at=s=>{if(s<=0)return{p:c[0].map((x,k)=>x+T[0][k]*s),t:T[0],n:N[0]};if(s>=L)return{p:c[n-1].map((x,k)=>x+T[n-1][k]*(s-L)),t:T[n-1],n:N[n-1]};let i=1;while(S[i]<s)i++;const f=(s-S[i-1])/((S[i]-S[i-1])||1);
   return{p:c[i-1].map((x,k)=>x+(c[i][k]-x)*f),t:un(T[i-1].map((x,k)=>x+(T[i][k]-x)*f)),n:un(N[i-1].map((x,k)=>x+(N[i][k]-x)*f))}};
- return V0.map(q=>{const F=at(q[ax]*o.scl[ax]),B=cr(F.t,F.n),u=q[a1]*o.scl[a1],v=q[a2]*o.scl[a2];return toLocal(o,sub(F.p.map((x,k)=>x+F.n[k]*u+B[k]*v),o.pos))})};
+ // which of the object's other two axes rides on the normal: measured for Y (X on the normal, Z on normal x tangent); X and Z follow the same pattern
+ return V0.map(q=>{const F=at(q[ax]*o.scl[ax]),B=cr(F.t,F.n),nA=ax===0?1:0,bA=ax===2?1:2,sg=ax===1?-1:1,u=q[nA]*o.scl[nA],v=q[bA]*o.scl[bA]*sg;return toLocal(o,sub(F.p.map((x,k)=>x+F.n[k]*u+B[k]*v),o.pos))})};
 // ---------------------------------------------------------------- Randomize and Shape Jitter, set straight (the table-of-29 routine read earlier belongs to Shape Jitter, not Randomize)
 // Randomize (deformop.dll): the seed starts the C library's generator and every point, in order, draws four numbers between 0 and 1. The step that turns
 // them into a move runs on the graphics card and its text is not in the install, so the move is taken as (number - 0.5) x amplitude per axis, as Shape Jitter does.
@@ -199,7 +203,10 @@ const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply
  else if(N==='Torus'&&k!=='surfmsh'){const v=[],f=[];for(let i=0;i<U;i++)for(let j=0;j<U;j++){const a=i/U*2*Math.PI,b=j/U*2*Math.PI,R=3+Math.cos(b);v.push([R*Math.cos(a),Math.sin(b),R*Math.sin(a)])}for(let i=0;i<U;i++)for(let j=0;j<U;j++){const i2=(i+1)%U,j2=(j+1)%U;f.push([i*U+j,i*U+j2,i2*U+j2,i2*U+j])}m={v,f}}
  if(m){o.v=m.v;o.f=m.f;if(o.grid)o.grid=null;if(typeof orient==='function')orient(o);dirty(o);changed()}
  else if(['Tetrahedron','Octahedron','Icosahedron','Dodecahedron'].includes(N)){const R=Math.max(...o.v.map(p=>Math.hypot(...p)))||1;o.v=o.v.map(p=>p.map(x=>x*4/R));dirty(o);changed()}
- else if(N==='Arc'&&o.f&&o.f.length===1){const mm=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(mm-1)*Math.PI/2;return[4*Math.cos(a),0,4*Math.sin(a)]});dirty(o);changed()}
+ else if(N==='Arc'&&o.f&&o.f.length===1){const mm=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(mm-1)*Math.PI/2;return[4*Math.sin(a),4*Math.cos(a),0]});dirty(o);changed()}  // measured: in the XY plane, from (0,4,0) round to (4,0,0)
+ // measured: curve primitives lie in the XY plane; the circle starts at (4,0,0) and runs towards -Y, the square starts at (-4,-4,0) and runs towards +Y
+ else if(N==='Circle'&&o.kind!=='polymsh'&&o.f&&o.f.length===1&&o.v.every(p=>Math.abs(p[1])<1e-9)){o.v=o.v.map(p=>[p[0],-p[2],0]);dirty(o);changed()}
+ else if(N==='Square'&&o.kind!=='polymsh'&&o.v.length===4&&o.f&&o.f.length===1){o.v=[[-4,-4,0],[-4,4,0],[4,4,0],[4,-4,0]];o.f=[[0,1,2,3]];dirty(o);changed()}
  return r};
 // ---------------------------------------------------------------- Bend: Deformation Center (seen on the original's property page): the object's own centre unless
 // Use Bounding Box Center is ticked, plus an offset

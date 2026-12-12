@@ -208,15 +208,21 @@ settings and the resulting point positions. The same set-up is then run in After
 | Symmetrize Polygons (whole sphere) | 116 points, 128 polygons: everything is copied across, with no welding on a closed shape | Was welding every point near the plane. Now only open-border points are welded; identical counts |
 | Weld Points (two cube points) | 7 points, 6 polygons; the two meet half-way | Not compared yet |
 | Polygon Reduction (sphere, defaults) | 29 points, 43 polygons | Not matched: a different method here (58 / 64 unchanged at defaults) |
+| Position, Orientation, Scaling, Pose constraints | The object takes the driver's position, rotation, scaling, or all three | Identical |
+| Bounding Volume constraint | Does nothing against an ordinary polygon cube. Against an implicit sphere or cube: Inside pulls the object to the surface along the line to the centre (sphere) or to the nearest point of the box; Outside pushes it out to the surface (sphere) or through the nearest face (cube); On Surface puts it on the surface | Same rules, but here they are applied to any driver (ball for an object named sphere, bounding box otherwise), because there are no implicit objects |
+| Bounding Plane constraint | In a test with a null as the driver the object was left where it was, on either side | Not matched: here the object is kept above the driver's XZ plane. What the original needs as a driver is not known |
+| Shape Jitter | Starts with amplitude 0.1 on each axis, seed 17, frequency 0.1, cumulative off | As built |
+| Deform by Curve (cube along an arc, axis Y) | Four test points. The object's X rides on the curve's normal, which points to the inside of the bend; Z rides on normal x tangent | Was using a steady up-direction frame. Fixed, and the curve is now smoothed before measuring along it; all four points within 0.001 |
+| Curve primitives | Arc, circle, square and spiral lie in the XY plane. Arc: (0,4,0) round to (4,0,0). Circle: starts at (4,0,0), runs towards -Y. Square: starts at (-4,-4,0), runs towards +Y | Were lying flat in XZ. Arc, circle and square fixed; spiral not changed |
 
 ## Still open
 
 1. Randomize: the exact per-point numbers (only the range is settled).
 2. The Constrain menu on the main command panel: exact entries and order.
-3. Deform by Curve: how the cross-section is turned along a twisting curve.
+3. Bounding Plane: what the original needs as its driver.
 4. Polygon reduction (a different method here), weld and merge: not yet matched.
-5. Cage and Shape Jitter: not yet measured.
-6. Position, Orientation, Scaling, Pose and the bounding constraints: not yet measured.
+5. Shape Jitter's exact numbers.
+6. Spiral primitive's shape; Cage.
 
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
