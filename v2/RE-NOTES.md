@@ -142,10 +142,10 @@ Up Vector that several of them share. Their parameter files were read and six of
 | Two Points | Factory: Distance Percentage 50, up vector on (up axis Y), coupling 3 | Sits half-way between the two drivers, X along the line from the first to the second, Y kept up by the up vector. That X runs along the line is assumed |
 | Three Points | Factory: U, V and W each 33.33 percent, up vector on | New: sits at the weighted average of the three drivers (their centre at the starting values). Its orientation is not built |
 | N Points | none | Sits at the average of the drivers; the original also orients it |
-| Symmetry | Plane of Symmetry 2; constrain position, orientation, scaling | New: mirrors the driver across YZ. That plane 2 means YZ is assumed |
+| Symmetry | Plane of Symmetry 2; constrain position, orientation, scaling | New: mirrors the driver across YZ. That plane 2 means YZ is assumed  Read in `kinecns.dll`: the driver's whole transform is reflected through the plane, which agrees with the measured result |
 | Bounding Volume | Bounding Type: Outside, Inside, On Surface or Monitor Only (the preset holds 0, undefined, so the real start is set when it is applied); Constrained Shape Type starts on Surface Bounding Box; Threshold 0; a read-only Location reports where the object is | New: the object's centre is kept inside the driver's bounding box (inside its ball when the driver is a sphere). Inside is my choice of start; `SetBoundingType outside` or `on surface` changes it. Only the centre is tested, not the object's own box or surface; Monitor Only and Threshold are not built |
-| Bounding Plane | No settings | New: the object is kept on the upper side of the driver's own XZ plane. Which side and which plane are assumed |
-| The others (Line, Plane, Curve, Trajectory, Surface, Object to Cluster, Parent Pose) | | Not built |
+| Bounding Plane | No settings. Read in `kinecns.dll`: a floor. Both bounding boxes are taken in the driver's own space; while the object's box overlaps the driver's box in the driver's X and Z and its underside is below the driver's top, the object is lifted along the driver's Y until it rests on top. A driver with no geometry does nothing | Rebuilt to that rule (was: the object's centre kept above the driver's XZ plane). Not yet confirmed by a measurement |
+| The others (Line, Plane, Curve, Trajectory, Surface, Object to Cluster, Parent Pose) | Line and Plane have no settings. A shared routine in `kinecns.dll` holds a position on a line along one of the driver's axes or on a plane through two of them; which axes Line and Plane use has not been traced | Not built |
 
 Constraints here ignore parenting.
 
@@ -212,7 +212,7 @@ settings and the resulting point positions. The same set-up is then run in After
 | Spiral curve | 19 control points in the XY plane from (4,0,0); each is 33.75 degrees further round, 0.125 closer to the centre and 0.0625 further along Z | Was a three-turn spiral rising along Y. Now follows the same rule, drawn through 73 points; the original's smooth curve runs slightly inside its control points, ours passes through them |
 | Position, Orientation, Scaling, Pose constraints | The object takes the driver's position, rotation, scaling, or all three | Identical |
 | Bounding Volume constraint | Does nothing against an ordinary polygon cube. Against an implicit sphere or cube: Inside pulls the object to the surface along the line to the centre (sphere) or to the nearest point of the box; Outside pushes it out to the surface (sphere) or through the nearest face (cube); On Surface puts it on the surface | Same rules, but here they are applied to any driver (ball for an object named sphere, bounding box otherwise), because there are no implicit objects |
-| Bounding Plane constraint | In a test with a null as the driver the object was left where it was, on either side | Not matched: here the object is kept above the driver's XZ plane. What the original needs as a driver is not known |
+| Bounding Plane constraint | In a test with a null as the driver the object was left where it was, on either side | Explained by the code (a null has no bounding box) and now the same here. The test with a grid as the driver is still to run |
 | Shape Jitter | Starts with amplitude 0.1 on each axis, seed 17, frequency 0.1, cumulative off | As built |
 | Deform by Curve (cube along an arc, axis Y) | Four test points. The object's X rides on the curve's normal, which points to the inside of the bend; Z rides on normal x tangent | Was using a steady up-direction frame. Fixed, and the curve is now smoothed before measuring along it; all four points within 0.001 |
 | Curve primitives | Arc, circle, square and spiral lie in the XY plane. Arc: (0,4,0) round to (4,0,0). Circle: starts at (4,0,0), runs towards -Y. Square: starts at (-4,-4,0), runs towards +Y | Were lying flat in XZ. Arc, circle and square fixed; spiral not changed |
@@ -221,7 +221,7 @@ settings and the resulting point positions. The same set-up is then run in After
 
 1. Randomize: the exact per-point numbers (only the range is settled).
 2. The Constrain menu on the main command panel: exact entries and order.
-3. Bounding Plane: what the original needs as its driver.
+3. Bounding Plane: rebuilt from the code; the confirming measurement is still to run.
 4. Polygon reduction: point count matched, the choice of edges is not. Weld and merge: matched.
 5. Shape Jitter's exact numbers.
 6. Cage.
