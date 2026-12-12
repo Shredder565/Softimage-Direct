@@ -206,8 +206,10 @@ settings and the resulting point positions. The same set-up is then run in After
 | Dice Polygons (cube) | 18 points, 16 polygons: cut across X and Z only | Was cutting across Y too. Fixed; identical counts |
 | Slice Polygons (cube) | 12 points, 10 polygons: one cut across X at the middle | Identical counts |
 | Symmetrize Polygons (whole sphere) | 116 points, 128 polygons: everything is copied across, with no welding on a closed shape | Was welding every point near the plane. Now only open-border points are welded; identical counts |
-| Weld Points (two cube points) | 7 points, 6 polygons; the two meet half-way | Not compared yet |
-| Polygon Reduction (sphere, defaults) | 29 points, 43 polygons | Not matched: a different method here (58 / 64 unchanged at defaults) |
+| Weld Points (two cube points) | 7 points, 6 polygons; the two meet half-way | Identical: 7 points, 6 polygons, at the half-way point |
+| Polygon Reduction (sphere, defaults) | 29 points, 43 polygons: Ratio 50 leaves half the points | Point count now matches (29). Rebuilt as edge-by-edge collapsing, cheapest edge first, with flat triangle pairs joined back to quads. Which edges go is not the original's choice: 33 polygons here against 43 |
+| Merge (two grids side by side) | Gap 0, 0.2 or 0.4: 153 points, the nine border pairs welded at the half-way point. Gap 0.6: 162 points, nothing welded. Two closed cubes, touching or not: 16 points, nothing welded | Identical rule: only open-border points, within 0.5, meeting half-way |
+| Spiral curve | 19 control points in the XY plane from (4,0,0); each is 33.75 degrees further round, 0.125 closer to the centre and 0.0625 further along Z | Was a three-turn spiral rising along Y. Now follows the same rule, drawn through 73 points; the original's smooth curve runs slightly inside its control points, ours passes through them |
 | Position, Orientation, Scaling, Pose constraints | The object takes the driver's position, rotation, scaling, or all three | Identical |
 | Bounding Volume constraint | Does nothing against an ordinary polygon cube. Against an implicit sphere or cube: Inside pulls the object to the surface along the line to the centre (sphere) or to the nearest point of the box; Outside pushes it out to the surface (sphere) or through the nearest face (cube); On Surface puts it on the surface | Same rules, but here they are applied to any driver (ball for an object named sphere, bounding box otherwise), because there are no implicit objects |
 | Bounding Plane constraint | In a test with a null as the driver the object was left where it was, on either side | Not matched: here the object is kept above the driver's XZ plane. What the original needs as a driver is not known |
@@ -220,9 +222,9 @@ settings and the resulting point positions. The same set-up is then run in After
 1. Randomize: the exact per-point numbers (only the range is settled).
 2. The Constrain menu on the main command panel: exact entries and order.
 3. Bounding Plane: what the original needs as its driver.
-4. Polygon reduction (a different method here), weld and merge: not yet matched.
+4. Polygon reduction: point count matched, the choice of edges is not. Weld and merge: matched.
 5. Shape Jitter's exact numbers.
-6. Spiral primitive's shape; Cage.
+6. Cage.
 
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.

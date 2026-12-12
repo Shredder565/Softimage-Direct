@@ -206,6 +206,7 @@ const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply
  else if(N==='Arc'&&o.f&&o.f.length===1){const mm=o.v.length;o.v=o.v.map((_,i)=>{const a=i/(mm-1)*Math.PI/2;return[4*Math.sin(a),4*Math.cos(a),0]});dirty(o);changed()}  // measured: in the XY plane, from (0,4,0) round to (4,0,0)
  // measured: curve primitives lie in the XY plane; the circle starts at (4,0,0) and runs towards -Y, the square starts at (-4,-4,0) and runs towards +Y
  else if(N==='Circle'&&o.kind!=='polymsh'&&o.f&&o.f.length===1&&o.v.every(p=>Math.abs(p[1])<1e-9)){o.v=o.v.map(p=>[p[0],-p[2],0]);dirty(o);changed()}
+ else if(N==='Spiral'&&o.kind!=='polymsh'&&o.f&&o.f.length===1){const mm=o.v.length;o.v=o.v.map((_,i)=>{const t=i/(mm-1)*18,r=4-.125*t,a=t*33.75*Math.PI/180;return[r*Math.cos(a),r*Math.sin(a),.0625*t]});dirty(o);changed()}  // measured: 19 control points, each 33.75 degrees on, 0.125 closer in and 0.0625 further along Z than the last
  else if(N==='Square'&&o.kind!=='polymsh'&&o.v.length===4&&o.f&&o.f.length===1){o.v=[[-4,-4,0],[-4,4,0],[4,4,0],[4,-4,0]];o.f=[[0,1,2,3]];dirty(o);changed()}
  return r};
 // ---------------------------------------------------------------- Bend: Deformation Center (seen on the original's property page): the object's own centre unless
@@ -213,3 +214,24 @@ const _prim10=prim;prim=function(n,k){const before=new Set(objs),r=_prim10.apply
 (()=>{const D=DEFS.bend;if(!D)return;[['usebbox','Use Bounding Box Center',false],['offx','Offset X',0],['offy','Offset Y',0],['offz','Offset Z',0]].forEach(([id,name,v])=>{if(!D.params.find(p=>p.id===id))D.params.push(typeof v==='boolean'?{id,name,bool:true,v,stated:true}:{id,name,lo:-10,hi:10,v,stated:true})})})();
 const _ap10b=applyOp;applyOp=function(op,V0,o){if(op.k!=='bend')return _ap10b(op,V0,o);const P=op.p;let c=[0,0,0];if(P.usebbox&&V0.length){const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];V0.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x)}));c=lo.map((x,k)=>(x+hi[k])/2)}
  c=c.map((x,k)=>x+(+P['off'+'xyz'[k]]||0));if(!c.some(x=>x))return _ap10b(op,V0,o);return _ap10b(op,V0.map(p=>p.map((x,k)=>x-c[k])),o).map(p=>p.map((x,k)=>x+c[k]))};
+// ---------------------------------------------------------------- Polygon Reduction: measured in the original, Ratio 50 leaves half the points (sphere 58 -> 29).
+// Here: edges are collapsed one at a time, cheapest first (the cost is how far the new point lies from the planes of the faces round it), until that
+// point count is reached; triangle pairs that are nearly flat are then joined back into quads. The point count matches; which edges go does not.
+function reduce10(o,ratio){const tgt=Math.max(4,Math.round(o.v.length*ratio/100)),V=o.v.map(p=>p.slice());let T=[];o.f.forEach(l=>{for(let i=1;i<l.length-1;i++)T.push([l[0],l[i],l[i+1]])});
+ const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=t=>{const n=cr(sub(V[t[1]],V[t[0]]),sub(V[t[2]],V[t[0]])),L=Math.hypot(...n)||1;return n.map(x=>x/L)};
+ let alive=V.length;const dead=new Set();
+ while(alive>tgt){const Q=V.map(()=>new Float64Array(10)),inc=V.map(()=>[]);T.forEach((t,ti)=>{const n=nrm(t),d=-(n[0]*V[t[0]][0]+n[1]*V[t[0]][1]+n[2]*V[t[0]][2]),q=[n[0]*n[0],n[0]*n[1],n[0]*n[2],n[0]*d,n[1]*n[1],n[1]*n[2],n[1]*d,n[2]*n[2],n[2]*d,d*d];t.forEach(i=>{inc[i].push(ti);for(let k=0;k<10;k++)Q[i][k]+=q[k]})});
+  const err=(q,p)=>q[0]*p[0]*p[0]+2*q[1]*p[0]*p[1]+2*q[2]*p[0]*p[2]+2*q[3]*p[0]+q[4]*p[1]*p[1]+2*q[5]*p[1]*p[2]+2*q[6]*p[1]+q[7]*p[2]*p[2]+2*q[8]*p[2]+q[9];
+  const seen=new Set(),cand=[];T.forEach(t=>t.forEach((a,i)=>{const b=t[(i+1)%3],k=a<b?a+'_'+b:b+'_'+a;if(seen.has(k))return;seen.add(k);const q=Q[a].map((x,j)=>x+Q[b][j]),m=V[a].map((x,j)=>(x+V[b][j])/2);let best=m,e=err(q,m);[V[a],V[b]].forEach(p=>{const e2=err(q,p);if(e2<e-1e-12){e=e2;best=p}});cand.push([e+1e-6*Math.hypot(...sub(V[a],V[b])),a,b,best])}));
+  cand.sort((x,y)=>x[0]-y[0]);let done=0;const touched=new Set(),batch=Math.max(1,Math.min(alive-tgt,Math.ceil((alive-tgt)/4)));
+  for(const[,a,b,p]of cand){if(done>=batch)break;if(touched.has(a)||touched.has(b))continue;
+   const na=new Set(),nb=new Set();inc[a].forEach(ti=>T[ti].forEach(i=>na.add(i)));inc[b].forEach(ti=>T[ti].forEach(i=>nb.add(i)));let common=0;na.forEach(i=>{if(i!==a&&i!==b&&nb.has(i))common++});if(common>2)continue;
+   let flip=false;[...inc[a],...inc[b]].forEach(ti=>{const t=T[ti];if(t.includes(a)&&t.includes(b))return;const n0=nrm(t),sv=[V[a],V[b]];V[a]=p;V[b]=p;const n1=nrm(t);V[a]=sv[0];V[b]=sv[1];if(n0[0]*n1[0]+n0[1]*n1[1]+n0[2]*n1[2]<.2)flip=true});if(flip)continue;
+   V[a]=p.slice();dead.add(b);[...na,...nb].forEach(i=>touched.add(i));T.forEach(t=>{for(let i=0;i<3;i++)if(t[i]===b)t[i]=a});done++;alive--}
+  T=T.filter(t=>t[0]!==t[1]&&t[1]!==t[2]&&t[0]!==t[2]);if(!done)break}
+ // join nearly-flat triangle pairs back into quads
+ const E=new Map();T.forEach((t,ti)=>t.forEach((a,i)=>{const b=t[(i+1)%3];E.set(a+'_'+b,[ti,i])}));const used=new Set(),F=[],pairs=[];
+ T.forEach((t,ti)=>t.forEach((a,i)=>{const b=t[(i+1)%3],o2=E.get(b+'_'+a);if(o2&&o2[0]>ti){const n0=nrm(t),n1=nrm(T[o2[0]]);pairs.push([-(n0[0]*n1[0]+n0[1]*n1[1]+n0[2]*n1[2]),ti,i,o2[0],o2[1]])}}));pairs.sort((x,y)=>x[0]-y[0]);
+ pairs.forEach(([c,t1,i,t2,j])=>{if(-c<.9||used.has(t1)||used.has(t2))return;const A=T[t1],B=T[t2],q=[A[(i+2)%3],A[i],B[(j+2)%3],A[(i+1)%3]];const n=nrm(A);let ok=true;for(let k=0;k<4;k++){const x=cr(sub(V[q[(k+1)%4]],V[q[k]]),sub(V[q[(k+2)%4]],V[q[(k+1)%4]]));if(x[0]*n[0]+x[1]*n[1]+x[2]*n[2]<=1e-9)ok=false}if(!ok)return;used.add(t1);used.add(t2);F.push(q)});
+ T.forEach((t,ti)=>{if(!used.has(ti))F.push(t)});const map=new Map(),v2=[];F.forEach(l=>l.forEach(i=>{if(!map.has(i)){map.set(i,v2.length);v2.push(V[i])}}));o.v=v2;o.f=F.map(l=>l.map(i=>map.get(i)))}
+POLY['polygon reduction']=()=>meshOp('Reduced to half the points (Ratio 50)',o=>reduce10(o,50));
