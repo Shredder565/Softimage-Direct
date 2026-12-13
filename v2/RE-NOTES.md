@@ -125,8 +125,8 @@ starting behaviour is a plain chamfer. The routine that does the work was not fo
 
 ## Constraints (new; checked against the parameter files, not yet against the code)
 
-The main command panel's Constrain menu was missing altogether. It now offers Position, Orientation, Direction, Scaling, Pose,
-Symmetry, Distance, 2 Points, 3 Points, N Points, Bounding Volume, Bounding Plane and Remove All Constraints. Select the object, choose the constraint, click the driver.
+The main command panel's Constrain menu was missing altogether. It now carries the original's entries in the original's order (read off the screen, listed in the measurements table).
+Select the object, choose the constraint, click the driver.
 
 `kinecns.dll` registers these constraints: Position, Orientation, Scaling, Pose, Direction, Distance, Two Points, Three Points,
 N Points, Symmetry, Line, Plane, Curve, Path, Trajectory, Surface, Bounding Volume, Bounding Plane, Object to Cluster, and an
