@@ -162,6 +162,11 @@ let cnsPick=null;
 const cnsOn=()=>[...document.querySelectorAll('#right button')].some(b=>b.textContent==='CnsComp'&&b.classList.contains('on'));
 function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).forEach(c=>{const ts=c.refs.map(byName).filter(Boolean);if(!ts.length||c.off)return;const t=ts[0],off=c.d||[0,0,0];
   if(c.t==='Position'||c.t==='Pose')o.pos=t.pos.map((x,k)=>x+off[k]);if(c.t==='Orientation'||c.t==='Pose')o.rot=t.rot.slice();if(c.t==='Scaling'||c.t==='Pose')o.scl=t.scl.slice();
+  // Curve (Path) and Curve (Param), measured in the original on an arc: the object sits on the curve, Path by percentage of its length (starts at 0),
+  // Param by a 0-1 position; with Tangent on, X follows the curve. Here both go by length along the drawn curve.
+  if((c.t==='Curve (Path)'||c.t==='Curve (Param)')&&t.v&&t.v.length>1&&t.kind!=='polymsh'){const W=world(t),P=ev(t).map(W),L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(...sub(P[i],P[i-1])));
+   const fr=Math.max(0,Math.min(1,c.t==='Curve (Path)'?(c.perc||0)/100:(c.posu||0))),d=fr*L[L.length-1];let i=1;while(i<P.length-1&&L[i]<d)i++;const k2=(d-L[i-1])/((L[i]-L[i-1])||1);o.pos=P[i-1].map((x,k)=>x+(P[i][k]-x)*k2);
+   if(c.tangent){const u1=v=>{const n=Math.hypot(...v)||1;return v.map(x=>x/n)},vt=j=>j>0&&j<P.length-1?u1(sub(P[j+1],P[j-1])):P.length<3?u1(sub(P[1],P[0])):j===0?u1(u1(sub(P[1],P[0])).map((x,k)=>2*x-u1(sub(P[2],P[0]))[k])):u1(u1(sub(P[j],P[j-1])).map((x,k)=>2*x-u1(sub(P[j],P[j-2]))[k])),A=vt(i-1),B=vt(i),X=u1(A.map((x,k)=>x+(B[k]-x)*k2)),Yv=[-X[1]*X[0],1-X[1]*X[1],-X[1]*X[2]],yl=Math.hypot(...Yv);if(yl>1e-9){const Y=Yv.map(x=>x/yl),Z=[X[1]*Y[2]-X[2]*Y[1],X[2]*Y[0]-X[0]*Y[2],X[0]*Y[1]-X[1]*Y[0]];o.rot=[Math.atan2(Y[2],Z[2]),-Math.asin(Math.max(-1,Math.min(1,X[2]))),Math.atan2(X[1],X[0])].map(x=>x*180/Math.PI)}}}
   if(c.t==='N Points')o.pos=[0,1,2].map(k=>ts.reduce((s,q)=>s+q.pos[k],0)/ts.length+off[k]);
   if(c.t==='2 Points'&&ts[1]){const k2=(c.perc==null?50:c.perc)/100;o.pos=t.pos.map((x,k)=>x+(ts[1].pos[k]-x)*k2)}
   if(c.t==='Symmetry'){o.pos=[-t.pos[0],t.pos[1],t.pos[2]];o.rot=[-t.rot[0],180-t.rot[1],-t.rot[2]];o.scl=t.scl.slice()}
@@ -181,13 +186,22 @@ function applyCns(){for(let pass=0;pass<2;pass++)objs.forEach(o=>{(o.cns||[]).fo
   // aiming: X at the driver. Up vector on: rolled so Y leans towards world Y. Off (Direction's start, measured in the original): the shortest turn that takes X there
   const aim=c.t==='Direction'?t.pos:c.t==='2 Points'&&ts[1]?ts[1].pos:null,up=c.up==null?c.t!=='Direction':c.up;
   if(aim){const X=un3(aim.map((x,k)=>x-(c.t==='2 Points'?t.pos[k]:o.pos[k])));if(X){let Y=null;
-    if(up)Y=un3([-X[1]*X[0],1-X[1]*X[1],-X[1]*X[2]]);
+    const uo=c.upRef&&byName(c.upRef);if(up&&uo){const u=uo.pos.map((x,k)=>x-o.pos[k]),dd=u[0]*X[0]+u[1]*X[1]+u[2]*X[2];Y=un3(u.map((x,k)=>x-X[k]*dd))}
+    if(up&&!Y)Y=un3([-X[1]*X[0],1-X[1]*X[1],-X[1]*X[2]]);
     if(!Y){const ax=un3([0,-X[2],X[1]]),co=X[0],si=Math.sqrt(Math.max(0,1-co*co));if(ax){const kv=cr3(ax,[0,1,0]),kd=ax[1];Y=un3([kv[0]*si+ax[0]*kd*(1-co),co+kv[1]*si+ax[1]*kd*(1-co),kv[2]*si+ax[2]*kd*(1-co)])}else Y=[0,co>0?1:-1,0]}
     if(Y)o.rot=eul(X,Y)}}})})}
-function addCns(type,target){const o=sel;if(!o||!target||target===o)return;const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if((type==='2 Points'&&last.refs.length>=2)||(type==='3 Points'&&last.refs.length>=3)){delete last.open;cnsPick=null}}
+function addCns(type,target){const o=sel;if(!o||!target||target===o)return;
+ if(type==='Up-Vector'){const c=(o.cns||[]).filter(c=>c.t==='Direction'||c.t==='2 Points').pop();cnsPick=null;if(!c)return say(o.name+' has no Direction or 2 Points constraint to take an up vector');snap();c.up=true;c.upRef=target.name;applyCns();changed();return say('Up vector of '+o.name+' now points at '+target.name)}
+ if(type==='Remove Constraint'){const n0=(o.cns||[]).length;cnsPick=null;snap();o.cns=(o.cns||[]).filter(c=>!c.refs.includes(target.name));changed();return say('Removed '+(n0-o.cns.length)+' constraint(s) between '+o.name+' and '+target.name)}
+ if((type==='Curve (Path)'||type==='Curve (Param)')&&(target.kind==='polymsh'||!target.v||target.v.length<2)){return say('Click a curve')}
+const last=(o.cns||[]).find(c=>c.t===type&&c.open);if(last){last.refs.push(target.name);if((type==='2 Points'&&last.refs.length>=2)||(type==='3 Points'&&last.refs.length>=3)){delete last.open;cnsPick=null}}
  else{snap();const c={t:type,refs:[target.name]};if(cnsOn()&&(type==='Position'||type==='Pose'))c.d=o.pos.map((x,k)=>x-target.pos[k]);if(type==='Distance')c.len=cnsOn()?Math.hypot(...o.pos.map((x,k)=>x-target.pos[k])):0;if(type==='2 Points'||type==='3 Points'||type==='N Points')c.open=true;else cnsPick=null;(o.cns=o.cns||[]).push(c)}
  applyCns();fields&&fields();changed();say(type+' constraint: '+o.name+' is driven by '+(o.cns[o.cns.length-1].refs.join(', '))+(cnsPick?'. Click the next object, or press Esc to finish':''))}
-function cnsMenu(b){menuAt(b,['Position','Orientation','Direction','Scaling','Pose','Symmetry',0,'Distance','2 Points','3 Points','N Points',0,'Bounding Volume','Bounding Plane',0,'Remove All Constraints'],t=>{if(!need(0))return;
+function cnsMenu(b){menuAt(b,['Position','Orientation','Direction',0,'Pose','Distance','Scaling','Symmetry',0,'Curve (Path)','Curve (Param)','Surface (Param)',0,'2 Points','3 Points','N Points',0,'Object to Cluster',0,'Pin Object into Position (Toggle)',0,'Up-Vector','Chain Up Vector','Chain Preferred Axis',0,'Bounding Volume','Bounding Plane',0,'Remove Constraint','Remove All Constraints',0,'Constraint Compensation','Child Transform Compensation',0,'Select Constraining Objects','Select Objects Constrained'],t=>{if(!need(0))return;
+  if(/^(Surface \(Param\)|Object to Cluster|Pin Object|Chain )/.test(t))return say(t+': recorded only, not built yet');
+  if(/Compensation$/.test(t)){const nm=t[0]==='C'&&t[1]==='o'?'CnsComp':'ChldComp',bt=[...document.querySelectorAll('#right button')].find(x=>x.textContent===nm);if(bt)bt.click();return}
+  if(t==='Select Constraining Objects'){const l=[];sels.forEach(o=>(o.cns||[]).forEach(c=>c.refs.forEach(r=>{const q=byName(r);if(q&&!l.includes(q))l.push(q)})));if(!l.length)return say('The selection has no constraints');setSel(l);fields&&fields();changed();return say('Selected '+l.map(o=>o.name).join(', '))}
+  if(t==='Select Objects Constrained'){const nm=sels.map(o=>o.name),l=objs.filter(o=>(o.cns||[]).some(c=>c.refs.some(r=>nm.includes(r))));if(!l.length)return say('Nothing is constrained to the selection');setSel(l);fields&&fields();changed();return say('Selected '+l.map(o=>o.name).join(', '))}
   if(t==='Remove All Constraints'){snap();let n=0;sels.forEach(o=>{n+=(o.cns||[]).length;delete o.cns});changed();return say('Removed '+n+' constraint(s)')}
   sels.forEach(o=>(o.cns||[]).forEach(c=>delete c.open));cnsPick=t;say(t+' constraint: click the object that will drive '+sel.name+' (Esc cancels)')})}
 (()=>{const h=[...document.querySelectorAll('#right .h')].find(x=>x.textContent.includes('Constrain'));if(!h||!h.nextSibling)return;const b=document.createElement('button');b.textContent='Constrain ▾';b.title='Constraints';b.onclick=e=>{e.stopPropagation();cnsMenu(b)};h.nextSibling.prepend(b)})();
@@ -239,3 +253,8 @@ function reduce10(o,ratio){const tgt=Math.max(4,Math.round(o.v.length*ratio/100)
  pairs.forEach(([c,t1,i,t2,j])=>{if(-c<.9||used.has(t1)||used.has(t2))return;const A=T[t1],B=T[t2],q=[A[(i+2)%3],A[i],B[(j+2)%3],A[(i+1)%3]];const n=nrm(A);let ok=true;for(let k=0;k<4;k++){const x=cr(sub(V[q[(k+1)%4]],V[q[k]]),sub(V[q[(k+2)%4]],V[q[(k+1)%4]]));if(x[0]*n[0]+x[1]*n[1]+x[2]*n[2]<=1e-9)ok=false}if(!ok)return;used.add(t1);used.add(t2);F.push(q)});
  T.forEach((t,ti)=>{if(!used.has(ti))F.push(t)});const map=new Map(),v2=[];F.forEach(l=>l.forEach(i=>{if(!map.has(i)){map.set(i,v2.length);v2.push(V[i])}}));o.v=v2;o.f=F.map(l=>l.map(i=>map.get(i)))}
 POLY['polygon reduction']=()=>meshOp('Reduced to half the points (Ratio 50)',o=>reduce10(o,50));
+
+// command-line settings for the curve constraints (the original keeps these as Percentage / U Value / Tangent on the constraint's page)
+const _run10=run;run=function(text){const m=String(text).trim().match(/^Set(PathPercentage|CurveU|PathTangent)\s*\(?\s*"?([-\w.]+)"?/i);if(!m)return _run10.apply(this,arguments);let n=0;const w=m[1].toLowerCase();snap();
+ sels.forEach(o=>(o.cns||[]).forEach(c=>{if(c.t==='Curve (Path)'&&w==='pathpercentage'){c.perc=+m[2]||0;n++}if(c.t==='Curve (Param)'&&w==='curveu'){c.posu=+m[2]||0;n++}if(/^Curve/.test(c.t)&&w==='pathtangent'){c.tangent=/on|true|1/i.test(m[2]);n++}}));applyCns();changed();return say(m[1]+' set on '+n+' constraint(s) of the selection')};
+{const _cm10=cnsMenu;cnsMenu=function(b){_cm10(b);const p=pops[0];if(p&&p.getBoundingClientRect().top<0)p.style.top='0px'}}
