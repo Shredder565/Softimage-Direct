@@ -250,3 +250,26 @@ QStretch matches only for an object that is not moving; several constraint and p
 (listed in the agents' notes at the top of `engine11.js`, `engine12.js`, `engine13.js`; follow-up tests are in `golden/next_batch_cns_ik.py`).
 Randomize's number sequence is solved exactly (state x 663608941 mod 2^32, three numbers per point). No IK solver yet; the second batch has the bone
 angles for eleven end positions to build it from.
+
+## Third batch and second round of agents (14 December)
+
+`golden/softimage-results3.txt`: 347 measurements (settings sweeps, Polygon Reduction one point at a time, constraint and IK follow-ups, transform modes),
+all returned data. Totals on the merged build, each from its own comparison script:
+
+| Area | Script | Matching |
+|---|---|---|
+| Primitives, deformers, generators at defaults | `compare11.py` | 84 of 88 |
+| Polygon tools at defaults | `cmp12/compare.py` | 196 of 203 |
+| Constraints, function curves (first set) | `compare13.py` | 49 of 49 |
+| Two-bone IK (first set) | `cmp19/compare14.py` | 11 of 12 |
+| New-scene and render starting values | `compare15.py` | 913 of 913 values; 93 of 780 settings act in AfterImage, the rest are recorded only and marked so |
+| Polygon tools across settings | `cmp16/compare16.py` | 868 of 923 sweep lines (291 of 312 settings that change geometry); Polygon Reduction order 7 of 78 steps |
+| Deformers and primitives across settings | `cmp17/compare17.py` | 205 matched, 134 no effect in either program, 0 different; QStretch's 172 not testable (needs motion) |
+| Constraint follow-ups | `compare18.py` | 65 of 67 (190 of 193 stages) |
+| IK follow-ups | `cmp19/compare19.py` | 69 of 94 (272 of 324 stages); chains of three or more bones and the 3D chain approximate |
+| Transform modes, parenting, components | `compare20.py` | 30 of 30 |
+
+Main open items: Polygon Reduction's edge order (exact on the cube and octahedron only); bevel distance types, units and rounding subdivisions;
+Pose with an unevenly scaled driver; Surface constraint tangent; Softimage's step schedule for IK chains of three or more bones and its 3D chain;
+constraints on parented objects. The operator survey (828 tests) is still running; one operator (Curve Snap as a generator) crashed Softimage.
+
