@@ -232,3 +232,21 @@ settings and the resulting point positions. The same set-up is then run in After
 
 ## Not yet read
 Correction to an earlier note: deformop.dll holds many more operators than the six first found (also Randomize, Push, Wave, Lattice, Cage, QStretch, Shape Jitter, deform by curve and by surface, and envelope assignment). Read so far: Bend, Bulge, Taper, Shear, Twist, Fold, Randomize, Push, Wave, Lattice, Deform by Curve, Shape Jitter, Randomize's draw, and Smooth and Cage in outline. Still unread there: Deform by Surface, QStretch (56 settings driven by an object's speed and acceleration) and the cage weight assignment. Also unread: all of mopolymesh.dll, monurbs.dll, kineoper.dll, the tools, animation and render.
+
+## Batch measurements (13 December)
+
+Softimage can run a script file from its command box, so measurements are now taken hundreds at a time. The scripts and raw results are in `golden/`
+(`gen.py`, `softimage-results.txt`: 718 tests, 341 with data; `softimage-results2.txt`: 95 tests, 51 with data). Three comparison scripts replay the
+same cases in AfterImage and compare every point and polygon:
+
+| Group | Script | Matching on the merged build |
+|---|---|---|
+| Primitives, deformers, curve-to-surface tools | `compare11.py` | 84 of 88. Not built: Birail, Curve Fillet (the test curves gave degenerate shapes in Softimage) |
+| Polygon tools | `cmp12/compare.py` | 195 of 203. Different: Polygon Reduction (6 whole-object cases: point counts match, the choice of edges does not), Quadrangulate on a whole sphere (57 polygons against 56), Symmetrize on a whole sphere (matches only when the sphere carries Softimage's numbering from the measurement file; to be looked at) |
+| Constraints, function curves, skeleton rest pose | `compare13.py` | 49 of 49 |
+
+Limits of these matches: curves and NURBS surfaces match on control points only; Noise matches because Softimage's operator moved nothing in the test;
+QStretch matches only for an object that is not moving; several constraint and polygon-tool rules fit a single measured case each
+(listed in the agents' notes at the top of `engine11.js`, `engine12.js`, `engine13.js`; follow-up tests are in `golden/next_batch_cns_ik.py`).
+Randomize's number sequence is solved exactly (state x 663608941 mod 2^32, three numbers per point). No IK solver yet; the second batch has the bone
+angles for eleven end positions to build it from.
