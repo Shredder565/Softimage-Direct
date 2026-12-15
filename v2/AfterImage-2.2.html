@@ -315,6 +315,9 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 .xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
 #exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
 #alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
+.xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
+#exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
+#alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
 </style></head><body><div id="app">
 <div id="top"><div id="menus"></div>
 <select id="cmode" style="width:170px;flex:none"><option>Modeling Construction Mode<option>Shape Modeling Construction Mode<option>Animation Construction Mode<option>Secondary Shape Modeling Construction Mode</select>
@@ -329,7 +332,7 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 <input id="frame" value="1"><button class="mb" id="anm" style="width:70px;flex:none">Animation</button><button data-tog>auto</button><button class="t" id="pk">◂</button><button class="t" id="nk">▸</button><button style="width:36px" id="key">Key</button></div>
 <div id="status"><span id="say">Object Select Tool: drag in the Camera view to orbit, wheel to zoom</span><span id="selc"></span><span id="cnt">0 objects</span><span>layer Layer_Default</span><span id="sf">frame 1</span></div>
 </div>
-<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
+<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#say').textContent=t,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 $('#note').onclick=e=>e.target.remove();
@@ -3661,9 +3664,10 @@ if(TOPO16.DEFS.PolygonReduction&&TOPO16.DEFS.PolygonReduction.start.nbpts==null)
 //    stages: goal = tip + 0.718 (target - tip), solved as above, repeated until within the tolerance; then the target itself.
 //  * Results: local angles of bones after the first are written as they come out (not wrapped: -224.31 degrees was measured); the first bone's
 //    angle is taken nearest to its preferred angle (198.36 measured), as engine19 already did.
-// Not found: solver=1 (a third solver in the same file with its own Jacobian, not read) keeps engine19's stand-in.  3D chain: 4 of 5 measured stages
-// match with the rules here plus the two Translate rules at the end of this file; the last one's tip is 0.0048 off the root-target line in the
-// original and on it here (equal bones keep the tip on the line in this model) - see next_tests.py.
+// Not found: solver=1 (third solver, 180025fb0: the same halving iteration with 3-angle joints, depth 40, 500 steps, then a bounded optimiser
+// (1800243c0: steepest-descent / active-set steps capped at 0.25 rad with a line search) that ends exactly on the target; the user threshold has
+// no effect (ik24.solver1.*.t2 = default)).  Not reproduced: engine19's stand-in stays (2 of 6 targets match, the two nearest the rest pose).
+// 3D chain: 4 of 5 chain3d stages; the last tip is 0.0048 off the root-target line in the original.
 let CTX24=null;
 function ikSolve24(L,th0,d,o){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=th0.slice();
  const tip=t=>{let a=0,x=0,y=0;for(let i=0;i<n;i++){a+=t[i];x+=L[i]*Math.cos(a);y+=L[i]*Math.sin(a)}return[x,y]};
@@ -3677,50 +3681,93 @@ function ikSolve24(L,th0,d,o){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=th0
  // start: bend near-zero joints to +-0.05 rad, then turn the chain so its tip is on +X
  for(let i=o.fixFirst?0:1;i<n;i++)if(Math.abs(th[i])<0.05)th[i]=th[i]>0?0.05:-0.05;
  {const E=tip(th);th[0]-=Math.atan2(E[1],E[0])}
+ // joint limits (2D solver, round 24b): lim[j] = [min, max] in the solving frame or null; w[j] = 1 - stiffness (stiffness above 0.8 counts as 0.8)
+ const lim=o.lim,w=o.w,act=th.map(()=>true);
+ const clampJ=(t,j)=>{const m=lim&&lim[j];if(!m)return t;const[a0,a1]=m;if(a0<a1)return t<a0?a0:t>a1?a1:t;return t};
+ if(lim){for(let j=0;j<n;j++)th[j]=clampJ(th[j],j);
+  // the tip turned onto the target line by joint 0; past its limit it stops 0.01 rad inside it and the next joints finish the turn, one by one
+  const reaim=j=>{let a=0;const p=[[0,0]];for(let i=0;i<n;i++){a+=th[i];p.push([p[i][0]+L[i]*Math.cos(a),p[i][1]+L[i]*Math.sin(a)])}
+   const E=p[n],q=p[j],dx=E[0]-q[0],dy=E[1]-q[1],r2=dx*dx+dy*dy-q[1]*q[1];if(r2<0)return false;
+   let t=th[j]+Math.atan2(-q[1],Math.sqrt(r2))-Math.atan2(dy,dx);t=Math.atan2(Math.sin(t-th[j]),Math.cos(t-th[j]))+th[j];
+   const m=lim[j];if(m&&m[0]<m[1]&&(t<m[0]||t>m[1])){th[j]=t<m[0]?m[0]+0.01:m[1]-0.01;return true}th[j]=t;return false};
+  if(Math.abs(tip(th)[1])>1e-8&&reaim(0))for(let j=1;j<n&&Math.abs(tip(th)[1])>=1e-8;j++)reaim(j)}
  let dd=d;const mx=Math.max(...L);if(tot-mx<mx&&dd<=mx-(tot-mx))dd=mx-(tot-mx);
  const T=[dd,0],tol=o.tol,st={th,calls:0,P:null};
- const rec=(depth,recomp,g,t)=>{st.calls++;if(st.calls>1000)return 1;if(depth>o.maxdepth)return o.depthFail;
-  const{E,J}=jac(st.th);if(recomp||!st.J)st.J=J;const dt=pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]),old=st.th.slice();st.th=st.th.map((x,i)=>x+dt[i]);
+ const rec=(depth,recomp,g,t)=>{
+  if(lim)for(let j=0;j<n;j++){const m=lim[j];if(!m||!act[j])continue;if(m[0]<m[1]&&!(m[0]<=st.th[j]-0.0087266&&st.th[j]+0.0087266<=m[1]))act[j]=false}
+  st.calls++;if(st.calls>1000)return 1;if(depth>o.maxdepth)return o.depthFail;
+  const{E,J}=jac(st.th),idx=J.map((c,j)=>j).filter(j=>act[j]);if(recomp||!st.J)st.J=idx.map(j=>w?[J[j][0]*w[j],J[j][1]*w[j]]:J[j]);
+  const dA=idx.length?pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]):[],dt=st.th.map(()=>0);idx.forEach((j,k)=>dt[j]=dA[k]*(w?w[j]:1));
+  const old=st.th.slice();st.th=st.th.map((x,i)=>x+dt[i]);if(lim)st.th=st.th.map((x,j)=>act[j]?clampJ(x,j):x);
   if(o.tinyStop&&Math.sqrt(dt.reduce((a,b)=>a+b*b,0))<1e-6)return 1;
   const E2=tip(st.th);if(Math.hypot(g[0]-E2[0],g[1]-E2[1])<=t)return 0;
-  st.th=old;let r=rec(depth+1,false,[(E[0]+g[0])/2,(E[1]+g[1])/2],t*o.midf);if(r===0)r=rec(depth+1,true,g,t);return r};
+  st.th=old;let r=rec(depth+1,!!o.midRecomp,[(E[0]+g[0])/2,(E[1]+g[1])/2],t*o.midf);if(r===0)r=rec(depth+1,true,g,t);return r};
  let E=tip(st.th),dist=Math.hypot(T[0]-E[0],T[1]-E[1]),r=0;
  if(o.straight&&dist>tol){
   for(;;){if(o.resetCalls)st.calls=0;const g=[0.282*E[0]+0.718*T[0],0.282*E[1]+0.718*T[1]];r=rec(0,true,g,tol);if(r)break;
    const E2=tip(st.th),mv=Math.hypot(E2[0]-E[0],E2[1]-E[1]);E=E2;dist=Math.hypot(T[0]-E[0],T[1]-E[1]);if(mv<1e-8||!(tol<dist))break}}
  if(r===0&&tol<dist){st.calls=0;r=rec(0,true,T,tol)}
  return{th:st.th,ok:r>=0}}
+// The +-0.05 rad bend of near-zero joints is written into the preferred angles themselves when the solve starts from them (measured: a straight 3D
+// chain reports prefrot 0,0,-2.8648 on both bones after its first move).  2D: every joint's Z; 3D: Z, when X, Y and Z are all within 0.05 rad.
+function prefFix24(c,o){if(!c||+c.cfg.solverangles===2)return;c.root.chain.bones.map(byName).forEach(b=>{const j=b&&b.chain&&b.chain.joint;if(!j)return;
+  const z=(+j.prefrotz||0)*D19,small=Math.abs(z)<0.05&&(c.dim!==3||(Math.abs((+j.prefrotx||0)*D19)<0.05&&Math.abs((+j.prefroty||0)*D19)<0.05));
+  if(small)j.prefrotz=(z>0?0.05:-0.05)/D19})}
 function fk24(L,th){const p=[[0,0]];let a=0;L.forEach((l,i)=>{a+=th[i];p.push([p[i][0]+l*Math.cos(a),p[i][1]+l*Math.sin(a)])});return p}
 function ikOpts24(L){const c=CTX24,tot=L.reduce((a,b)=>a+b,0),cfg=c?c.cfg:CHAINP19,dim3=c&&c.dim===3,user=cfg.defaultthreshold===false||cfg.defaultthreshold==='False';
  const cur=c&&c.st&&(c.st.tipReal||c.st.tip)?V19.len(c.st.tipReal||c.st.tip):tot;
  return dim3?{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:1,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<1e-5}
-  :{tol:user?Math.max(1e-9,+cfg.userthreshold):5e-5*tot,maxdepth:20,depthFail:1,midf:2,tinyStop:true,fixFirst:false,resetCalls:true,straight:Math.abs(tot-cur)<0.0005}}
+  :ikJointOpts24(c,L,{tol:user?Math.max(1e-9,+cfg.userthreshold):5e-5*tot,maxdepth:20,depthFail:1,midf:2,tinyStop:true,fixFirst:false,resetCalls:true,straight:Math.abs(tot-cur)<0.0005})}
+// Stiffness and joint limits of a 2D chain (kinechain.dll; measured ik24.joint0-3).  Either one: tolerance x (2 x bones), depth 80 (800 with
+// stiffness), the midpoint half is solved with HALF the tolerance and a fresh Jacobian, the step count is not reset between approach stages.
+//  stiffness (stiffness_active): column j of the Jacobian and the step of joint j are both scaled by w = 1 - stiffness (stiffness above 0.8 -> 0.8),
+//    and the chain always approaches in 0.718 stages.
+//  limits (rotlim_active, rotminz/rotmaxz): angles clamped after every step; a joint within 0.5 degree of a limit drops out of the solve for the rest
+//    of it; the first joint's limits are in the root's frame (shifted by the target's direction here).
+function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(byName),J=bones.map(b=>(b&&b.chain&&b.chain.joint)||JOINTP19),on=v=>v===true||/^(true|1|-1)$/i.test(String(v));
+ const stiff=J.some(j=>on(j.stiffness_active)),lims=J.some(j=>on(j.rotlim_active));if(!stiff&&!lims)return o;
+ const n=L.length;o.tol*=2*n;o.maxdepth=stiff?800:80;o.midf=0.5;o.midRecomp=true;o.resetCalls=false;
+ if(stiff){o.w=J.map(j=>{let s=on(j.stiffness_active)?+j.stiffness||0:0;if(s>0.8&&s!==1)s=0.8;return 1-s});o.straight=true}
+ if(lims)o.lim=J.map((j,i)=>{if(!on(j.rotlim_active))return null;const a=i?0:(c.uAng||0);return[(+j.rotminz)*D19-a,(+j.rotmaxz)*D19-a]});
+ return o}
 {const _sN24=solveN19;solveN19=function(L,th0,d,s,tol,step){const c=CTX24;if(c&&+c.cfg.solver===1)return _sN24.apply(this,arguments);
   const tot=L.reduce((a,b)=>a+b,0);if(d>=tot-1e-12)return _sN24.apply(this,arguments);
-  const o=ikOpts24(L),r=ikSolve24(L,th0,d,o);let th=r.th;if(!r.ok)th=c&&c.st&&c.st.th&&c.st.th.length===L.length?c.st.th.slice():th0.slice();
+  const o=ikOpts24(L);prefFix24(c,o);const r=ikSolve24(L,th0,d,o);let th=r.th;if(!r.ok)th=c&&c.st&&c.st.th&&c.st.th.length===L.length?c.st.th.slice():th0.slice();
   return{q:fk24(L,th),th,out:false}}}
 {const _s2_24=solve2_19;solve2_19=function(L,d,s){const c=CTX24;if(!c||c.dim!==3||+c.cfg.solver===1)return _s2_24.apply(this,arguments);
   const tot=L[0]+L[1];if(d>=tot-1e-12||d<=Math.abs(L[0]-L[1])+1e-12)return _s2_24.apply(this,arguments);
   const bones=c.root.chain.bones.map(byName),start=+c.cfg.solverangles===2&&c.st&&c.st.th?c.st.th:bones.map(b=>(+b.chain.joint.prefrotz||0)*D19);
-  const o=ikOpts24(L),r=ikSolve24(L,start,d,o);let th=r.th;if(!r.ok)th=c.st&&c.st.th&&c.st.th.length===2?c.st.th.slice():start;
+  const o=ikOpts24(L);prefFix24(c,o);const r=ikSolve24(L,start,d,o);let th=r.th;if(!r.ok)th=c.st&&c.st.th&&c.st.th.length===2?c.st.th.slice():start;
   return{q:fk24(L,th),th,wrap:true}}}
 {const _sc24=solveChain14;solveChain14=function(root){const c=root&&root.chain;
   CTX24=c?{root,cfg:Object.assign({},CHAINP19,c.cfg||{}),st:c.st,dim:c.dim||2}:null;
+  if(CTX24){const e=byName(c.eff),T=e&&c.st&&V19.len(V19.sub(e.pos,c.st.tip))>1e-9?e.pos:c.st&&c.st.T;if(T&&V19.len(T)>1e-9)CTX24.uAng=Math.atan2(T[1],T[0])}
   try{return _sc24.apply(this,arguments)}finally{CTX24=null}}}
-// A target exactly on the root: the solver gives up (no move).  2D chains: the effector is shown back on the tip (engine19; measured in ik3.onebone,
-// ik3.unequal.*).  3D chain: the effector stays on the root (measured once: the 3D chain moved one axis at a time (2,0,0) -> (0,0,0) -> (0,5,0) ->
-// (0,5,5) ends with the tip at x = -0.0048; had the effector gone back to the tip, the next moves would have kept x = 1.97).
+// A target exactly on the root: the solver gives up (no move) and the effector is shown on the tip (engine19; measured ik3.onebone, ik3.unequal.*,
+// ik24.3d.axisbyaxis).  3D chains only (a 2D chain set to (0,0,0) by posx then posy=6 went to (8,6,0): ik2.chain2.move8): the effector's own value stays (0,0,0): setting one axis afterwards keeps 0 on the others (measured: the 3D chain moved by
+// setting posx, posy, posz one at a time (2,0,0) -> (0,0,0) -> (0,5,0) -> (0,5,5) ends at the (0,5,5) solution; from the shown tip it would keep x = 1.97).
 {const _sc24b=solveChain14;solveChain14=function(root){const c=root&&root.chain,st=c&&c.st,eff=c&&byName(c.eff);
-  if(c&&c.dim===3&&st&&eff&&V19.len(eff.pos)<1e-9&&V19.len(V19.sub(eff.pos,st.tip))>1e-9){st.T=eff.pos.slice();st.tip=eff.pos.slice();refreshG19(root);return}
+  if(st&&eff&&V19.len(V19.sub(eff.pos,st.tip))>1e-9)st.atRoot=c.dim===3&&V19.len(eff.pos)<1e-9;
   return _sc24b.apply(this,arguments)}}
+{const _run24r=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"\s*,([^,]*),([^,]*),([^,]*),(.*)$/i);
+  if(m&&/siAbsolute/i.test(m[5])&&[m[2],m[3],m[4]].some(x=>!x.trim())){const e=find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.st;
+   if(st&&st.atRoot&&V19.len(V19.sub(e.pos,st.tip))<1e-9)e.pos=[0,0,0]}
+  return _run24r.apply(this,arguments)}}
 // A Translate of a 3D chain's effector always solves again, toward where the effector now is - also when the axis set did not change the shown
 // position: the shown position is the tip, which stops short, so setting x, y, z one at a time re-aims at the tip and the shortfall grows
 // (measured: the 3D chain at (2,0,0) stops 0.031 short where one solve stops 0.020 short).
 {const _run24=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"/i);
   if(m){const e=find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.dim===3&&root.chain.st;
    if(st&&st.tip){st.tipReal=st.tip.slice();st.tip=st.tip.map(x=>x+1e6);
-    try{return _run24.apply(this,arguments)}finally{if(st.tipReal){if(V19.len(V19.sub(st.tip,st.tipReal))>1e5)st.tip=st.tipReal;delete st.tipReal}}}}
+    try{return _run24.apply(this,arguments)}finally{if(st.tipReal){if(V19.len(V19.sub(st.tip,st.tipReal))>1e5){if(V19.len(V19.sub(e.pos,st.tip))<1e-6)e.pos=st.tipReal.slice();st.tip=st.tipReal;refreshG19(root)}delete st.tipReal}}}}
   return _run24.apply(this,arguments)}}
+// ---------------------------------------------------------------- round 24b (results4, ik24.* lines)
+// * A 3D chain's first bone has chain type 2 (2D chains: 1).
+{const _r24c=rest19;rest19=function(root){const r=_r24c.apply(this,arguments);const c=root.chain;if(c&&c.dim===3){const b=byName(c.bones[0]);if(b&&b.chain&&b.chain.joint)b.chain.joint.chntype=2}return r}}
+// * userthreshold: 0.001 and 0.05 are taken, 1e-6 and 1e-9 are refused (the setting keeps 0.01); 1e-4 was taken earlier, so the smallest value is taken
+//   to be 1e-4 (not measured between 1e-6 and 1e-4).
+{const _run24d=run;run=function(text){const m=String(text).trim().match(/^SetValue\s*\(?\s*"[^"]*\.userthreshold"\s*,\s*([-\d.e+]+)/i);
+  if(m&&+m[1]<1e-4)return say('userthreshold '+m[1]+' refused (smallest 0.0001)');return _run24d.apply(this,arguments)}}
 // engine25
 // ---------------------------------------------------------------- round 25: constraints on parented objects, Pose stretch order, Surface tangent
 // 1. Constraints work on GLOBAL transforms. engine20 made pos/rot/scl local to the parent; the constraint solvers (engine10/13/18) read and write
