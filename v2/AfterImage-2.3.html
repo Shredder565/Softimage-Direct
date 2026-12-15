@@ -336,6 +336,9 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 .xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
 #exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
 #alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
+.xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
+#exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
+#alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
 </style></head><body><div id="app">
 <div id="top"><div id="menus"></div>
 <select id="cmode" style="width:170px;flex:none"><option>Modeling Construction Mode<option>Shape Modeling Construction Mode<option>Animation Construction Mode<option>Secondary Shape Modeling Construction Mode</select>
@@ -350,7 +353,7 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 <input id="frame" value="1"><button class="mb" id="anm" style="width:70px;flex:none">Animation</button><button data-tog>auto</button><button class="t" id="pk">◂</button><button class="t" id="nk">▸</button><button style="width:36px" id="key">Key</button></div>
 <div id="status"><span id="say">Object Select Tool: drag in the Camera view to orbit, wheel to zoom</span><span id="selc"></span><span id="cnt">0 objects</span><span>layer Layer_Default</span><span id="sf">frame 1</span></div>
 </div>
-<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
+<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#say').textContent=t,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 $('#note').onclick=e=>e.target.remove();
@@ -4066,11 +4069,14 @@ function unproxy25(mine){const changedL=[];
  for(const o of mine){const P=PX25.get(o);PX25.delete(o);const ch=!(same25(o.pos,P.set.pos)&&same25(o.rot,P.set.rot)&&same25(o.scl,P.set.scl));
   if(ch)changedL.push([o,{pos:o.pos.slice(),M:R20(o.rot),scl:o.scl.slice()}]);o.parent=P.saved.parent;o.pos=P.saved.pos;o.rot=P.saved.rot;o.scl=P.saved.scl}
  changedL.sort((a,b)=>depth25(a[0])-depth25(b[0])).forEach(([o,G])=>{const prev=o.rot.slice();setG20(o,G);o.rot=nearLocal25(o.rot,prev)})}
-// local angles of a constrained child, as Softimage reads them back: the angle triple with Y inside -90..90, each angle then moved by whole
-// turns to lie within 180 degrees of the previous local value (measured cns3.Direction.obj/both: -92.08,43.27,-146.61 after -55.58,55.96,-100.04;
+// local angles of a constrained object, as Softimage reads them back (round 25c rule, parented and unparented): of the two equal angle triples,
+// each angle moved by whole turns to lie within 180 degrees of the previous local value, the one with the smaller sum of absolute differences;
+// at Y = +-90 X keeps its previous value (cns4.Direction.read.lpos: -58.29,270,-38.66 after -58.29,162.65,-38.66). Global readings keep the
+// smallest-triple rule (engine18/21). Earlier evidence (measured cns3.Direction.obj/both: -92.08,43.27,-146.61 after -55.58,55.96,-100.04;
 // cns3.Symmetry.obj: -121.47,32.94,-210.20 after -39.97,30.86,-61.96 and then -189.59,14.92,-320.71; the smallest triples were the other ones)
-function nearLocal25(r,prev){const w=(x,p)=>x+360*Math.round((p-x)/360),w0=x=>((x+180)%360+360)%360-180;let a=r.map(w0);if(Math.abs(a[1])>90)a=[w0(a[0]+180),w0(180-a[1]),w0(a[2]+180)];
- return a.map((x,k)=>w(x,prev[k]))}
+function nearLocal25(r,prev){const w=(x,p)=>x+360*Math.round((p-x)/360),w0=x=>((x+180)%360+360)%360-180;let a=r.map(w0);
+ if(Math.abs(Math.cos(a[1]*Math.PI/180))<1e-6){const X=prev[0],Y=w(a[1],prev[1]);return[X,Y,w(a[1]<0?a[0]+a[2]-X:a[2]-(a[0]-X),prev[2])]}
+ const c=[a,[a[0]+180,180-a[1],a[2]+180]].map(t=>t.map((x,k)=>w(x,prev[k]))),d=t=>t.reduce((s,x,k)=>s+Math.abs(x-prev[k]),0);return d(c[1])+1e-9<d(c[0])?c[1]:c[0]}
 function withG25(list,fn){const mine=proxy25(list);try{return fn()}finally{unproxy25(mine)}}
 // an undo point taken while proxies are active records the real (local, parented) state
 {const _snap25=snap;snap=function(){if(!PX25.size)return _snap25.apply(this,arguments);const L=[...PX25.entries()],cur=L.map(([o])=>({pos:o.pos,rot:o.rot,scl:o.scl}));
@@ -4078,7 +4084,12 @@ function withG25(list,fn){const mine=proxy25(list);try{return fn()}finally{unpro
  try{return _snap25.apply(this,arguments)}finally{L.forEach(([o],i)=>{o.pos=cur[i].pos;o.rot=cur[i].rot;o.scl=cur[i].scl;delete o.parent})}}}
 const involved25=(o,c)=>{const l=[o];(c?[c]:(o.cns||[])).forEach(k=>{(k.refs||[]).forEach(n=>l.push(byName(n)));if(k.upRef)l.push(byName(k.upRef))});return l.filter(Boolean)};
 // solving
-{const _solve25=solve13;solve13=function(o,c){const a=arguments,self=this;return withG25(involved25(o,c),()=>_solve25.apply(self,a))}}
+{const _solve25=solve13;solve13=function(o,c){const a=arguments,self=this,prev=o.rot.slice(),free=!par20(o);const r=withG25(involved25(o,c),()=>_solve25.apply(self,a));
+ if(free){const L=o.locRot25&&sameRot25(o.locRot25,prev)?o.locRot25:prev;o.locRot25=nearLocal25(o.rot,L)}return r}}
+// an unparented constrained object keeps its rotation as before (the smallest triple, which is also what the global reading gives); the local
+// reading (xf20(o).l, the Local fields) gives the continuity triple kept beside it in locRot25
+{const _xf25=xf20;xf20=function(o){const x=_xf25.apply(this,arguments);if(!x)return x;const q=typeof o==='string'?objs.find(z=>z.name.toLowerCase()===o.toLowerCase()):o;
+ if(q&&q.locRot25&&!par20(q)&&sameRot25(q.locRot25,q.rot))x.l=[...q.pos,...q.locRot25,...q.scl];return x}}
 // applying from the Constrain menu / picking
 {const _add25=addCns;addCns=function(type,target){const o=sel,self=this,a=arguments;if(!o)return _add25.apply(self,a);
  const r=withG25([...involved25(o),target],()=>_add25.apply(self,a));if(PX25.size===0&&typeof fields==='function')fields();return r}}
@@ -4109,11 +4120,12 @@ function svdW25(A){const a=A.map(r=>r.slice()),m=3,n=3,w=[0,0,0],rv1=[0,0,0],sg=
    rv1[l]=0;rv1[k]=f;w[k]=x}}
  return w}
 // order of the stretch factors (measured in 19 cases, cns2.Pose.scl* and cns3.Pose.scl*): N'N diagonal -> the object's own axes; else N N' diagonal
-// (object scaled uniformly) -> the driver's axes; else the order an unsorted Golub-Kahan SVD of N' gives (= the QR order of the eigenvalues of N N');
+// (object scaled uniformly) -> the order a Jacobi eigen solver of N'N gives (the stretch directions nearest the object's own axes; round 25c:
+// 6 of the 8 measured uniform cases, the driver-axis order fitted 4; the other two, cns4.Pose.uniform3/4, gave orders no rule here explains); else the order an unsorted Golub-Kahan SVD of N' gives (= the QR order of the eigenvalues of N N');
 // two equal factors -> the odd one on Z (engine18). Misses cns3.Pose.scl2 (N N' diagonal only to rounding; Softimage gave the other order).
 function poseOrder25(N){const nt=[0,1,2].map(i=>[0,1,2].map(j=>N[j][i])),G=(A,B)=>[0,1,2].map(i=>[0,1,2].map(j=>A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j])),
   diag=M=>{const m=Math.max(...M.flat().map(Math.abs))||1;return Math.max(Math.abs(M[0][1]),Math.abs(M[0][2]),Math.abs(M[1][2]))<=1e-12*m},NtN=G(nt,N),NNt=G(N,nt);
- let w;if(diag(NtN))w=[0,1,2].map(k=>Math.sqrt(NtN[k][k]));else if(diag(NNt))w=[0,1,2].map(k=>Math.sqrt(NNt[k][k]));else w=svdW25(nt).map(Math.abs);
+ let w;if(diag(NtN))w=[0,1,2].map(k=>Math.sqrt(NtN[k][k]));else if(diag(NNt))w=eig18(NtN)[0].map(x=>Math.sqrt(Math.max(0,x)));else w=svdW25(nt).map(Math.abs);
  const eq=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,a,b);if(!(eq(w[0],w[1])&&eq(w[1],w[2]))){if(eq(w[0],w[2]))w=[w[0],w[2],w[1]];else if(eq(w[1],w[2]))w=[w[1],w[2],w[0]]}
  return w}
 {const _comp25=compensate13;compensate13=function(o,c,pre){const r=_comp25.apply(this,arguments),t=c.refs.map(byName).filter(Boolean)[0];
@@ -4167,7 +4179,23 @@ const sameRot25=(a,b)=>{if(!a||!b)return false;const A=R13(a),B=R13(b);return A.
 // readings after every step each step turns from the previous result (cnspar.Direction.*, cns3.Direction.*: equal to 0.0003 degrees); a turned
 // parent turns S with it.
 const parRot25=o=>{const P=PX25.get(o),pn=P?P.saved.parent:o.parent,p=pn?objs.find(q=>q.name===pn&&q!==o):null;if(!p)return[[1,0,0],[0,1,0],[0,0,1]];const M=gx20(p).M;return[0,1,2].map(k=>col20(M,k))};
-function cnsLocalRead25(o){(o.cns||[]).forEach(c=>{if(c.t==='Direction'&&!c.up&&c.S25)c.S25=R13(o.rot)})}
+function cnsLocalRead25(o){(o.cns||[]).forEach(c=>{if(c.t==='Direction'&&!c.up&&c.S25)c.S25=R13(o.rot);
+  if(c.t==='Symmetry'&&c.sym&&c.symRef25){const t=byName(c.refs[0]);if(t)c.symRef25=R13(mirE25(eul20(gx20(t).M)))}})}
+// ---- Symmetry (round 25c, cns4.Symmetry.twoway.*, cns3.Symmetry.*): it works both ways. Moving or turning the constrained object (directly or
+// through its parent) moves the driver to the mirrored place, and the object keeps where it was put (measured: sphere moved to 3,1,2 -> cube at
+// -3,1,2; sphere turned 0,30,0 -> cube 0,150,0). Compensated, the offset is kept in the mirrored driver's axes (position p, rotation r); the
+// rotation follows the driver at once, but the position offset is turned with the mirrored driver rotation as it was at the last reading of the
+// object's LOCAL values (or at applying / the last back-solve): measured 'turned' unchanged, then moved at the next stage only after a local
+// reading, and never in the cns2 tests that read global values only (same mechanism as Direction's reference).
+const mirE25=e=>[-e[0],180-e[1],-e[2]];
+{const _core25d=solveCore13;solveCore13=function(o,c){if(c.off||c.t!=='Symmetry')return _core25d.apply(this,arguments);const t=byName(c.refs[0]);if(!t)return _core25d.apply(this,arguments);
+ const O=c.symOut25;
+ if(O&&!(O.pos.every((x,k)=>Math.abs(x-o.pos[k])<1e-9)&&sameRot25(O.rot,o.rot)&&O.scl.every((x,k)=>Math.abs(x-o.scl[k])<1e-9))){
+  if(c.sym&&c.sym.p){const Rm=mul13(R13(o.rot),tr13(c.sym.r)),sp=o.pos.map((x,k)=>x-ap13(Rm,c.sym.p)[k]);t.pos=[-sp[0],sp[1],sp[2]];t.rot=mirE25(eul13(Rm));t.scl=o.scl.map((x,k)=>x/(c.sym.s[k]||1));c.symRef25=Rm}
+  else{t.pos=[-o.pos[0],o.pos[1],o.pos[2]];t.rot=mirE25(o.rot);t.scl=o.scl.slice()}}
+ const r=_core25d.apply(this,arguments);
+ if(c.sym&&c.sym.p){const Rc=R13(mirE25(t.rot));if(!c.symRef25)c.symRef25=Rc;const sp=[-t.pos[0],t.pos[1],t.pos[2]];o.pos=sp.map((x,k)=>x+ap13(c.symRef25,c.sym.p)[k]);o.rot=eul13(mul13(Rc,c.sym.r));o.scl=t.scl.map((x,k)=>x*c.sym.s[k])}
+ c.symOut25={pos:o.pos.slice(),rot:o.rot.slice(),scl:o.scl.slice()};return r}}
 window.cnsLocalRead25=cnsLocalRead25;
 {const _core25b=solveCore13;solveCore13=function(o,c){const r=_core25b.apply(this,arguments);if(c.off||c.t!=='Direction'||c.up)return r;const t=byName(c.refs[0]);if(!t)return r;
  const PM=parRot25(o);if(!c.S25){c.S25=mul13(tr13(PM),R13(o.rot));return r}
