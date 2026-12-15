@@ -5,7 +5,7 @@ async def main():
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1400,'height':900}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         await pg.goto('file:///home/claude/afterimage.html'); await pg.wait_for_timeout(400); await pg.click('#note')
         await pg.evaluate("()=>{objs=[];setSel([]);prim('Cube','polymsh',1);sel.pos=[6,0,0];prim('Sphere','polymsh',1);sel.scl=[.3,.3,.3];sel.pos=[-6,0,0];changed()}")
-        ok=await pg.locator("#right button:text-is('Constrain ▾')").count(); await pg.click("#right button:text-is('Constrain ▾')"); await pg.locator(".pop >> text=Direction").first.click()
+        ok=await pg.locator("#right .h b:text-is('Constrain')").count(); await pg.click("#right .h b:text-is('Constrain')"); await pg.locator(".pop >> text=Direction").first.click()
         pos=await pg.evaluate("()=>{const v=cam,{P}=proj(v,v.c.clientWidth,v.c.clientHeight),q=P(objs[0].pos),r=v.c.getBoundingClientRect();return [r.x+q[0],r.y+q[1]]}")
         await pg.mouse.click(pos[0],pos[1])
         print(ok, await pg.evaluate("""()=>{const s=objs[1],c=objs[0],r=a=>a.map(x=>+x.toFixed(2)),out={dir:[JSON.stringify(s.cns),r(s.rot)]};c.pos=[-6,0,-5];draw();out.dir2=r(s.rot);const X=rotM(s)([1,0,0]);out.xaxis=r(X);
