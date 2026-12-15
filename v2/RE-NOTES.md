@@ -273,3 +273,23 @@ Main open items: Polygon Reduction's edge order (exact on the cube and octahedro
 Pose with an unevenly scaled driver; Surface constraint tangent; Softimage's step schedule for IK chains of three or more bones and its 3D chain;
 constraints on parented objects. The operator survey (828 tests) is still running; one operator (Curve Snap as a generator) crashed Softimage.
 
+## Round of 15 December (AfterImage 2.2)
+
+Four agents worked from the existing measurements; the coordinator merged and re-ran every comparison on the combined build.
+
+- Polygon Reduction (engine23): the edge order read from `topologyop.dll` (quadric per point from fan triangles, border planes, a "free" class
+  ordered by fan area, collapse checks, Enforce Symmetry pairing, midpoint placement, Softimage's output order). Exact on cube, octahedron and grid
+  step by step; sphere, torus and icosahedron differ because their tied edges are separated only by the last bits of the point positions.
+- Polygon Reduction cache and counts (engine22, engine26): Cache Type 2 empties the result until reapplied (unless Use LOD); Nb Points and
+  Nb Triangles follow the result while Ratio Method is 0. Sweep replayed in order: 74 of 74.
+- Bevel (engine22): Distance Type 2, Units 2, Uniform Miter and rounding subdivisions (cubic profile, k = 0.5304 x Sharpness), each fitted to
+  one or two cases. Dice grid size and the rounding junction inside a grid cell still differ.
+- IK (engine24): Softimage's 2D and 3D solvers from `kinechain.dll` (least-squares step with halving, tolerance 5e-5 or 0.005 of chain length,
+  0.718 approach from a straight start). 92 of 94 follow-ups, 12 of 12 two-bone cases.
+- Constraints (engine25): Pose stretch order (unsorted Golub-Kahan SVD; split between uniform and non-uniform scaling fitted to five cases),
+  Surface tangent (shortest turn of the start X axis onto the surface U direction). 67 of 67. Constraints on parented objects work in world space,
+  checked for consistency only (103 of 103 in each of three parenting set-ups).
+
+Batch 4 (`golden/tests4.txt`, 1,568 tests) holds every follow-up test the agents asked for plus the unfinished operator survey; it is waiting to be
+run on the HOME PC.
+
