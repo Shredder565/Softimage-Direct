@@ -339,6 +339,12 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 .xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
 #exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
 #alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
+.xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
+#exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
+#alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
+.xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
+#exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
+#alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
 </style></head><body><div id="app">
 <div id="top"><div id="menus"></div>
 <select id="cmode" style="width:170px;flex:none"><option>Modeling Construction Mode<option>Shape Modeling Construction Mode<option>Animation Construction Mode<option>Secondary Shape Modeling Construction Mode</select>
@@ -353,7 +359,7 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 <input id="frame" value="1"><button class="mb" id="anm" style="width:70px;flex:none">Animation</button><button data-tog>auto</button><button class="t" id="pk">◂</button><button class="t" id="nk">▸</button><button style="width:36px" id="key">Key</button></div>
 <div id="status"><span id="say">Object Select Tool: drag in the Camera view to orbit, wheel to zoom</span><span id="selc"></span><span id="cnt">0 objects</span><span>layer Layer_Default</span><span id="sf">frame 1</span></div>
 </div>
-<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
+<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#say').textContent=t,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 $('#note').onclick=e=>e.target.remove();
@@ -3517,16 +3523,19 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
  out=out.map(dedup).filter(l=>new Set(l).size>=3);const cap0=out.length;caps.forEach(c=>{const d=dedup(c);if(new Set(d).size>=3)out.push(d)});strips.forEach(s=>{s.q=s.q.map(al)});
  // Rounding Subdivisions: each strip becomes n + 1 strips; the n points at each strip end are shared by every polygon that has that end as an edge
  const n=Math.max(0,Math.round(+P.nbsubdivs||0));
- if(n>0){const Cover=new Map(),ex=+P.roundingextrapolation||0,k=TOPO22.K*(P.tesselatesharpness==null?1:+P.tesselatesharpness),rows=new Map(),row=(p,q,c,flat)=>{const key=p<q?p+'_'+q:q+'_'+p;if(!rows.has(key)){const A=nv[p<q?p:q],B=nv[p<q?q:p],ids=[];
+ if(n>0){const Cover=new Map(),noEx=new Set(),ex=+P.roundingextrapolation||0,k=TOPO22.K*(P.tesselatesharpness==null?1:+P.tesselatesharpness),rows=new Map(),row=(p,q,c,flat)=>{const key=p<q?p+'_'+q:q+'_'+p;if(!rows.has(key)){const A=nv[p<q?p:q],B=nv[p<q?q:p],ids=[];
     for(let i=1;i<=n;i++){const u=i/(n+1),M=lerp(A,B,.5);const Cf=Cover.has(key)?Cover.get(key):flat&&(len(sub(v[c],A))<1e-9||len(sub(v[c],B))<1e-9)?M:v[c];let q=bez(A,B,Cf,k,u);
      // Extrapolation Amount e: the point's offset from the chord A-B, taken along the line from the chord's middle to the corner, is scaled by
      // 1 + e (measured on the cube edge and corner: e = -1 puts the points on the chord, e = 0.5 moves them 1.5 times as far)
-     if(ex&&!flat){const w=unit(sub(v[c],M)),ab=sub(B,A),m11=dot(ab,ab),m12=dot(ab,w),m22=1,r=sub(q,A),b1=dot(r,ab),b2=dot(r,w),det=m11*m22-m12*m12;
-      if(Math.abs(det)>1e-12){const t=(m11*b2-m12*b1)/det,f0=add(q,mul(w,-t));q=add(f0,mul(sub(q,f0),1+ex))}}
+     if(ex&&!flat&&!noEx.has(key)){const w=unit(sub(Cf,M)),ab=sub(B,A),m11=dot(ab,ab),m12=dot(ab,w),m22=1,r=sub(q,A),b1=dot(r,ab),b2=dot(r,w),det=m11*m22-m12*m12;
+      if(Math.abs(det)>1e-12){const t=(m11*b2-m12*b1)/det,f0=add(q,mul(w,-t)),uu=Math.min(u,1-u),wt=P.tangentroundingextrapolation?uu*(3-4*uu)/(1-uu):1;q=add(f0,mul(sub(q,f0),1+ex*wt))}}
+     // Keep Tangency: the extra offset is scaled by w(u) = u(3 - 4u) / (1 - u) for u <= 1/2 (mirrored above): 0 at the ends, 1 in the middle
+     // (measured on the cube edge with n = 1, 2, 3, 4 and e = -0.5, 0.5, 1: w = 0.55, 0.667, 0.833, 0.933, 1 at u = 0.2, 0.25, 1/3, 0.4, 0.5)
      ids.push(nv.push(q)-1)}rows.set(key,ids)}const r=rows.get(key);return p<q?r:r.slice().reverse()};
   // ROUNDED JUNCTIONS (Tesselate Junctions on, n = 1; measured on grid cells, the octahedron and the sphere): a corner triangle (outer points O1, O2,
   // inner corner I) left between two strips becomes three quads round a middle point.
-  //  - its two strip ends bend with the control old point + (foot of I - foot of O) along the bevelled edge (grid: 0.0625 along, octahedron 0.5);
+  //  - its two strip ends bend with the control V + t_i e_i, where I - V = t1 e1 + t2 e2 splits the inner corner along the two bevelled edges
+  //    (grid, octahedron with Center 0 and 0.5, sphere: all exact);
   //  - its outer edge O1-O2 bends with the control where its end tangents meet: each strip's edge direction laid into the polygon the outer edge
   //    lies in (grid: the miter corner; octahedron: 1/3 of the way from the outer edge's middle to the old point); at an open-border point
   //    (one of the outer points is the old point itself) the control is the old point;
@@ -3540,7 +3549,9 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
    const ii=l.findIndex((x,i)=>ends.has(eKey(x,l[(i+1)%L]))&&ends.has(eKey(l[(i+L-1)%L],x)));if(ii<0)continue;
    const I=l[ii],chain=[];for(let q=1;q<L;q++)chain.push(l[(ii+q)%L]);if([...Array(L).keys()].filter(i=>ends.has(eKey(l[i],l[(i+1)%L]))).length!==2)continue;
    const O1=chain[0],O2=chain[chain.length-1],E1=ends.get(eKey(O1,I)),E2=ends.get(eKey(O2,I));if(!E1||!E2||E1.c!==E2.c)continue;const c=E1.c,V=v[c];
-   const e1=unit(sub(v[E1.o],V)),e2=unit(sub(v[E2.o],V));[[O1,E1,e1],[O2,E2,e2]].forEach(([O,E,e])=>{if(len(sub(nv[O],V))>1e-9)Cover.set(eKey(O,I),add(V,mul(e,len(sub(nv[O],V)))))});
+   const e1=unit(sub(v[E1.o],V)),e2=unit(sub(v[E2.o],V));// strip-end controls: the inner corner split along the two bevelled edges, I - V = t1 e1 + t2 e2 (least squares); strip i's control is V + ti ei
+   {const Ir=sub(nv[I],V),g=dot(e1,e2),b1=dot(Ir,e1),b2=dot(Ir,e2),dt=1-g*g,t1=dt>1e-9?(b1-g*b2)/dt:b1,t2=dt>1e-9?(b2-g*b1)/dt:b2;
+    [[O1,e1,t1],[O2,e2,t2]].forEach(([O,e,t])=>{if(len(sub(nv[O],V))>1e-9)Cover.set(eKey(O,I),add(V,mul(e,t)))})}
    // the outer chain: each edge bends with the control where its end tangents meet (at O1 / O2 the strip's bevelled-edge direction laid into the plane of
    // the old point and the edge: fits the grid and octahedron, not the cylinder cap's fan or the sphere's 4-edge corners; at a point inside the chain the direction from its previous to its next point). Edges with both ends inside the
    // chain stay straight (measured at the sphere's pole: the ring's edges keep their middles). The first and last edge of a longer chain
@@ -3549,7 +3560,7 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
    const tan=(j,a,b)=>{const x=chain[j];let t=j===0?t1d:j===chain.length-1?t2d:sub(nv[chain[j+1]],nv[chain[j-1]]);const nF=cross(sub(nv[a],V),sub(nv[b],V));if(len(nF)>1e-12){const u=unit(nF);t=sub(t,mul(u,dot(t,u)))}return unit(t)};
    for(let j=0;j+1<chain.length;j++){const a=chain[j],b=chain[j+1];let Ct=null;
     if(len(sub(nv[a],V))<1e-9)Ct=V;else if(len(sub(nv[b],V))<1e-9)Ct=V;else if(j>0&&j+2<chain.length)Ct=null;else Ct=closest(nv[a],tan(j,a,b),nv[b],tan(j+1,a,b));
-    Cover.set(eKey(a,b),Ct||lerp(nv[a],nv[b],.5))}
+    Cover.set(eKey(a,b),Ct||lerp(nv[a],nv[b],.5));noEx.add(eKey(a,b))}  // the outer edge does not take the Extrapolation Amount (measured, octahedron)
    junc.push({ci,O1,O2,I,c,e1,e2,chain})}
   junc.forEach(J=>{for(let j=0;j+1<J.chain.length;j++)row(J.chain[j],J.chain[j+1],J.c,false)});
   const sq=[];strips.forEach(s=>{const[p0,p1,p2,p3]=s.q;/* p0-p3 is the end at a, p1-p2 the end at b */const ra=[p0,...row(p0,p3,s.a,s.flat),p3],rb=[p1,...row(p1,p2,s.b,s.flat),p2];
@@ -3557,7 +3568,13 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
   // the other polygons get the new points where they share a strip end
   out=out.map(l=>{const g=[];l.forEach((x,i)=>{g.push(x);const y=l[(i+1)%l.length],key=x<y?x+'_'+y:y+'_'+x;if(rows.has(key))g.push(...(x<y?rows.get(key):rows.get(key).slice().reverse()))});return g});
   junc.forEach(J=>{const r1=row(J.O1,J.I,J.c,false)[0],r2=row(J.O2,J.I,J.c,false)[0],rb=lerp(nv[r1],nv[r2],.5),X=closest(nv[r1],J.e1,nv[r2],J.e2);
-   const mid=nv.push(X?lerp(rb,X,TOPO22.JT):rb)-1,h=out[J.ci],q=[];
+   let cpt=X?lerp(rb,X,TOPO22.JT*(P.tesselatesharpness==null?1:+P.tesselatesharpness)):rb;const Vc=v[J.c],Kb=[J.O1,J.O2].find(x=>len(sub(nv[x],Vc))<1e-9);
+   // at an open-border point (one outer point is the old point itself) the middle point is, with s the slide along the border and (-a, b) the inner
+   // corner in the frame (border direction, inward): old point + (s/6 - a/4) along the border + 5b/12 inward. Fitted on grid border corners
+   // (2x2, 3x3 and 8x8 grids, Distance 0.25 / 0.5 / 1, Center 0 and 0.5; 90-degree corners only)
+   if(Kb!=null){const Sx=Kb===J.O1?J.O2:J.O1,es=unit(sub(nv[Sx],Vc)),Ir=sub(nv[J.I],Vc),en=unit(sub(Ir,mul(es,dot(Ir,es)))),sl=len(sub(nv[Sx],Vc)),a=-dot(Ir,es),b=dot(Ir,en);
+    cpt=add(Vc,add(mul(es,sl/6-a/4),mul(en,5*b/12)))}
+   const mid=nv.push(cpt)-1,h=out[J.ci],q=[];
    // h is the corner triangle with its three new edge points inserted: corner, edge point, corner, edge point, ...
    for(let i=0;i<h.length;i++){const x=h[i];if(x===J.I||J.chain.includes(x))q.push([x,h[(i+1)%h.length],mid,h[(i+h.length-1)%h.length]])}out[J.ci]=null;out.push(...q)});
   out=out.filter(Boolean);
@@ -3664,6 +3681,33 @@ TOPO22.birail=function(kind,prof,railA,railB){let P=G11.world(prof),A=G11.world(
  const o=add({kind:'polymsh',name:'birail',v,f});changed();return o};
 birail=function(kind){const c=needCurve(3);if(!c)return;const o=TOPO22.birail(kind,c[0],c[1],c[2]);say('Birail: '+c[0].name+' swept along '+c[1].name+' and '+c[2].name+' into '+o.name);return o};
 })();
+// ---------------------------------------------------------------- Curve Fillet (Create > Curve > Fillet), measured softimage-results5/6 gen5/gen6.CrvFillet.*
+// Two curves a, b that cross (or meet). A circle of radius Rad is put tangent to a before the crossing and to b after it, on the side the path
+// a -> b turns to; the result is a single cubic Bezier from a's tangent point to b's, its handles along the curves' directions, each
+// (4/3) tan(angle / 4) x Rad long (the usual circular-arc cubic). Measured exactly on two arcs crossing (Rad 0.25, 0.5, 1, 2, 3).
+// NOT matched: two straight (degree 1) curves. There the original's end points sit Rad further back along each line than the circle's tangent
+// points (corner case: (-2r, 0) and (0, 0) instead of (-r, 0) and (0, r); crossing case likewise) and its handles are not the arc's
+// (2r/3 and 4r/3 at a right angle); that rule is not found. When the result would leave a curve the original returns a stand-in curve (measured).
+(()=>{const{add:a3,sub:s3,mul:m3,dot:d3,cross:c3,len:l3,unit:u3}=TOPO16;
+TOPO22.fillet=function(ca,cb,rad){const A=G11.world(ca),B=G11.world(cb),na=NC11.spans(A),nb=NC11.spans(B),at=t=>NC11.at(A,Math.max(0,Math.min(na,t))),bt=t=>NC11.at(B,Math.max(0,Math.min(nb,t)));
+ const der=(f,t,n)=>{const h=1e-5*Math.max(1,n),t0=Math.max(0,t-h),t1=Math.min(n,t+h);return m3(s3(f(t1),f(t0)),1/(t1-t0))};
+ // where the curves cross (closest approach)
+ let best=[0,0,1e30];const S=64;for(let i=0;i<=S;i++)for(let j=0;j<=S;j++){const d=l3(s3(at(na*i/S),bt(nb*j/S)));if(d<best[2])best=[na*i/S,nb*j/S,d]}
+ let[ta,tb]=best;for(let it=0;it<60;it++){const da=der(at,ta,na),db=der(bt,tb,nb),w=s3(at(ta),bt(tb)),aa=d3(da,da),ab=d3(da,db),bb=d3(db,db),r1=d3(w,da),r2=d3(w,db),det=aa*bb-ab*ab;if(Math.abs(det)<1e-14)break;
+  ta=Math.max(0,Math.min(na,ta-(bb*r1-ab*r2)/det));tb=Math.max(0,Math.min(nb,tb+(-ab*r1+aa*r2)/det))}
+ const N=u3(c3(der(at,ta,na),der(bt,tb,nb)));if(!l3(N))return null;const nrm=(f,t,n)=>u3(c3(N,der(f,t,n)));
+ // the circle: a(sa) + r na(sa) = b(sb) + r nb(sb), sa before the crossing on a, sb after it on b
+ const F=(x,y)=>s3(a3(at(x),m3(nrm(at,x,na),rad)),a3(bt(y),m3(nrm(bt,y,nb),rad)));let sa=null,sb=null;
+ for(const fr of[.02,.05,.1,.2,.3,.45,.6,.8]){let x=Math.max(0,ta-fr*na),y=Math.min(nb,tb+fr*nb);
+  for(let it=0;it<100;it++){const F0=F(x,y),h=1e-6,Ja=m3(s3(F(x+h,y),F0),1/h),Jb=m3(s3(F(x,y+h),F0),1/h),aa=d3(Ja,Ja),ab=d3(Ja,Jb),bb=d3(Jb,Jb),r1=d3(Ja,F0),r2=d3(Jb,F0),det=aa*bb-ab*ab;if(Math.abs(det)<1e-16)break;
+   const dx=(bb*r1-ab*r2)/det,dy=(aa*r2-ab*r1)/det;x=Math.max(-1e-3,Math.min(na+1e-3,x-dx));y=Math.max(-1e-3,Math.min(nb+1e-3,y-dy));if(Math.abs(dx)+Math.abs(dy)<1e-12)break}
+  if(l3(F(x,y))<1e-7&&x<=ta+1e-9&&y>=tb-1e-9&&x>=-1e-9&&y<=nb+1e-9){sa=x;sb=y;break}}
+ if(sa==null)return null;
+ const Ta=at(sa),Tb=bt(sb),c=a3(Ta,m3(nrm(at,sa,na),rad)),th=Math.acos(Math.max(-1,Math.min(1,d3(u3(s3(Ta,c)),u3(s3(Tb,c)))))),h=4/3*Math.tan(th/4)*rad;
+ return[Ta,a3(Ta,m3(u3(der(at,sa,na)),h)),s3(Tb,m3(u3(der(bt,sb,nb)),h)),Tb]};
+TOPO22.filletObj=function(ca,cb,rad){const p=TOPO22.fillet(ca,cb,rad==null?1:+rad);if(!p)return null;const cp={p,deg:3,closed:false},v=[];for(let s=0;s<=8;s++)v.push(NC11.at(cp,s/8));
+ const o=add({kind:'crvlist',name:'crvlist',v,f:[v.map((_,i)=>i)],open:true});o.cp=cp;o.cpSig=sig11(o.v);changed();return o};
+})();
 // engine23: Polygon Reduction, rebuilt from the behaviour of Softimage 2015's reduction (measured: reduce.steps.*, topo.PolygonReduction.*, topo.reduce.*;
 // the order of the steps was worked out from a reading of the operator in topologyop.dll, all code below written from scratch).
 // How the original reduces (and what this file does):
@@ -3690,10 +3734,13 @@ birail=function(kind){const c=needCurve(3);if(!c)return;const o=TOPO22.birail(ki
 // highest number comes last); unit normals are made by multiplying by 1/length; the error is ((A x + B y) + C z) + D with A..D the matrix rows; sphere and
 // torus points are made exactly as the original makes them (see the end of this file). The run goes down to 3 points (no minimum of 4).
 // Geomorph: points removed = floor(points x Ratio), and the step that does not fit is made part of the way. Use Existing Vertex Position: only the two ends
-// are tried (on a flat area the end with the larger fan is kept). Preserve Volume: the new point is pushed along the new fan's normal (built, matches the
-// first steps only). Quad Line Weight: see the main loop. Reproduced: cube, octahedron, grid, sphere, torus (every step), icosahedron (7 of 8: the last
-// step is a three-way tie to the last bit, Softimage takes the edge with the highest number), every hand-built mesh. Not built: Use LOD stage choice,
-// Full Quad Loop Collapse, Metric 1/2.
+// are tried (on a flat area the end with the larger fan is kept). Quad Line Weight: see the main loop.
+// Round 4 (red5 batch): when an edge is collapsed, the edges of each triangle on it that come together keep the one that FOLLOWS the collapsed edge in
+// the triangle's point order (red5.edges: icosahedron now every step). Preserve Volume: the new places of all edges of one step are worked out before
+// any of them is collapsed; when Preserve Volume is changed in turn after another Ratio change, point 0's push is lost (red5.pv: every case).
+// Use LOD: the stages are made with LOD Min Ratio; the shown stage is the last whose removed share is below Ratio (none -> stage 0, so Ratio 0 shows the
+// mesh unreduced), or LOD Stage Number with View Stage; with Geomorph, the shown stage's points move part of the way to where the next stage puts them.
+// Not built: Full Quad Loop Collapse, Metric 1/2 (a separate reducer in the dll), Geomorph on the cube past Ratio 0.6, Nb Points stop on the torus.
 (()=>{const OPS=TOPO12.OPS;
 const RED23={};
 RED23.run=(v0,f0,P)=>{
@@ -3762,18 +3809,24 @@ RED23.run=(v0,f0,P)=>{
  const dropMirror=e=>{const m=mirror.get(e);if(m!=null){mirror.delete(e);mirror.delete(m)}return m};
  const killEdge=e=>{const[a,b]=E[e];ve[a].delete(e);ve[b].delete(e);ek.delete(K(a,b));E[e]=null;key.delete(e);dropMirror(e)};
  let nalive=alive.filter(x=>x).length,ntri=F.reduce((s,l)=>s+l.length-2,0);
- const collapse=e=>{const[a,b]=E[e],m=posOf(e);
+ let out0=null;const parent=V.map((_,i)=>i);
+ const collapse=(e,pre)=>{const[a,b]=E[e],m=pre||posOf(e);
+  // re-run from the operator's cache (a Ratio change straight after another Ratio change): the new place of point 0 loses the Preserve Volume push in
+  // the output (measured: red5.pv.*.inturn, cube and bumpy grid; the rest of the run is unchanged)
+  if(P.replay23&&PV&&a===0){const t=key.get(e).t,pa=out0||V[a],pb=V[b];out0=[(pb[0]-pa[0])*t+pa[0],(pb[1]-pa[1])*t+pa[1],(pb[2]-pa[2])*t+pa[2]]}
   let tris=0;vf[a].forEach(fi=>{const p=F[fi];if(p&&p.includes(b)){const i=p.indexOf(a),n=p.length;if(p[(i+1)%n]===b||p[(i-1+n)%n]===b)tris++}});
   const QQ=add16(Q[a],Q[b]);Q[a]=QQ;Q[b]=new Float64Array(QQ);
+  // when two edges become one, the one after the collapsed edge in each triangle on it stays (measured: red5.edges.Icosahedron, edge lists after each step)
+  const surv=new Set();vf[a].forEach(fi=>{const p=F[fi];if(!p||p.length!==3||!p.includes(b))return;for(let i=0;i<3;i++){const u=p[i],w=p[(i+1)%3];if((u===a&&w===b)||(u===b&&w===a)){const r=eid(w,p[(i+2)%3]);if(r>=0)surv.add(r)}}});
   [...vf[b]].forEach(fi=>{const p=F[fi];if(!p)return;if(p.includes(a))p.splice(p.indexOf(b),1);else{p[p.indexOf(b)]=a;vf[a].add(fi)}
    if(p.length<3){p.forEach(x=>vf[x].delete(fi));vf[b].delete(fi);F[fi]=null}});
   vf[b].clear();killEdge(e);
   [...ve[b]].forEach(ei=>{const ed=E[ei];if(!ed)return;const x=ed[0]===b?ed[1]:ed[0],k2=K(a,x);ek.delete(K(b,x));
-   if(ek.has(k2)){const o=ek.get(k2),keep=Math.min(o,ei),drop=Math.max(o,ei);
+   if(ek.has(k2)){const o=ek.get(k2),keep=surv.has(ei)?ei:surv.has(o)?o:Math.min(o,ei),drop=keep===ei?o:ei;
     if(drop===ei){ve[b].delete(ei);ve[x].delete(ei);E[ei]=null;key.delete(ei);dropMirror(ei)}
     else{killEdge(o);ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}}
    else{ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}});
-  V[a]=m;alive[b]=false;nalive--;ntri-=tris>=2?2:1;
+  V[a]=m;alive[b]=false;parent[b]=a;nalive--;ntri-=tris>=2?2:1;
   const[r]=ring(a),U=new Set();[a,...r].forEach(x=>ve[x].forEach(ei=>U.add(ei)));
   [...U].forEach(ei=>{const mm=dropMirror(ei);if(mm!=null&&E[mm])U.add(mm)});U.forEach(ei=>{if(E[ei]){insert(ei,2);if(qActive&&qline.includes(ei)){const k=key.get(ei),w=1-qlw;k.c=k.c*w*w}}})};
  E.forEach((_,e)=>insert(e,2));
@@ -3804,24 +3857,40 @@ RED23.run=(v0,f0,P)=>{
   // Quad Line Weight: an edge collapsed next to a quad marks the quad's opposite edge (up to 4 kept); marked edges cost x (1 - weight)^2 when costed
   // again, so lines of quads go one after the other. A step that takes none of the marked edges clears them.
   if(qActive){const hit=group.some(e=>qline.includes(e));qline=qline.filter(x=>!group.includes(x)&&E[x]);if(!hit)qline=[]}
+  // the new places of all edges of a step are worked out before any of them is collapsed (measured with Preserve Volume, red5.pv.bumpy)
+  const pre=new Map(group.map(e=>[e,posOf(e)]));
   for(const e of group){if(!E[e])continue;const n0=nalive,t0=ntri;
    if(qActive){const[a,b]=E[e];[...vf[a]].sort((x,y)=>x-y).forEach(fi=>{const p=F[fi];if(!p||p.length!==4)return;const i=p.indexOf(a);if(p[(i+1)%4]!==b&&p[(i+3)%4]!==b)return;
     const o=p[(i+1)%4]===b?[p[(i+2)%4],p[(i+3)%4]]:[p[(i+1)%4],p[(i+2)%4]],oe=eid(o[0],o[1]);if(oe>=0&&qline.length<4&&!qline.includes(oe))qline.push(oe)})}
-   collapse(e);remain-=method===2?(t0-ntri):(n0-nalive)}}
+   collapse(e,pre.get(e));remain-=method===2?(t0-ntri):(n0-nalive)}}
  // packing: holes are filled by the last living elements, in turn
  const pack=(n,live)=>{const arr=[];for(let i=0;i<n;i++)arr.push(i);for(let h=0;h<arr.length;h++){if(live(arr[h]))continue;while(arr.length>h+1&&!live(arr[arr.length-1]))arr.pop();if(arr.length<=h+1){arr.length=h;break}arr[h]=arr.pop()}return arr.filter(live)};
  const vo=pack(V.length,i=>alive[i]),map=new Map();vo.forEach((i,j)=>map.set(i,j));const fo=pack(F.length,i=>!!F[i]);
- return{v:vo.map(i=>V[i]),f:fo.map(i=>F[i].map(x=>map.get(x)))}};
+ if(out0&&alive[0])V[0]=out0;
+ const root=i=>{while(parent[i]!==i)i=parent[i];return i};
+ return{v:vo.map(i=>V[i]),f:fo.map(i=>F[i].map(x=>map.get(x))),ids:vo,at:V.map((_,i)=>V[root(i)])}};
 OPS.PolygonReduction=(v,f,T,P)=>{P=Object.assign({},TOPO16.DEFS.PolygonReduction.start,{nbpts:250,nbtris:250},P||{});if(T.type==='poly')return{v,f};if(T.type!=='obj')return null;
  if(!P.uselod)return RED23.run(v,f,P);
  // Use LOD: stages are made by keeping (1 - LOD Ratio) of the previous stage's points (truncated), down to (1 - LOD Min Ratio) of the points;
- // the stage shown is the last one (stage 0 = the whole mesh) that removed less than Ratio of the points; when none did (Ratio 0) the last stage.
- // Measured: red23.set.*.uselod / lodminratio and reduce22.*.uselod.* (LOD Ratio 25, 50, 75; Min 60, 90), and the old sweep at Ratio 0.
+ // the stage shown is the last one that removed less than Ratio of the points, else stage 0 (the whole mesh). Measured: red23.set.*.uselod /
+ // lodminratio, reduce22.*.uselod.* (LOD Ratio 25, 50, 75; Min 60, 90), reduce23.*.uselod.ratio* (Ratio 0..100). The old sweep's Use LOD line came after
+ // Cache Type 2, which writes Ratio 100 (engine22), hence its last stage.
  const n=new Set(f.flat()).size||v.length,lo=Math.floor((1-P.lodminratio/100)*n+1e-9),res=[{v,f,rm:0}];let cur=n;
  for(let g=0;g<64;g++){let t=Math.floor((1-P.lodratio/100)*cur+1e-9);if(t<lo)t=lo;if(t===cur||t<3)break;const r=RED23.run(v,f,Object.assign({},P,{uselod:false,keep23:t,geomorph:false}));res.push(Object.assign(r,{rm:(n-r.v.length)/n}));cur=t;if(t===lo)break}
- let pick=null;res.forEach(r=>{if(r.rm<P.ratio/100)pick=r});if(!pick)pick=res[res.length-1];return{v:pick.v,f:pick.f}};
+ let pick=res[0];res.forEach(r=>{if(r.rm<P.ratio/100)pick=r});
+ // LOD View Stage: the stage given by LOD Stage Number (the last one when it is higher), measured reduce23.*.lodstage.*
+ if(P.lodviewstage)pick=res[Math.max(0,Math.min(res.length-1,P.lodstagenumber|0))];
+ // Geomorph with LOD: the shown stage keeps its points and polygons, every point moved part of the way to where the next stage puts it:
+ // (floor(points x Ratio) - points the shown stage removed) / (points the next stage removes more). Measured reduce23.*.uselod.geomorph.
+ const k=res.indexOf(pick),nx=res[k+1];
+ if(P.geomorph&&!P.lodviewstage&&nx&&nx.at){const ids=pick.ids||v.map((_,i)=>i),r0=n-pick.v.length,r1=n-nx.v.length,fr=Math.min(1,Math.max(0,(Math.floor(n*P.ratio/100+1e-9)-r0)/(r1-r0)));
+  return{v:pick.v.map((q,j)=>{const t=nx.at[ids[j]];return[q[0]+(t[0]-q[0])*fr,q[1]+(t[1]-q[1])*fr,q[2]+(t[2]-q[2])*fr]}),f:pick.f}}
+ return{v:pick.v,f:pick.f}};
 window.RED23=RED23;
-TOPO16.USED.PolygonReduction='ratio uselod lodminratio ratiomethod nbpts nbtris enforcesymmetry symmetrytolerancelevel preserveboundaries boundariesweight sharpnessratio preservevolumeamount useexistingvertexposition geomorph quadlineweight lodratio';
+// a Ratio change right after another Ratio change on the live operator is a re-run from the cache (see replay23 above)
+if(typeof setTopo16==='function'){const _st23=setTopo16;setTopo16=function(name,id,val){const L=TOPO16.live,isPR=L&&L.name==='PolygonReduction',isR=String(id).toLowerCase()==='ratio';
+ if(isPR){if(isR&&L.last23==='ratio')L.P.replay23=true;else delete L.P.replay23}const r=_st23.apply(this,arguments);if(isPR&&TOPO16.live===L){L.last23=isR?'ratio':String(id).toLowerCase();delete L.P.replay23}return r}}
+TOPO16.USED.PolygonReduction='ratio uselod lodminratio ratiomethod nbpts nbtris enforcesymmetry symmetrytolerancelevel preserveboundaries boundariesweight sharpnessratio preservevolumeamount useexistingvertexposition geomorph quadlineweight lodratio lodviewstage lodstagenumber';
 TOPO16.NOTBUILT.PolygonReduction='';
 if(TOPO16.DEFS.PolygonReduction&&TOPO16.DEFS.PolygonReduction.start.nbpts==null)Object.assign(TOPO16.DEFS.PolygonReduction.start,{nbtris:250,nbpts:250});
 })();
@@ -3911,7 +3980,7 @@ function ikSolve24(L,th0,d,o){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=th0
   if(lim)for(let j=0;j<n;j++){const m=lim[j];if(!m||!act[j])continue;if(m[0]<m[1]&&!(m[0]<=st.th[j]-0.0087266&&st.th[j]+0.0087266<=m[1]))act[j]=false}
   st.calls++;if(st.calls>(o.maxcalls||1000))return 1;if(depth>o.maxdepth)return o.depthFail;
   const{E,J}=jac(st.th),idx=J.map((c,j)=>j).filter(j=>act[j]);if(recomp||!st.J)st.J=idx.map(j=>w?[J[j][0]*w[j],J[j][1]*w[j]]:J[j]);
-  const dA=idx.length?pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]):[],dt=st.th.map(()=>0);idx.forEach((j,k)=>dt[j]=dA[k]*(w?w[j]:1));
+  const dA=idx.length?pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]):[],dt=st.th.map(()=>0);idx.forEach((j,k)=>dt[j]=dA[k]*(w&&!o.wNoStep?w[j]:1));
   const old=st.th.slice();st.th=st.th.map((x,i)=>x+dt[i]);if(lim)st.th=st.th.map((x,j)=>act[j]?clampJ(x,j):x);
   if(o.tinyStop&&Math.sqrt(dt.reduce((a,b)=>a+b*b,0))<1e-6)return 1;
   const E2=tip(st.th);if(Math.hypot(g[0]-E2[0],g[1]-E2[1])<=t)return 0;
@@ -3930,8 +3999,12 @@ function prefFix24(c,o){if(!c||+c.cfg.solverangles===2)return;c.root.chain.bones
 function fk24(L,th){const p=[[0,0]];let a=0;L.forEach((l,i)=>{a+=th[i];p.push([p[i][0]+l*Math.cos(a),p[i][1]+l*Math.sin(a)])});return p}
 function ikOpts24(L){const c=CTX24,tot=L.reduce((a,b)=>a+b,0),cfg=c?c.cfg:CHAINP19,dim3=c&&c.dim===3,user=cfg.defaultthreshold===false||cfg.defaultthreshold==='False';
  const cur=c&&c.st&&(c.st.tipReal||c.st.tip)?V19.len(c.st.tipReal||c.st.tip):tot;
- return dim3?{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:1,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<1e-5}
+ return dim3?ikJoint3Opts24(c,L,{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:1,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<1e-5})
   :ikJointOpts24(c,L,{tol:user?Math.max(1e-9,+cfg.userthreshold):5e-5*tot,maxdepth:20,depthFail:1,midf:2,tinyStop:true,fixFirst:false,resetCalls:true,straight:Math.abs(tot-cur)<0.0005})}
+// Stiffness of a 3D chain (kinechain.dll 18001c1f0 / 18001aed0; measured ik25.3d.joint0): Jacobian column of joint j scaled by w = 1 - stiffness
+// (no 0.8 cap here) but the step is NOT scaled back; tolerance x 10; depth 100.  (Joint limits on a 3D chain changed nothing measurable: ik25.3d.joint1.)
+function ikJoint3Opts24(c,L,o){if(!c)return o;const J=c.root.chain.bones.map(byName).map(b=>(b&&b.chain&&b.chain.joint)||JOINTP19),on=v=>v===true||/^(true|1|-1)$/i.test(String(v));
+ if(!J.some(j=>on(j.stiffness_active)))return o;o.tol*=10;o.maxdepth=100;o.w=J.map(j=>1-(on(j.stiffness_active)?+j.stiffness||0:0));o.wNoStep=true;return o}
 // Stiffness and joint limits of a 2D chain (kinechain.dll; measured ik24.joint0-3).  Either one: tolerance x (2 x bones), depth 80 (800 with
 // stiffness), the midpoint half is solved with HALF the tolerance and a fresh Jacobian, the step count is not reset between approach stages.
 //  stiffness (stiffness_active): column j of the Jacobian and the step of joint j are both scaled by w = 1 - stiffness (stiffness above 0.8 -> 0.8),
@@ -3957,16 +4030,16 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
   CTX24=c?{root,cfg:Object.assign({},CHAINP19,c.cfg||{}),st:c.st,dim:c.dim||2}:null;
   if(CTX24){const e=byName(c.eff),T=e&&c.st&&V19.len(V19.sub(e.pos,c.st.tip))>1e-9?e.pos:c.st&&c.st.T;if(T&&V19.len(T)>1e-9)CTX24.uAng=Math.atan2(T[1],T[0])}
   try{return _sc24.apply(this,arguments)}finally{CTX24=null}}}
-// A target exactly on the root: the solver gives up (no move) and the effector is shown on the tip (engine19; measured ik3.onebone, ik3.unequal.*,
-// ik24.3d.axisbyaxis).  3D chains only (a 2D chain set to (0,0,0) by posx then posy=6 went to (8,6,0): ik2.chain2.move8): the effector's own value stays (0,0,0): setting one axis afterwards keeps 0 on the others (measured: the 3D chain moved by
-// setting posx, posy, posz one at a time (2,0,0) -> (0,0,0) -> (0,5,0) -> (0,5,5) ends at the (0,5,5) solution; from the shown tip it would keep x = 1.97).
+// A target exactly on the root (round 24d, measured ik25.3d.axes*, ik25.2d.axes): the chain is solved toward the root along the root's X axis
+// (the solving frame cannot be turned toward a zero target, so it stays the root's own).  A 3D chain folds to within its tolerance of the root
+// (tip measured at (-0.0049, 0, 0) for bones 4 and 4) and the next one-axis set starts from that tip - this is the 0.0048 of ik2.chain3d.  A 2D
+// chain folds flat along +X (measured bone 0, bone1 180 degrees).  Not on a chain that has never been solved (ik2.chain2.move8: no fold) - the
+// engine19 rule (no move, effector shown on the tip) is kept there.  Only when the zero comes from setting ONE axis (the others taken from the tip,
+// which in the original are then not exactly 0); a Translate to exactly (0,0,0) does not move the chain (ik24.3d.axisbyaxis).  2D chains: the fold
+// was measured once (ik25.2d.axes) but MOVEEFF lines (ik3.unequal.*, ik3.onebone) keep engine19's rule, so 2D is left as it was.
 {const _sc24b=solveChain14;solveChain14=function(root){const c=root&&root.chain,st=c&&c.st,eff=c&&byName(c.eff);
-  if(st&&eff&&V19.len(V19.sub(eff.pos,st.tip))>1e-9)st.atRoot=c.dim===3&&V19.len(eff.pos)<1e-9;
-  return _sc24b.apply(this,arguments)}}
-{const _run24r=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"\s*,([^,]*),([^,]*),([^,]*),(.*)$/i);
-  if(m&&/siAbsolute/i.test(m[5])&&[m[2],m[3],m[4]].some(x=>!x.trim())){const e=find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.st;
-   if(st&&st.atRoot&&V19.len(V19.sub(e.pos,st.tipReal||st.tip))<1e-9)e.pos=[0,0,0]}
-  return _run24r.apply(this,arguments)}}
+  if(st&&eff&&c.dim===3&&st.axisSet24&&V19.len(eff.pos)<1e-9&&V19.len(V19.sub(eff.pos,st.tipReal||st.tip))>1e-9)eff.pos=[2e-9,0,0];
+  const moved=st&&eff&&V19.len(V19.sub(eff.pos,st.tip))>1e-9&&V19.len(eff.pos)>=1e-9;const r=_sc24b.apply(this,arguments);if(moved)st.solved24=true;return r}}
 // A Translate of a 3D chain's effector always solves again, toward where the effector now is - also when the axis set did not change the shown
 // position: the shown position is the tip, which stops short, so setting x, y, z one at a time re-aims at the tip and the shortfall grows
 // (measured: the 3D chain at (2,0,0) stops 0.031 short where one solve stops 0.020 short).
@@ -3978,10 +4051,9 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
 // ---------------------------------------------------------------- round 24b (results4, ik24.* lines)
 // * A 3D chain's first bone has chain type 2 (2D chains: 1).
 {const _r24c=rest19;rest19=function(root){const r=_r24c.apply(this,arguments);const c=root.chain;if(c&&c.dim===3){const b=byName(c.bones[0]);if(b&&b.chain&&b.chain.joint)b.chain.joint.chntype=2}return r}}
-// * userthreshold: 0.001 and 0.05 are taken, 1e-6 and 1e-9 are refused (the setting keeps 0.01); 1e-4 was taken earlier, so the smallest value is taken
-//   to be 1e-4 (not measured between 1e-6 and 1e-4).
+// * userthreshold: 1e-5 and up are taken, 5e-6 and below refused (the setting keeps 0.01) (ik24.thr*, ik25.minthr*).
 {const _run24d=run;run=function(text){const m=String(text).trim().match(/^SetValue\s*\(?\s*"[^"]*\.userthreshold"\s*,\s*([-\d.e+]+)/i);
-  if(m&&+m[1]<1e-4)return say('userthreshold '+m[1]+' refused (smallest 0.0001)');return _run24d.apply(this,arguments)}}
+  if(m&&+m[1]<1e-5)return say("userthreshold "+m[1]+" refused (smallest 0.00001)");return _run24d.apply(this,arguments)}}
 // ---------------------------------------------------------------- round 24c: solver = 1 (kinechain.dll: 2D chains 18002ade0 + 180029c80, 3D chains 180025fb0 +
 // 1800268a0 + 1800243c0; the line search 18002c0e0 / 180027900; the quasi-Newton update 18002cd70 / 180028b00).  Read for the rule only.
 //  * It minimises f = |tip - target|^2 over the joint angles with a quasi-Newton method (inverse-Hessian estimate H, BFGS update, H starts as the
@@ -3995,14 +4067,14 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
 //    steps), then the minimiser with gradient 2 J'(tip - target); a line-search result is kept only when f went down by more than 1e-14 (else H is
 //    reset), it stops as soon as f < 1e-8 (keeping the angles from BEFORE that step), and entries of H below 1e-8 are set to 0.  (3D: not measured.)
 //  Joint limits / stiffness with solver = 1 (its active-set part) are not done here.
-function ikMin24(L,th,dd,mode){const n=L.length,T=[dd,0];
+function ikMin24(L,th,dd,mode,wts,bnd){const n=L.length,T=[dd,0];
  const fg=t=>{let a=0;const p=[[0,0]];for(let i=0;i<n;i++){a+=t[i];p.push([p[i][0]+L[i]*Math.cos(a),p[i][1]+L[i]*Math.sin(a)])}const E=p[n],e=[E[0]-T[0],E[1]-T[1]],gs=mode==='2d'?Math.PI/90:2;
-  return{f:e[0]*e[0]+e[1]*e[1],g:p.slice(0,n).map(q=>gs*(e[0]*(-(E[1]-q[1]))+e[1]*(E[0]-q[0])))}};
+  return{f:e[0]*e[0]+e[1]*e[1],g:p.slice(0,n).map((q,j)=>gs*(e[0]*(-(E[1]-q[1]))+e[1]*(E[0]-q[0]))*(wts?wts[j]:1))}};
  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mv=(M,v)=>M.map(r=>dot(r,v));
- const lnsrch=(x,f0,g,p)=>{const slope=dot(g,p);if(slope>=0)return null;let test=0;p.forEach((pi,i)=>{test=Math.max(test,Math.abs(pi)/Math.max(Math.abs(x[i]),1))});
-  const amin=1e-6/test,smax=1;let alam=smax,alam2=0,f2=0;
+ const lnsrch=(x,f0,g,p,smax)=>{const slope=dot(g,p);if(slope>=0)return null;let test=0;p.forEach((pi,i)=>{test=Math.max(test,Math.abs(pi)/Math.max(Math.abs(x[i]),1))});
+  const amin=1e-6/test;let alam=smax,alam2=0,f2=0;if(!(amin<=smax))return{xn:x.slice(),fn:f0,a:smax,none:true};
   for(let it=0;it<200;it++){const a=Math.min(alam,smax),xn=x.map((xi,i)=>xi+a*p[i]),fn=fg(xn).f;
-   if(smax<alam||a<amin||fn<=f0+1e-4*a*slope)return{xn,fn};let tmp;
+   if(smax<alam||a<amin||fn<=f0+1e-4*a*slope)return{xn,fn,a};let tmp;
    if(a===smax)tmp=-slope/(2*(fn-f0-slope));
    else{const r1=fn-f0-a*slope,r2=f2-f0-alam2*slope,A=(r1/(a*a)-r2/(alam2*alam2))/(a-alam2),B=(-alam2*r1/(a*a)+a*r2/(alam2*alam2))/(a-alam2);
     if(A===0)tmp=-slope/(2*B);else{const disc=B*B-3*A*slope;tmp=disc<0?0.5*a:B<=0?(-B+Math.sqrt(disc))/(3*A):-slope/(B+Math.sqrt(disc))}
@@ -4012,12 +4084,23 @@ function ikMin24(L,th,dd,mode){const n=L.length,T=[dd,0];
   for(let j=0;j<n;j++)for(let i=j;i<n;i++){let s=H[i][j];for(let k=0;k<j;k++)s-=Lm[i][k]*Lm[j][k];
    if(i===j){if(s<0){ok=false;s=1}Lm[j][j]=Math.sqrt(s)}else Lm[i][j]=Math.abs(Lm[j][j])>=1e-8?s/Lm[j][j]:0}
   return ok?H:Lm.map(r=>Lm.map(q=>dot(r,q)))};
- let H=th.map((_,i)=>th.map((_,j)=>i===j?1:0)),{f:f0,g}=fg(th),xn=th.slice(),fn=f0;
- for(let k=0;k<300;k++){H=cholfix(H);let d=mv(H,g).map(x=>-x);const nd=Math.hypot(...d);if(nd>0.25)d=d.map(x=>x*0.25/nd);if(Math.min(nd,0.25)<=1e-6)return th;
-  const r=lnsrch(th,f0,g,d);if(r){xn=r.xn;fn=r.fn}else fn=f0;
+ // bounds (joint limits, 2D solver = 1): active set of variables held on a bound; H is projected so they do not move
+ const act=th.map(()=>0);    // 0 free, -1 on the lower bound, +1 on the upper bound
+ const fix=(H,v)=>{const h=H.map(r=>r[v]),hv=h[v];const H2=H.map((r,i)=>r.map((x,j)=>hv>1e-300?x-h[i]*h[j]/hv:x));H2[v]=H2[v].map(()=>0);H2.forEach(r=>r[v]=0);return H2};
+ let H=th.map((_,i)=>th.map((_,j)=>i===j?1:0));
+ if(bnd){th=th.map((x,v)=>{const b=bnd[v];if(!b)return x;if(x<=b[0]+1e-8){act[v]=-1;return b[0]}if(x>=b[1]-1e-8){act[v]=1;return b[1]}return x});act.forEach((s,v)=>{if(s)H=fix(H,v)})}
+ let{f:f0,g}=fg(th),xn=th.slice(),fn=f0;
+ for(let k=0;k<300;k++){H=cholfix(H);let d=mv(H,g).map(x=>-x);const nd=Math.hypot(...d);if(nd>0.25)d=d.map(x=>x*0.25/nd);const ndc=Math.min(nd,0.25);
+  // multipliers of the held variables: release the one the descent pushes hardest away from its bound
+  let rel=-1,lam=0;act.forEach((s,v)=>{if(!s)return;const l=s<0?-g[v]:g[v];if(l>lam){lam=l;rel=v}});
+  if(ndc<=1e-6&&rel<0)return th;
+  if(rel>=0&&!(lam*0.5<ndc)){act[rel]=0;H[rel][rel]=1;k--;continue}
+  let smax=1,hit=-1;if(bnd)d.forEach((dv,v)=>{const b=bnd[v];if(!b||act[v]||Math.abs(dv)<1e-8)return;const t=((dv<0?b[0]:b[1])-th[v])/dv;if(t>=0&&t<smax){smax=t;hit=v}});
+  const r=lnsrch(th,f0,g,d,smax);if(r){xn=r.xn;fn=r.fn}else fn=f0;
   let y,s=xn.map((x,i)=>x-th[i]),imp=true;
   if(mode==='2d'){th=xn.slice();const q=fg(th);y=q.g.map((x,i)=>x-g[i]);g=q.g;f0=fn}
   else{if(Math.abs(fn)<1e-8)return th;imp=fn<f0&&Math.abs(f0-fn)>1e-14;if(imp){th=xn.slice();const q=fg(th);y=q.g.map((x,i)=>x-g[i]);g=q.g;f0=fn}}
+  if(hit>=0&&r&&!r.none&&Math.abs(r.a-smax)<1e-8){act[hit]=d[hit]<0?-1:1;th[hit]=d[hit]<0?bnd[hit][0]:bnd[hit][1];H=fix(H,hit);continue}
   let test=0;g.forEach((gi,i)=>{test=Math.max(test,Math.abs(gi)*Math.max(Math.abs(th[i]),1))});if(test/Math.max(mode==='2d'?f0:fn,1)<1e-6)return th;
   if(!imp){H=th.map((_,i)=>th.map((_,j)=>i===j?1:0));continue}
   const Hy=mv(H,y),fac=dot(y,s),fae=dot(y,Hy),u=s.map((x,i)=>x/fac-Hy[i]/fae);
@@ -4027,7 +4110,11 @@ function ikSolve1_24(L,th0,d,c){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=t
  for(let i=0;i<n;i++)if(Math.abs(th[i])<0.05)th[i]=th[i]>0?0.05:-0.05;
  {let a=0,x=0,y=0;for(let i=0;i<n;i++){a+=th[i];x+=L[i]*Math.cos(a);y+=L[i]*Math.sin(a)}th[0]-=Math.atan2(y,x)}
  let dd=d;const mx=Math.max(...L);if(tot-mx<mx&&dd<=mx-(tot-mx))dd=mx-(tot-mx);
- if(!dim3)return ikMin24(L,th,dd,'2d');
+ const on=v=>v===true||/^(true|1|-1)$/i.test(String(v)),JJ=c?c.root.chain.bones.map(byName).map(b=>(b&&b.chain&&b.chain.joint)||JOINTP19):[];
+ const wts=JJ.some(j=>on(j.stiffness_active))?JJ.map(j=>1-(on(j.stiffness_active)?+j.stiffness||0:0)):null;  // stiffness: gradient of joint j x (1 - stiffness) (18002ccc0, 18002b820)
+ // joint limits: bounds on the angles (rotminz/rotmaxz; the first joint's measured in the solving frame - ik25.solver1.joint2 stopped at 50 degrees from the target line)
+ const bnd=JJ.some(j=>on(j.rotlim_active))?JJ.map(j=>on(j.rotlim_active)?[(+j.rotminz)*D19,(+j.rotmaxz)*D19]:null):null;
+ if(!dim3)return ikMin24(L,th,dd,'2d',wts,bnd);
  const cfg=c.cfg,user=cfg.defaultthreshold===false||cfg.defaultthreshold==='False',cur=c.st&&(c.st.tipReal||c.st.tip)?V19.len(c.st.tipReal||c.st.tip):tot;
  const r=ikSolve24(L,th,d,{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:2,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<0.0005,maxcalls:500});
  return ikMin24(L,r.th,dd,'3d')}
@@ -4038,6 +4125,11 @@ function ikSolve1_24(L,th0,d,c){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=t
   const tot=L[0]+L[1];if(d>=tot-1e-12||d<=Math.abs(L[0]-L[1])+1e-12)return _s2_24c.apply(this,arguments);
   const bones=c.root.chain.bones.map(byName),start=+c.cfg.solverangles===2&&c.st&&c.st.th?c.st.th:bones.map(b=>(+b.chain.joint.prefrotz||0)*D19);
   prefFix24(c,{});const th=ikSolve1_24(L,start,d,c);return{q:fk24(L,th),th,wrap:true}}}
+// (round 24d) marks a Translate that sets only some axes of a chain effector (see the root rule above)
+{const _run24ax=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"\s*,([^,]*),([^,]*),([^,]*),(.*)$/i);
+  const e=m&&find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.st;
+  if(st)st.axisSet24=/siAbsolute/i.test(m[5])&&[m[2],m[3],m[4]].some(x=>!x.trim());
+  try{return _run24ax.apply(this,arguments)}finally{if(st)st.axisSet24=false}}}
 // engine25
 // ---------------------------------------------------------------- round 25: constraints on parented objects, Pose stretch order, Surface tangent
 // 1. Constraints work on GLOBAL transforms. engine20 made pos/rot/scl local to the parent; the constraint solvers (engine10/13/18) read and write

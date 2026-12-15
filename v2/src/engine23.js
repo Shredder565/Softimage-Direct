@@ -24,10 +24,13 @@
 // highest number comes last); unit normals are made by multiplying by 1/length; the error is ((A x + B y) + C z) + D with A..D the matrix rows; sphere and
 // torus points are made exactly as the original makes them (see the end of this file). The run goes down to 3 points (no minimum of 4).
 // Geomorph: points removed = floor(points x Ratio), and the step that does not fit is made part of the way. Use Existing Vertex Position: only the two ends
-// are tried (on a flat area the end with the larger fan is kept). Preserve Volume: the new point is pushed along the new fan's normal (built, matches the
-// first steps only). Quad Line Weight: see the main loop. Reproduced: cube, octahedron, grid, sphere, torus (every step), icosahedron (7 of 8: the last
-// step is a three-way tie to the last bit, Softimage takes the edge with the highest number), every hand-built mesh. Not built: Use LOD stage choice,
-// Full Quad Loop Collapse, Metric 1/2.
+// are tried (on a flat area the end with the larger fan is kept). Quad Line Weight: see the main loop.
+// Round 4 (red5 batch): when an edge is collapsed, the edges of each triangle on it that come together keep the one that FOLLOWS the collapsed edge in
+// the triangle's point order (red5.edges: icosahedron now every step). Preserve Volume: the new places of all edges of one step are worked out before
+// any of them is collapsed; when Preserve Volume is changed in turn after another Ratio change, point 0's push is lost (red5.pv: every case).
+// Use LOD: the stages are made with LOD Min Ratio; the shown stage is the last whose removed share is below Ratio (none -> stage 0, so Ratio 0 shows the
+// mesh unreduced), or LOD Stage Number with View Stage; with Geomorph, the shown stage's points move part of the way to where the next stage puts them.
+// Not built: Full Quad Loop Collapse, Metric 1/2 (a separate reducer in the dll), Geomorph on the cube past Ratio 0.6, Nb Points stop on the torus.
 (()=>{const OPS=TOPO12.OPS;
 const RED23={};
 RED23.run=(v0,f0,P)=>{
@@ -96,18 +99,24 @@ RED23.run=(v0,f0,P)=>{
  const dropMirror=e=>{const m=mirror.get(e);if(m!=null){mirror.delete(e);mirror.delete(m)}return m};
  const killEdge=e=>{const[a,b]=E[e];ve[a].delete(e);ve[b].delete(e);ek.delete(K(a,b));E[e]=null;key.delete(e);dropMirror(e)};
  let nalive=alive.filter(x=>x).length,ntri=F.reduce((s,l)=>s+l.length-2,0);
- const collapse=e=>{const[a,b]=E[e],m=posOf(e);
+ let out0=null;const parent=V.map((_,i)=>i);
+ const collapse=(e,pre)=>{const[a,b]=E[e],m=pre||posOf(e);
+  // re-run from the operator's cache (a Ratio change straight after another Ratio change): the new place of point 0 loses the Preserve Volume push in
+  // the output (measured: red5.pv.*.inturn, cube and bumpy grid; the rest of the run is unchanged)
+  if(P.replay23&&PV&&a===0){const t=key.get(e).t,pa=out0||V[a],pb=V[b];out0=[(pb[0]-pa[0])*t+pa[0],(pb[1]-pa[1])*t+pa[1],(pb[2]-pa[2])*t+pa[2]]}
   let tris=0;vf[a].forEach(fi=>{const p=F[fi];if(p&&p.includes(b)){const i=p.indexOf(a),n=p.length;if(p[(i+1)%n]===b||p[(i-1+n)%n]===b)tris++}});
   const QQ=add16(Q[a],Q[b]);Q[a]=QQ;Q[b]=new Float64Array(QQ);
+  // when two edges become one, the one after the collapsed edge in each triangle on it stays (measured: red5.edges.Icosahedron, edge lists after each step)
+  const surv=new Set();vf[a].forEach(fi=>{const p=F[fi];if(!p||p.length!==3||!p.includes(b))return;for(let i=0;i<3;i++){const u=p[i],w=p[(i+1)%3];if((u===a&&w===b)||(u===b&&w===a)){const r=eid(w,p[(i+2)%3]);if(r>=0)surv.add(r)}}});
   [...vf[b]].forEach(fi=>{const p=F[fi];if(!p)return;if(p.includes(a))p.splice(p.indexOf(b),1);else{p[p.indexOf(b)]=a;vf[a].add(fi)}
    if(p.length<3){p.forEach(x=>vf[x].delete(fi));vf[b].delete(fi);F[fi]=null}});
   vf[b].clear();killEdge(e);
   [...ve[b]].forEach(ei=>{const ed=E[ei];if(!ed)return;const x=ed[0]===b?ed[1]:ed[0],k2=K(a,x);ek.delete(K(b,x));
-   if(ek.has(k2)){const o=ek.get(k2),keep=Math.min(o,ei),drop=Math.max(o,ei);
+   if(ek.has(k2)){const o=ek.get(k2),keep=surv.has(ei)?ei:surv.has(o)?o:Math.min(o,ei),drop=keep===ei?o:ei;
     if(drop===ei){ve[b].delete(ei);ve[x].delete(ei);E[ei]=null;key.delete(ei);dropMirror(ei)}
     else{killEdge(o);ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}}
    else{ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}});
-  V[a]=m;alive[b]=false;nalive--;ntri-=tris>=2?2:1;
+  V[a]=m;alive[b]=false;parent[b]=a;nalive--;ntri-=tris>=2?2:1;
   const[r]=ring(a),U=new Set();[a,...r].forEach(x=>ve[x].forEach(ei=>U.add(ei)));
   [...U].forEach(ei=>{const mm=dropMirror(ei);if(mm!=null&&E[mm])U.add(mm)});U.forEach(ei=>{if(E[ei]){insert(ei,2);if(qActive&&qline.includes(ei)){const k=key.get(ei),w=1-qlw;k.c=k.c*w*w}}})};
  E.forEach((_,e)=>insert(e,2));
@@ -138,24 +147,40 @@ RED23.run=(v0,f0,P)=>{
   // Quad Line Weight: an edge collapsed next to a quad marks the quad's opposite edge (up to 4 kept); marked edges cost x (1 - weight)^2 when costed
   // again, so lines of quads go one after the other. A step that takes none of the marked edges clears them.
   if(qActive){const hit=group.some(e=>qline.includes(e));qline=qline.filter(x=>!group.includes(x)&&E[x]);if(!hit)qline=[]}
+  // the new places of all edges of a step are worked out before any of them is collapsed (measured with Preserve Volume, red5.pv.bumpy)
+  const pre=new Map(group.map(e=>[e,posOf(e)]));
   for(const e of group){if(!E[e])continue;const n0=nalive,t0=ntri;
    if(qActive){const[a,b]=E[e];[...vf[a]].sort((x,y)=>x-y).forEach(fi=>{const p=F[fi];if(!p||p.length!==4)return;const i=p.indexOf(a);if(p[(i+1)%4]!==b&&p[(i+3)%4]!==b)return;
     const o=p[(i+1)%4]===b?[p[(i+2)%4],p[(i+3)%4]]:[p[(i+1)%4],p[(i+2)%4]],oe=eid(o[0],o[1]);if(oe>=0&&qline.length<4&&!qline.includes(oe))qline.push(oe)})}
-   collapse(e);remain-=method===2?(t0-ntri):(n0-nalive)}}
+   collapse(e,pre.get(e));remain-=method===2?(t0-ntri):(n0-nalive)}}
  // packing: holes are filled by the last living elements, in turn
  const pack=(n,live)=>{const arr=[];for(let i=0;i<n;i++)arr.push(i);for(let h=0;h<arr.length;h++){if(live(arr[h]))continue;while(arr.length>h+1&&!live(arr[arr.length-1]))arr.pop();if(arr.length<=h+1){arr.length=h;break}arr[h]=arr.pop()}return arr.filter(live)};
  const vo=pack(V.length,i=>alive[i]),map=new Map();vo.forEach((i,j)=>map.set(i,j));const fo=pack(F.length,i=>!!F[i]);
- return{v:vo.map(i=>V[i]),f:fo.map(i=>F[i].map(x=>map.get(x)))}};
+ if(out0&&alive[0])V[0]=out0;
+ const root=i=>{while(parent[i]!==i)i=parent[i];return i};
+ return{v:vo.map(i=>V[i]),f:fo.map(i=>F[i].map(x=>map.get(x))),ids:vo,at:V.map((_,i)=>V[root(i)])}};
 OPS.PolygonReduction=(v,f,T,P)=>{P=Object.assign({},TOPO16.DEFS.PolygonReduction.start,{nbpts:250,nbtris:250},P||{});if(T.type==='poly')return{v,f};if(T.type!=='obj')return null;
  if(!P.uselod)return RED23.run(v,f,P);
  // Use LOD: stages are made by keeping (1 - LOD Ratio) of the previous stage's points (truncated), down to (1 - LOD Min Ratio) of the points;
- // the stage shown is the last one (stage 0 = the whole mesh) that removed less than Ratio of the points; when none did (Ratio 0) the last stage.
- // Measured: red23.set.*.uselod / lodminratio and reduce22.*.uselod.* (LOD Ratio 25, 50, 75; Min 60, 90), and the old sweep at Ratio 0.
+ // the stage shown is the last one that removed less than Ratio of the points, else stage 0 (the whole mesh). Measured: red23.set.*.uselod /
+ // lodminratio, reduce22.*.uselod.* (LOD Ratio 25, 50, 75; Min 60, 90), reduce23.*.uselod.ratio* (Ratio 0..100). The old sweep's Use LOD line came after
+ // Cache Type 2, which writes Ratio 100 (engine22), hence its last stage.
  const n=new Set(f.flat()).size||v.length,lo=Math.floor((1-P.lodminratio/100)*n+1e-9),res=[{v,f,rm:0}];let cur=n;
  for(let g=0;g<64;g++){let t=Math.floor((1-P.lodratio/100)*cur+1e-9);if(t<lo)t=lo;if(t===cur||t<3)break;const r=RED23.run(v,f,Object.assign({},P,{uselod:false,keep23:t,geomorph:false}));res.push(Object.assign(r,{rm:(n-r.v.length)/n}));cur=t;if(t===lo)break}
- let pick=null;res.forEach(r=>{if(r.rm<P.ratio/100)pick=r});if(!pick)pick=res[res.length-1];return{v:pick.v,f:pick.f}};
+ let pick=res[0];res.forEach(r=>{if(r.rm<P.ratio/100)pick=r});
+ // LOD View Stage: the stage given by LOD Stage Number (the last one when it is higher), measured reduce23.*.lodstage.*
+ if(P.lodviewstage)pick=res[Math.max(0,Math.min(res.length-1,P.lodstagenumber|0))];
+ // Geomorph with LOD: the shown stage keeps its points and polygons, every point moved part of the way to where the next stage puts it:
+ // (floor(points x Ratio) - points the shown stage removed) / (points the next stage removes more). Measured reduce23.*.uselod.geomorph.
+ const k=res.indexOf(pick),nx=res[k+1];
+ if(P.geomorph&&!P.lodviewstage&&nx&&nx.at){const ids=pick.ids||v.map((_,i)=>i),r0=n-pick.v.length,r1=n-nx.v.length,fr=Math.min(1,Math.max(0,(Math.floor(n*P.ratio/100+1e-9)-r0)/(r1-r0)));
+  return{v:pick.v.map((q,j)=>{const t=nx.at[ids[j]];return[q[0]+(t[0]-q[0])*fr,q[1]+(t[1]-q[1])*fr,q[2]+(t[2]-q[2])*fr]}),f:pick.f}}
+ return{v:pick.v,f:pick.f}};
 window.RED23=RED23;
-TOPO16.USED.PolygonReduction='ratio uselod lodminratio ratiomethod nbpts nbtris enforcesymmetry symmetrytolerancelevel preserveboundaries boundariesweight sharpnessratio preservevolumeamount useexistingvertexposition geomorph quadlineweight lodratio';
+// a Ratio change right after another Ratio change on the live operator is a re-run from the cache (see replay23 above)
+if(typeof setTopo16==='function'){const _st23=setTopo16;setTopo16=function(name,id,val){const L=TOPO16.live,isPR=L&&L.name==='PolygonReduction',isR=String(id).toLowerCase()==='ratio';
+ if(isPR){if(isR&&L.last23==='ratio')L.P.replay23=true;else delete L.P.replay23}const r=_st23.apply(this,arguments);if(isPR&&TOPO16.live===L){L.last23=isR?'ratio':String(id).toLowerCase();delete L.P.replay23}return r}}
+TOPO16.USED.PolygonReduction='ratio uselod lodminratio ratiomethod nbpts nbtris enforcesymmetry symmetrytolerancelevel preserveboundaries boundariesweight sharpnessratio preservevolumeamount useexistingvertexposition geomorph quadlineweight lodratio lodviewstage lodstagenumber';
 TOPO16.NOTBUILT.PolygonReduction='';
 if(TOPO16.DEFS.PolygonReduction&&TOPO16.DEFS.PolygonReduction.start.nbpts==null)Object.assign(TOPO16.DEFS.PolygonReduction.start,{nbtris:250,nbpts:250});
 })();

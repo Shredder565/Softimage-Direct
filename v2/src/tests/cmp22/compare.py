@@ -61,12 +61,17 @@ async def part2(verbose):
 # Each test is a fresh scene and a fresh operator. Resized primitives are made by scaling the standard one (exact for the cube and grid).
 # Sequence tests (dice22.*.sweepreplay, reduce22.*.cache.history) are replayed with SetValue on the live operator, step by step.
 R4='/home/claude/preview-src/golden/softimage-results4.txt'; T4='/home/claude/preview-src/golden/tests4.txt'
+import sys as _s
+if '--r6' in _s.argv: R4='/home/claude/preview-src/golden/softimage-results6.txt'; T4='/home/claude/preview-src/golden/tests6.txt'
 OCTA_EDGES={0:(0,2)}   # the octahedron's edge 0 (between (4,0,0) and (0,4,0)): read off the measured results, edges.* has no octahedron list
 JS4="""(a)=>{const[base,size,ttype,tids,seq,gP,gF,gE,op]=a;objs=[];setSel([]);prim(base,'polymsh',1);const o=sel;
  for(const[k,v]of size){if(k==='length')o.v=o.v.map(p=>p.map(x=>x*v/8));if(k==='ulength')o.v=o.v.map(p=>[p[0]*v/8,p[1],p[2]]);if(k==='vlength')o.v=o.v.map(p=>[p[0],p[1],p[2]*v/8])}
+ const sub17=size.filter(([k])=>!['length','ulength','vlength'].includes(k));let direct=false;
+ if(sub17.length){if(!o.gen17)return{err:'no primitive settings'};sub17.forEach(([k,v])=>{o.gen17.p[k]=v});PRIM17.build(o);direct=true}
  const near=(p,q)=>Math.abs(p[0]-q[0])<2e-3&&Math.abs(p[1]-q[1])<2e-3&&Math.abs(p[2]-q[2])<2e-3;
- const pm=gP.map(p=>o.v.findIndex(q=>near(p,q)));if(pm.some(i=>i<0)||o.v.length!==gP.length)return{err:'primitive differs'};
- let ids=[];if(ttype==='pnt')ids=tids.map(i=>pm[i]);else if(ttype==='poly')ids=tids.map(i=>{const s=gF[i].map(j=>pm[j]).sort().join();return o.f.findIndex(l=>l.slice().sort().join()===s)});
+ // a primitive with other subdivisions than the measured standard one: its own numbering is used (engine17 numbers points, polygons and edges as Softimage)
+ const pm=direct?o.v.map((_,i)=>i):gP.map(p=>o.v.findIndex(q=>near(p,q)));if(!direct&&(pm.some(i=>i<0)||o.v.length!==gP.length))return{err:'primitive differs'};
+ let ids=[];if(direct)ids=tids.slice();else if(ttype==='pnt')ids=tids.map(i=>pm[i]);else if(ttype==='poly')ids=tids.map(i=>{const s=gF[i].map(j=>pm[j]).sort().join();return o.f.findIndex(l=>l.slice().sort().join()===s)});
  else if(ttype==='edge'){const E=edges(o);ids=tids.map(i=>{const a=pm[gE[i][0]],b=pm[gE[i][1]];return E.findIndex(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a))})}
  if(ids.some(i=>i<0))return{err:'target not found'};comp={obj:'object',pnt:'point',edge:'edge',poly:'polygon'}[ttype];cs.clear();ids.forEach(i=>cs.add(i));
  const ok=topo12(op,{},1);if(!ok)return{err:'tool refused'};const L=TOPO16.live,snaps=[];
@@ -111,9 +116,10 @@ async def part3(verbose,pat):
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1400,'height':900}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         await pg.goto(HTML); await pg.wait_for_timeout(400); await pg.click('#note')
         for n in sorted(R):
-            if not re.match(r'(bevel22|dice22|reduce22)\.',n) or not re.search(pat,n): continue
+            if not re.match(r'(bevel22|dice22|reduce22|bevel23|reduce23)\.',n) or not re.search(pat,n): continue
             sp=spec4(B[n]); pr=gold.parse(g1['prim.MeshSurface.'+sp['base']]); P0=[list(q) for q in pr['P']]
             for k,v in sp['size']:
+                if k not in ('length','ulength','vlength'): continue
                 if k=='length': P0=[[x*v/8 for x in q] for q in P0]
                 if k=='ulength': P0=[[q[0]*v/8,q[1],q[2]] for q in P0]
                 if k=='vlength': P0=[[q[0],q[1],q[2]*v/8] for q in P0]

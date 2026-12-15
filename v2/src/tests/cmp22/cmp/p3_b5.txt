@@ -1,0 +1,370 @@
+MATCH      bevel22.dtype0.cube16.r0.25
+MATCH      bevel22.dtype0.cube16.r0.5
+MATCH      bevel22.dtype0.cube16.r1
+MATCH      bevel22.dtype0.cube4.r0.25
+MATCH      bevel22.dtype0.cube4.r0.5
+MATCH      bevel22.dtype0.cube4.r1
+MATCH      bevel22.dtype0.cube8.r0.25
+MATCH      bevel22.dtype0.cube8.r0.5
+MATCH      bevel22.dtype0.cube8.r1
+MATCH      bevel22.dtype0.cyl.r0.25
+MATCH      bevel22.dtype0.cyl.r0.5
+MATCH      bevel22.dtype0.cyl.r1
+MATCH      bevel22.dtype0.grid16.r0.25
+MATCH      bevel22.dtype0.grid16.r0.5
+MATCH      bevel22.dtype0.grid16.r1
+MATCH      bevel22.dtype0.grid8.r0.25
+MATCH      bevel22.dtype0.grid8.r0.5
+MATCH      bevel22.dtype0.grid8.r1
+MATCH      bevel22.dtype0.gridcell.r0.25
+MATCH      bevel22.dtype0.gridcell.r0.5
+MATCH      bevel22.dtype0.gridcell.r1
+MATCH      bevel22.dtype0.octa.r0.25
+MATCH      bevel22.dtype0.octa.r0.5
+MATCH      bevel22.dtype0.octa.r1
+MATCH      bevel22.dtype0.sphere.r0.25
+MATCH      bevel22.dtype0.sphere.r0.5
+MATCH      bevel22.dtype0.sphere.r1
+MATCH      bevel22.dtype1.cube16.r0.25
+MATCH      bevel22.dtype1.cube16.r0.5
+MATCH      bevel22.dtype1.cube16.r1
+MATCH      bevel22.dtype1.cube4.r0.25
+MATCH      bevel22.dtype1.cube4.r0.5
+MATCH      bevel22.dtype1.cube4.r1
+MATCH      bevel22.dtype1.cube8.r0.25
+MATCH      bevel22.dtype1.cube8.r0.5
+MATCH      bevel22.dtype1.cube8.r1
+MATCH      bevel22.dtype1.cyl.r0.25
+MATCH      bevel22.dtype1.cyl.r0.5
+MATCH      bevel22.dtype1.cyl.r1
+MATCH      bevel22.dtype1.grid16.r0.25
+MATCH      bevel22.dtype1.grid16.r0.5
+MATCH      bevel22.dtype1.grid16.r1
+MATCH      bevel22.dtype1.grid8.r0.25
+MATCH      bevel22.dtype1.grid8.r0.5
+MATCH      bevel22.dtype1.grid8.r1
+MATCH      bevel22.dtype1.gridcell.r0.25
+MATCH      bevel22.dtype1.gridcell.r0.5
+MATCH      bevel22.dtype1.gridcell.r1
+MATCH      bevel22.dtype1.octa.r0.25
+MATCH      bevel22.dtype1.octa.r0.5
+MATCH      bevel22.dtype1.octa.r1
+MATCH      bevel22.dtype1.sphere.r0.25
+MATCH      bevel22.dtype1.sphere.r0.5
+MATCH      bevel22.dtype1.sphere.r1
+MATCH      bevel22.dtype2.cube16.r0.25
+MATCH      bevel22.dtype2.cube16.r0.5
+MATCH      bevel22.dtype2.cube16.r1
+MATCH      bevel22.dtype2.cube4.r0.25
+MATCH      bevel22.dtype2.cube4.r0.5
+MATCH      bevel22.dtype2.cube4.r1
+MATCH      bevel22.dtype2.cube8.r0.25
+MATCH      bevel22.dtype2.cube8.r0.5
+MATCH      bevel22.dtype2.cube8.r1
+DIFF       bevel22.dtype2.cyl.r0.25
+            counts: measured 41 points 49 polygons, ours 40 / 47
+            1 measured point(s) not found, e.g. [(8, (0.0, -2.0, 0.0))]
+DIFF       bevel22.dtype2.cyl.r0.5
+            counts: measured 41 points 49 polygons, ours 40 / 47
+            1 measured point(s) not found, e.g. [(8, (0.0, -2.0, 0.0))]
+DIFF       bevel22.dtype2.cyl.r1
+            counts: measured 41 points 49 polygons, ours 40 / 47
+            1 measured point(s) not found, e.g. [(8, (0.0, -2.0, 0.0))]
+MATCH      bevel22.dtype2.grid16.r0.25
+MATCH      bevel22.dtype2.grid16.r0.5
+MATCH      bevel22.dtype2.grid16.r1
+MATCH      bevel22.dtype2.grid8.r0.25
+MATCH      bevel22.dtype2.grid8.r0.5
+MATCH      bevel22.dtype2.grid8.r1
+MATCH      bevel22.dtype2.gridcell.r0.25
+MATCH      bevel22.dtype2.gridcell.r0.5
+MATCH      bevel22.dtype2.gridcell.r1
+MATCH      bevel22.dtype2.octa.r0.25
+MATCH      bevel22.dtype2.octa.r0.5
+MATCH      bevel22.dtype2.octa.r1
+MATCH      bevel22.dtype2.sphere.r0.25
+MATCH      bevel22.dtype2.sphere.r0.5
+MATCH      bevel22.dtype2.sphere.r1
+DIFF       bevel22.junction.cell0.n1
+            2 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (97, (-3.974, 0.0, -3.0052))]
+DIFF       bevel22.junction.cell0.n1.minangle90
+            2 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (97, (-3.974, 0.0, -3.0052))]
+DIFF       bevel22.junction.cell0.n1.miter
+            2 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (95, (-3.974, 0.0, -3.0052))]
+            2 of our point(s) not in the measurement, e.g. [(95, [-3.9661, 0, -3.0067]), (96, [-3.0067, 0, -3.9661])]
+MATCH      bevel22.junction.cell0.n1.notess
+DIFF       bevel22.junction.cell0.n1.param1
+            2 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (97, (-3.974, 0.0, -3.0052))]
+DIFF       bevel22.junction.cell0.n2
+            counts: measured 117 points 97 polygons, ours 102 / 79
+            8 measured point(s) not found, e.g. [(81, (-3.0209, 0.0, -3.9579)), (93, (-3.0537, 0.0, -3.0227)), (94, (-3.0309, 0.0, -2.9773)), (95, (-3.9691, 0.0, -2.9773))]
+MATCH      bevel22.junction.cell10.n1
+MATCH      bevel22.junction.cell10.n1.minangle90
+MATCH      bevel22.junction.cell10.n1.miter
+MATCH      bevel22.junction.cell10.n1.notess
+MATCH      bevel22.junction.cell10.n1.param1
+DIFF       bevel22.junction.cell10.n2
+            counts: measured 125 points 104 polygons, ours 105 / 80
+            11 measured point(s) not found, e.g. [(89, (-3.0227, 0.0, -1.9691)), (90, (-2.9773, 0.0, -1.9463)), (91, (-2.9773, 0.0, -1.0537)), (92, (-3.0227, 0.0, -1.0309))]
+MATCH      bevel22.junction.cells01.n1
+MATCH      bevel22.junction.cells01.n1.minangle90
+DIFF       bevel22.junction.cells01.n1.miter
+            2 measured point(s) not found, e.g. [(81, (-3.974, 0.0, -2.0052)), (99, (-3.0052, 0.0, -3.974))]
+MATCH      bevel22.junction.cells01.n1.notess
+MATCH      bevel22.junction.cells01.n1.param1
+DIFF       bevel22.junction.cells01.n2
+            counts: measured 123 points 103 polygons, ours 108 / 85
+            3 measured point(s) not found, e.g. [(81, (-3.0026, 0.0, -1.98)), (95, (-3.0227, 0.0, -3.9463)), (96, (-2.9773, 0.0, -3.9691))]
+MATCH      bevel22.junction.cellsL.n1
+MATCH      bevel22.junction.cellsL.n1.minangle90
+MATCH      bevel22.junction.cellsL.n1.miter
+MATCH      bevel22.junction.cellsL.n1.notess
+MATCH      bevel22.junction.cellsL.n1.param1
+DIFF       bevel22.junction.cellsL.n2
+            counts: measured 153 points 130 polygons, ours 123 / 94
+            3 measured point(s) not found, e.g. [(95, (-3.0227, 0.0, -1.9691)), (96, (-2.9773, 0.0, -1.9463)), (99, (-2.0227, 0.0, -1.9463))]
+MATCH      bevel22.junction.cubeedges01.n1
+DIFF       bevel22.junction.cylpoly.n1
+            6 measured point(s) not found, e.g. [(58, (-0.3398, -2.0, 0.4225)), (59, (-0.3498, -2.0, 0.3452)), (60, (-0.5391, -2.0, -0.0585)), (61, (-0.4915, -2.0, 0.0032))]
+            6 of our point(s) not in the measurement, e.g. [(52, [-0.3556, -2, 0.3844]), (53, [-0.5233, -2, -0.0204]), (54, [-0.0146, -2, -0.0353]), (58, [0.0146, -2, 0.0353])]
+DIFF       bevel22.junction.edges01.n1
+            1 measured point(s) not found, e.g. [(81, (-3.974, 0.0, -3.0052))]
+            1 of our point(s) not in the measurement, e.g. [(91, [-3.9661, 0, -3.0067])]
+DIFF       bevel22.junction.edges01.n1.minangle90
+            1 measured point(s) not found, e.g. [(81, (-3.974, 0.0, -3.0052))]
+            1 of our point(s) not in the measurement, e.g. [(91, [-3.9661, 0, -3.0067])]
+DIFF       bevel22.junction.edges01.n1.miter
+            1 measured point(s) not found, e.g. [(81, (-3.974, 0.0, -3.0052))]
+            1 of our point(s) not in the measurement, e.g. [(91, [-3.9661, 0, -3.0067])]
+MATCH      bevel22.junction.edges01.n1.notess
+DIFF       bevel22.junction.edges01.n1.param1
+            1 measured point(s) not found, e.g. [(81, (-3.974, 0.0, -3.0052))]
+            1 of our point(s) not in the measurement, e.g. [(91, [-3.9661, 0, -3.0067])]
+DIFF       bevel22.junction.edges01.n2
+            counts: measured 99 points 78 polygons, ours 94 / 72
+            7 measured point(s) not found, e.g. [(81, (-3.9579, 0.0, -3.0209)), (93, (-3.9691, 0.0, -2.9773)), (94, (-3.9463, 0.0, -3.0227)), (95, (-4.0, 0.0, -2.9912))]
+            2 of our point(s) not in the measurement, e.g. [(90, [-3.9684, 0, -3.0227]), (91, [-3.9912, 0, -2.9773])]
+DIFF       bevel22.junction.spherepoly.n1
+            6 measured point(s) not found, e.g. [(74, (-1.0328, -3.6133, 1.226)), (75, (-1.069, -3.6925, 1.054)), (76, (-1.5972, -3.6133, -0.1366)), (77, (-1.5012, -3.6925, 0.0106))]
+            6 of our point(s) not in the measurement, e.g. [(68, [-1.0779, -3.6452, 1.1595]), (69, [-1.5821, -3.6452, -0.0577]), (70, [-0.445, -3.9414, -0.1105]), (74, [-0.2365, -3.9414, 0.3928])]
+MATCH      bevel22.miter.cell0
+MATCH      bevel22.miter.cell0.minangle90
+MATCH      bevel22.miter.cell10
+MATCH      bevel22.miter.cell10.minangle90
+MATCH      bevel22.miter.cells01
+MATCH      bevel22.miter.cells01.minangle90
+MATCH      bevel22.miter.cellsL
+MATCH      bevel22.miter.cellsL.minangle90
+MATCH      bevel22.miter.cubeedges01
+MATCH      bevel22.miter.cylpoly
+MATCH      bevel22.miter.edges01
+MATCH      bevel22.miter.edges01.minangle90
+DIFF       bevel22.miter.spherepoly
+            6 measured point(s) not found, e.g. [(0, (0.2208, -4.0364, -0.0915)), (2, (-1.6557, -3.6515, -0.0924)), (9, (-1.0507, -3.7151, 0.9209)), (58, (-1.1054, -3.6515, 1.2361))]
+            6 of our point(s) not in the measurement, e.g. [(55, [-1.0506, -3.715, 0.9222]), (56, [-1.1038, -3.6522, 1.2335]), (57, [-1.395, -3.715, 0.0908]), (58, [-1.6527, -3.6522, -0.0917])]
+MATCH      bevel22.round.cubeedge.n1
+MATCH      bevel22.round.cubeedge.n1.center0.5
+MATCH      bevel22.round.cubeedge.n1.dtype2
+MATCH      bevel22.round.cubeedge.n1.ratio0.25
+MATCH      bevel22.round.cubeedge.n2
+MATCH      bevel22.round.cubeedge.n2.extra-1
+MATCH      bevel22.round.cubeedge.n2.extra0.5
+DIFF       bevel22.round.cubeedge.n2.extra0.5.tangent
+            4 measured point(s) not found, e.g. [(10, (-3.9521, 4.0, -3.695)), (11, (-3.695, 4.0, -3.9521)), (12, (-3.695, -4.0, -3.9521)), (13, (-3.9521, -4.0, -3.695))]
+            4 of our point(s) not in the measurement, e.g. [(10, [-3.7054, -4.0, -3.9625]), (11, [-3.9625, -4, -3.7054]), (12, [-3.7054, 4.0, -3.9625]), (13, [-3.9625, 4, -3.7054])]
+MATCH      bevel22.round.cubeedge.n2.sharp0
+MATCH      bevel22.round.cubeedge.n2.sharp0.5
+MATCH      bevel22.round.cubeedge.n2.sharp2
+MATCH      bevel22.round.cubeedge.n3
+MATCH      bevel22.round.cubepoly.n1
+MATCH      bevel22.round.cubepoly.n1.center0.5
+MATCH      bevel22.round.cubepoly.n1.dtype2
+MATCH      bevel22.round.cubepoly.n1.ratio0.25
+MATCH      bevel22.round.cubepoly.n2
+MATCH      bevel22.round.cubepoly.n2.extra-1
+MATCH      bevel22.round.cubepoly.n2.extra0.5
+DIFF       bevel22.round.cubepoly.n2.extra0.5.tangent
+            8 measured point(s) not found, e.g. [(12, (-3.9521, 3.9521, -3.695)), (13, (-3.695, 3.695, -3.9521)), (14, (-3.695, -3.695, -3.9521)), (15, (-3.9521, -3.9521, -3.695))]
+            8 of our point(s) not in the measurement, e.g. [(12, [-3.7054, -3.7054, -3.9625]), (13, [-3.9625, -3.9625, -3.7054]), (14, [-3.7054, 3.7054, -3.9625]), (15, [-3.9625, 3.9625, -3.7054])]
+MATCH      bevel22.round.cubepoly.n2.sharp0
+MATCH      bevel22.round.cubepoly.n2.sharp0.5
+MATCH      bevel22.round.cubepoly.n2.sharp2
+MATCH      bevel22.round.cubepoly.n3
+MATCH      bevel22.round.cyledge.n1
+MATCH      bevel22.round.cyledge.n1.center0.5
+DIFF       bevel22.round.cyledge.n1.dtype2
+            counts: measured 43 points 50 polygons, ours 42 / 48
+            1 measured point(s) not found, e.g. [(42, (0.0, -2.0, 0.0))]
+MATCH      bevel22.round.cyledge.n1.ratio0.25
+MATCH      bevel22.round.cyledge.n2
+MATCH      bevel22.round.cyledge.n2.extra-1
+MATCH      bevel22.round.cyledge.n2.extra0.5
+MATCH      bevel22.round.cyledge.n2.extra0.5.tangent
+MATCH      bevel22.round.cyledge.n2.sharp0
+MATCH      bevel22.round.cyledge.n2.sharp0.5
+MATCH      bevel22.round.cyledge.n2.sharp2
+MATCH      bevel22.round.cyledge.n3
+MATCH      bevel22.round.gridedge.n1
+MATCH      bevel22.round.gridedge.n1.center0.5
+MATCH      bevel22.round.gridedge.n1.dtype2
+MATCH      bevel22.round.gridedge.n1.ratio0.25
+MATCH      bevel22.round.gridedge.n2
+MATCH      bevel22.round.gridedge.n2.extra-1
+MATCH      bevel22.round.gridedge.n2.extra0.5
+MATCH      bevel22.round.gridedge.n2.extra0.5.tangent
+MATCH      bevel22.round.gridedge.n2.sharp0
+MATCH      bevel22.round.gridedge.n2.sharp0.5
+MATCH      bevel22.round.gridedge.n2.sharp2
+MATCH      bevel22.round.gridedge.n3
+MATCH      bevel22.round.octaedge.n1
+MATCH      bevel22.round.octaedge.n1.center0.5
+MATCH      bevel22.round.octaedge.n1.dtype2
+MATCH      bevel22.round.octaedge.n1.ratio0.25
+MATCH      bevel22.round.octaedge.n2
+MATCH      bevel22.round.octaedge.n2.extra-1
+MATCH      bevel22.round.octaedge.n2.extra0.5
+DIFF       bevel22.round.octaedge.n2.extra0.5.tangent
+            4 measured point(s) not found, e.g. [(10, (0.0, 3.8235, 0.1286)), (11, (0.0, 3.8235, -0.1286)), (12, (3.8235, 0.0, -0.1286)), (13, (3.8235, 0.0, 0.1286))]
+            4 of our point(s) not in the measurement, e.g. [(10, [3.834, 0, 0.1286]), (11, [3.834, 0, -0.1286]), (12, [0, 3.834, 0.1286]), (13, [0, 3.834, -0.1286])]
+MATCH      bevel22.round.octaedge.n2.sharp0
+MATCH      bevel22.round.octaedge.n2.sharp0.5
+MATCH      bevel22.round.octaedge.n2.sharp2
+MATCH      bevel22.round.octaedge.n3
+MATCH      bevel22.round.octapoly.n1
+DIFF       bevel22.round.octapoly.n1.center0.5
+            9 measured point(s) not found, e.g. [(12, (0.3494, 3.4498, 0.1004)), (13, (3.4498, 0.3494, 0.1004)), (14, (0.1004, 0.3494, 3.4498)), (15, (0.1004, 3.4498, 0.3494))]
+            9 of our point(s) not in the measurement, e.g. [(15, [3.5824, 0.2169, 0.1004]), (16, [0.2169, 3.5824, 0.1004]), (17, [0.1004, 3.5824, 0.2169]), (18, [0.1004, 0.2169, 3.5824])]
+MATCH      bevel22.round.octapoly.n1.dtype2
+MATCH      bevel22.round.octapoly.n1.ratio0.25
+DIFF       bevel22.round.octapoly.n2
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3036, 3.4679, 0.1286)), (13, (0.175, 3.5965, -0.1286)), (14, (3.5965, 0.175, -0.1286)), (15, (3.4679, 0.3036, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.5929, 0.1785, 0.1286]), (13, [3.7215, 0.05, -0.1286]), (14, [0.1785, 3.5929, 0.1286]), (15, [0.05, 3.7215, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.extra-1
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            15 measured point(s) not found, e.g. [(24, (3.6881, -0.2202, -0.0917)), (25, (3.6881, -0.0917, -0.2202)), (26, (3.4976, 0.1045, 0.1045)), (27, (3.6495, -0.1063, -0.002))]
+DIFF       bevel22.round.octapoly.n2.extra0.5
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3348, 3.4991, 0.1286)), (13, (0.2062, 3.6277, -0.1286)), (14, (3.6277, 0.2062, -0.1286)), (15, (3.4991, 0.3348, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.6867, 0.1473, 0.1286]), (13, [3.8152, 0.0187, -0.1286]), (14, [0.1473, 3.6867, 0.1286]), (15, [0.0187, 3.8152, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.extra0.5.tangent
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3296, 3.4939, 0.1286)), (13, (0.201, 3.6225, -0.1286)), (14, (3.6225, 0.201, -0.1286)), (15, (3.4939, 0.3296, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.6867, 0.1473, 0.1286]), (13, [3.8152, 0.0187, -0.1286]), (14, [0.1473, 3.6867, 0.1286]), (15, [0.0187, 3.8152, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.sharp0
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            15 measured point(s) not found, e.g. [(24, (3.6464, -0.2619, -0.0917)), (25, (3.6464, -0.0917, -0.2619)), (26, (3.4568, 0.1174, 0.1174)), (27, (3.613, -0.1489, -0.017))]
+DIFF       bevel22.round.octapoly.n2.sharp0.5
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.2827, 3.4262, 0.1494)), (13, (0.1333, 3.5756, -0.1494)), (14, (3.5756, 0.1333, -0.1494)), (15, (3.4262, 0.2827, 0.1494))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.4887, 0.2202, 0.1494]), (13, [3.6381, 0.0708, -0.1494]), (14, [0.2202, 3.4887, 0.1494]), (15, [0.0708, 3.6381, -0.1494])]
+DIFF       bevel22.round.octapoly.n2.sharp2
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3452, 3.5512, 0.0869)), (13, (0.2583, 3.6381, -0.0869)), (14, (3.6381, 0.2583, -0.0869)), (15, (3.5512, 0.3452, 0.0869))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.8013, 0.0952, 0.0869]), (13, [3.8882, 0.0083, -0.0869]), (14, [0.0952, 3.8013, 0.0869]), (15, [0.0083, 3.8882, -0.0869])]
+DIFF       bevel22.round.octapoly.n3
+            counts: measured 60 points 56 polygons, ours 30 / 23
+            48 measured point(s) not found, e.g. [(12, (0.3247, 3.4272, 0.1903)), (13, (0.2471, 3.54, 0.0)), (14, (0.1343, 3.6176, -0.1903)), (15, (3.6176, 0.1343, -0.1903))]
+            18 of our point(s) not in the measurement, e.g. [(12, [3.5327, 0.2192, 0.1903]), (13, [3.6806, 0.1065, 0]), (14, [3.7231, 0.0289, -0.1903]), (15, [0.2192, 3.5327, 0.1903])]
+MATCH      bevel22.round.sphereedge.n1
+MATCH      bevel22.round.sphereedge.n1.center0.5
+MATCH      bevel22.round.sphereedge.n1.dtype2
+MATCH      bevel22.round.sphereedge.n1.ratio0.25
+MATCH      bevel22.round.sphereedge.n2
+MATCH      bevel22.round.sphereedge.n2.extra-1
+MATCH      bevel22.round.sphereedge.n2.extra0.5
+MATCH      bevel22.round.sphereedge.n2.extra0.5.tangent
+MATCH      bevel22.round.sphereedge.n2.sharp0
+MATCH      bevel22.round.sphereedge.n2.sharp0.5
+MATCH      bevel22.round.sphereedge.n2.sharp2
+MATCH      bevel22.round.sphereedge.n3
+MATCH      bevel22.units0.cube4edge.r0.1
+MATCH      bevel22.units0.cube4edge.r0.5
+MATCH      bevel22.units0.cube4edge.r2
+MATCH      bevel22.units0.cube4pnt.r0.1
+MATCH      bevel22.units0.cube4pnt.r0.5
+MATCH      bevel22.units0.cube4pnt.r2
+MATCH      bevel22.units0.cubeedge.r0.1
+MATCH      bevel22.units0.cubeedge.r0.5
+MATCH      bevel22.units0.cubeedge.r2
+MATCH      bevel22.units0.cubepnt.r0.1
+MATCH      bevel22.units0.cubepnt.r0.5
+MATCH      bevel22.units0.cubepnt.r2
+MATCH      bevel22.units0.cubepoly.r0.1
+MATCH      bevel22.units0.cubepoly.r0.5
+MATCH      bevel22.units0.cubepoly.r2
+MATCH      bevel22.units0.gridedge.r0.1
+MATCH      bevel22.units0.gridedge.r0.5
+MATCH      bevel22.units0.gridedge.r2
+MATCH      bevel22.units0.sphereedge.r0.1
+MATCH      bevel22.units0.sphereedge.r0.5
+MATCH      bevel22.units0.sphereedge.r2
+MATCH      bevel22.units0.spherepnt.r0.1
+MATCH      bevel22.units0.spherepnt.r0.5
+MATCH      bevel22.units0.spherepnt.r2
+MATCH      bevel22.units1.cube4edge.r0.1
+MATCH      bevel22.units1.cube4edge.r0.5
+MATCH      bevel22.units1.cube4edge.r2
+MATCH      bevel22.units1.cube4pnt.r0.1
+MATCH      bevel22.units1.cube4pnt.r0.5
+MATCH      bevel22.units1.cube4pnt.r2
+MATCH      bevel22.units1.cubeedge.r0.1
+MATCH      bevel22.units1.cubeedge.r0.5
+MATCH      bevel22.units1.cubeedge.r2
+MATCH      bevel22.units1.cubepnt.r0.1
+MATCH      bevel22.units1.cubepnt.r0.5
+MATCH      bevel22.units1.cubepnt.r2
+MATCH      bevel22.units1.cubepoly.r0.1
+MATCH      bevel22.units1.cubepoly.r0.5
+MATCH      bevel22.units1.cubepoly.r2
+MATCH      bevel22.units1.gridedge.r0.1
+MATCH      bevel22.units1.gridedge.r0.5
+MATCH      bevel22.units1.gridedge.r2
+MATCH      bevel22.units1.sphereedge.r0.1
+MATCH      bevel22.units1.sphereedge.r0.5
+MATCH      bevel22.units1.sphereedge.r2
+MATCH      bevel22.units1.spherepnt.r0.1
+MATCH      bevel22.units1.spherepnt.r0.5
+MATCH      bevel22.units1.spherepnt.r2
+MATCH      bevel22.units2.cube4edge.r0.1
+MATCH      bevel22.units2.cube4edge.r0.5
+MATCH      bevel22.units2.cube4edge.r2
+MATCH      bevel22.units2.cube4edge.type2
+MATCH      bevel22.units2.cube4pnt.r0.1
+MATCH      bevel22.units2.cube4pnt.r0.5
+MATCH      bevel22.units2.cube4pnt.r2
+MATCH      bevel22.units2.cube4pnt.type2
+MATCH      bevel22.units2.cubeedge.r0.1
+MATCH      bevel22.units2.cubeedge.r0.5
+MATCH      bevel22.units2.cubeedge.r2
+MATCH      bevel22.units2.cubeedge.type2
+MATCH      bevel22.units2.cubepnt.r0.1
+MATCH      bevel22.units2.cubepnt.r0.5
+MATCH      bevel22.units2.cubepnt.r2
+MATCH      bevel22.units2.cubepnt.type2
+MATCH      bevel22.units2.cubepoly.r0.1
+MATCH      bevel22.units2.cubepoly.r0.5
+MATCH      bevel22.units2.cubepoly.r2
+MATCH      bevel22.units2.cubepoly.type2
+MATCH      bevel22.units2.gridedge.r0.1
+MATCH      bevel22.units2.gridedge.r0.5
+MATCH      bevel22.units2.gridedge.r2
+MATCH      bevel22.units2.gridedge.type2
+MATCH      bevel22.units2.sphereedge.r0.1
+MATCH      bevel22.units2.sphereedge.r0.5
+MATCH      bevel22.units2.sphereedge.r2
+MATCH      bevel22.units2.sphereedge.type2
+MATCH      bevel22.units2.spherepnt.r0.1
+MATCH      bevel22.units2.spherepnt.r0.5
+MATCH      bevel22.units2.spherepnt.r2
+MATCH      bevel22.units2.spherepnt.type2
+bevel22.dtype0               27/27 
+bevel22.dtype1               27/27 
+bevel22.dtype2               24/27 cyl.r0.25 cyl.r0.5 cyl.r1
+bevel22.junction             17/33 cell0.n1 cell0.n1.minangle90 cell0.n1.miter cell0.n1.param1 cell0.n2 cell10.n2 cells01.n1.miter cells01.n2 cellsL.n2 cylpoly.n1 edges01.n1 edges01.n1.minangle90 edges01.n1.miter edges01.n1.param1 edges01.n2 spherepoly.n1
+bevel22.miter                12/13 spherepoly
+bevel22.round                71/84 cubeedge.n2.extra0.5.tangent cubepoly.n2.extra0.5.tangent cyledge.n1.dtype2 octaedge.n2.extra0.5.tangent octapoly.n1.center0.5 octapoly.n2 octapoly.n2.extra-1 octapoly.n2.extra0.5 octapoly.n2.extra0.5.tangent octapoly.n2.sharp0 octapoly.n2.sharp0.5 octapoly.n2.sharp2 octapoly.n3
+bevel22.units0               24/24 
+bevel22.units1               24/24 
+bevel22.units2               32/32 
+part 3 (results4: fresh operators): 258/291   page errors: []

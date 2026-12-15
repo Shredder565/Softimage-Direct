@@ -69,16 +69,19 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
  out=out.map(dedup).filter(l=>new Set(l).size>=3);const cap0=out.length;caps.forEach(c=>{const d=dedup(c);if(new Set(d).size>=3)out.push(d)});strips.forEach(s=>{s.q=s.q.map(al)});
  // Rounding Subdivisions: each strip becomes n + 1 strips; the n points at each strip end are shared by every polygon that has that end as an edge
  const n=Math.max(0,Math.round(+P.nbsubdivs||0));
- if(n>0){const Cover=new Map(),ex=+P.roundingextrapolation||0,k=TOPO22.K*(P.tesselatesharpness==null?1:+P.tesselatesharpness),rows=new Map(),row=(p,q,c,flat)=>{const key=p<q?p+'_'+q:q+'_'+p;if(!rows.has(key)){const A=nv[p<q?p:q],B=nv[p<q?q:p],ids=[];
+ if(n>0){const Cover=new Map(),noEx=new Set(),ex=+P.roundingextrapolation||0,k=TOPO22.K*(P.tesselatesharpness==null?1:+P.tesselatesharpness),rows=new Map(),row=(p,q,c,flat)=>{const key=p<q?p+'_'+q:q+'_'+p;if(!rows.has(key)){const A=nv[p<q?p:q],B=nv[p<q?q:p],ids=[];
     for(let i=1;i<=n;i++){const u=i/(n+1),M=lerp(A,B,.5);const Cf=Cover.has(key)?Cover.get(key):flat&&(len(sub(v[c],A))<1e-9||len(sub(v[c],B))<1e-9)?M:v[c];let q=bez(A,B,Cf,k,u);
      // Extrapolation Amount e: the point's offset from the chord A-B, taken along the line from the chord's middle to the corner, is scaled by
      // 1 + e (measured on the cube edge and corner: e = -1 puts the points on the chord, e = 0.5 moves them 1.5 times as far)
-     if(ex&&!flat){const w=unit(sub(v[c],M)),ab=sub(B,A),m11=dot(ab,ab),m12=dot(ab,w),m22=1,r=sub(q,A),b1=dot(r,ab),b2=dot(r,w),det=m11*m22-m12*m12;
-      if(Math.abs(det)>1e-12){const t=(m11*b2-m12*b1)/det,f0=add(q,mul(w,-t));q=add(f0,mul(sub(q,f0),1+ex))}}
+     if(ex&&!flat&&!noEx.has(key)){const w=unit(sub(Cf,M)),ab=sub(B,A),m11=dot(ab,ab),m12=dot(ab,w),m22=1,r=sub(q,A),b1=dot(r,ab),b2=dot(r,w),det=m11*m22-m12*m12;
+      if(Math.abs(det)>1e-12){const t=(m11*b2-m12*b1)/det,f0=add(q,mul(w,-t)),uu=Math.min(u,1-u),wt=P.tangentroundingextrapolation?uu*(3-4*uu)/(1-uu):1;q=add(f0,mul(sub(q,f0),1+ex*wt))}}
+     // Keep Tangency: the extra offset is scaled by w(u) = u(3 - 4u) / (1 - u) for u <= 1/2 (mirrored above): 0 at the ends, 1 in the middle
+     // (measured on the cube edge with n = 1, 2, 3, 4 and e = -0.5, 0.5, 1: w = 0.55, 0.667, 0.833, 0.933, 1 at u = 0.2, 0.25, 1/3, 0.4, 0.5)
      ids.push(nv.push(q)-1)}rows.set(key,ids)}const r=rows.get(key);return p<q?r:r.slice().reverse()};
   // ROUNDED JUNCTIONS (Tesselate Junctions on, n = 1; measured on grid cells, the octahedron and the sphere): a corner triangle (outer points O1, O2,
   // inner corner I) left between two strips becomes three quads round a middle point.
-  //  - its two strip ends bend with the control old point + (foot of I - foot of O) along the bevelled edge (grid: 0.0625 along, octahedron 0.5);
+  //  - its two strip ends bend with the control V + t_i e_i, where I - V = t1 e1 + t2 e2 splits the inner corner along the two bevelled edges
+  //    (grid, octahedron with Center 0 and 0.5, sphere: all exact);
   //  - its outer edge O1-O2 bends with the control where its end tangents meet: each strip's edge direction laid into the polygon the outer edge
   //    lies in (grid: the miter corner; octahedron: 1/3 of the way from the outer edge's middle to the old point); at an open-border point
   //    (one of the outer points is the old point itself) the control is the old point;
@@ -92,7 +95,9 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
    const ii=l.findIndex((x,i)=>ends.has(eKey(x,l[(i+1)%L]))&&ends.has(eKey(l[(i+L-1)%L],x)));if(ii<0)continue;
    const I=l[ii],chain=[];for(let q=1;q<L;q++)chain.push(l[(ii+q)%L]);if([...Array(L).keys()].filter(i=>ends.has(eKey(l[i],l[(i+1)%L]))).length!==2)continue;
    const O1=chain[0],O2=chain[chain.length-1],E1=ends.get(eKey(O1,I)),E2=ends.get(eKey(O2,I));if(!E1||!E2||E1.c!==E2.c)continue;const c=E1.c,V=v[c];
-   const e1=unit(sub(v[E1.o],V)),e2=unit(sub(v[E2.o],V));[[O1,E1,e1],[O2,E2,e2]].forEach(([O,E,e])=>{if(len(sub(nv[O],V))>1e-9)Cover.set(eKey(O,I),add(V,mul(e,len(sub(nv[O],V)))))});
+   const e1=unit(sub(v[E1.o],V)),e2=unit(sub(v[E2.o],V));// strip-end controls: the inner corner split along the two bevelled edges, I - V = t1 e1 + t2 e2 (least squares); strip i's control is V + ti ei
+   {const Ir=sub(nv[I],V),g=dot(e1,e2),b1=dot(Ir,e1),b2=dot(Ir,e2),dt=1-g*g,t1=dt>1e-9?(b1-g*b2)/dt:b1,t2=dt>1e-9?(b2-g*b1)/dt:b2;
+    [[O1,e1,t1],[O2,e2,t2]].forEach(([O,e,t])=>{if(len(sub(nv[O],V))>1e-9)Cover.set(eKey(O,I),add(V,mul(e,t)))})}
    // the outer chain: each edge bends with the control where its end tangents meet (at O1 / O2 the strip's bevelled-edge direction laid into the plane of
    // the old point and the edge: fits the grid and octahedron, not the cylinder cap's fan or the sphere's 4-edge corners; at a point inside the chain the direction from its previous to its next point). Edges with both ends inside the
    // chain stay straight (measured at the sphere's pole: the ring's edges keep their middles). The first and last edge of a longer chain
@@ -101,7 +106,7 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
    const tan=(j,a,b)=>{const x=chain[j];let t=j===0?t1d:j===chain.length-1?t2d:sub(nv[chain[j+1]],nv[chain[j-1]]);const nF=cross(sub(nv[a],V),sub(nv[b],V));if(len(nF)>1e-12){const u=unit(nF);t=sub(t,mul(u,dot(t,u)))}return unit(t)};
    for(let j=0;j+1<chain.length;j++){const a=chain[j],b=chain[j+1];let Ct=null;
     if(len(sub(nv[a],V))<1e-9)Ct=V;else if(len(sub(nv[b],V))<1e-9)Ct=V;else if(j>0&&j+2<chain.length)Ct=null;else Ct=closest(nv[a],tan(j,a,b),nv[b],tan(j+1,a,b));
-    Cover.set(eKey(a,b),Ct||lerp(nv[a],nv[b],.5))}
+    Cover.set(eKey(a,b),Ct||lerp(nv[a],nv[b],.5));noEx.add(eKey(a,b))}  // the outer edge does not take the Extrapolation Amount (measured, octahedron)
    junc.push({ci,O1,O2,I,c,e1,e2,chain})}
   junc.forEach(J=>{for(let j=0;j+1<J.chain.length;j++)row(J.chain[j],J.chain[j+1],J.c,false)});
   const sq=[];strips.forEach(s=>{const[p0,p1,p2,p3]=s.q;/* p0-p3 is the end at a, p1-p2 the end at b */const ra=[p0,...row(p0,p3,s.a,s.flat),p3],rb=[p1,...row(p1,p2,s.b,s.flat),p2];
@@ -109,7 +114,13 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
   // the other polygons get the new points where they share a strip end
   out=out.map(l=>{const g=[];l.forEach((x,i)=>{g.push(x);const y=l[(i+1)%l.length],key=x<y?x+'_'+y:y+'_'+x;if(rows.has(key))g.push(...(x<y?rows.get(key):rows.get(key).slice().reverse()))});return g});
   junc.forEach(J=>{const r1=row(J.O1,J.I,J.c,false)[0],r2=row(J.O2,J.I,J.c,false)[0],rb=lerp(nv[r1],nv[r2],.5),X=closest(nv[r1],J.e1,nv[r2],J.e2);
-   const mid=nv.push(X?lerp(rb,X,TOPO22.JT):rb)-1,h=out[J.ci],q=[];
+   let cpt=X?lerp(rb,X,TOPO22.JT*(P.tesselatesharpness==null?1:+P.tesselatesharpness)):rb;const Vc=v[J.c],Kb=[J.O1,J.O2].find(x=>len(sub(nv[x],Vc))<1e-9);
+   // at an open-border point (one outer point is the old point itself) the middle point is, with s the slide along the border and (-a, b) the inner
+   // corner in the frame (border direction, inward): old point + (s/6 - a/4) along the border + 5b/12 inward. Fitted on grid border corners
+   // (2x2, 3x3 and 8x8 grids, Distance 0.25 / 0.5 / 1, Center 0 and 0.5; 90-degree corners only)
+   if(Kb!=null){const Sx=Kb===J.O1?J.O2:J.O1,es=unit(sub(nv[Sx],Vc)),Ir=sub(nv[J.I],Vc),en=unit(sub(Ir,mul(es,dot(Ir,es)))),sl=len(sub(nv[Sx],Vc)),a=-dot(Ir,es),b=dot(Ir,en);
+    cpt=add(Vc,add(mul(es,sl/6-a/4),mul(en,5*b/12)))}
+   const mid=nv.push(cpt)-1,h=out[J.ci],q=[];
    // h is the corner triangle with its three new edge points inserted: corner, edge point, corner, edge point, ...
    for(let i=0;i<h.length;i++){const x=h[i];if(x===J.I||J.chain.includes(x))q.push([x,h[(i+1)%h.length],mid,h[(i+h.length-1)%h.length]])}out[J.ci]=null;out.push(...q)});
   out=out.filter(Boolean);
@@ -215,4 +226,31 @@ TOPO22.birail=function(kind,prof,railA,railB){let P=G11.world(prof),A=G11.world(
  const grid=G11.sample(rows,U,V),nu=grid[0].length,v=grid.flat().map(p=>p.slice()),f=[];for(let j=0;j+1<grid.length;j++)for(let i=0;i+1<nu;i++)f.push([j*nu+i,j*nu+i+1,(j+1)*nu+i+1,(j+1)*nu+i]);
  const o=add({kind:'polymsh',name:'birail',v,f});changed();return o};
 birail=function(kind){const c=needCurve(3);if(!c)return;const o=TOPO22.birail(kind,c[0],c[1],c[2]);say('Birail: '+c[0].name+' swept along '+c[1].name+' and '+c[2].name+' into '+o.name);return o};
+})();
+// ---------------------------------------------------------------- Curve Fillet (Create > Curve > Fillet), measured softimage-results5/6 gen5/gen6.CrvFillet.*
+// Two curves a, b that cross (or meet). A circle of radius Rad is put tangent to a before the crossing and to b after it, on the side the path
+// a -> b turns to; the result is a single cubic Bezier from a's tangent point to b's, its handles along the curves' directions, each
+// (4/3) tan(angle / 4) x Rad long (the usual circular-arc cubic). Measured exactly on two arcs crossing (Rad 0.25, 0.5, 1, 2, 3).
+// NOT matched: two straight (degree 1) curves. There the original's end points sit Rad further back along each line than the circle's tangent
+// points (corner case: (-2r, 0) and (0, 0) instead of (-r, 0) and (0, r); crossing case likewise) and its handles are not the arc's
+// (2r/3 and 4r/3 at a right angle); that rule is not found. When the result would leave a curve the original returns a stand-in curve (measured).
+(()=>{const{add:a3,sub:s3,mul:m3,dot:d3,cross:c3,len:l3,unit:u3}=TOPO16;
+TOPO22.fillet=function(ca,cb,rad){const A=G11.world(ca),B=G11.world(cb),na=NC11.spans(A),nb=NC11.spans(B),at=t=>NC11.at(A,Math.max(0,Math.min(na,t))),bt=t=>NC11.at(B,Math.max(0,Math.min(nb,t)));
+ const der=(f,t,n)=>{const h=1e-5*Math.max(1,n),t0=Math.max(0,t-h),t1=Math.min(n,t+h);return m3(s3(f(t1),f(t0)),1/(t1-t0))};
+ // where the curves cross (closest approach)
+ let best=[0,0,1e30];const S=64;for(let i=0;i<=S;i++)for(let j=0;j<=S;j++){const d=l3(s3(at(na*i/S),bt(nb*j/S)));if(d<best[2])best=[na*i/S,nb*j/S,d]}
+ let[ta,tb]=best;for(let it=0;it<60;it++){const da=der(at,ta,na),db=der(bt,tb,nb),w=s3(at(ta),bt(tb)),aa=d3(da,da),ab=d3(da,db),bb=d3(db,db),r1=d3(w,da),r2=d3(w,db),det=aa*bb-ab*ab;if(Math.abs(det)<1e-14)break;
+  ta=Math.max(0,Math.min(na,ta-(bb*r1-ab*r2)/det));tb=Math.max(0,Math.min(nb,tb+(-ab*r1+aa*r2)/det))}
+ const N=u3(c3(der(at,ta,na),der(bt,tb,nb)));if(!l3(N))return null;const nrm=(f,t,n)=>u3(c3(N,der(f,t,n)));
+ // the circle: a(sa) + r na(sa) = b(sb) + r nb(sb), sa before the crossing on a, sb after it on b
+ const F=(x,y)=>s3(a3(at(x),m3(nrm(at,x,na),rad)),a3(bt(y),m3(nrm(bt,y,nb),rad)));let sa=null,sb=null;
+ for(const fr of[.02,.05,.1,.2,.3,.45,.6,.8]){let x=Math.max(0,ta-fr*na),y=Math.min(nb,tb+fr*nb);
+  for(let it=0;it<100;it++){const F0=F(x,y),h=1e-6,Ja=m3(s3(F(x+h,y),F0),1/h),Jb=m3(s3(F(x,y+h),F0),1/h),aa=d3(Ja,Ja),ab=d3(Ja,Jb),bb=d3(Jb,Jb),r1=d3(Ja,F0),r2=d3(Jb,F0),det=aa*bb-ab*ab;if(Math.abs(det)<1e-16)break;
+   const dx=(bb*r1-ab*r2)/det,dy=(aa*r2-ab*r1)/det;x=Math.max(-1e-3,Math.min(na+1e-3,x-dx));y=Math.max(-1e-3,Math.min(nb+1e-3,y-dy));if(Math.abs(dx)+Math.abs(dy)<1e-12)break}
+  if(l3(F(x,y))<1e-7&&x<=ta+1e-9&&y>=tb-1e-9&&x>=-1e-9&&y<=nb+1e-9){sa=x;sb=y;break}}
+ if(sa==null)return null;
+ const Ta=at(sa),Tb=bt(sb),c=a3(Ta,m3(nrm(at,sa,na),rad)),th=Math.acos(Math.max(-1,Math.min(1,d3(u3(s3(Ta,c)),u3(s3(Tb,c)))))),h=4/3*Math.tan(th/4)*rad;
+ return[Ta,a3(Ta,m3(u3(der(at,sa,na)),h)),s3(Tb,m3(u3(der(bt,sb,nb)),h)),Tb]};
+TOPO22.filletObj=function(ca,cb,rad){const p=TOPO22.fillet(ca,cb,rad==null?1:+rad);if(!p)return null;const cp={p,deg:3,closed:false},v=[];for(let s=0;s<=8;s++)v.push(NC11.at(cp,s/8));
+ const o=add({kind:'crvlist',name:'crvlist',v,f:[v.map((_,i)=>i)],open:true});o.cp=cp;o.cpSig=sig11(o.v);changed();return o};
 })();

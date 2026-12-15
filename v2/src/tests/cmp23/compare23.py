@@ -30,8 +30,10 @@ def pparams(s):
         for k,v in re.findall(r'(\w+)=(\S*)',m.group(1)): d[k]=conv(v)
     return d
 N={'Cube':8,'Octahedron':6,'Icosahedron':12,'Sphere':58,'Grid':81,'Torus':64}
-JS="""(a)=>{const[base,params,mesh]=a;objs=[];setSel([]);prim(base,'polymsh',1);if(mesh){sel.v=mesh[0].map(p=>p.slice());sel.f=mesh[1].map(l=>l.slice());if(typeof dirty==='function')dirty(sel)}comp='object';cs.clear();
+JS="""(a)=>{const[base,params,mesh,psets]=a;objs=[];setSel([]);prim(base,'polymsh',1);if(psets)psets.forEach(([k,v])=>primSet17(sel,k,v));if(mesh){sel.v=mesh[0].map(p=>p.slice());sel.f=mesh[1].map(l=>l.slice());if(typeof dirty==='function')dirty(sel)}comp='object';cs.clear();
  let ok;try{ok=topo12('PolygonReduction',params,1)}catch(e){return{err:'exception '+e.message}}return{ok,v:sel.v,f:sel.f}}"""
+JSLIVE="""(a)=>{const[base,mesh,sets,seq]=a;objs=[];setSel([]);prim(base,'polymsh',1);if(mesh){sel.v=mesh[0].map(p=>p.slice());sel.f=mesh[1].map(l=>l.slice());if(typeof dirty==='function')dirty(sel)}comp='object';cs.clear();
+ const o=sel,out=[];try{topo12('PolygonReduction',{},1);sets.forEach(([k,v])=>setTopo16('PolygonReduction',k,v));seq.forEach(([k,v])=>{setTopo16('PolygonReduction',k,v);out.push({v:o.v.map(p=>p.slice()),f:o.f.map(l=>l.slice())})})}catch(e){return{err:e.message}}return{out}}"""
 def order_same(g,r):
     return len(g['P'])==len(r['v']) and all(max(abs(a[k]-b[k]) for k in range(3))<1e-3 for a,b in zip(g['P'],r['v']))
 async def main():
@@ -50,10 +52,14 @@ async def main():
     for n,res in R3.items():
         if not (n.startswith('toposweep.PolygonReduction.') and n.endswith('.obj')): continue
         base=n.split('.')[2]; P0=dict(pparams(R1.get('topo.PolygonReduction.%s.obj'%base,'')),ratio=0)
+        seen_ct=False
         for m in re.finditer(r'<<(\w+)=([^>]*)>> (polymsh[^<]*?)(?= <<|$)',res):
+            if m.group(1)=='cachetype': seen_ct=True
             g=gold.parse(m.group(3).strip())
             if g['pts']==N.get(base,-1): continue   # unchanged by the setting (ratio 0): not a reduction test
-            cases.append((n,'%s=%s'%(m.group(1),m.group(2)),base,dict(P0,**{m.group(1):conv(m.group(2))}),g,None))
+            P1=dict(P0,**{m.group(1):conv(m.group(2))})
+            if seen_ct: P1['ratio']=100   # Cache Type 2 earlier in the sweep wrote Ratio 100 (engine22)
+            cases.append((n,'%s=%s'%(m.group(1),m.group(2)),base,P1,g,None))
     R4=lines('softimage-results4.txt'); T4=open(G+'tests4.txt',encoding='utf-8',errors='replace').read()
     def mdef(name):
         m=re.search(r"'=== "+re.escape(name)+r"\r?\n(.*?)End Function",T4,re.S); m=re.search(r'AddPolygonMesh\(Array\(([^)]*)\), Array\(([^)]*)\)',m.group(1))
@@ -83,18 +89,61 @@ async def main():
                 cases.append((n,'',base,P0,g,None)); continue
             for m in re.finditer(r'<<ratio(\d+)>> (polymsh[^<]*?)(?= <<|$)',res):
                 cases.append((n,'ratio'+m.group(1),base,dict(P0,ratio=float(m.group(1))),gold.parse(m.group(2).strip()),None))
+    R6=lines('softimage-results6.txt'); T6=open(G+'tests6.txt',encoding='utf-8',errors='replace').read()
+    for n,res in R6.items():
+        if not n.startswith('red5.'): continue
+        if res.startswith('ERROR'): errs4.append('%s %s'%(n,res.strip())); continue
+        m=re.search(r"'=== "+re.escape(n)+r"\r?\n(.*?)End Function",T6,re.S); body=m.group(1)
+        mm=re.search(r'AddPolygonMesh\(Array\(([^)]*)\), Array\(([^)]*)\)',body); mesh=None
+        if mm:
+            a=[float(x) for x in mm.group(1).split(',')]; b=[int(x) for x in mm.group(2).split(',')]; P=[a[i:i+3] for i in range(0,len(a),3)]; Fp=[];i=0
+            while i<len(b): k=b[i]; Fp.append(b[i+1:i+1+k]); i+=k+1
+            mesh=[P,Fp]; base='Cube'; nn=len(P)
+        else:
+            base=re.search(r'CreatePrim\("(\w+)"',body).group(1); nn=N.get(base) or {'Torus':64}[base]
+        P0={}
+        for k,v in re.findall(r'Parameters\("(\w+)"\)\.Value = ([^\s]+)',body):
+            if v in ('k','r') or k=='ratio': continue
+            P0[k]=conv(v)
+        for m2 in re.finditer(r'<<(keep|ratio|nbpts)([\d.]+)>> (polymsh[^<]*?)(?= <<|$)',res):
+            kind,val=m2.group(1),float(m2.group(2)); P1=dict(P0)
+            if kind=='keep': P1['ratio']=100*(1-(val-0.5)/nn)
+            elif kind=='ratio': P1['ratio']=val
+            else: P1['nbpts']=int(val)
+            g=gold.parse(re.sub(r' EDGES=\S*','',m2.group(3)).strip())
+            cases.append((n,kind+m2.group(2),base,P1,g,mesh))
+    psets23={}
+    for n,res in R6.items():
+        if not n.startswith('reduce23.') or res.startswith('ERROR'): continue
+        m=re.search(r"'=== "+re.escape(n)+r"\r?\n(.*?)End Function",T6,re.S); body=m.group(1)
+        base=re.search(r'CreatePrim\("(\w+)"',body).group(1); P0={}
+        for k,v in re.findall(r'OPSET\(ops\(0\), "(\w+)", ([^)]+)\)',body): P0[k]=conv(v.strip())
+        ps=[[k,conv(v)] for k,v in re.findall(r'PSET o, "(\w+)", (\S+)',body)]
+        if ps: psets23[n]=ps
+        g=gold.parse(res.split('{')[0].strip()); cases.append((n,'',base,P0,g,None))
     tot=collections.OrderedDict()
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         await pg.goto(HTML); await pg.wait_for_timeout(400); await pg.click('#note')
         pat=[a for a in sys.argv[1:] if not a.startswith('-')]
+        live={}
+        # operators changed in turn (one operator, Ratio changed again and again): with Preserve Volume the original re-runs from its cache, so these
+        # are replayed through the live operator page (setTopo16) in the measured order
+        for grp in sorted(set(c[0] for c in cases)):
+            cs_=[c for c in cases if c[0]==grp]
+            if not cs_ or not cs_[0][3].get('preservevolumeamount') or grp.endswith('.fresh') or not (grp.startswith('red5.') or grp.startswith('red23.set')): continue
+            if pat and not re.search(pat[0],grp): continue
+            P0=dict(cs_[0][3]); sets=[[k,v] for k,v in P0.items() if k not in ('ratio',) and k in ('preservevolumeamount','sharpnessratio','metric','quadlineweight','geomorph','fullquadloopcollapse')]
+            r=await pg.evaluate(JSLIVE,[cs_[0][2],cs_[0][5],sets,[['ratio',c[3]['ratio']] for c in cs_]])
+            if r.get('out'):
+                for c,o in zip(cs_,r['out']): live[(grp,c[1])]=o
         for grp,label,base,params,g,mesh in cases:
             if pat and not re.search(pat[0],grp): continue
             t=tot.setdefault(grp,[0,0,[]])
             if g['pts']==0:
                 print('SKIP         %s %s: measured an empty mesh (0 points): the sweep is broken from Cache Type 2 on, not counted'%(grp,label)); continue
             t[1]+=1
-            r=await pg.evaluate(JS,[base,params,mesh])
+            r=live.get((grp,label)) or await pg.evaluate(JS,[base,params,mesh,psets23.get(grp)])
             if r.get('err'): st,why='DIFF',[r['err']]
             else:
                 st,why=compare(g,r)
@@ -112,7 +161,7 @@ async def main():
     print('red23 lines refused by Softimage (not counted):',errs4)
     grp=collections.OrderedDict()
     for k,(m,n,bad) in tot.items():
-        g='.'.join(k.split('.')[:2]) if k.startswith('red23.') else k.split('.')[0]+'.'+k.split('.')[1]
+        g='.'.join(k.split('.')[:3]) if k.startswith('reduce23') else '.'.join(k.split('.')[:2]) if k.startswith('red') else k.split('.')[0]+'.'+k.split('.')[1]
         x=grp.setdefault(g,[0,0]); x[0]+=m; x[1]+=n
     print('by group:',' | '.join('%s %d/%d'%(g,m,n) for g,(m,n) in grp.items()))
     if '--guided' in sys.argv:

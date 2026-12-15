@@ -54,7 +54,7 @@ function ikSolve24(L,th0,d,o){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=th0
   if(lim)for(let j=0;j<n;j++){const m=lim[j];if(!m||!act[j])continue;if(m[0]<m[1]&&!(m[0]<=st.th[j]-0.0087266&&st.th[j]+0.0087266<=m[1]))act[j]=false}
   st.calls++;if(st.calls>(o.maxcalls||1000))return 1;if(depth>o.maxdepth)return o.depthFail;
   const{E,J}=jac(st.th),idx=J.map((c,j)=>j).filter(j=>act[j]);if(recomp||!st.J)st.J=idx.map(j=>w?[J[j][0]*w[j],J[j][1]*w[j]]:J[j]);
-  const dA=idx.length?pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]):[],dt=st.th.map(()=>0);idx.forEach((j,k)=>dt[j]=dA[k]*(w?w[j]:1));
+  const dA=idx.length?pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]):[],dt=st.th.map(()=>0);idx.forEach((j,k)=>dt[j]=dA[k]*(w&&!o.wNoStep?w[j]:1));
   const old=st.th.slice();st.th=st.th.map((x,i)=>x+dt[i]);if(lim)st.th=st.th.map((x,j)=>act[j]?clampJ(x,j):x);
   if(o.tinyStop&&Math.sqrt(dt.reduce((a,b)=>a+b*b,0))<1e-6)return 1;
   const E2=tip(st.th);if(Math.hypot(g[0]-E2[0],g[1]-E2[1])<=t)return 0;
@@ -73,8 +73,12 @@ function prefFix24(c,o){if(!c||+c.cfg.solverangles===2)return;c.root.chain.bones
 function fk24(L,th){const p=[[0,0]];let a=0;L.forEach((l,i)=>{a+=th[i];p.push([p[i][0]+l*Math.cos(a),p[i][1]+l*Math.sin(a)])});return p}
 function ikOpts24(L){const c=CTX24,tot=L.reduce((a,b)=>a+b,0),cfg=c?c.cfg:CHAINP19,dim3=c&&c.dim===3,user=cfg.defaultthreshold===false||cfg.defaultthreshold==='False';
  const cur=c&&c.st&&(c.st.tipReal||c.st.tip)?V19.len(c.st.tipReal||c.st.tip):tot;
- return dim3?{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:1,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<1e-5}
+ return dim3?ikJoint3Opts24(c,L,{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:1,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<1e-5})
   :ikJointOpts24(c,L,{tol:user?Math.max(1e-9,+cfg.userthreshold):5e-5*tot,maxdepth:20,depthFail:1,midf:2,tinyStop:true,fixFirst:false,resetCalls:true,straight:Math.abs(tot-cur)<0.0005})}
+// Stiffness of a 3D chain (kinechain.dll 18001c1f0 / 18001aed0; measured ik25.3d.joint0): Jacobian column of joint j scaled by w = 1 - stiffness
+// (no 0.8 cap here) but the step is NOT scaled back; tolerance x 10; depth 100.  (Joint limits on a 3D chain changed nothing measurable: ik25.3d.joint1.)
+function ikJoint3Opts24(c,L,o){if(!c)return o;const J=c.root.chain.bones.map(byName).map(b=>(b&&b.chain&&b.chain.joint)||JOINTP19),on=v=>v===true||/^(true|1|-1)$/i.test(String(v));
+ if(!J.some(j=>on(j.stiffness_active)))return o;o.tol*=10;o.maxdepth=100;o.w=J.map(j=>1-(on(j.stiffness_active)?+j.stiffness||0:0));o.wNoStep=true;return o}
 // Stiffness and joint limits of a 2D chain (kinechain.dll; measured ik24.joint0-3).  Either one: tolerance x (2 x bones), depth 80 (800 with
 // stiffness), the midpoint half is solved with HALF the tolerance and a fresh Jacobian, the step count is not reset between approach stages.
 //  stiffness (stiffness_active): column j of the Jacobian and the step of joint j are both scaled by w = 1 - stiffness (stiffness above 0.8 -> 0.8),
@@ -100,16 +104,16 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
   CTX24=c?{root,cfg:Object.assign({},CHAINP19,c.cfg||{}),st:c.st,dim:c.dim||2}:null;
   if(CTX24){const e=byName(c.eff),T=e&&c.st&&V19.len(V19.sub(e.pos,c.st.tip))>1e-9?e.pos:c.st&&c.st.T;if(T&&V19.len(T)>1e-9)CTX24.uAng=Math.atan2(T[1],T[0])}
   try{return _sc24.apply(this,arguments)}finally{CTX24=null}}}
-// A target exactly on the root: the solver gives up (no move) and the effector is shown on the tip (engine19; measured ik3.onebone, ik3.unequal.*,
-// ik24.3d.axisbyaxis).  3D chains only (a 2D chain set to (0,0,0) by posx then posy=6 went to (8,6,0): ik2.chain2.move8): the effector's own value stays (0,0,0): setting one axis afterwards keeps 0 on the others (measured: the 3D chain moved by
-// setting posx, posy, posz one at a time (2,0,0) -> (0,0,0) -> (0,5,0) -> (0,5,5) ends at the (0,5,5) solution; from the shown tip it would keep x = 1.97).
+// A target exactly on the root (round 24d, measured ik25.3d.axes*, ik25.2d.axes): the chain is solved toward the root along the root's X axis
+// (the solving frame cannot be turned toward a zero target, so it stays the root's own).  A 3D chain folds to within its tolerance of the root
+// (tip measured at (-0.0049, 0, 0) for bones 4 and 4) and the next one-axis set starts from that tip - this is the 0.0048 of ik2.chain3d.  A 2D
+// chain folds flat along +X (measured bone 0, bone1 180 degrees).  Not on a chain that has never been solved (ik2.chain2.move8: no fold) - the
+// engine19 rule (no move, effector shown on the tip) is kept there.  Only when the zero comes from setting ONE axis (the others taken from the tip,
+// which in the original are then not exactly 0); a Translate to exactly (0,0,0) does not move the chain (ik24.3d.axisbyaxis).  2D chains: the fold
+// was measured once (ik25.2d.axes) but MOVEEFF lines (ik3.unequal.*, ik3.onebone) keep engine19's rule, so 2D is left as it was.
 {const _sc24b=solveChain14;solveChain14=function(root){const c=root&&root.chain,st=c&&c.st,eff=c&&byName(c.eff);
-  if(st&&eff&&V19.len(V19.sub(eff.pos,st.tip))>1e-9)st.atRoot=c.dim===3&&V19.len(eff.pos)<1e-9;
-  return _sc24b.apply(this,arguments)}}
-{const _run24r=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"\s*,([^,]*),([^,]*),([^,]*),(.*)$/i);
-  if(m&&/siAbsolute/i.test(m[5])&&[m[2],m[3],m[4]].some(x=>!x.trim())){const e=find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.st;
-   if(st&&st.atRoot&&V19.len(V19.sub(e.pos,st.tipReal||st.tip))<1e-9)e.pos=[0,0,0]}
-  return _run24r.apply(this,arguments)}}
+  if(st&&eff&&c.dim===3&&st.axisSet24&&V19.len(eff.pos)<1e-9&&V19.len(V19.sub(eff.pos,st.tipReal||st.tip))>1e-9)eff.pos=[2e-9,0,0];
+  const moved=st&&eff&&V19.len(V19.sub(eff.pos,st.tip))>1e-9&&V19.len(eff.pos)>=1e-9;const r=_sc24b.apply(this,arguments);if(moved)st.solved24=true;return r}}
 // A Translate of a 3D chain's effector always solves again, toward where the effector now is - also when the axis set did not change the shown
 // position: the shown position is the tip, which stops short, so setting x, y, z one at a time re-aims at the tip and the shortfall grows
 // (measured: the 3D chain at (2,0,0) stops 0.031 short where one solve stops 0.020 short).
@@ -121,10 +125,9 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
 // ---------------------------------------------------------------- round 24b (results4, ik24.* lines)
 // * A 3D chain's first bone has chain type 2 (2D chains: 1).
 {const _r24c=rest19;rest19=function(root){const r=_r24c.apply(this,arguments);const c=root.chain;if(c&&c.dim===3){const b=byName(c.bones[0]);if(b&&b.chain&&b.chain.joint)b.chain.joint.chntype=2}return r}}
-// * userthreshold: 0.001 and 0.05 are taken, 1e-6 and 1e-9 are refused (the setting keeps 0.01); 1e-4 was taken earlier, so the smallest value is taken
-//   to be 1e-4 (not measured between 1e-6 and 1e-4).
+// * userthreshold: 1e-5 and up are taken, 5e-6 and below refused (the setting keeps 0.01) (ik24.thr*, ik25.minthr*).
 {const _run24d=run;run=function(text){const m=String(text).trim().match(/^SetValue\s*\(?\s*"[^"]*\.userthreshold"\s*,\s*([-\d.e+]+)/i);
-  if(m&&+m[1]<1e-4)return say('userthreshold '+m[1]+' refused (smallest 0.0001)');return _run24d.apply(this,arguments)}}
+  if(m&&+m[1]<1e-5)return say("userthreshold "+m[1]+" refused (smallest 0.00001)");return _run24d.apply(this,arguments)}}
 // ---------------------------------------------------------------- round 24c: solver = 1 (kinechain.dll: 2D chains 18002ade0 + 180029c80, 3D chains 180025fb0 +
 // 1800268a0 + 1800243c0; the line search 18002c0e0 / 180027900; the quasi-Newton update 18002cd70 / 180028b00).  Read for the rule only.
 //  * It minimises f = |tip - target|^2 over the joint angles with a quasi-Newton method (inverse-Hessian estimate H, BFGS update, H starts as the
@@ -138,14 +141,14 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
 //    steps), then the minimiser with gradient 2 J'(tip - target); a line-search result is kept only when f went down by more than 1e-14 (else H is
 //    reset), it stops as soon as f < 1e-8 (keeping the angles from BEFORE that step), and entries of H below 1e-8 are set to 0.  (3D: not measured.)
 //  Joint limits / stiffness with solver = 1 (its active-set part) are not done here.
-function ikMin24(L,th,dd,mode){const n=L.length,T=[dd,0];
+function ikMin24(L,th,dd,mode,wts,bnd){const n=L.length,T=[dd,0];
  const fg=t=>{let a=0;const p=[[0,0]];for(let i=0;i<n;i++){a+=t[i];p.push([p[i][0]+L[i]*Math.cos(a),p[i][1]+L[i]*Math.sin(a)])}const E=p[n],e=[E[0]-T[0],E[1]-T[1]],gs=mode==='2d'?Math.PI/90:2;
-  return{f:e[0]*e[0]+e[1]*e[1],g:p.slice(0,n).map(q=>gs*(e[0]*(-(E[1]-q[1]))+e[1]*(E[0]-q[0])))}};
+  return{f:e[0]*e[0]+e[1]*e[1],g:p.slice(0,n).map((q,j)=>gs*(e[0]*(-(E[1]-q[1]))+e[1]*(E[0]-q[0]))*(wts?wts[j]:1))}};
  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mv=(M,v)=>M.map(r=>dot(r,v));
- const lnsrch=(x,f0,g,p)=>{const slope=dot(g,p);if(slope>=0)return null;let test=0;p.forEach((pi,i)=>{test=Math.max(test,Math.abs(pi)/Math.max(Math.abs(x[i]),1))});
-  const amin=1e-6/test,smax=1;let alam=smax,alam2=0,f2=0;
+ const lnsrch=(x,f0,g,p,smax)=>{const slope=dot(g,p);if(slope>=0)return null;let test=0;p.forEach((pi,i)=>{test=Math.max(test,Math.abs(pi)/Math.max(Math.abs(x[i]),1))});
+  const amin=1e-6/test;let alam=smax,alam2=0,f2=0;if(!(amin<=smax))return{xn:x.slice(),fn:f0,a:smax,none:true};
   for(let it=0;it<200;it++){const a=Math.min(alam,smax),xn=x.map((xi,i)=>xi+a*p[i]),fn=fg(xn).f;
-   if(smax<alam||a<amin||fn<=f0+1e-4*a*slope)return{xn,fn};let tmp;
+   if(smax<alam||a<amin||fn<=f0+1e-4*a*slope)return{xn,fn,a};let tmp;
    if(a===smax)tmp=-slope/(2*(fn-f0-slope));
    else{const r1=fn-f0-a*slope,r2=f2-f0-alam2*slope,A=(r1/(a*a)-r2/(alam2*alam2))/(a-alam2),B=(-alam2*r1/(a*a)+a*r2/(alam2*alam2))/(a-alam2);
     if(A===0)tmp=-slope/(2*B);else{const disc=B*B-3*A*slope;tmp=disc<0?0.5*a:B<=0?(-B+Math.sqrt(disc))/(3*A):-slope/(B+Math.sqrt(disc))}
@@ -155,12 +158,23 @@ function ikMin24(L,th,dd,mode){const n=L.length,T=[dd,0];
   for(let j=0;j<n;j++)for(let i=j;i<n;i++){let s=H[i][j];for(let k=0;k<j;k++)s-=Lm[i][k]*Lm[j][k];
    if(i===j){if(s<0){ok=false;s=1}Lm[j][j]=Math.sqrt(s)}else Lm[i][j]=Math.abs(Lm[j][j])>=1e-8?s/Lm[j][j]:0}
   return ok?H:Lm.map(r=>Lm.map(q=>dot(r,q)))};
- let H=th.map((_,i)=>th.map((_,j)=>i===j?1:0)),{f:f0,g}=fg(th),xn=th.slice(),fn=f0;
- for(let k=0;k<300;k++){H=cholfix(H);let d=mv(H,g).map(x=>-x);const nd=Math.hypot(...d);if(nd>0.25)d=d.map(x=>x*0.25/nd);if(Math.min(nd,0.25)<=1e-6)return th;
-  const r=lnsrch(th,f0,g,d);if(r){xn=r.xn;fn=r.fn}else fn=f0;
+ // bounds (joint limits, 2D solver = 1): active set of variables held on a bound; H is projected so they do not move
+ const act=th.map(()=>0);    // 0 free, -1 on the lower bound, +1 on the upper bound
+ const fix=(H,v)=>{const h=H.map(r=>r[v]),hv=h[v];const H2=H.map((r,i)=>r.map((x,j)=>hv>1e-300?x-h[i]*h[j]/hv:x));H2[v]=H2[v].map(()=>0);H2.forEach(r=>r[v]=0);return H2};
+ let H=th.map((_,i)=>th.map((_,j)=>i===j?1:0));
+ if(bnd){th=th.map((x,v)=>{const b=bnd[v];if(!b)return x;if(x<=b[0]+1e-8){act[v]=-1;return b[0]}if(x>=b[1]-1e-8){act[v]=1;return b[1]}return x});act.forEach((s,v)=>{if(s)H=fix(H,v)})}
+ let{f:f0,g}=fg(th),xn=th.slice(),fn=f0;
+ for(let k=0;k<300;k++){H=cholfix(H);let d=mv(H,g).map(x=>-x);const nd=Math.hypot(...d);if(nd>0.25)d=d.map(x=>x*0.25/nd);const ndc=Math.min(nd,0.25);
+  // multipliers of the held variables: release the one the descent pushes hardest away from its bound
+  let rel=-1,lam=0;act.forEach((s,v)=>{if(!s)return;const l=s<0?-g[v]:g[v];if(l>lam){lam=l;rel=v}});
+  if(ndc<=1e-6&&rel<0)return th;
+  if(rel>=0&&!(lam*0.5<ndc)){act[rel]=0;H[rel][rel]=1;k--;continue}
+  let smax=1,hit=-1;if(bnd)d.forEach((dv,v)=>{const b=bnd[v];if(!b||act[v]||Math.abs(dv)<1e-8)return;const t=((dv<0?b[0]:b[1])-th[v])/dv;if(t>=0&&t<smax){smax=t;hit=v}});
+  const r=lnsrch(th,f0,g,d,smax);if(r){xn=r.xn;fn=r.fn}else fn=f0;
   let y,s=xn.map((x,i)=>x-th[i]),imp=true;
   if(mode==='2d'){th=xn.slice();const q=fg(th);y=q.g.map((x,i)=>x-g[i]);g=q.g;f0=fn}
   else{if(Math.abs(fn)<1e-8)return th;imp=fn<f0&&Math.abs(f0-fn)>1e-14;if(imp){th=xn.slice();const q=fg(th);y=q.g.map((x,i)=>x-g[i]);g=q.g;f0=fn}}
+  if(hit>=0&&r&&!r.none&&Math.abs(r.a-smax)<1e-8){act[hit]=d[hit]<0?-1:1;th[hit]=d[hit]<0?bnd[hit][0]:bnd[hit][1];H=fix(H,hit);continue}
   let test=0;g.forEach((gi,i)=>{test=Math.max(test,Math.abs(gi)*Math.max(Math.abs(th[i]),1))});if(test/Math.max(mode==='2d'?f0:fn,1)<1e-6)return th;
   if(!imp){H=th.map((_,i)=>th.map((_,j)=>i===j?1:0));continue}
   const Hy=mv(H,y),fac=dot(y,s),fae=dot(y,Hy),u=s.map((x,i)=>x/fac-Hy[i]/fae);
@@ -170,7 +184,11 @@ function ikSolve1_24(L,th0,d,c){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=t
  for(let i=0;i<n;i++)if(Math.abs(th[i])<0.05)th[i]=th[i]>0?0.05:-0.05;
  {let a=0,x=0,y=0;for(let i=0;i<n;i++){a+=th[i];x+=L[i]*Math.cos(a);y+=L[i]*Math.sin(a)}th[0]-=Math.atan2(y,x)}
  let dd=d;const mx=Math.max(...L);if(tot-mx<mx&&dd<=mx-(tot-mx))dd=mx-(tot-mx);
- if(!dim3)return ikMin24(L,th,dd,'2d');
+ const on=v=>v===true||/^(true|1|-1)$/i.test(String(v)),JJ=c?c.root.chain.bones.map(byName).map(b=>(b&&b.chain&&b.chain.joint)||JOINTP19):[];
+ const wts=JJ.some(j=>on(j.stiffness_active))?JJ.map(j=>1-(on(j.stiffness_active)?+j.stiffness||0:0)):null;  // stiffness: gradient of joint j x (1 - stiffness) (18002ccc0, 18002b820)
+ // joint limits: bounds on the angles (rotminz/rotmaxz; the first joint's measured in the solving frame - ik25.solver1.joint2 stopped at 50 degrees from the target line)
+ const bnd=JJ.some(j=>on(j.rotlim_active))?JJ.map(j=>on(j.rotlim_active)?[(+j.rotminz)*D19,(+j.rotmaxz)*D19]:null):null;
+ if(!dim3)return ikMin24(L,th,dd,'2d',wts,bnd);
  const cfg=c.cfg,user=cfg.defaultthreshold===false||cfg.defaultthreshold==='False',cur=c.st&&(c.st.tipReal||c.st.tip)?V19.len(c.st.tipReal||c.st.tip):tot;
  const r=ikSolve24(L,th,d,{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:2,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<0.0005,maxcalls:500});
  return ikMin24(L,r.th,dd,'3d')}
@@ -181,3 +199,8 @@ function ikSolve1_24(L,th0,d,c){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=t
   const tot=L[0]+L[1];if(d>=tot-1e-12||d<=Math.abs(L[0]-L[1])+1e-12)return _s2_24c.apply(this,arguments);
   const bones=c.root.chain.bones.map(byName),start=+c.cfg.solverangles===2&&c.st&&c.st.th?c.st.th:bones.map(b=>(+b.chain.joint.prefrotz||0)*D19);
   prefFix24(c,{});const th=ikSolve1_24(L,start,d,c);return{q:fk24(L,th),th,wrap:true}}}
+// (round 24d) marks a Translate that sets only some axes of a chain effector (see the root rule above)
+{const _run24ax=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"\s*,([^,]*),([^,]*),([^,]*),(.*)$/i);
+  const e=m&&find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.st;
+  if(st)st.axisSet24=/siAbsolute/i.test(m[5])&&[m[2],m[3],m[4]].some(x=>!x.trim());
+  try{return _run24ax.apply(this,arguments)}finally{if(st)st.axisSet24=false}}}
