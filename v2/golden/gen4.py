@@ -65,6 +65,10 @@ for f in ['/home/claude/preview-src/cmp25/next_tests.py']+EXTRA:
     exec(open(f).read(),ns)
     if 'NT_HELP' in ns: ns['HELP']+=ns.pop('NT_HELP')
 HELP=ns['HELP']
+for nm,b in blocks('/home/claude/work/a23/tests_a23.txt'): tests.append((nm,b))
+_h=open('/home/claude/work/a23/helpers_a23.txt').read().replace('\r','')
+_b=open('helpers.txt').read().replace('\r','')
+HELP=HELP+'\n'+(_h[len(_b):] if _h.startswith(_b) else _h)
 new=dict(blocks('tests3.txt'))
 for nm,b in new.items():
     if nm.startswith('opall.') and nm!='opall.ApplyGenOp.CrvSnap': tests.append((nm,b))

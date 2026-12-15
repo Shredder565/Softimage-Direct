@@ -9245,6 +9245,1584 @@ Function T()
   Next
   T = out
 End Function
+'=== red23.prim.Sphere
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  T = FULLP(o)
+End Function
+'=== red23.prim.Torus
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = FULLP(o)
+End Function
+'=== red23.prim.Icosahedron
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  T = FULLP(o)
+End Function
+'=== red23.prim.Grid
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Grid", "MeshSurface")
+  T = FULLP(o)
+End Function
+'=== red23.prim.Cube
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Cube", "MeshSurface")
+  T = FULLP(o)
+End Function
+'=== red23.prim.Octahedron
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = FULLP(o)
+End Function
+'=== red23.mesh.twoquads
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,0,0,1,1,0,1,2,0,1), Array(4,0,3,4,1,4,1,4,5,2), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 6, 3)
+End Function
+'=== red23.mesh.twoquads.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,0,0,1,1,0,1,2,0,1), Array(4,0,3,4,1,4,1,4,5,2), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 6, 3)
+End Function
+'=== red23.mesh.strip
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 10, 3)
+End Function
+'=== red23.mesh.strip.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 10, 3)
+End Function
+'=== red23.mesh.strip.lift
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0.5,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 10, 3)
+End Function
+'=== red23.mesh.strip.lift.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0.5,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 10, 3)
+End Function
+'=== red23.mesh.fan
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 7, 3)
+End Function
+'=== red23.mesh.fan.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 7, 3)
+End Function
+'=== red23.mesh.fan.lift
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 7, 3)
+End Function
+'=== red23.mesh.fan.lift.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 7, 3)
+End Function
+'=== red23.mesh.pyramid
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,0,-1,1,0,-1,1,0,1,-1,0,1,0,2,0), Array(4,0,1,2,3,3,0,4,1,3,1,4,2,3,2,4,3,3,3,4,0), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 5, 3)
+End Function
+'=== red23.mesh.pyramid.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,0,-1,1,0,-1,1,0,1,-1,0,1,0,2,0), Array(4,0,1,2,3,3,0,4,1,3,1,4,2,3,2,4,3,3,3,4,0), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 5, 3)
+End Function
+'=== red23.mesh.box.pulled
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,-1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,-1,1,1,-1,1,-1,1,1,1.6,1.3,1.2), Array(4,0,2,3,1,4,0,1,5,4,4,0,4,6,2,4,1,3,7,5,4,2,6,7,3,4,4,5,7,6), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 8, 3)
+End Function
+'=== red23.mesh.box.pulled.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,-1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,-1,1,1,-1,1,-1,1,1,1.6,1.3,1.2), Array(4,0,2,3,1,4,0,1,5,4,4,0,4,6,2,4,1,3,7,5,4,2,6,7,3,4,4,5,7,6), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 8, 3)
+End Function
+'=== red23.mesh.grid3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,0,0,1,1,0,1,2,0,1,3,0,1,0,0,2,1,0,2,2,0,2,3,0,2,0,0,3,1,0,3,2,0,3,3,0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  T = PARAMS(ops(0)) & STEPS(o, ops, 16, 3)
+End Function
+'=== red23.mesh.grid3.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,0,0,1,1,0,1,2,0,1,3,0,1,0,0,2,1,0,2,2,0,2,3,0,2,0,0,3,1,0,3,2,0,3,3,0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 16, 3)
+End Function
+'=== red23.jitter.Sphere
+Function T()
+  NewScene , False
+  Dim o, ops, i, a, g
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  For i = 0 To UBound(a, 2)
+    a(0, i) = a(0, i) + 0.013 * ((i * 7) Mod 11)
+    a(1, i) = a(1, i) + 0.017 * ((i * 5) Mod 13)
+    a(2, i) = a(2, i) + 0.011 * ((i * 3) Mod 7)
+  Next
+  g.Points.PositionArray = a
+  FreezeObj o
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  T = FULLP(o) & STEPS(o, ops, 58, 30)
+End Function
+'=== red23.jitter.Torus
+Function T()
+  NewScene , False
+  Dim o, ops, i, a, g
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  For i = 0 To UBound(a, 2)
+    a(0, i) = a(0, i) + 0.013 * ((i * 7) Mod 11)
+    a(1, i) = a(1, i) + 0.017 * ((i * 5) Mod 13)
+    a(2, i) = a(2, i) + 0.011 * ((i * 3) Mod 7)
+  Next
+  g.Points.PositionArray = a
+  FreezeObj o
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  T = FULLP(o) & STEPS(o, ops, 64, 40)
+End Function
+'=== red23.jitter.Icosahedron
+Function T()
+  NewScene , False
+  Dim o, ops, i, a, g
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  For i = 0 To UBound(a, 2)
+    a(0, i) = a(0, i) + 0.013 * ((i * 7) Mod 11)
+    a(1, i) = a(1, i) + 0.017 * ((i * 5) Mod 13)
+    a(2, i) = a(2, i) + 0.011 * ((i * 3) Mod 7)
+  Next
+  g.Points.PositionArray = a
+  FreezeObj o
+  Set ops = ApplyTopoOp("PolygonReduction", "icosahedron")
+  T = FULLP(o) & STEPS(o, ops, 12, 4)
+End Function
+'=== red23.jitter.Grid
+Function T()
+  NewScene , False
+  Dim o, ops, i, a, g
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  For i = 0 To UBound(a, 2)
+    a(0, i) = a(0, i) + 0.013 * ((i * 7) Mod 11)
+    a(1, i) = a(1, i) + 0.017 * ((i * 5) Mod 13)
+    a(2, i) = a(2, i) + 0.011 * ((i * 3) Mod 7)
+  Next
+  g.Points.PositionArray = a
+  FreezeObj o
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  T = FULLP(o) & STEPS(o, ops, 81, 50)
+End Function
+'=== red23.jitter.Cube
+Function T()
+  NewScene , False
+  Dim o, ops, i, a, g
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  For i = 0 To UBound(a, 2)
+    a(0, i) = a(0, i) + 0.013 * ((i * 7) Mod 11)
+    a(1, i) = a(1, i) + 0.017 * ((i * 5) Mod 13)
+    a(2, i) = a(2, i) + 0.011 * ((i * 3) Mod 7)
+  Next
+  g.Points.PositionArray = a
+  FreezeObj o
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  T = FULLP(o) & STEPS(o, ops, 8, 4)
+End Function
+'=== red23.nosym.Sphere
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 58, 30)
+End Function
+'=== red23.nosym.Torus
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 64, 48)
+End Function
+'=== red23.nosym.Icosahedron
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "icosahedron")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 12, 4)
+End Function
+'=== red23.set.Grid.sharpnessratio=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("sharpnessratio").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.sharpnessratio=0.25
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("sharpnessratio").Value = 0.25
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.sharpnessratio=0.75
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("sharpnessratio").Value = 0.75
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.sharpnessratio=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("sharpnessratio").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.boundariesweight=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("boundariesweight").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.boundariesweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("boundariesweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.boundariesweight=1.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("boundariesweight").Value = 1.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.boundariesweight=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("boundariesweight").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.boundariesweight=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("boundariesweight").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.preserveboundaries=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("preserveboundaries").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.enforcesymmetry=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.symmetrytolerancelevel=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.symmetrytolerancelevel=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.symmetrytolerancelevel=10
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 10
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.quadlineweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("quadlineweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.quadlineweight=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("quadlineweight").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.fullquadloopcollapse=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.preservevolumeamount=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("preservevolumeamount").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.preservevolumeamount=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("preservevolumeamount").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.useexistingvertexposition=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("useexistingvertexposition").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.metric=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("metric").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.metric=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("metric").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.cachetype=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("cachetype").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.cachetype=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("cachetype").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.geomorph=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("geomorph").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.weightmapweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("weightmapweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.uselod=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("uselod").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.lodminratio=50
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("uselod").Value = True
+  ops(0).Parameters("lodminratio").Value = 50
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.wmapmultiplicator=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("wmapmultiplicator").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Grid.ratiomethod=1.nbpts=40
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 40
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Grid.ratiomethod=1.nbpts=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Grid.ratiomethod=1.nbpts=6
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 6
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Grid.ratiomethod=2.nbtris=100
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 100
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Grid.ratiomethod=2.nbtris=60
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 60
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Grid.ratiomethod=2.nbtris=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Sphere.sharpnessratio=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("sharpnessratio").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.sharpnessratio=0.25
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("sharpnessratio").Value = 0.25
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.sharpnessratio=0.75
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("sharpnessratio").Value = 0.75
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.sharpnessratio=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("sharpnessratio").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.boundariesweight=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("boundariesweight").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.boundariesweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("boundariesweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.boundariesweight=1.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("boundariesweight").Value = 1.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.boundariesweight=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("boundariesweight").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.boundariesweight=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("boundariesweight").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.preserveboundaries=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("preserveboundaries").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.enforcesymmetry=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.symmetrytolerancelevel=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.symmetrytolerancelevel=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.symmetrytolerancelevel=10
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 10
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.quadlineweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("quadlineweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.quadlineweight=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("quadlineweight").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.fullquadloopcollapse=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.preservevolumeamount=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("preservevolumeamount").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.preservevolumeamount=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("preservevolumeamount").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.useexistingvertexposition=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("useexistingvertexposition").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.metric=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("metric").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.metric=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("metric").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.cachetype=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("cachetype").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.cachetype=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("cachetype").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.geomorph=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("geomorph").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.weightmapweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("weightmapweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.uselod=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("uselod").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.lodminratio=50
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("uselod").Value = True
+  ops(0).Parameters("lodminratio").Value = 50
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.wmapmultiplicator=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("wmapmultiplicator").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Sphere.ratiomethod=1.nbpts=40
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 40
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Sphere.ratiomethod=1.nbpts=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Sphere.ratiomethod=1.nbpts=6
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 6
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Sphere.ratiomethod=2.nbtris=100
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 100
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Sphere.ratiomethod=2.nbtris=60
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 60
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Sphere.ratiomethod=2.nbtris=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Cube.sharpnessratio=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("sharpnessratio").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.sharpnessratio=0.25
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("sharpnessratio").Value = 0.25
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.sharpnessratio=0.75
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("sharpnessratio").Value = 0.75
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.sharpnessratio=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("sharpnessratio").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.boundariesweight=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("boundariesweight").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.boundariesweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("boundariesweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.boundariesweight=1.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("boundariesweight").Value = 1.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.boundariesweight=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("boundariesweight").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.boundariesweight=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("boundariesweight").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.preserveboundaries=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("preserveboundaries").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.enforcesymmetry=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.symmetrytolerancelevel=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.symmetrytolerancelevel=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.symmetrytolerancelevel=10
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 10
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.quadlineweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("quadlineweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.quadlineweight=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("quadlineweight").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.fullquadloopcollapse=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.preservevolumeamount=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("preservevolumeamount").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.preservevolumeamount=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("preservevolumeamount").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.useexistingvertexposition=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("useexistingvertexposition").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.metric=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("metric").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.metric=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("metric").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.cachetype=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("cachetype").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.cachetype=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("cachetype").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.geomorph=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("geomorph").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.weightmapweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("weightmapweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.uselod=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("uselod").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.lodminratio=50
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("uselod").Value = True
+  ops(0).Parameters("lodminratio").Value = 50
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.wmapmultiplicator=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("wmapmultiplicator").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Cube.ratiomethod=1.nbpts=40
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 40
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Cube.ratiomethod=1.nbpts=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Cube.ratiomethod=1.nbpts=6
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 6
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Cube.ratiomethod=2.nbtris=100
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 100
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Cube.ratiomethod=2.nbtris=60
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 60
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Cube.ratiomethod=2.nbtris=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Torus.sharpnessratio=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("sharpnessratio").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.sharpnessratio=0.25
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("sharpnessratio").Value = 0.25
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.sharpnessratio=0.75
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("sharpnessratio").Value = 0.75
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.sharpnessratio=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("sharpnessratio").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.boundariesweight=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("boundariesweight").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.boundariesweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("boundariesweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.boundariesweight=1.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("boundariesweight").Value = 1.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.boundariesweight=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("boundariesweight").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.boundariesweight=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("boundariesweight").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.preserveboundaries=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("preserveboundaries").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.enforcesymmetry=False
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.symmetrytolerancelevel=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.symmetrytolerancelevel=3
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 3
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.symmetrytolerancelevel=10
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("symmetrytolerancelevel").Value = 10
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.quadlineweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("quadlineweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.quadlineweight=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("quadlineweight").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.fullquadloopcollapse=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.preservevolumeamount=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("preservevolumeamount").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.preservevolumeamount=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("preservevolumeamount").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.useexistingvertexposition=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("useexistingvertexposition").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.metric=1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("metric").Value = 1
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.metric=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("metric").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.cachetype=0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("cachetype").Value = 0
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.cachetype=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("cachetype").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.geomorph=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("geomorph").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.weightmapweight=0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("weightmapweight").Value = 0.5
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.uselod=True
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("uselod").Value = True
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.lodminratio=50
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("uselod").Value = True
+  ops(0).Parameters("lodminratio").Value = 50
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.wmapmultiplicator=2
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("wmapmultiplicator").Value = 2
+  T = PARAMS(ops(0)) & RATIOS(o, ops)
+End Function
+'=== red23.set.Torus.ratiomethod=1.nbpts=40
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 40
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Torus.ratiomethod=1.nbpts=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Torus.ratiomethod=1.nbpts=6
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("ratiomethod").Value = 1
+  ops(0).Parameters("nbpts").Value = 6
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Torus.ratiomethod=2.nbtris=100
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 100
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Torus.ratiomethod=2.nbtris=60
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 60
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
+'=== red23.set.Torus.ratiomethod=2.nbtris=20
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("ratiomethod").Value = 2
+  ops(0).Parameters("nbtris").Value = 20
+  T = PARAMS(ops(0)) & " " & GEO(o)
+End Function
 '=== opall.ApplyOp.AddEdge
 Function T()
   NewScene , False

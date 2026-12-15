@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""compare23: Polygon Reduction (engine23) against Softimage.
+Cases: reduce.steps.* (softimage-results3.txt, one point more removed each step), topo.PolygonReduction.*.obj and topo.reduce.ratio* (softimage-results.txt),
+toposweep.PolygonReduction.* settings that change the result (results3).
+MATCH = same counts, every point within 0.001, same polygon loops (point ORDER may differ: printed as MATCH(order) when it differs);
+MATCH(set) = polygons equal as point sets.
+--guided: also runs the Python model in py/guided.py, which follows the MEASURED sequence and reports, step by step, whether the measured edge was
+in the cheapest class of the rule (shows the rule is right where the original's choice among equal-cost edges cannot be predicted)."""
+import sys,re,asyncio,collections
+sys.path.insert(0,'/home/claude/preview-src/cmp16/cmp'); sys.path.insert(0,'/home/claude/preview-src/cmp23/py')
+import gold
+from common import compare
+from playwright.async_api import async_playwright
+HTML='file:///home/claude/afterimage.html'
+G='/home/claude/preview-src/golden/'
+def lines(fn):
+    d={}
+    for l in open(G+fn,encoding='utf-8',errors='replace'):
+        if '\t' in l: k,v=l.rstrip('\n').split('\t',1); d[k]=v
+    return d
+def conv(v):
+    if v in('True','False'): return v=='True'
+    try: return int(v)
+    except: pass
+    try: return float(v)
+    except: return v
+def pparams(s):
+    m=re.search(r'\{[^:]*:(.*?)\}',s or ''); d={}
+    if m:
+        for k,v in re.findall(r'(\w+)=(\S*)',m.group(1)): d[k]=conv(v)
+    return d
+N={'Cube':8,'Octahedron':6,'Icosahedron':12,'Sphere':58,'Grid':81,'Torus':64}
+JS="""(a)=>{const[base,params]=a;objs=[];setSel([]);prim(base,'polymsh',1);comp='object';cs.clear();
+ let ok;try{ok=topo12('PolygonReduction',params,1)}catch(e){return{err:'exception '+e.message}}return{ok,v:sel.v,f:sel.f}}"""
+def order_same(g,r):
+    return len(g['P'])==len(r['v']) and all(max(abs(a[k]-b[k]) for k in range(3))<1e-3 for a,b in zip(g['P'],r['v']))
+async def main():
+    verbose='-v' in sys.argv; R1=lines('softimage-results.txt'); R3=lines('softimage-results3.txt')
+    cases=[]
+    for n,res in R3.items():
+        if not n.startswith('reduce.steps.'): continue
+        base=n.split('.')[2]; P0=pparams(res.split('<<')[0])
+        for m in re.finditer(r'<<keep(\d+) ratio=([\d.]+)>> (polymsh[^<]*?)(?= <<|$)',res):
+            k=int(m.group(1)); cases.append(('reduce.steps.'+base,'keep%d'%k,base,dict(P0,ratio=100*(1-(k-0.5)/N[base])),gold.parse(m.group(3).strip())))
+    for n,res in R1.items():
+        if (n.startswith('topo.PolygonReduction.') and n.endswith('.obj')) or n.startswith('topo.reduce.'):
+            base=n.split('.')[2] if n.startswith('topo.PolygonReduction') else 'Sphere'; P0=pparams(res)
+            if n.startswith('topo.reduce.'): P0['ratio']=float(n.split('ratio')[-1])
+            cases.append((n,'',base,P0,gold.parse(res)))
+    for n,res in R3.items():
+        if not (n.startswith('toposweep.PolygonReduction.') and n.endswith('.obj')): continue
+        base=n.split('.')[2]; P0=dict(pparams(R1.get('topo.PolygonReduction.%s.obj'%base,'')),ratio=0)
+        for m in re.finditer(r'<<(\w+)=([^>]*)>> (polymsh[^<]*?)(?= <<|$)',res):
+            g=gold.parse(m.group(3).strip())
+            if g['pts']==N.get(base,-1): continue   # unchanged by the setting (ratio 0): not a reduction test
+            cases.append((n,'%s=%s'%(m.group(1),m.group(2)),base,dict(P0,**{m.group(1):conv(m.group(2))}),g))
+    tot=collections.OrderedDict()
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
+        await pg.goto(HTML); await pg.wait_for_timeout(400); await pg.click('#note')
+        for grp,label,base,params,g in cases:
+            t=tot.setdefault(grp,[0,0,[]])
+            if g['pts']==0:
+                print('SKIP         %s %s: measured an empty mesh (0 points): the sweep is broken from Cache Type 2 on, not counted'%(grp,label)); continue
+            t[1]+=1
+            r=await pg.evaluate(JS,[base,params])
+            if r.get('err'): st,why='DIFF',[r['err']]
+            else:
+                st,why=compare(g,r)
+                if st=='MATCH' and not order_same(g,r): st='MATCH(order)'
+            if st.startswith('MATCH'): t[0]+=1
+            else: t[2].append(label or 'obj')
+            print('%-12s %s %s'%(st,grp,label))
+            if not st.startswith('MATCH'):
+                for w in why: print('            ',w[:300] if not verbose else w)
+        await b.close()
+    print('\n== summary ==')
+    a=c=0
+    for k,(m,n,bad) in tot.items(): print('%-45s %d/%d  still different: %s'%(k,m,n,' '.join(bad))); a+=m; c+=n
+    print('TOTAL %d/%d   page errors: %s'%(a,c,errs[:3]))
+    if '--guided' in sys.argv:
+        import guided, gen
+        print('\n== guided (measured sequence followed; measured edge in the cheapest class of the rule?) ==')
+        for nm,P in [('Cube',None),('Octahedron',None),('Grid',None),('Icosahedron',gen.icosa()),('Torus',gen.torus()),('Sphere',gen.sphere('d'))]:
+            print(nm,'%d of %d collapses in the cheapest class'%guided.guided(nm,P,verbose=verbose))
+asyncio.run(main())

@@ -24,8 +24,9 @@ def pparams(s):
     if m:
         for k,v in re.findall(r'(\w+)=(\S*)',m.group(1)): d[k]=conv(v)
     return d
+# nbpts / nbtris are not forced at the start: in Softimage they follow the result while Ratio Method is 0 (the start line at Ratio 50 shows 4 = half the cube), so they are outputs of that run, not settings the sweep made.
 JS_START="""(a)=>{const[base,P0]=a;objs=[];setSel([]);prim(base,'polymsh',1);comp='object';cs.clear();const ok=run('ApplyTopoOp "PolygonReduction"');
- for(const k in P0){const L=TOPO16.live;if(k in TOPO16.DEFS.PolygonReduction.start&&L.P[k]!==P0[k])setTopo16('PolygonReduction',k,P0[k])}return{ok:!!ok,n:sel.v.length}}"""
+ for(const k in P0){const L=TOPO16.live;if(k==='nbpts'||k==='nbtris')continue;if(k in TOPO16.DEFS.PolygonReduction.start&&L.P[k]!==P0[k])setTopo16('PolygonReduction',k,P0[k])}return{ok:!!ok,n:sel.v.length}}"""
 JS_STEP="""(a)=>{const[k,nv,old]=a;const L=TOPO16.live,has=k in TOPO16.DEFS.PolygonReduction.start;if(has)setTopo16('PolygonReduction',k,nv);const o=L.o,r={v:o.v.map(p=>p.slice()),f:o.f.map(l=>l.slice()),skipped:!has};
  if(has)setTopo16('PolygonReduction',k,old);return r}"""
 async def part2(verbose):

@@ -211,3 +211,37 @@ Function EFFP()
   EFFP = " effpos=" & R(k.Parameters("posx").Value) & "," & R(k.Parameters("posy").Value) & "," & R(k.Parameters("posz").Value)
   Err.Clear
 End Function
+
+
+Function FULLP(o)
+  Dim a, n, i, k, s, x
+  a = o.ActivePrimitive.Geometry.Points.PositionArray
+  n = UBound(a, 2) + 1
+  s = " FULL="
+  For i = 0 To n - 1
+    For k = 0 To 2
+      x = a(k, i)
+      s = s & CStr(x) & "~" & CStr(x - CDbl(CStr(x))) & ","
+    Next
+    s = s & ";"
+  Next
+  FULLP = s
+End Function
+Function STEPS(o, ops, n, kmin)
+  Dim s, k
+  s = ""
+  For k = n - 1 To kmin Step -1
+    ops(0).Parameters("ratio").Value = 100 * (1 - (k - 0.5) / n)
+    s = s & " <<keep" & k & ">> " & GEO(o)
+  Next
+  STEPS = s
+End Function
+Function RATIOS(o, ops)
+  Dim s, r
+  s = ""
+  For Each r In Array(25, 50, 75)
+    ops(0).Parameters("ratio").Value = r
+    s = s & " <<ratio" & r & ">> " & GEO(o)
+  Next
+  RATIOS = s
+End Function
