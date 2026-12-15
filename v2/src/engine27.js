@@ -1,16 +1,5 @@
 // engine27
-// engine26 (coordinator): engine23 replaced Polygon Reduction with the edge-order rule read from topologyop.dll, which also replaced engine22's
-// Cache Type layer. Both are measured (engine22: Cache Type 2 empties the operator's result, and it stays empty until reapplied unless Use LOD is on),
-// so the same layer is put back around engine23's reduction.
-(()=>{const OPS=TOPO12.OPS,base=OPS.PolygonReduction;
-OPS.PolygonReduction=(v,f,T,P)=>{P=Object.assign({},TOPO16.DEFS.PolygonReduction.start,P||{});if(T.type!=='obj')return base(v,f,T,P);
- if(!P.uselod&&(+P.cachetype===2||TOPO22.prEmpty))return{v:[],f:[]};return base(v,f,T,P)};
-if(!/\bcachetype\b/.test(TOPO16.USED.PolygonReduction))TOPO16.USED.PolygonReduction+=' cachetype';})();
-// Nb Points / Nb Triangles follow the result while Ratio Method is 0 (percentage): measured, the 50% cube reports nbpts 4 and nbtris 4, and an
-// operator left at 0% keeps all 8 points when switched to Ratio Method 1. So the stored counts are written back after each percentage reduction.
-(()=>{const OPS=TOPO12.OPS,base=OPS.PolygonReduction;
-OPS.PolygonReduction=(v,f,T,P)=>{const r=base(v,f,T,P),full=Object.assign({},TOPO16.DEFS.PolygonReduction.start,P||{});
- if(P&&T.type==='obj'&&r&&r.v&&r.v.length&&!(+full.ratiomethod)){P.nbpts=r.v.length;P.nbtris=r.f.reduce((s,l)=>s+l.length-2,0)}return r}})();
+// (engine26 layer lives in engine26.js; not repeated here)
 
 // ---------------------------------------------------------------- round 27: Model tab coverage pass
 // Create > Poly. Mesh > Curves To Mesh (operator CurveListToMesh). Measured (softimage-results4 opall.ApplyGenOp.CurveListToMesh, inputs circle;arc):
@@ -28,3 +17,24 @@ function curvesToMesh27(){const c=needCurve(1);if(!c)return;const v=CTM27.points
  const o=add({kind:'polymsh',name:'polymsh',v,f:[v.map((_,i)=>i)]});say('Curves To Mesh: one polygon of '+v.length+' points from '+c[0].name+' ('+CTM27.step+' per span'+(c.length>1?'; like the original, only the first curve is used':'')+')');return o}
 (()=>{const _cmd27=cmd;cmd=function(P,label){const n=String(label).toLowerCase().replace(/\.\.\.$/,'').replace(/[. ]+$/,'').trim();
  if(/Create > Poly\. Mesh$/.test(P)&&n==='curves to mesh')return()=>{lastCmd=[P,label];curvesToMesh27()};return _cmd27(P,label)}})();
+// Get > Primitive > Point Cloud (round 27, measured softimage-results7b m27.prim.PointCloud.*): the point cloud of a shape has exactly the points of
+// the polygon-mesh primitive of that shape, in the same order (cone 26, cylinder 42, disc 72, torus 64, sphere 58, grid 81, cube 8) and is named after
+// the shape ("cone", ...); Empty gives an empty cloud named "pointcloud". Was: AfterImage's own rings (cone 33, cylinder 40, disc 24, torus 96 points).
+function pointCloud27(label){if(label==='Empty')return add({kind:'pointcloud',name:'pointcloud',v:[],f:[]});
+ const before=new Set(objs);prim(label,'polymsh',1);const o=sel;if(!o||before.has(o))return;o.kind='pointcloud';o.f=[];delete o.grid;delete o.note;dirty(o);changed();say('Created '+o.name+' (a point cloud of '+o.v.length+' points: those of the polygon mesh '+label+')');return o}
+(()=>{const _cmd27b=cmd;cmd=function(P,label){if(/Primitive > Point Cloud$/.test(P)&&(MESH[label]||label==='Empty'))return()=>{lastCmd=[P,label];pointCloud27(label)};return _cmd27b(P,label)}})();
+// Get > Primitive > Camera / Light: where the original puts a new one (measured softimage-results7b m27.prim.Camera.* / m27.prim.Light.*, global values):
+// every camera preset at (0, 2, 20) turned -5.7106 about X, i.e. aimed at its interest at the origin; Spot and Light Box at (3, 3, 3) turned
+// (-35.2644, 45, 0), aimed at their interest at the origin; Infinite, Neon, Point and Flat at the origin, not turned.
+// Was: cameras at (8, 5, 12), lights at (0, 7, 0), none turned. Names, interests and roots are not built (AfterImage makes one icon object).
+const XF27={camera:{pos:[0,2,20],rot:[-5.7106,0,0]},spot:{pos:[3,3,3],rot:[-35.2644,45,0]},origin:{pos:[0,0,0],rot:[0,0,0]}};
+(()=>{const _cmd27c=cmd;cmd=function(P,label){const f=_cmd27c(P,label),n=String(label).toLowerCase().trim();if(!f)return f;
+ let x=null;if(/Primitive > Camera$/.test(P)&&n!=='more...'&&n!=='more')x=XF27.camera;
+ else if(/Primitive > Light$/.test(P))x=({spot:XF27.spot,'light box':XF27.spot,infinite:XF27.origin,neon:XF27.origin,point:XF27.origin,flat:XF27.origin})[n]||null;
+ if(!x)return f;return()=>{const before=new Set(objs);f();const o=sel;if(o&&!before.has(o)){o.pos=x.pos.slice();o.rot=x.rot.slice();dirty(o);changed()}}}})();
+// Create > Curve > Extract from Subcurves (measured softimage-results7b m27.crv.ExtractFromSubcurves on the circle): the new curve has the source's own
+// 16 control points (a closed cubic), not the 32 drawn points. The copy keeps the source's control points when it is a whole, unchanged curve.
+(()=>{const _cmd27d=cmd;cmd=function(P,label){const f=_cmd27d(P,label);if(!f||!/Create > Curve$/.test(P)||String(label).toLowerCase().trim()!=='extract from subcurves')return f;
+ return()=>{const src=crvs()[0],before=new Set(objs);f();const o=sel;if(!src||!o||before.has(o)||!src.cp||src.cpSig!==sig11(src.v)||o.v.length!==src.v.length)return;
+  const W=world(src);if(src.pos.some(x=>x)||src.rot.some(x=>x)||src.scl.some(x=>x!==1)||o.pos.some(x=>x))return;
+  o.cp=JSON.parse(JSON.stringify(src.cp));o.cpSig=sig11(o.v);changed()}}})();

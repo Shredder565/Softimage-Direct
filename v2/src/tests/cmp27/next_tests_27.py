@@ -9,6 +9,8 @@
 # Result pieces: GEO(...) as usual; " NEW name: GEO" for objects a command made; " sel[...]" selection; " hist[...]" construction history
 # (newest first); PARAMS of the operator; SWEEP of the operator (each setting changed once, as gen3.py).
 #
+# Round 2 (after results7b): every test that ran a menu command by name or could open an interactive pick / dialog was removed
+# (gen.ContinuityManager stalled the batch). RUN27 is now used only by the m27.prim tests already measured in results7b.
 # Run on its own (python3 next_tests_27.py) it writes tests27.txt / helpers27.txt / run27.vbs next to itself, using helpers5.txt.
 if __name__ == "__main__":
     tests = []
@@ -418,12 +420,6 @@ V("gen.SnapBoundary", TWO_GRIDS_SIDE + '''
   s = s & ERRS("ApplySnapFaceOp")
   s = s & " grid1: " & GEO(Dictionary.GetObject("grid1")) & " grid: " & GEO(Dictionary.GetObject("grid"))
 ''')
-V("gen.ContinuityManager", TWO_GRIDS_SIDE + '''
-  Translate "grid1", -2, 0.5, 0
-  SelectObj "grid,grid1"
-  s = s & RUN27("Continuity Manager")
-  s = s & " grid1: " & GEO(Dictionary.GetObject("grid1")) & HIST27(Dictionary.GetObject("grid1")) & OPSW27(Dictionary.GetObject("grid1"))
-''')
 BOOLSET = '''
   CreatePrim "Cube", "MeshSurface"
   CreatePrim "Sphere", "MeshSurface"
@@ -500,28 +496,7 @@ V("skel.CreateChainFromCurve", '''
   CreatePrim "Arc", "NurbsCurve"
   CreateChainFromCurve "arc", 5, False, False
   s = s & ERRS("CreateChainFromCurve")
-  If ActiveSceneRoot.Children.Count < 2 Then
-    SelectObj "arc"
-    s = s & RUN27("Create Chain from Curve")
-  End If
   s = s & KIDS27(ActiveSceneRoot)
-''')
-V("skel.CreateSpine", CHAIN + '''
-  n0 = ActiveSceneRoot.FindChildren().Count
-  SelectObj "root"
-  s = s & RUN27("Create Spine")
-  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count & SCN27()
-''')
-V("skel.CreateTail", '''
-  n0 = ActiveSceneRoot.FindChildren().Count
-  s = s & RUN27("MakeTail")
-  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count & SCN27()
-''')
-V("skel.CreateControlSplines", CHAIN + '''
-  n0 = ActiveSceneRoot.FindChildren().Count
-  SelectObj "root"
-  s = s & RUN27("Create Control Splines")
-  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count & SCN27()
 ''')
 V("skel.DuplicateSymmetry.chain", CHAIN + '''
   Translate "root", 2, 1, 0
@@ -534,14 +509,6 @@ V("skel.DuplicateSymmetry.cube", '''
   Rotate "cube", 10, 20, 30
   DuplicateSymmetry "cube"
   s = s & ERRS("DuplicateSymmetry") & SCN27() & SELN27()
-''')
-V("skel.StoreApplySkeletonPose", CHAIN + '''
-  SelectObj "root", "BRANCH"
-  s = s & RUN27("Store Action Skeleton Pose")
-  Rotate "bone", 0, 0, 40, siRelative, siLocal
-  s = s & " moved:" & LPOS(Dictionary.GetObject("bone"))
-  SelectObj "root", "BRANCH"
-  s = s & RUN27("Apply Skeleton Pose") & " applied:" & KIDS27(r)
 ''')
 V("skel.SetRemoveNeutralPose", '''
   Set o = CreatePrim("Cube", "MeshSurface")
@@ -573,10 +540,7 @@ V("model.NewModel", '''
   CreateModel "cube,sphere"
   s = s & ERRS("CreateModel") & SCN27() & SELN27()
 ''')
-V("model.NewEmptyReferencedModel", '''
-  s = s & RUN27("Create Empty Referenced Model") & SCN27() & SELN27()
-''')
-for nm, cmd in [("Curves", 'CreatePrim "Text", "NurbsCurve"'), ("PlanarMesh", 'RUN27_ "Create Planar Mesh Text"'), ("SolidMesh", 'RUN27_ "Create Solid Mesh Text"')]:
+for nm, cmd in [("Curves", 'CreatePrim "Text", "NurbsCurve"')]:
     line = f'  s = s & RUN27({cmd[7:]})' if cmd.startswith('RUN27_') else f'  {cmd}\n  s = s & ERRS("CreatePrim")'
     V(f"text.{nm}", f'''
   n0 = ActiveSceneRoot.Children.Count
@@ -670,13 +634,6 @@ for nm, mode in [("AlignBezierHandles", 0), ("AlignBezierHandlesBackToForward", 
   s = s & ERRS("setup") & " before:" & GEO(o) & CRV27(o)
   AlignBezierKnotsTangents "crv.knot[1,2]", {mode}
   s = s & ERRS("AlignBezierKnotsTangents") & " after:" & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
-''')
-for nm in ["Make Knots Bezier", "Make Bezier-Knots Corners", "Make Knot Segments Linear", "Make Knots Non-Bezier", "Insert Bezier-Knot"]:
-    V("crvmod." + nm.replace(" ", "").replace("-", ""), f'''
-  Set o = CreatePrim("Arc", "NurbsCurve")
-  SelectGeometryComponents "arc.knot[2,3]"
-  s = s & ERRS("select") & RUN27("{nm}")
-  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
 ''')
 V("crvmod.Stitch", '''
   Set o = CreatePrim("Arc", "NurbsCurve")
@@ -825,7 +782,6 @@ V("poly.BridgeBoundaryEdges.grids", '''
 ''')
 V("poly.AddSmoothEdgeLoop", '''
   Set o = CreatePrim("Cube", "MeshSurface")
-  s = s & RUN27("Add Smooth Edge Loop Tool")
   Set ops = ApplyTopoOp("SplitEdge", "cube.edge[0]")
   ops(0).Parameters("paralleledgeloop").Value = True
   s = s & ERRS("SplitEdge loop") & " " & GEO(o) & PARAMS(ops(0))
@@ -887,22 +843,6 @@ V("edit.UndoRedo", '''
   s = s & ERRS("Undo") & " undo:" & SCN27()
   Redo
   s = s & ERRS("Redo") & " redo:" & SCN27()
-''')
-V("edit.CutCopyPaste", '''
-  CreatePrim "Cube", "MeshSurface"
-  Translate "cube", 1, 2, 3
-  SelectObj "cube"
-  s = s & RUN27("Copy")
-  s = s & RUN27("Paste") & " pasted:" & SCN27() & SELN27()
-  SelectObj "cube"
-  s = s & RUN27("Cut") & " cut:" & SCN27()
-''')
-V("edit.Repeat", '''
-  Set o = CreatePrim("Cube", "MeshSurface")
-  ApplyOp "Bend", "cube"
-  SelectObj "cube"
-  s = s & RUN27("Repeat")
-  s = s & HIST27(o) & " " & GEO(o)
 ''')
 
 if __name__ == "__main__":
