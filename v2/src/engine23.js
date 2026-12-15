@@ -30,7 +30,10 @@
 // any of them is collapsed; when Preserve Volume is changed in turn after another Ratio change, point 0's push is lost (red5.pv: every case).
 // Use LOD: the stages are made with LOD Min Ratio; the shown stage is the last whose removed share is below Ratio (none -> stage 0, so Ratio 0 shows the
 // mesh unreduced), or LOD Stage Number with View Stage; with Geomorph, the shown stage's points move part of the way to where the next stage puts them.
-// Not built: Full Quad Loop Collapse, Metric 1/2 (a separate reducer in the dll), Geomorph on the cube past Ratio 0.6, Nb Points stop on the torus.
+// Round 5: Metric 1/2 (see vcost/evalM): every point costs each of its edges on its own; t = cost(b)/(cost(a)+cost(b)) (both metrics gave the same
+// results in every test). Full Quad Loop Collapse: the chosen edge takes its whole loop across quads in one step, every loop edge keeping the same side
+// as the chosen edge (a free edge keeps its second point); a loop that does not fit is passed over for the next.
+// Not built / still open: Metric past symmetric ties (fan.lift), loop order on the 3x3 grids, Geomorph on the cube past Ratio 0.6, Nb Points stop on the torus.
 (()=>{const OPS=TOPO12.OPS;
 const RED23={};
 RED23.run=(v0,f0,P)=>{
@@ -77,7 +80,30 @@ RED23.run=(v0,f0,P)=>{
   if(useExist){const c0=qe(QQ,pa),c1=qe(QQ,pb);if(c0+c1<1e-30){const A=area(a),B=area(b);return[0,A+B,A<=B?1:0]}return c1<c0?[1,c1,1]:[1,c0,0]}
   const m=[(pb[0]+pa[0])*0.5,(pb[1]+pa[1])*0.5,(pb[2]+pa[2])*0.5],c=[qe(QQ,pa),qe(QQ,pb),qe(QQ,m)];
   const k=c[1]<c[0]&&c[1]<c[2]?1:c[2]<c[0]&&c[2]<c[1]?2:0;if(c[0]+c[1]+c[2]<1e-30)return[0,area(a)+area(b),0.5];return[1,c[k],[0,1,0.5][k]]};
- const insert=(e,typ)=>{let r;if(typ==null||typ===2)r=evalcost(e);else{const[a,b]=E[e];r=[1,qe(add16(Q[a],Q[b]),typ?V[b]:V[a]),typ]}key.set(e,{st:r[0],c:r[1],t:r[2]})};
+ // Metric 1/2: each point gives every edge from it its own cost (the cost of moving that point along the edge); the edge then takes both
+ // ends' costs and goes to t = cost(b)/(cost(a)+cost(b)) of the way (measured red5.metric*; read for understanding from the operator).
+ // A point's cost for its edge u: over the fan triangles not on u, |u . n| (n = the triangle's doubled area normal) weighted by
+ // (1 + cos(u, the triangle's corner bisector))/2 / (the two fan edges' lengths); a border edge of the fan adds an upright triangle on it.
+ const MET=(+P.metric||0)>0,C2=new Map(),AR=new Float64Array(NV),MBW=BW;
+ const vcost=v=>{const p=V[v],[r,ids]=ring(v),n=r.length,rel=r.map(x=>sub(V[x],p)),len=rel.map(x=>Math.sqrt(dot(x,x))),inv=len.map(l=>l<=1e-99?0:1/l),T=[];let ar=0;
+  for(let k=0;k<n;k++){const j=(k-1+n)%n,a=rel[j],b=rel[k],nn=cross(a,b);let bs=[inv[j]*a[0]+inv[k]*b[0],inv[j]*a[1]+inv[k]*b[1],inv[j]*a[2]+inv[k]*b[2]];const bl=Math.sqrt(bs[0]*bs[0]+bs[1]*bs[1]+bs[2]*bs[2]);
+   if(bl>1e-12){const q=1/bl;bs=[q*bs[0],q*bs[1],q*bs[2]]}T.push([nn,bs,inv[j]*inv[k]]);ar+=Math.sqrt(dot(nn,nn))}
+  AR[v]=Math.fround(ar);
+  for(let i=0;i<n;i++){const e=ids[i];if(e===-1||!E[e])continue;const u=rel[i],iu=inv[i],uh=[u[0]*iu,u[1]*iu,u[2]*iu];let s34=0,s36=0,s14=0;
+   const addT=(nn,bs,pw,w)=>{let vol=Math.abs(u[1]*nn[1]+u[0]*nn[0]+u[2]*nn[2]),an=(uh[1]*bs[1]+uh[0]*bs[0]+uh[2]*bs[2]+1)*0.5*vol*pw,a14=an*iu;if(w!==1){vol*=w;a14*=w;an*=w}s34+=vol;s36+=an;s14+=a14};
+   for(let k=0;k<n;k++){if(k===i)continue;if(k!==(i+1)%n)addT(T[k][0],T[k][1],T[k][2],1);
+    if(ids[k]!==-1&&(bSoft||bHard)&&isBorder(v,r[k])){const rk=rel[k],lk=len[k],ik=inv[k];let c=cross(u,rk);const cl=Math.sqrt(c[1]*c[1]+c[0]*c[0]+c[2]*c[2]);if(cl>1e-12){const q=1/cl;c=[c[0]*q,c[1]*q,c[2]*q]}c=[c[0]*lk,c[1]*lk,c[2]*lk];
+     const vn=cross(rk,c);let bs=[c[0]*ik+ik*rk[0],c[1]*ik+ik*rk[1],c[2]*ik+ik*rk[2]];const bl=Math.sqrt(bs[1]*bs[1]+bs[0]*bs[0]+bs[2]*bs[2]);if(bl>1e-12){const q=1/bl;bs=[bs[0]*q,bs[1]*q,bs[2]*q]}
+     addT(vn,bs,ik*ik,MBW)}}
+   const c=sharpFlag?(s14-s36)*sharpW+s36:(s36-s34)*sharpW+s34;let cc=C2.get(e);if(!cc){cc=[0,0];C2.set(e,cc)}cc[E[e][0]===v?0:1]=c}};
+ const isB=v=>{for(const ei of ve[v]){const ed=E[ei];if(ed&&isBorder(ed[0],ed[1]))return true}return false};
+ const evalM=(e,typ)=>{const[a,b]=E[e];if(locked[a]&&locked[b])return[6,0,0.5];let st=1;
+  if((bSoft||bHard)&&isB(a)&&isB(b)&&!isBorder(a,b))st=3;
+  let mode=locked[a]?0:locked[b]?1:(typ==null||typ===2)?2:typ;const cc=C2.get(e)||[0,0],ca=cc[0],cb=cc[1],sm=cb+ca;let c,t;
+  if(mode===0){c=cb;t=0}else if(mode===1){c=ca;t=1}else if(sm<=1e-20){c=sm*0.5;t=0.5}else{t=cb/sm;c=(ca-cb)*t+cb}
+  if(sm<1e-30&&st===1){st=0;c=Math.fround(AR[a]+AR[b])}return[st,c,t,Math.max(ca,cb)]};
+ if(MET)V.forEach((_,i)=>{if(alive[i])vcost(i)});
+ const insert=(e,typ)=>{let r;if(MET)r=evalM(e,typ);else if(typ==null||typ===2)r=evalcost(e);else{const[a,b]=E[e];r=[1,qe(add16(Q[a],Q[b]),typ?V[b]:V[a]),typ]}key.set(e,{st:r[0],c:r[1],t:r[2],mx:r[3]})};
  const lt=(x,y)=>x.st!==y.st?x.st<y.st:x.c!==y.c?x.c<y.c:x.e<y.e;
  const top=n=>{const out=[];key.forEach((k,e)=>{if(k.st>=6)return;const it={st:k.st,c:k.c,e};let i=out.length;while(i>0&&lt(it,out[i-1]))i--;if(i<n){out.splice(i,0,it);if(out.length>n)out.pop()}});return out};
  const check=e=>{const[a,b]=E[e],t=key.get(e).t,pa=V[a],pb=V[b],m=[(pb[0]-pa[0])*t+pa[0],(pb[1]-pa[1])*t+pa[1],(pb[2]-pa[2])*t+pa[2]];let st=0;const R={};
@@ -117,7 +143,7 @@ RED23.run=(v0,f0,P)=>{
     else{killEdge(o);ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}}
    else{ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}});
   V[a]=m;alive[b]=false;parent[b]=a;nalive--;ntri-=tris>=2?2:1;
-  const[r]=ring(a),U=new Set();[a,...r].forEach(x=>ve[x].forEach(ei=>U.add(ei)));
+  const[r]=ring(a),U=new Set();if(MET)[a,...r].forEach(x=>vcost(x));[a,...r].forEach(x=>ve[x].forEach(ei=>U.add(ei)));
   [...U].forEach(ei=>{const mm=dropMirror(ei);if(mm!=null&&E[mm])U.add(mm)});U.forEach(ei=>{if(E[ei]){insert(ei,2);if(qActive&&qline.includes(ei)){const k=key.get(ei),w=1-qlw;k.c=k.c*w*w}}})};
  E.forEach((_,e)=>insert(e,2));
  // how much to remove
@@ -139,7 +165,16 @@ RED23.run=(v0,f0,P)=>{
    group=(sims[1]<=sims[0]||thr<=sims[0])?group.slice(0,1):group.slice(0,2)}
   if(group.length===2&&!viamap){const[a0,b0]=E[group[0]],[a1,b1]=E[group[1]],sh=[a0,b0].filter(x=>x===a1||x===b1);
    if(sh.length){const w=sh[0],t0=a0===w?0:1,t1=a1===w?0:1;if(t0!==key.get(group[0]).t||t1!==key.get(group[1]).t){mirror.set(group[0],group[1]);mirror.set(group[1],group[0]);insert(group[0],t0);insert(group[1],t1);continue}}}
-  const need=method===2?2*group.length:group.length;if(remain-need<0||nalive-group.length<minKeep){
+  // Full Quad Loop Collapse: the chosen edge takes the whole loop of edges facing it across quads (both ways) in one step (measured red5.fql: the grid
+  // loses a whole row, the cube flattens to two quads).
+  if(P.fullquadloopcollapse){const k0=key.get(group[0]);if(k0.st===0)k0.t=1;const t0=k0.t,L=[group[0]],side=new Map([[group[0],E[group[0]][0]]]),seen=new Set(L);
+   for(let q=0;q<L.length;q++){const[a,b]=E[L[q]],sa=side.get(L[q]);vf[a].forEach(fi=>{const p=F[fi];if(!p||p.length!==4)return;const i=p.indexOf(a);
+    if(p[(i+1)%4]!==b&&p[(i+3)%4]!==b)return;const o=p[(i+1)%4]===b?[p[(i+2)%4],p[(i+3)%4]]:[p[(i+1)%4],p[(i+2)%4]],oe=eid(o[0],o[1]);if(oe<0||seen.has(oe))return;
+    const ofA=p[(i+1)%4]===b?p[(i+3)%4]:p[(i+1)%4],ofB=ofA===o[0]?o[1]:o[0];seen.add(oe);L.push(oe);side.set(oe,sa===a?ofA:ofB)})}
+   L.forEach(e=>{const k=key.get(e);if(k)k.t=E[e][0]===side.get(e)?t0:1-t0});group=L}
+  const need=method===2?2*group.length:group.length;
+  if(P.fullquadloopcollapse&&group.length>1&&(remain-need<0||nalive-group.length<minKeep)&&remain>0){group.forEach(e=>{const k=key.get(e);if(k)k.st=6});continue}
+  if(remain-need<0||nalive-group.length<minKeep){
    // Geomorph: the step that does not fit is made part of the way, (points x Ratio - points removed) / points in the step
    if(geo){morphed=true;const f=(n0all*ratio/100-(n0all-nalive))/group.length;if(f>0)group.forEach(e=>{if(!E[e])return;const[a,b]=E[e],t=key.get(e).t,pa=V[a],pb=V[b],T=PV?posOf(e):[pa[0]*(1-t)+t*pb[0],pa[1]*(1-t)+t*pb[1],pa[2]*(1-t)+t*pb[2]],g=1-f;
     V[a]=[g*pa[0]+T[0]*f,g*pa[1]+T[1]*f,g*pa[2]+T[2]*f];V[b]=[g*pb[0]+T[0]*f,g*pb[1]+T[1]*f,g*pb[2]+T[2]*f]})}

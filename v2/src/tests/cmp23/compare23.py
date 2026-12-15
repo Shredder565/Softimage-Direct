@@ -90,8 +90,16 @@ async def main():
             for m in re.finditer(r'<<ratio(\d+)>> (polymsh[^<]*?)(?= <<|$)',res):
                 cases.append((n,'ratio'+m.group(1),base,dict(P0,ratio=float(m.group(1))),gold.parse(m.group(2).strip()),None))
     R6=lines('softimage-results6.txt'); T6=open(G+'tests6.txt',encoding='utf-8',errors='replace').read()
-    for n,res in R6.items():
-        if not n.startswith('red5.'): continue
+    import glob as _g,os as _o
+    RT=[(R6,T6,'red5.')]
+    for f in sorted(_g.glob(G+'softimage-results*.txt')):
+        num=re.findall(r'results(\d+)\.txt',f)
+        if not num or int(num[0])<7 or not _o.path.exists(G+'tests%s.txt'%num[0]): continue
+        RT.append((lines(_o.path.basename(f)),open(G+'tests%s.txt'%num[0],encoding='utf-8',errors='replace').read(),'red7.'))
+    for R6x,T6x,pre in RT:
+     for n,res in R6x.items():
+        T6=T6x
+        if not n.startswith(pre): continue
         if res.startswith('ERROR'): errs4.append('%s %s'%(n,res.strip())); continue
         m=re.search(r"'=== "+re.escape(n)+r"\r?\n(.*?)End Function",T6,re.S); body=m.group(1)
         mm=re.search(r'AddPolygonMesh\(Array\(([^)]*)\), Array\(([^)]*)\)',body); mesh=None
@@ -112,6 +120,7 @@ async def main():
             else: P1['nbpts']=int(val)
             g=gold.parse(re.sub(r' EDGES=\S*','',m2.group(3)).strip())
             cases.append((n,kind+m2.group(2),base,P1,g,mesh))
+    T6=RT[0][1]
     psets23={}
     for n,res in R6.items():
         if not n.startswith('reduce23.') or res.startswith('ERROR'): continue

@@ -63,6 +63,7 @@ async def part2(verbose):
 R4='/home/claude/preview-src/golden/softimage-results4.txt'; T4='/home/claude/preview-src/golden/tests4.txt'
 import sys as _s
 if '--r6' in _s.argv: R4='/home/claude/preview-src/golden/softimage-results6.txt'; T4='/home/claude/preview-src/golden/tests6.txt'
+if '--r7' in _s.argv: R4='/home/claude/preview-src/golden/softimage-results7a.txt'; T4='/home/claude/preview-src/golden/tests7a.txt'
 OCTA_EDGES={0:(0,2)}   # the octahedron's edge 0 (between (4,0,0) and (0,4,0)): read off the measured results, edges.* has no octahedron list
 JS4="""(a)=>{const[base,size,ttype,tids,seq,gP,gF,gE,op]=a;objs=[];setSel([]);prim(base,'polymsh',1);const o=sel;
  for(const[k,v]of size){if(k==='length')o.v=o.v.map(p=>p.map(x=>x*v/8));if(k==='ulength')o.v=o.v.map(p=>[p[0]*v/8,p[1],p[2]]);if(k==='vlength')o.v=o.v.map(p=>[p[0],p[1],p[2]*v/8])}
@@ -91,10 +92,10 @@ def parse4():
         elif cur: B[cur].append(l)
     return R,B
 def spec4(body):
-    b='\n'.join(body); base=re.search(r'CreatePrim\("(\w+)"',b).group(1); size=[(k,float(v)) for k,v in re.findall(r'PSET o, "(\w+)", ([-\d.]+)',b)]
+    b='\n'.join(body); base=re.search(r'CreatePrim\("(\w+)"',b).group(1); size=[(k,float(v)) for k,v in re.findall(r'PSET7? o, "(\w+)", ([-\d.]+)',b)]
     op,tgt=re.search(r'ApplyTopoOp\("(\w+)", "([^"]*)"\)',b).groups(); seq=[];marks=[]
-    if 'OPSET' in b:
-        for k,v in re.findall(r'OPSET\(ops\(0\), "(\w+)", ([^)]+)\)',b): seq.append(('set',k,conv4(v)))
+    if 'OPSET' in b or 'result:' in b:
+        for k,v in re.findall(r'OPSET7?\(ops\(0\), "(\w+)", ([^)]+)\)',b): seq.append(('set',k,conv4(v)))
         seq.append(('read',)); marks=['end']
     else:
         for l in body:
@@ -106,6 +107,7 @@ def spec4(body):
     m=re.match(r'\w+(?:\.(pnt|edge|poly)\[([\d,]+)\])?$',tgt); tt={'pnt':'pnt','edge':'edge','poly':'poly',None:'obj'}[m.group(1)]; ids=[int(x) for x in m.group(2).split(',')] if m.group(2) else []
     return dict(base=base,size=size,op=op,tt=tt,ids=ids,seq=seq,marks=marks)
 def split4(res,marks):
+    if 'result:' in res: res=res.split('result:',1)[1]
     if marks==['end']: return [res[res.index('polymsh'):] if 'polymsh' in res else res]
     parts=re.split(r' <<[^>]*>> ',' '+res if not res.startswith('polymsh') else res)
     parts=[p.strip() for p in parts if p.strip()]
@@ -116,7 +118,7 @@ async def part3(verbose,pat):
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1400,'height':900}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         await pg.goto(HTML); await pg.wait_for_timeout(400); await pg.click('#note')
         for n in sorted(R):
-            if not re.match(r'(bevel22|dice22|reduce22|bevel23|reduce23)\.',n) or not re.search(pat,n): continue
+            if not re.match(r'(bevel22|dice22|reduce22|bevel23|reduce23|bevel7)\.',n) or not re.search(pat,n): continue
             sp=spec4(B[n]); pr=gold.parse(g1['prim.MeshSurface.'+sp['base']]); P0=[list(q) for q in pr['P']]
             for k,v in sp['size']:
                 if k not in ('length','ulength','vlength'): continue
