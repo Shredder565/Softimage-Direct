@@ -4348,6 +4348,4033 @@ Function T()
   c.Parameters("tangent").Value = True
   T = out & " tangent:" & POS(s)
 End Function
+'=== bevel22.dtype0.cube8.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube8.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube8.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube8.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube8.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube8.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube8.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube8.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube8.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube4.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube4.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube4.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube4.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube4.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube4.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube4.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube4.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube4.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube16.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube16.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cube16.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube16.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube16.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cube16.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube16.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube16.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cube16.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 16
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.grid8.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.grid8.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.grid8.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.grid8.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.grid8.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.grid8.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.grid8.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.grid8.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.grid8.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.grid16.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.grid16.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.grid16.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.grid16.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.grid16.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.grid16.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.grid16.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.grid16.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.grid16.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET o, "ulength", 16
+  PSET o, "vlength", 16
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.gridcell.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.gridcell.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.gridcell.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.gridcell.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.gridcell.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.gridcell.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.gridcell.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.gridcell.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.gridcell.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.octa.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.octa.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.octa.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.octa.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.octa.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.octa.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.octa.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.octa.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.octa.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.sphere.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.sphere.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.sphere.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.sphere.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.sphere.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.sphere.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.sphere.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.sphere.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.sphere.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cyl.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cyl.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype0.cyl.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 0)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cyl.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cyl.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype1.cyl.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 1)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cyl.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cyl.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.dtype2.cyl.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "distancetype", 2)
+  s = s & OPSET(ops(0), "ratio", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubeedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubeedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubeedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubeedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubeedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubeedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubeedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubeedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubeedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubeedge.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubepnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubepnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubepnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubepnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubepnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubepnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepnt.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubepoly.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubepoly.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cubepoly.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubepoly.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubepoly.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cubepoly.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepoly.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepoly.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepoly.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cubepoly.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cube4edge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cube4edge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cube4edge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cube4edge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cube4edge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cube4edge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4edge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4edge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4edge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4edge.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cube4pnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cube4pnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.cube4pnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cube4pnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cube4pnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.cube4pnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4pnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4pnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4pnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.cube4pnt.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  PSET o, "length", 4
+  Set ops = ApplyTopoOp("BevelComponent", "cube.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.gridedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.gridedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.gridedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.gridedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.gridedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.gridedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.gridedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.gridedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.gridedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.gridedge.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.sphereedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.sphereedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.sphereedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.sphereedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.sphereedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.sphereedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.sphereedge.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.sphereedge.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.sphereedge.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.sphereedge.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.spherepnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.spherepnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units0.spherepnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 0)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.spherepnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.spherepnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units1.spherepnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 1)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.spherepnt.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.spherepnt.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.spherepnt.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "ratio", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.units2.spherepnt.type2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.pnt[0]")
+  s = ""
+  s = s & OPSET(ops(0), "units", 2)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubeedge.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cubepoly.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octaedge.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.octapoly.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.cyledge.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.sphereedge.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2.sharp0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2.sharp2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "tesselatesharpness", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2.extra-1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", -1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2.extra0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n2.extra0.5.tangent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  s = s & OPSET(ops(0), "roundingextrapolation", 0.5)
+  s = s & OPSET(ops(0), "tangentroundingextrapolation", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n1.ratio0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "ratio", 0.25)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n1.dtype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "distancetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.round.gridedge.n1.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "center", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell0.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell0.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell0.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "tesselatejunctions", False)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell0.n1.param1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "junctionparaterization", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell0.n1.miter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell0.n1.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cell0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cell0.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell10.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell10.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell10.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "tesselatejunctions", False)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell10.n1.param1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "junctionparaterization", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell10.n1.miter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cell10.n1.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cell10
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cell10.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10]")
+  s = ""
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cells01.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cells01.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cells01.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "tesselatejunctions", False)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cells01.n1.param1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "junctionparaterization", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cells01.n1.miter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cells01.n1.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cells01
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cells01.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cellsL.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cellsL.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cellsL.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "tesselatejunctions", False)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cellsL.n1.param1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "junctionparaterization", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cellsL.n1.miter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cellsL.n1.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cellsL
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cellsL.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[10,11,19]")
+  s = ""
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.edges01.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.edges01.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.edges01.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "tesselatejunctions", False)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.edges01.n1.param1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "junctionparaterization", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.edges01.n1.miter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.edges01.n1.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.edges01
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.edges01.minangle90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "grid.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "minangleforjunctionmitering", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cubeedges01
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cubeedges01.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0,1]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.spherepoly
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.spherepoly.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.miter.cylpoly
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "miter", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel22.junction.cylpoly.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "nbsubdivs", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g0.8
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 0.8)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g1.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.g1.5.then.gridlike
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  s = s & OPSET(ops(0), "gridlike", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridsize1.5.only
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.gridlike.g1.5.disconnect
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  s = s & OPSET(ops(0), "disconnectedges", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubeobj.sweepreplay
+Function T()
+  NewScene , False
+  Dim o, ops, s, x
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube")
+  Set x = ops(0)
+  s = PARAMS(x)
+  x.Parameters("gridlike").Value = True
+  s = s & " <<gridlike=True>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridlike").Value = False
+  s = s & " <<back gridlike=False>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridsize").Value = 1.5
+  s = s & " <<gridsize=1.5>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridsize").Value = 1
+  s = s & " <<back gridsize=1>> " & GEO(o) & PARAMS(x)
+  T = s
+End Function
+'=== dice22.cubepoly.gridlike.g0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridlike.g0.8
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 0.8)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridlike.g1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridlike.g1.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridlike.g2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridlike.g3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.g1.5.then.gridlike
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  s = s & OPSET(ops(0), "gridlike", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridsize1.5.only
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.gridlike.g1.5.disconnect
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  s = s & OPSET(ops(0), "disconnectedges", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.cubepoly.sweepreplay
+Function T()
+  NewScene , False
+  Dim o, ops, s, x
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "cube.poly[0]")
+  Set x = ops(0)
+  s = PARAMS(x)
+  x.Parameters("gridlike").Value = True
+  s = s & " <<gridlike=True>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridlike").Value = False
+  s = s & " <<back gridlike=False>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridsize").Value = 1.5
+  s = s & " <<gridsize=1.5>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridsize").Value = 1
+  s = s & " <<back gridsize=1>> " & GEO(o) & PARAMS(x)
+  T = s
+End Function
+'=== dice22.gridobj.gridlike.g0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 0.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridlike.g0.8
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 0.8)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridlike.g1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridlike.g1.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridlike.g2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridlike.g3
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 3)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.g1.5.then.gridlike
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  s = s & OPSET(ops(0), "gridlike", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridsize1.5.only
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.gridlike.g1.5.disconnect
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "gridlike", True)
+  s = s & OPSET(ops(0), "gridsize", 1.5)
+  s = s & OPSET(ops(0), "disconnectedges", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== dice22.gridobj.sweepreplay
+Function T()
+  NewScene , False
+  Dim o, ops, s, x
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DicePolygons", "grid")
+  Set x = ops(0)
+  s = PARAMS(x)
+  x.Parameters("gridlike").Value = True
+  s = s & " <<gridlike=True>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridlike").Value = False
+  s = s & " <<back gridlike=False>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridsize").Value = 1.5
+  s = s & " <<gridsize=1.5>> " & GEO(o) & PARAMS(x)
+  x.Parameters("gridsize").Value = 1
+  s = s & " <<back gridsize=1>> " & GEO(o) & PARAMS(x)
+  T = s
+End Function
+'=== reduce22.Cube.cachetype0.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.cachetype0.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.cachetype1.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.cachetype1.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.cachetype2.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.cachetype2.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.cache.history
+Function T()
+  NewScene , False
+  Dim o, ops, s, x
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  Set x = ops(0)
+  s = GEO(o) & PARAMS(x)
+  x.Parameters("cachetype").Value = 2
+  s = s & " <<cachetype=2>> " & GEO(o) & PARAMS(x)
+  x.Parameters("cachetype").Value = 1
+  s = s & " <<back cachetype=1>> " & GEO(o) & PARAMS(x)
+  x.Parameters("ratio").Value = 25
+  s = s & " <<ratio=25>> " & GEO(o)
+  x.Parameters("ratio").Value = 50
+  s = s & " <<ratio=50>> " & GEO(o)
+  x.Parameters("uselod").Value = True
+  s = s & " <<uselod=True>> " & GEO(o)
+  x.Parameters("uselod").Value = False
+  s = s & " <<uselod=False>> " & GEO(o)
+  x.Parameters("cachetype").Value = 0
+  s = s & " <<cachetype=0>> " & GEO(o)
+  x.Parameters("cachetype").Value = 1
+  s = s & " <<cachetype=1 again>> " & GEO(o)
+  x.Parameters("preserveboundaries").Value = False
+  s = s & " <<preserveboundaries=False>> " & GEO(o)
+  T = s
+End Function
+'=== reduce22.Cube.uselod.cachetype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "cachetype", 2)
+  s = s & OPSET(ops(0), "uselod", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.uselod.lodratio50.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 50)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.uselod.lodratio50.min60
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 50)
+  s = s & OPSET(ops(0), "lodminratio", 60)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.uselod.lodratio25.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 25)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Cube.uselod.lodratio75.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 75)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cachetype0.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cachetype0.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cachetype1.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cachetype1.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cachetype2.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cachetype2.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.cache.history
+Function T()
+  NewScene , False
+  Dim o, ops, s, x
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  Set x = ops(0)
+  s = GEO(o) & PARAMS(x)
+  x.Parameters("cachetype").Value = 2
+  s = s & " <<cachetype=2>> " & GEO(o) & PARAMS(x)
+  x.Parameters("cachetype").Value = 1
+  s = s & " <<back cachetype=1>> " & GEO(o) & PARAMS(x)
+  x.Parameters("ratio").Value = 25
+  s = s & " <<ratio=25>> " & GEO(o)
+  x.Parameters("ratio").Value = 50
+  s = s & " <<ratio=50>> " & GEO(o)
+  x.Parameters("uselod").Value = True
+  s = s & " <<uselod=True>> " & GEO(o)
+  x.Parameters("uselod").Value = False
+  s = s & " <<uselod=False>> " & GEO(o)
+  x.Parameters("cachetype").Value = 0
+  s = s & " <<cachetype=0>> " & GEO(o)
+  x.Parameters("cachetype").Value = 1
+  s = s & " <<cachetype=1 again>> " & GEO(o)
+  x.Parameters("preserveboundaries").Value = False
+  s = s & " <<preserveboundaries=False>> " & GEO(o)
+  T = s
+End Function
+'=== reduce22.Grid.uselod.cachetype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "cachetype", 2)
+  s = s & OPSET(ops(0), "uselod", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.uselod.lodratio50.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 50)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.uselod.lodratio50.min60
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 50)
+  s = s & OPSET(ops(0), "lodminratio", 60)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.uselod.lodratio25.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 25)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Grid.uselod.lodratio75.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 75)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cachetype0.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cachetype0.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 0)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cachetype1.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cachetype1.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 1)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cachetype2.r0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 0)
+  s = s & OPSET(ops(0), "cachetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cachetype2.r50
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "ratio", 50)
+  s = s & OPSET(ops(0), "cachetype", 2)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.cache.history
+Function T()
+  NewScene , False
+  Dim o, ops, s, x
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  Set x = ops(0)
+  s = GEO(o) & PARAMS(x)
+  x.Parameters("cachetype").Value = 2
+  s = s & " <<cachetype=2>> " & GEO(o) & PARAMS(x)
+  x.Parameters("cachetype").Value = 1
+  s = s & " <<back cachetype=1>> " & GEO(o) & PARAMS(x)
+  x.Parameters("ratio").Value = 25
+  s = s & " <<ratio=25>> " & GEO(o)
+  x.Parameters("ratio").Value = 50
+  s = s & " <<ratio=50>> " & GEO(o)
+  x.Parameters("uselod").Value = True
+  s = s & " <<uselod=True>> " & GEO(o)
+  x.Parameters("uselod").Value = False
+  s = s & " <<uselod=False>> " & GEO(o)
+  x.Parameters("cachetype").Value = 0
+  s = s & " <<cachetype=0>> " & GEO(o)
+  x.Parameters("cachetype").Value = 1
+  s = s & " <<cachetype=1 again>> " & GEO(o)
+  x.Parameters("preserveboundaries").Value = False
+  s = s & " <<preserveboundaries=False>> " & GEO(o)
+  T = s
+End Function
+'=== reduce22.Sphere.uselod.cachetype2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "cachetype", 2)
+  s = s & OPSET(ops(0), "uselod", True)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.uselod.lodratio50.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 50)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.uselod.lodratio50.min60
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 50)
+  s = s & OPSET(ops(0), "lodminratio", 60)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.uselod.lodratio25.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 25)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== reduce22.Sphere.uselod.lodratio75.min90
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  s = ""
+  s = s & OPSET(ops(0), "uselod", True)
+  s = s & OPSET(ops(0), "lodratio", 75)
+  s = s & OPSET(ops(0), "lodminratio", 90)
+  T = s & " " & GEO(o) & PARAMS(ops(0))
+End Function
 '=== opall.ApplyOp.AddEdge
 Function T()
   NewScene , False

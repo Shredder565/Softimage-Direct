@@ -174,3 +174,22 @@ End Function
 Function BOTHPOS(o)
   BOTHPOS = POS(o) & LPOS(o)
 End Function
+
+Function PSET(o, nm, v)
+  Dim n
+  On Error Resume Next
+  For Each n In o.Primitives
+    n.Parameters(nm).Value = v
+    Err.Clear
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    n.Parameters(nm).Value = v
+    Err.Clear
+  Next
+End Function
+Function OPSET(op, nm, v)
+  On Error Resume Next
+  op.Parameters(nm).Value = v
+  If Err.Number <> 0 Then OPSET = " [set " & nm & " failed]" Else OPSET = ""
+  Err.Clear
+End Function

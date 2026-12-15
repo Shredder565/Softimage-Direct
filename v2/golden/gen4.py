@@ -59,6 +59,7 @@ for cns,drv in [("Position","cube"),("Orientation","cube"),("Direction","cube"),
 ns={'T':T,'HELP':HELP}
 for f in ['/home/claude/preview-src/cmp25/next_tests.py']+EXTRA:
     exec(open(f).read(),ns)
+    if 'NT_HELP' in ns: ns['HELP']+=ns.pop('NT_HELP')
 HELP=ns['HELP']
 new=dict(blocks('tests3.txt'))
 for nm,b in new.items():
