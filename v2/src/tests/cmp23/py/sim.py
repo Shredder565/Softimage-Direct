@@ -201,6 +201,11 @@ class Red:
         elif pm=='only_a': pass
         elif pm=='only_b': M.plist[a]=list(M.plist[b])
         # polygons
+        prn=getattr(s.o,'prenum',None)
+        if prn:
+            touched=[fi for fi,p in enumerate(M.f) if p is not None and (b in p or (prn=='ab' and a in p))]
+            for fi in touched:
+                M.f.append(M.f[fi]); M.f[fi]=None
         for fi,p in enumerate(M.f):
             if p is None: continue
             if b in p:
@@ -211,8 +216,10 @@ class Red:
         mm=s.mirror.pop(e,None)
         if mm is not None: s.mirror.pop(mm,None)
         del s.key[e]; M.e[e]=None; del M.ek[(min(a,b),max(a,b))]
+        retarg=[]; merged=[]
         for ei,ed in enumerate(M.e):
             if ed is None or b not in ed: continue
+            retarg.append(ei)
             x=ed[0] if ed[1]==b else ed[1]
             k2=(min(a,x),max(a,x)); del M.ek[(min(b,x),max(b,x))]
             if k2 in M.ek:
@@ -223,10 +230,26 @@ class Red:
                 M.e[drop]=None; s.key.pop(drop,None)
                 mm=s.mirror.pop(drop,None)
                 if mm is not None: s.mirror.pop(mm,None)
+                merged.append(keep)
                 if keep==ei: ed[ed.index(b)]=a; M.ek[k2]=ei
             else:
                 ed[ed.index(b)]=a; M.ek[k2]=ei
         M.v[a]=m; M.alive[b]=False; M.nv-=1
+        rn=getattr(s.o,'renum',None)
+        if rn:
+            inc=[ei for ei,ed in enumerate(M.e) if ed is not None and a in ed]
+            if rn=='retarg': inc=[x for x in retarg if M.e[x] is not None]
+            elif rn=='merged': inc=sorted(set(x for x in merged if M.e[x] is not None))
+            elif rn=='retarg+merged': inc=sorted(set(x for x in retarg+merged if M.e[x] is not None))
+            elif rn=='a_own': inc=[x for x in inc if x not in retarg]
+            if rn=='ring':
+                r0,ids0=M.ring(a); inc=[x for x in ids0 if x!=-1]+[x for x in inc if x not in ids0]
+            elif rn=='desc': inc=inc[::-1]
+            for ei in inc:
+                ne=len(M.e); M.e.append(M.e[ei]); M.e[ei]=None; ed=M.e[ne]; M.ek[(min(ed),max(ed))]=ne
+                if ei in s.key: k=s.key.pop(ei); s.key[ne]=(k[0],k[1],ne); s.t[ne]=s.t.pop(ei,0.5)
+                mm=s.mirror.pop(ei,None)
+                if mm is not None: s.mirror.pop(mm,None)
         # re-evaluate edges around the ring of a
         r,_=M.ring(a); vs=set(r)|{a}; U=set()
         for ei,ed in enumerate(M.e):

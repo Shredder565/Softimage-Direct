@@ -1,0 +1,4149 @@
+'=== same5.prim.MeshSurface.Cube
+Function T()
+  NewScene , False
+  Dim o
+  Set o = CreatePrim("Cube", "MeshSurface")
+  T = PARAMS(o.ActivePrimitive)
+  On Error Resume Next
+  T = GEO(o) & T
+End Function
+'=== same5.topo.BevelComponent.Cube.edge0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("BevelComponent", "cube.edge[0]")
+  T = GEO(o)
+  On Error Resume Next
+  T = T & PARAMS(ops(0))
+End Function
+'=== same5.cns.Pose.compTrue
+Function T()
+  NewScene , False
+  Dim s
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s)
+  On Error Resume Next
+  T = T & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== gen5.Birail.order0.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order0.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order1.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "rail1;rail2;arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order1.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "rail1;rail2;arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order2.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "rail1;arc;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order2.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "rail1;arc;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order3.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc,rail1,rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order3.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc,rail1,rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order4.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "rail1,rail2,arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.order4.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  T = "setup:" & Err.Description & " geo-arc:" & GEO(Dictionary.GetObject("arc")) & " geo-rail1:" & GEO(Dictionary.GetObject("rail1"))
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "rail1,rail2,arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.Birail.siApplyOp
+Function T()
+  NewScene , False
+  Dim ops, o
+  On Error Resume Next
+  
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4)
+  LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4)
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+
+  Set ops = SIApplyOp("Birail", "arc;rail1;rail2", 3, siPersistentOperation, , siKeepGenOpInputs)
+  T = "apply:" & Err.Description
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen5.CrvFillet.case0.NurbsCurve
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(0, 0, 0), Array(0, 4, 0)
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case0.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(0, 0, 0), Array(0, 4, 0)
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "MeshSurface", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case1.NurbsCurve
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(0, 0, 0), Array(0, 4, 0)
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case1.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(0, 0, 0), Array(0, 4, 0)
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "MeshSurface", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case2.NurbsCurve
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(-1, -3, 0), Array(1, 3, 0)
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case2.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(-1, -3, 0), Array(1, 3, 0)
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "MeshSurface", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case3.NurbsCurve
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  CreatePrim "Arc", "NurbsCurve" : CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc1", 0, 0, 90 : Translate "arc1", 4, 0, 0
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== gen5.CrvFillet.case3.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n, r
+  On Error Resume Next
+  
+  CreatePrim "Arc", "NurbsCurve" : CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc1", 0, 0, 90 : Translate "arc1", 4, 0, 0
+
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "MeshSurface", "arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = "apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  For Each r In Array(0.5, 2)
+    ops(0).Parameters("radius").Value = r
+    T = T & " <<radius=" & r & ">> " & GEO(o)
+    Err.Clear
+  Next
+End Function
+'=== cns3.Position.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Scaling.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Scaling", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Scaling.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Scaling", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Scaling.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Scaling", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Scaling.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Scaling", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Scaling.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Scaling", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Scaling.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Scaling", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Distance.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Distance", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Distance.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Distance", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Distance.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Distance", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Distance.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Distance", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Distance.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Distance", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Distance.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Distance", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Symmetry.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Symmetry", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Symmetry.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Symmetry", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Symmetry.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Symmetry", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Symmetry.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Symmetry", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Symmetry.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Symmetry", "sphere", "cube", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Symmetry.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Symmetry", "sphere", "cube", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.TwoPoints.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "TwoPoints", "sphere", "cube,cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.TwoPoints.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "TwoPoints", "sphere", "cube,cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.TwoPoints.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube,cube1"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "TwoPoints", "sphere", "cube,cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.TwoPoints.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube,cube1"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "TwoPoints", "sphere", "cube,cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.TwoPoints.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube,cube1"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "TwoPoints", "sphere", "cube,cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.TwoPoints.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube,cube1"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "TwoPoints", "sphere", "cube,cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.ThreePoints.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "ThreePoints", "sphere", "cube,cube1,cube2", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.ThreePoints.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "ThreePoints", "sphere", "cube,cube1,cube2", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.ThreePoints.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube,cube1,cube2"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "ThreePoints", "sphere", "cube,cube1,cube2", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.ThreePoints.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "cube,cube1,cube2"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "ThreePoints", "sphere", "cube,cube1,cube2", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.ThreePoints.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube,cube1,cube2"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "ThreePoints", "sphere", "cube,cube1,cube2", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.ThreePoints.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "cube,cube1,cube2"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "ThreePoints", "sphere", "cube,cube1,cube2", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "cube", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("cube"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Path.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Path", "sphere", "arc", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "arc", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "arc", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "arc", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("arc"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Path.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Path", "sphere", "arc", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "arc", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "arc", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "arc", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("arc"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Path.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "arc"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Path", "sphere", "arc", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "arc", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "arc", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "arc", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("arc"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Path.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "arc"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Path", "sphere", "arc", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "arc", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "arc", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "arc", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("arc"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Path.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "arc"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Path", "sphere", "arc", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "arc", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "arc", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "arc", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("arc"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Path.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "arc"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Path", "sphere", "arc", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "arc", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "arc", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "arc", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("arc"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Surface.obj.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Surface", "sphere", "grid", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "grid", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "grid", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "grid", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("grid"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Surface.obj.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Surface", "sphere", "grid", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "grid", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "grid", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "grid", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("grid"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Surface.drv.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "grid"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Surface", "sphere", "grid", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "grid", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "grid", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "grid", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("grid"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Surface.drv.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "grid"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Surface", "sphere", "grid", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "grid", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "grid", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "grid", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("grid"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Surface.both.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "grid"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Surface", "sphere", "grid", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "grid", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "grid", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "grid", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("grid"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Surface.both.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "null", "sphere"
+  ParentObj "null1", "grid"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Surface", "sphere", "grid", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Translate "grid", 2, 3, 1, siAbsolute, siGlobal
+  out = out & " moved:" & BOTHPOS(s)
+  Rotate "grid", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " turned:" & BOTHPOS(s)
+  Scale "grid", 2, 1, 3, siAbsolute, siGlobal
+  out = out & " scaled:" & BOTHPOS(s)
+  Rotate "null", 0, 30, 0, siRelative, siGlobal : Translate "null", 1, 1, 1, siRelative, siGlobal
+  out = out & ERRS("null moved") & " nullmoved:" & BOTHPOS(s)
+  Rotate "null1", 15, 0, 0, siRelative, siGlobal
+  out = out & ERRS("null1 moved") & " null1moved:" & BOTHPOS(s) & " driver:" & POS(Dictionary.GetObject("grid"))
+  T = out & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.childofdriver.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Position.childofdriver.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Position", "sphere", "cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.childofdriver.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Orientation.childofdriver.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Orientation", "sphere", "cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.childofdriver.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.childofdriver.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Pose", "sphere", "cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.childofdriver.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube1", False
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Direction.childofdriver.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ParentObj "cube", "sphere"
+  out = "before:" & BOTHPOS(s)
+  On Error Resume Next
+  ApplyCns "Direction", "sphere", "cube1", True
+  out = out & ERRS("ApplyCns") & " applied:" & BOTHPOS(s)
+  Rotate "cube", 0, 90, 0, siAbsolute, siGlobal
+  out = out & " parentturned:" & BOTHPOS(s)
+  Translate "cube1", 0, 0, 0, siAbsolute, siGlobal
+  T = out & " drivermoved:" & BOTHPOS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl0
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 2, 2, 2, siAbsolute, siGlobal
+  Rotate "cube", 40, 50, 60, siAbsolute, siGlobal : Scale "cube", 3, 2, 0.5, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl1
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 0, 0, siAbsolute, siGlobal : Scale "sphere", 1, 1, 1, siAbsolute, siGlobal
+  Rotate "cube", 30, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 3, 2, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl2
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", -20, 70, 10, siAbsolute, siGlobal : Scale "sphere", 0.5, 0.5, 0.5, siAbsolute, siGlobal
+  Rotate "cube", 10, 20, 30, siAbsolute, siGlobal : Scale "cube", 4, 1, 2, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl3
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl4
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 3, 2, 1, siAbsolute, siGlobal
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl5
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 0, 0, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", 0, 0, 30, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl6
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 0, 0, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", 40, 50, 60, siAbsolute, siGlobal : Scale "cube", 3, 2, 0.5, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl7
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 3, 2, 1, siAbsolute, siGlobal
+  Rotate "cube", 40, 50, 60, siAbsolute, siGlobal : Scale "cube", 3, 2, 0.5, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl8
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", 40, 50, 60, siAbsolute, siGlobal : Scale "cube", 0.5, 2, 3, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl9
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 40, 50, 60, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", 10, 20, 30, siAbsolute, siGlobal : Scale "cube", 3, 2, 0.5, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl10
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", -40, 50, -60, siAbsolute, siGlobal : Scale "cube", 3, 2, 0.5, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl11
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 80, -30, 15, siAbsolute, siGlobal : Scale "sphere", 2, 0.5, 1.5, siAbsolute, siGlobal
+  Rotate "cube", 5, 75, -20, siAbsolute, siGlobal : Scale "cube", 1, 3, 0.7, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl12
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 2, 3, siAbsolute, siGlobal
+  Rotate "cube", 40, 50, 60, siAbsolute, siGlobal : Scale "cube", 3, 2, 2, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.Pose.scl13
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 1, 3, siAbsolute, siGlobal
+  Rotate "cube", 40, 50, 60, siAbsolute, siGlobal : Scale "cube", 3, 2, 0.5, siAbsolute, siGlobal
+  out = "before:" & POS(s)
+  ApplyCns "Pose", "sphere", "cube", True
+  out = out & " applied:" & POS(s)
+  Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
+  T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns3.decomp.scl0
+Function T()
+  NewScene , False
+  Dim mx, tf, vv, out
+  On Error Resume Next
+  Set mx = XSIMath.CreateMatrix4(0.2724, 0.2349, 0.6672, 0, -0.1424, 0.4413, -0.3929, 0, -0.1289, 0.009, 1.844, 0, 0, 0, 0, 1)
+  out = ERRS("matrix")
+  Set tf = XSIMath.CreateTransform
+  tf.SetMatrix4 mx
+  out = out & ERRS("SetMatrix4")
+  Set vv = XSIMath.CreateVector3
+  tf.GetScaling vv
+  out = out & " scl=" & R(vv.X) & "," & R(vv.Y) & "," & R(vv.Z) & ERRS("GetScaling")
+  tf.GetScalingOrientationXYZAngles vv
+  out = out & " sclori=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetScalingOrientationXYZAngles")
+  tf.GetRotationXYZAngles vv
+  T = out & " rot=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetRotationXYZAngles")
+End Function
+'=== cns3.decomp.scl4
+Function T()
+  NewScene , False
+  Dim mx, tf, vv, out
+  On Error Resume Next
+  Set mx = XSIMath.CreateMatrix4(0.2617, -0.0503, 1.2223, 0, 0.1497, 0.9658, -0.5186, 0, -0.5772, 0.3585, 4.6849, 0, 0, 0, 0, 1)
+  out = ERRS("matrix")
+  Set tf = XSIMath.CreateTransform
+  tf.SetMatrix4 mx
+  out = out & ERRS("SetMatrix4")
+  Set vv = XSIMath.CreateVector3
+  tf.GetScaling vv
+  out = out & " scl=" & R(vv.X) & "," & R(vv.Y) & "," & R(vv.Z) & ERRS("GetScaling")
+  tf.GetScalingOrientationXYZAngles vv
+  out = out & " sclori=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetScalingOrientationXYZAngles")
+  tf.GetRotationXYZAngles vv
+  T = out & " rot=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetRotationXYZAngles")
+End Function
+'=== cns3.decomp.shearA
+Function T()
+  NewScene , False
+  Dim mx, tf, vv, out
+  On Error Resume Next
+  Set mx = XSIMath.CreateMatrix4(1, 0, 0, 0, 0.5, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1)
+  out = ERRS("matrix")
+  Set tf = XSIMath.CreateTransform
+  tf.SetMatrix4 mx
+  out = out & ERRS("SetMatrix4")
+  Set vv = XSIMath.CreateVector3
+  tf.GetScaling vv
+  out = out & " scl=" & R(vv.X) & "," & R(vv.Y) & "," & R(vv.Z) & ERRS("GetScaling")
+  tf.GetScalingOrientationXYZAngles vv
+  out = out & " sclori=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetScalingOrientationXYZAngles")
+  tf.GetRotationXYZAngles vv
+  T = out & " rot=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetRotationXYZAngles")
+End Function
+'=== cns3.decomp.shearB
+Function T()
+  NewScene , False
+  Dim mx, tf, vv, out
+  On Error Resume Next
+  Set mx = XSIMath.CreateMatrix4(2, 0.3, 0.1, 0, 0, 1, 0.4, 0, 0.2, 0, 0.5, 0, 0, 0, 0, 1)
+  out = ERRS("matrix")
+  Set tf = XSIMath.CreateTransform
+  tf.SetMatrix4 mx
+  out = out & ERRS("SetMatrix4")
+  Set vv = XSIMath.CreateVector3
+  tf.GetScaling vv
+  out = out & " scl=" & R(vv.X) & "," & R(vv.Y) & "," & R(vv.Z) & ERRS("GetScaling")
+  tf.GetScalingOrientationXYZAngles vv
+  out = out & " sclori=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetScalingOrientationXYZAngles")
+  tf.GetRotationXYZAngles vv
+  T = out & " rot=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetRotationXYZAngles")
+End Function
+'=== cns3.Surface.tangent.a
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 0, 0, siAbsolute, siGlobal
+  On Error Resume Next
+  
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0
+  c.Parameters("posv").Value = 0
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Surface.tangent.b
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal
+  On Error Resume Next
+  
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0.5
+  c.Parameters("posv").Value = 0.5
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Surface.tangent.c
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 170, 10, 170, siAbsolute, siGlobal
+  On Error Resume Next
+  
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0
+  c.Parameters("posv").Value = 0
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Surface.tangent.d
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 90, 0, siAbsolute, siGlobal
+  On Error Resume Next
+  
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0.3
+  c.Parameters("posv").Value = 0.8
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Surface.tangent.e
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal
+  On Error Resume Next
+  Rotate "grid", 30, 0, 45, siAbsolute, siGlobal
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0.3
+  c.Parameters("posv").Value = 0.8
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Surface.tangent.f
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal
+  On Error Resume Next
+  Translate "grid.pnt[(4,0),(4,1),(4,2),(4,3),(4,4),(4,5),(4,6),(4,7),(4,8)]", 0, 2, 0, siRelative, siGlobal
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0.5
+  c.Parameters("posv").Value = 0.5
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Surface.tangent.g
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal
+  On Error Resume Next
+  Translate "grid.pnt[(4,0),(4,1),(4,2),(4,3),(4,4),(4,5),(4,6),(4,7),(4,8)]", 0, 2, 0, siRelative, siGlobal
+  out = ERRS("grid change") & "before:" & POS(s)
+  ApplyCns "Surface", "sphere", "grid", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("posu").Value = 0.25
+  c.Parameters("posv").Value = 0.5
+  out = out & " placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  out = out & " tangent:" & POS(s)
+  c.Parameters("dirx").Value = 0 : c.Parameters("diry").Value = 0 : c.Parameters("dirz").Value = 1
+  out = out & ERRS("dir") & " dirZ:" & POS(s)
+  c.Parameters("dirx").Value = 1 : c.Parameters("dirz").Value = 0
+  c.Parameters("pointalongpathnrm").Value = True
+  out = out & " nrm:" & POS(s)
+  c.Parameters("upvct_active").Value = True
+  out = out & ERRS("upvct") & " upvct:" & POS(s)
+  c.Parameters("upvct_active").Value = False : c.Parameters("pointalongpathnrm").Value = False
+  Rotate "sphere", 0, 0, 40, siAbsolute, siLocal
+  out = out & ERRS("rotate") & " sphereturned:" & BOTHPOS(s)
+  c.Parameters("posu").Value = 0.75
+  T = out & " moved:" & POS(s) & ERRS("end") & PARAMS(c) & " grid:" & GEO(Dictionary.GetObject("grid"))
+End Function
+'=== cns3.Path.tangent.0_0_0
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 0, 0, siAbsolute, siGlobal
+  ApplyCns "Path", "sphere", "arc", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("perc").Value = 30
+  out = "placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  T = out & " tangent:" & POS(s)
+End Function
+'=== cns3.Path.tangent.10_20_30
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal
+  ApplyCns "Path", "sphere", "arc", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("perc").Value = 30
+  out = "placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  T = out & " tangent:" & POS(s)
+End Function
+'=== cns3.Path.tangent.170_10_170
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 170, 10, 170, siAbsolute, siGlobal
+  ApplyCns "Path", "sphere", "arc", False
+  Set c = s.Kinematics.Constraints(0)
+  c.Parameters("perc").Value = 30
+  out = "placed:" & POS(s)
+  c.Parameters("tangent").Value = True
+  T = out & " tangent:" & POS(s)
+End Function
+'=== cns4.Direction.read.pos
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ApplyCns "Direction", "sphere", "cube", False
+  out = "applied:" & POS(s)
+  Translate "cube", -4, 6, 1, siAbsolute, siGlobal
+  out = out & " moved1:" & POS(s)
+  Translate "cube", 1, 2, 9, siAbsolute, siGlobal
+  out = out & " moved2:" & POS(s)
+  Translate "cube", 5, 1, -2, siAbsolute, siGlobal
+  T = out & " back:" & POS(s)
+End Function
+'=== cns4.Direction.read.lpos
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ApplyCns "Direction", "sphere", "cube", False
+  out = "applied:" & BOTHPOS(s)
+  Translate "cube", -4, 6, 1, siAbsolute, siGlobal
+  out = out & " moved1:" & BOTHPOS(s)
+  Translate "cube", 1, 2, 9, siAbsolute, siGlobal
+  out = out & " moved2:" & BOTHPOS(s)
+  Translate "cube", 5, 1, -2, siAbsolute, siGlobal
+  T = out & " back:" & BOTHPOS(s)
+End Function
+'=== cns4.Direction.read.rotx
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ApplyCns "Direction", "sphere", "cube", False
+  out = "applied:" & POS(s) & " rx=" & R(s.Kinematics.Local.Parameters("rotx").Value)
+  Translate "cube", -4, 6, 1, siAbsolute, siGlobal
+  out = out & " moved1:" & POS(s) & " rx=" & R(s.Kinematics.Local.Parameters("rotx").Value)
+  Translate "cube", 1, 2, 9, siAbsolute, siGlobal
+  out = out & " moved2:" & POS(s) & " rx=" & R(s.Kinematics.Local.Parameters("rotx").Value)
+  Translate "cube", 5, 1, -2, siAbsolute, siGlobal
+  T = out & " back:" & POS(s) & " rx=" & R(s.Kinematics.Local.Parameters("rotx").Value)
+End Function
+'=== cns4.Symmetry.twoway.compFalse
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ApplyCns "Symmetry", "sphere", "cube", False
+  out = "applied:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Translate "sphere", 3, 1, 2, siAbsolute, siGlobal
+  out = out & " spheremoved:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Rotate "sphere", 0, 30, 0, siAbsolute, siGlobal
+  out = out & " sphereturned:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " cubeturned:" & POS(s) & LPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  T = out & " cubescaled:" & POS(s) & LPOS(s) & " again:" & POS(s)
+End Function
+'=== cns4.Symmetry.twoway.compTrue
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  ApplyCns "Symmetry", "sphere", "cube", True
+  out = "applied:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Translate "sphere", 3, 1, 2, siAbsolute, siGlobal
+  out = out & " spheremoved:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Rotate "sphere", 0, 30, 0, siAbsolute, siGlobal
+  out = out & " sphereturned:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " cubeturned:" & POS(s) & LPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  T = out & " cubescaled:" & POS(s) & LPOS(s) & " again:" & POS(s)
+End Function
+'=== cns4.Pose.uniform0
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", -20, 70, 10, siAbsolute, siGlobal : Scale "sphere", 0.5, 0.5, 0.5, siAbsolute, siGlobal
+  Rotate "cube", 10, 20, 30, siAbsolute, siGlobal : Scale "cube", 4, 1, 2, siAbsolute, siGlobal
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns4.Pose.uniform1
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", -20, 70, 10, siAbsolute, siGlobal : Scale "sphere", 1, 1, 1, siAbsolute, siGlobal
+  Rotate "cube", 10, 20, 30, siAbsolute, siGlobal : Scale "cube", 4, 1, 2, siAbsolute, siGlobal
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns4.Pose.uniform2
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 0, 0, 0, siAbsolute, siGlobal : Scale "sphere", 1, 1, 1, siAbsolute, siGlobal
+  Rotate "cube", 10, 20, 30, siAbsolute, siGlobal : Scale "cube", 4, 1, 2, siAbsolute, siGlobal
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns4.Pose.uniform3
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 1, 1, siAbsolute, siGlobal
+  Rotate "cube", 0, 45, 0, siAbsolute, siGlobal : Scale "cube", 1, 4, 2, siAbsolute, siGlobal
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function
+'=== cns4.Pose.uniform4
+Function T()
+  NewScene , False
+  Dim s, k, out, c
+  Set s = CreatePrim("Sphere", "MeshSurface")
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "sphere", 1, 2, 3 : Rotate "sphere", 10, 20, 30
+  Translate "cube", 5, 1, -2 : Rotate "cube", 0, 45, 0 : Scale "cube", 1, 2, 1
+  Translate "cube1", -3, 4, 2
+  Translate "cube2", 0, -2, 6
+  GetPrim "Null"
+  GetPrim "Null"
+  Translate "null", 1, -2, 0.5 : Rotate "null", 25, -40, 60 : Scale "null", 1.5, 0.7, 2
+  Translate "null1", -2, 1, 3 : Rotate "null1", -70, 15, 110 : Scale "null1", 0.6, 1.8, 1.2
+
+  Rotate "sphere", 10, 20, 30, siAbsolute, siGlobal : Scale "sphere", 1, 1, 1, siAbsolute, siGlobal
+  Rotate "cube", 0, 45, 0, siAbsolute, siGlobal : Scale "cube", 2, 4, 1, siAbsolute, siGlobal
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s) & PARAMS(s.Kinematics.Constraints(0))
+End Function

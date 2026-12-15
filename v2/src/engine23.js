@@ -25,8 +25,9 @@
 // torus points are made exactly as the original makes them (see the end of this file). The run goes down to 3 points (no minimum of 4).
 // Geomorph: points removed = floor(points x Ratio), and the step that does not fit is made part of the way. Use Existing Vertex Position: only the two ends
 // are tried (on a flat area the end with the larger fan is kept). Preserve Volume: the new point is pushed along the new fan's normal (built, matches the
-// first steps only). Reproduced: cube, octahedron, grid, sphere, torus (every step), every hand-built mesh. Not: icosahedron (its points are not made
-// exactly as the original's: radius 4.0000779, golden ratio 1.618034), Use LOD, Quad Line Weight, Full Quad Loop Collapse, Metric 1/2.
+// first steps only). Quad Line Weight: see the main loop. Reproduced: cube, octahedron, grid, sphere, torus (every step), icosahedron (7 of 8: the last
+// step is a three-way tie to the last bit, Softimage takes the edge with the highest number), every hand-built mesh. Not built: Use LOD stage choice,
+// Full Quad Loop Collapse, Metric 1/2.
 (()=>{const OPS=TOPO12.OPS;
 const RED23={};
 RED23.run=(v0,f0,P)=>{
@@ -40,6 +41,7 @@ RED23.run=(v0,f0,P)=>{
  const s=+P.sharpnessratio,sharpFlag=s>0.5,sharpW=(s>0.5?s-0.5:s)*2;
  let bx=P.preserveboundaries?(+P.boundariesweight)*0.5:0;const bHard=bx>=1,bSoft=bx>0&&bx<1;
  const BW=Math.min(1e4,Math.pow(1/Math.max(1-Math.min(Math.max(bx,0),1),1e-19),4));
+ const qlw=+P.quadlineweight||0,qActive=qlw>0&&!P.fullquadloopcollapse;let qline=[];
  const useExist=!!P.useexistingvertexposition,PV=+P.preservevolumeamount||0,geo=!!P.geomorph&&!(+P.ratiomethod);
  const pairing=!!P.enforcesymmetry,thr=Math.pow(10,-(11-(+P.symmetrytolerancelevel)));
  const isBorder=(a,b)=>{let c=0;vf[a].forEach(fi=>{const p=F[fi];if(!p)return;const n=p.length;for(let i=0;i<n;i++){const x=p[i],y=p[(i+1)%n];if((x===a&&y===b)||(x===b&&y===a))c++}});return c===1};
@@ -107,11 +109,11 @@ RED23.run=(v0,f0,P)=>{
    else{ed[ed.indexOf(b)]=a;ek.set(k2,ei);ve[a].add(ei);ve[b].delete(ei)}});
   V[a]=m;alive[b]=false;nalive--;ntri-=tris>=2?2:1;
   const[r]=ring(a),U=new Set();[a,...r].forEach(x=>ve[x].forEach(ei=>U.add(ei)));
-  [...U].forEach(ei=>{const mm=dropMirror(ei);if(mm!=null&&E[mm])U.add(mm)});U.forEach(ei=>{if(E[ei])insert(ei,2)})};
+  [...U].forEach(ei=>{const mm=dropMirror(ei);if(mm!=null&&E[mm])U.add(mm)});U.forEach(ei=>{if(E[ei]){insert(ei,2);if(qActive&&qline.includes(ei)){const k=key.get(ei),w=1-qlw;k.c=k.c*w*w}}})};
  E.forEach((_,e)=>insert(e,2));
  // how much to remove
- const method=+P.ratiomethod,ratio=P.uselod?+P.lodminratio:+P.ratio;
- let remain=method===1?nalive-(+P.nbpts):method===2?ntri-(+P.nbtris):Math.floor((nalive+(geo?0:0.5))*ratio/100+1e-12);
+ const method=P.keep23!=null?1:+P.ratiomethod,ratio=+P.ratio;
+ let remain=method===1?nalive-(P.keep23!=null?P.keep23:+P.nbpts):method===2?ntri-(+P.nbtris):Math.floor((nalive+(geo?0:0.5))*ratio/100+1e-12);
  const n0all=nalive;
  const minKeep=3;let guard=0;
  let morphed=false;
@@ -133,15 +135,27 @@ RED23.run=(v0,f0,P)=>{
    if(geo){morphed=true;const f=(n0all*ratio/100-(n0all-nalive))/group.length;if(f>0)group.forEach(e=>{if(!E[e])return;const[a,b]=E[e],t=key.get(e).t,pa=V[a],pb=V[b],T=PV?posOf(e):[pa[0]*(1-t)+t*pb[0],pa[1]*(1-t)+t*pb[1],pa[2]*(1-t)+t*pb[2]],g=1-f;
     V[a]=[g*pa[0]+T[0]*f,g*pa[1]+T[1]*f,g*pa[2]+T[2]*f];V[b]=[g*pb[0]+T[0]*f,g*pb[1]+T[1]*f,g*pb[2]+T[2]*f]})}
    break}
-  for(const e of group){if(!E[e])continue;const n0=nalive,t0=ntri;collapse(e);remain-=method===2?(t0-ntri):(n0-nalive)}}
+  // Quad Line Weight: an edge collapsed next to a quad marks the quad's opposite edge (up to 4 kept); marked edges cost x (1 - weight)^2 when costed
+  // again, so lines of quads go one after the other. A step that takes none of the marked edges clears them.
+  if(qActive){const hit=group.some(e=>qline.includes(e));qline=qline.filter(x=>!group.includes(x)&&E[x]);if(!hit)qline=[]}
+  for(const e of group){if(!E[e])continue;const n0=nalive,t0=ntri;
+   if(qActive){const[a,b]=E[e];[...vf[a]].sort((x,y)=>x-y).forEach(fi=>{const p=F[fi];if(!p||p.length!==4)return;const i=p.indexOf(a);if(p[(i+1)%4]!==b&&p[(i+3)%4]!==b)return;
+    const o=p[(i+1)%4]===b?[p[(i+2)%4],p[(i+3)%4]]:[p[(i+1)%4],p[(i+2)%4]],oe=eid(o[0],o[1]);if(oe>=0&&qline.length<4&&!qline.includes(oe))qline.push(oe)})}
+   collapse(e);remain-=method===2?(t0-ntri):(n0-nalive)}}
  // packing: holes are filled by the last living elements, in turn
  const pack=(n,live)=>{const arr=[];for(let i=0;i<n;i++)arr.push(i);for(let h=0;h<arr.length;h++){if(live(arr[h]))continue;while(arr.length>h+1&&!live(arr[arr.length-1]))arr.pop();if(arr.length<=h+1){arr.length=h;break}arr[h]=arr.pop()}return arr.filter(live)};
  const vo=pack(V.length,i=>alive[i]),map=new Map();vo.forEach((i,j)=>map.set(i,j));const fo=pack(F.length,i=>!!F[i]);
  return{v:vo.map(i=>V[i]),f:fo.map(i=>F[i].map(x=>map.get(x)))}};
 OPS.PolygonReduction=(v,f,T,P)=>{P=Object.assign({},TOPO16.DEFS.PolygonReduction.start,{nbpts:250,nbtris:250},P||{});if(T.type==='poly')return{v,f};if(T.type!=='obj')return null;
- return RED23.run(v,f,P)};
+ if(!P.uselod)return RED23.run(v,f,P);
+ // Use LOD: stages are made by keeping (1 - LOD Ratio) of the previous stage's points (truncated), down to (1 - LOD Min Ratio) of the points;
+ // the stage shown is the last one (stage 0 = the whole mesh) that removed less than Ratio of the points; when none did (Ratio 0) the last stage.
+ // Measured: red23.set.*.uselod / lodminratio and reduce22.*.uselod.* (LOD Ratio 25, 50, 75; Min 60, 90), and the old sweep at Ratio 0.
+ const n=new Set(f.flat()).size||v.length,lo=Math.floor((1-P.lodminratio/100)*n+1e-9),res=[{v,f,rm:0}];let cur=n;
+ for(let g=0;g<64;g++){let t=Math.floor((1-P.lodratio/100)*cur+1e-9);if(t<lo)t=lo;if(t===cur||t<3)break;const r=RED23.run(v,f,Object.assign({},P,{uselod:false,keep23:t,geomorph:false}));res.push(Object.assign(r,{rm:(n-r.v.length)/n}));cur=t;if(t===lo)break}
+ let pick=null;res.forEach(r=>{if(r.rm<P.ratio/100)pick=r});if(!pick)pick=res[res.length-1];return{v:pick.v,f:pick.f}};
 window.RED23=RED23;
-TOPO16.USED.PolygonReduction='ratio uselod lodminratio ratiomethod nbpts nbtris enforcesymmetry symmetrytolerancelevel preserveboundaries boundariesweight sharpnessratio preservevolumeamount useexistingvertexposition geomorph';
+TOPO16.USED.PolygonReduction='ratio uselod lodminratio ratiomethod nbpts nbtris enforcesymmetry symmetrytolerancelevel preserveboundaries boundariesweight sharpnessratio preservevolumeamount useexistingvertexposition geomorph quadlineweight lodratio';
 TOPO16.NOTBUILT.PolygonReduction='';
 if(TOPO16.DEFS.PolygonReduction&&TOPO16.DEFS.PolygonReduction.start.nbpts==null)Object.assign(TOPO16.DEFS.PolygonReduction.start,{nbtris:250,nbpts:250});
 })();
@@ -162,4 +176,16 @@ if(TOPO16.DEFS.PolygonReduction&&TOPO16.DEFS.PolygonReduction.start.nbpts==null)
  // a primitive created by prim() is built by engine11/engine17 before PRIM17 is asked; rebuild the two here so new spheres and tori get the exact points
  const _p23=prim;prim=function(n,k){const before=new Set(objs),r=_p23.apply(this,arguments),o=sel;if(o&&!before.has(o)&&o.gen17&&(o.gen17.type==='Sphere'||o.gen17.type==='Torus')&&o.kind==='polymsh'){const m=PRIM17[o.gen17.type](o.gen17.p);
   if(m.v.length===o.v.length&&m.v.every((q,i)=>Math.abs(q[0]-o.v[i][0])<1e-6&&Math.abs(q[1]-o.v[i][1])<1e-6&&Math.abs(q[2]-o.v[i][2])<1e-6)){o.v=m.v;o.gen17.sig=sig11(o.v)+'/'+o.f.length;dirty(o)}}return r};
+})();
+// Icosahedron points exactly as the original makes them (red23.prim.Icosahedron, all 36 numbers to the last bit): the golden-rectangle set
+// (+-1.618034, 0, +-1), (+-1, +-1.618034, 0), (0, +-1, +-1.618034) times Radius / 1.902076 (so the true radius is 4.0000779 at Radius 4), then turned
+// about X by 58.28253623 degrees with y' = y c + z s, z' = -y s + z c, s = sin(58.28253623 deg), c = sqrt(1 - s^2). Frequency 1 only; each point replaces
+// engine17's nearest one (they differ by up to 8e-5 at Radius 4), so the point order is engine17's.
+(()=>{if(typeof PRIM17==='undefined')return;const I0=PRIM17.Icosahedron;
+ PRIM17.Icosahedron=p=>{const m=I0(p);if((p.freq|0)>1)return m;const R=+p.radius,S=R/1.902076,g=1.618034,sn=Math.sin(58.28253623*Math.PI/180),c=Math.sqrt(1-sn*sn);
+  const C=[];[[g,0,1],[0,1,g],[1,g,0]].forEach(([a,b,d])=>{for(const sa of[1,-1])for(const sb of[1,-1])for(const sd of[1,-1]){const q=[a*sa,b*sb,d*sd];if(C.some(z=>z[0]===q[0]&&z[1]===q[1]&&z[2]===q[2]))continue;C.push(q)}});
+  const P=C.map(([x,y,z])=>{const X=x*S,Y=y*S,Z=z*S;return[X,Y*c+Z*sn,-Y*sn+Z*c]}),used=new Set(),v=m.v.map(q=>{let bi=-1,bd=1e9;P.forEach((r,i)=>{if(used.has(i))return;const d=Math.abs(r[0]-q[0])+Math.abs(r[1]-q[1])+Math.abs(r[2]-q[2]);if(d<bd){bd=d;bi=i}});
+   if(bi<0||bd>1e-3*Math.max(1,R))return null;used.add(bi);return P[bi]});return v.some(x=>!x)?m:{v,f:m.f}};
+ const _p23i=prim;prim=function(n,k){const before=new Set(objs),r=_p23i.apply(this,arguments),o=sel;if(o&&!before.has(o)&&o.gen17&&o.gen17.type==='Icosahedron'&&o.kind==='polymsh'){const m=PRIM17.Icosahedron(o.gen17.p);
+  if(m.v.length===o.v.length&&m.v.every((q,i)=>Math.abs(q[0]-o.v[i][0])<1e-3&&Math.abs(q[1]-o.v[i][1])<1e-3&&Math.abs(q[2]-o.v[i][2])<1e-3)){o.v=m.v;o.gen17.sig=sig11(o.v)+'/'+o.f.length;dirty(o)}}return r};
 })();

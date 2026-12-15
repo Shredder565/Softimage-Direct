@@ -52,7 +52,7 @@ function ikSolve24(L,th0,d,o){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=th0
  const T=[dd,0],tol=o.tol,st={th,calls:0,P:null};
  const rec=(depth,recomp,g,t)=>{
   if(lim)for(let j=0;j<n;j++){const m=lim[j];if(!m||!act[j])continue;if(m[0]<m[1]&&!(m[0]<=st.th[j]-0.0087266&&st.th[j]+0.0087266<=m[1]))act[j]=false}
-  st.calls++;if(st.calls>1000)return 1;if(depth>o.maxdepth)return o.depthFail;
+  st.calls++;if(st.calls>(o.maxcalls||1000))return 1;if(depth>o.maxdepth)return o.depthFail;
   const{E,J}=jac(st.th),idx=J.map((c,j)=>j).filter(j=>act[j]);if(recomp||!st.J)st.J=idx.map(j=>w?[J[j][0]*w[j],J[j][1]*w[j]]:J[j]);
   const dA=idx.length?pinvMul(st.J,[g[0]-E[0],g[1]-E[1]]):[],dt=st.th.map(()=>0);idx.forEach((j,k)=>dt[j]=dA[k]*(w?w[j]:1));
   const old=st.th.slice();st.th=st.th.map((x,i)=>x+dt[i]);if(lim)st.th=st.th.map((x,j)=>act[j]?clampJ(x,j):x);
@@ -108,7 +108,7 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
   return _sc24b.apply(this,arguments)}}
 {const _run24r=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^"]+)"\s*,([^,]*),([^,]*),([^,]*),(.*)$/i);
   if(m&&/siAbsolute/i.test(m[5])&&[m[2],m[3],m[4]].some(x=>!x.trim())){const e=find13(m[1]),root=e&&e.chain&&e.chain.role==='eff'?chainOf19(e):null,st=root&&root.chain.st;
-   if(st&&st.atRoot&&V19.len(V19.sub(e.pos,st.tip))<1e-9)e.pos=[0,0,0]}
+   if(st&&st.atRoot&&V19.len(V19.sub(e.pos,st.tipReal||st.tip))<1e-9)e.pos=[0,0,0]}
   return _run24r.apply(this,arguments)}}
 // A Translate of a 3D chain's effector always solves again, toward where the effector now is - also when the axis set did not change the shown
 // position: the shown position is the tip, which stops short, so setting x, y, z one at a time re-aims at the tip and the shortfall grows
@@ -125,3 +125,59 @@ function ikJointOpts24(c,L,o){if(!c)return o;const bones=c.root.chain.bones.map(
 //   to be 1e-4 (not measured between 1e-6 and 1e-4).
 {const _run24d=run;run=function(text){const m=String(text).trim().match(/^SetValue\s*\(?\s*"[^"]*\.userthreshold"\s*,\s*([-\d.e+]+)/i);
   if(m&&+m[1]<1e-4)return say('userthreshold '+m[1]+' refused (smallest 0.0001)');return _run24d.apply(this,arguments)}}
+// ---------------------------------------------------------------- round 24c: solver = 1 (kinechain.dll: 2D chains 18002ade0 + 180029c80, 3D chains 180025fb0 +
+// 1800268a0 + 1800243c0; the line search 18002c0e0 / 180027900; the quasi-Newton update 18002cd70 / 180028b00).  Read for the rule only.
+//  * It minimises f = |tip - target|^2 over the joint angles with a quasi-Newton method (inverse-Hessian estimate H, BFGS update, H starts as the
+//    identity and is made positive definite through its Cholesky factor when needed), from the preferred angles (+-0.05 rad rule) turned so the tip
+//    is on the target line.  Step d = -H g, cut to length 0.25; stop when |d| <= 1e-6, when max_i |g_i| max(|x_i|,1) / max(f,1) < 1e-6, or after
+//    300 steps.  Each step is a backtracking line search (Armijo 1e-4; first cut quadratic, then cubic; never below 0.1 of the last try; minimum
+//    step 1e-6 / max_i |d_i|/max(|x_i|,1)).
+//  * 2D chains: no halving iteration first; the gradient is scaled by pi/90 (as if the angles were degrees: 2 (pi/180) J'(tip - target)); every
+//    line-search result is taken.  The tolerance settings play no part (measured: ik24.solver1.*.t2 = default).
+//  * 3D chains: first the halving iteration (tolerance 0.005 x chain length or the user threshold, midpoint with 2x the tolerance, depth 40, 500
+//    steps), then the minimiser with gradient 2 J'(tip - target); a line-search result is kept only when f went down by more than 1e-14 (else H is
+//    reset), it stops as soon as f < 1e-8 (keeping the angles from BEFORE that step), and entries of H below 1e-8 are set to 0.  (3D: not measured.)
+//  Joint limits / stiffness with solver = 1 (its active-set part) are not done here.
+function ikMin24(L,th,dd,mode){const n=L.length,T=[dd,0];
+ const fg=t=>{let a=0;const p=[[0,0]];for(let i=0;i<n;i++){a+=t[i];p.push([p[i][0]+L[i]*Math.cos(a),p[i][1]+L[i]*Math.sin(a)])}const E=p[n],e=[E[0]-T[0],E[1]-T[1]],gs=mode==='2d'?Math.PI/90:2;
+  return{f:e[0]*e[0]+e[1]*e[1],g:p.slice(0,n).map(q=>gs*(e[0]*(-(E[1]-q[1]))+e[1]*(E[0]-q[0])))}};
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mv=(M,v)=>M.map(r=>dot(r,v));
+ const lnsrch=(x,f0,g,p)=>{const slope=dot(g,p);if(slope>=0)return null;let test=0;p.forEach((pi,i)=>{test=Math.max(test,Math.abs(pi)/Math.max(Math.abs(x[i]),1))});
+  const amin=1e-6/test,smax=1;let alam=smax,alam2=0,f2=0;
+  for(let it=0;it<200;it++){const a=Math.min(alam,smax),xn=x.map((xi,i)=>xi+a*p[i]),fn=fg(xn).f;
+   if(smax<alam||a<amin||fn<=f0+1e-4*a*slope)return{xn,fn};let tmp;
+   if(a===smax)tmp=-slope/(2*(fn-f0-slope));
+   else{const r1=fn-f0-a*slope,r2=f2-f0-alam2*slope,A=(r1/(a*a)-r2/(alam2*alam2))/(a-alam2),B=(-alam2*r1/(a*a)+a*r2/(alam2*alam2))/(a-alam2);
+    if(A===0)tmp=-slope/(2*B);else{const disc=B*B-3*A*slope;tmp=disc<0?0.5*a:B<=0?(-B+Math.sqrt(disc))/(3*A):-slope/(B+Math.sqrt(disc))}
+    if(tmp>smax)tmp=smax}
+   alam2=a;f2=fn;alam=Math.max(tmp,0.1*a)}return null};
+ const cholfix=H=>{const Lm=H.map(r=>r.map(()=>0));let ok=true;
+  for(let j=0;j<n;j++)for(let i=j;i<n;i++){let s=H[i][j];for(let k=0;k<j;k++)s-=Lm[i][k]*Lm[j][k];
+   if(i===j){if(s<0){ok=false;s=1}Lm[j][j]=Math.sqrt(s)}else Lm[i][j]=Math.abs(Lm[j][j])>=1e-8?s/Lm[j][j]:0}
+  return ok?H:Lm.map(r=>Lm.map(q=>dot(r,q)))};
+ let H=th.map((_,i)=>th.map((_,j)=>i===j?1:0)),{f:f0,g}=fg(th),xn=th.slice(),fn=f0;
+ for(let k=0;k<300;k++){H=cholfix(H);let d=mv(H,g).map(x=>-x);const nd=Math.hypot(...d);if(nd>0.25)d=d.map(x=>x*0.25/nd);if(Math.min(nd,0.25)<=1e-6)return th;
+  const r=lnsrch(th,f0,g,d);if(r){xn=r.xn;fn=r.fn}else fn=f0;
+  let y,s=xn.map((x,i)=>x-th[i]),imp=true;
+  if(mode==='2d'){th=xn.slice();const q=fg(th);y=q.g.map((x,i)=>x-g[i]);g=q.g;f0=fn}
+  else{if(Math.abs(fn)<1e-8)return th;imp=fn<f0&&Math.abs(f0-fn)>1e-14;if(imp){th=xn.slice();const q=fg(th);y=q.g.map((x,i)=>x-g[i]);g=q.g;f0=fn}}
+  let test=0;g.forEach((gi,i)=>{test=Math.max(test,Math.abs(gi)*Math.max(Math.abs(th[i]),1))});if(test/Math.max(mode==='2d'?f0:fn,1)<1e-6)return th;
+  if(!imp){H=th.map((_,i)=>th.map((_,j)=>i===j?1:0));continue}
+  const Hy=mv(H,y),fac=dot(y,s),fae=dot(y,Hy),u=s.map((x,i)=>x/fac-Hy[i]/fae);
+  H=H.map((row,i)=>row.map((h,j)=>{let v=h+s[i]*s[j]/fac-Hy[i]*Hy[j]/fae+fae*u[i]*u[j];if(mode!=='2d'&&Math.abs(v)<1e-8)v=0;return v}))}
+ return th}
+function ikSolve1_24(L,th0,d,c){const n=L.length,tot=L.reduce((a,b)=>a+b,0),th=th0.slice(),dim3=c&&c.dim===3;
+ for(let i=0;i<n;i++)if(Math.abs(th[i])<0.05)th[i]=th[i]>0?0.05:-0.05;
+ {let a=0,x=0,y=0;for(let i=0;i<n;i++){a+=th[i];x+=L[i]*Math.cos(a);y+=L[i]*Math.sin(a)}th[0]-=Math.atan2(y,x)}
+ let dd=d;const mx=Math.max(...L);if(tot-mx<mx&&dd<=mx-(tot-mx))dd=mx-(tot-mx);
+ if(!dim3)return ikMin24(L,th,dd,'2d');
+ const cfg=c.cfg,user=cfg.defaultthreshold===false||cfg.defaultthreshold==='False',cur=c.st&&(c.st.tipReal||c.st.tip)?V19.len(c.st.tipReal||c.st.tip):tot;
+ const r=ikSolve24(L,th,d,{tol:user?Math.max(1e-9,+cfg.userthreshold):0.005*tot,maxdepth:40,depthFail:-1,midf:2,tinyStop:false,fixFirst:true,resetCalls:false,straight:Math.abs(tot-cur)<0.0005,maxcalls:500});
+ return ikMin24(L,r.th,dd,'3d')}
+{const _sN24c=solveN19;solveN19=function(L,th0,d,s,tol,step){const c=CTX24;if(!c||+c.cfg.solver!==1)return _sN24c.apply(this,arguments);
+  const tot=L.reduce((a,b)=>a+b,0);if(d>=tot-1e-12)return _sN24c.apply(this,arguments);
+  prefFix24(c,{});const th=ikSolve1_24(L,th0,d,c);return{q:fk24(L,th),th,out:false}}}
+{const _s2_24c=solve2_19;solve2_19=function(L,d,s){const c=CTX24;if(!c||c.dim!==3||+c.cfg.solver!==1)return _s2_24c.apply(this,arguments);
+  const tot=L[0]+L[1];if(d>=tot-1e-12||d<=Math.abs(L[0]-L[1])+1e-12)return _s2_24c.apply(this,arguments);
+  const bones=c.root.chain.bones.map(byName),start=+c.cfg.solverangles===2&&c.st&&c.st.th?c.st.th:bones.map(b=>(+b.chain.joint.prefrotz||0)*D19);
+  prefFix24(c,{});const th=ikSolve1_24(L,start,d,c);return{q:fk24(L,th),th,wrap:true}}}
