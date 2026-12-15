@@ -1,0 +1,4170 @@
+'=== m27.prim.Mesh.Rhombicosidodecahedron
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  If ActiveSceneRoot.Children.Count = n0 Then
+    CreatePrim "Rhombicosidodecahedron", "MeshSurface"
+  s = s & ERRS("CreatePrim")
+  End If
+  If ActiveSceneRoot.Children.Count = n0 Then
+    GetPrim "Rhombicosidodecahedron", , , "MeshSurface"
+  s = s & ERRS("GetPrim")
+  End If
+  If ActiveSceneRoot.Children.Count = n0 Then
+    s = s & RUN27("Mesh Rhombicosidodecahedron")
+  End If
+  s = s & NEWGEO27(n0)
+  Set o = LASTOBJ()
+  s = s & PARAMS(o.ActivePrimitive)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Mesh.SoccerBall
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  If ActiveSceneRoot.Children.Count = n0 Then
+    CreatePrim "SoccerBall", "MeshSurface"
+  s = s & ERRS("CreatePrim")
+  End If
+  If ActiveSceneRoot.Children.Count = n0 Then
+    CreatePrim "Soccer_Ball", "MeshSurface"
+  s = s & ERRS("CreatePrim")
+  End If
+  If ActiveSceneRoot.Children.Count = n0 Then
+    s = s & RUN27("Mesh Soccer Ball")
+  End If
+  s = s & NEWGEO27(n0)
+  Set o = LASTOBJ()
+  s = s & PARAMS(o.ActivePrimitive)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Mesh.Empty
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  If ActiveSceneRoot.Children.Count = n0 Then
+    CreatePrim "EmptyPolygonMesh", "MeshSurface"
+  s = s & ERRS("CreatePrim")
+  End If
+  If ActiveSceneRoot.Children.Count = n0 Then
+    s = s & RUN27("Mesh Empty")
+  End If
+  s = s & NEWGEO27(n0)
+  Set o = LASTOBJ()
+  s = s & PARAMS(o.ActivePrimitive)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Cone
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Cone", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Cone")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Cube
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Cube", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Cube")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Cylinder", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Cylinder")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Disc
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Disc", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Disc")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Grid
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Grid", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Grid")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Sphere
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Sphere", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Sphere")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Torus
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Torus", "PointCloud"
+  s = s & ERRS("CreatePrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Point Cloud Torus")
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.PointCloud.Empty
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  s = s & RUN27("Point Cloud Empty")
+  If ActiveSceneRoot.Children.Count = n0 Then
+    CreatePrim "EmptyPointCloud", "PointCloud"
+    s = s & ERRS("CreatePrim")
+  End If
+  s = s & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Arc
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Arc")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Arc")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Circle
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Circle")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Circle")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Spiral
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Spiral")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Spiral")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Square
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Square")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Square")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Bone
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Bone")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Bone")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Cone
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Cone")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Cone")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Cube
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Cube")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Cube")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Cylinder")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Cylinder")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Disc
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Disc")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Disc")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Grid
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Grid")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Grid")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Sphere
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Sphere")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Sphere")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Implicit.Torus
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Torus")
+  s = s & ERRS("GetPrim")
+  If ActiveSceneRoot.Children.Count = n0 Then s = s & RUN27("Implicit Torus")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Wave
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Wave")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Attractor
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Attractor")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Drag
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Drag")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Eddy
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Eddy")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Fan
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Fan")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Gravity
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Gravity")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Toric
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("ToricForce")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Turbulence
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Turbulence")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Vortex
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Vortex")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Wind
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("Wind")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.VolumeDeform
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("SphereVolume")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.StandIn
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("StandIn")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.Annotation
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("AnnotationObject")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Object.GeometryShader
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  Set o = GetPrim("CustomPrimitive")
+  s = s & ERRS("GetPrim")
+  Set o = LASTOBJ()
+  s = s & " type=" & o.Type & " " & POS(o) & PARAMS(o.ActivePrimitive) & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Camera.Perspective
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  GetPrimCamera "Camera"
+  s = s & ERRS("GetPrimCamera")
+  Set o = LASTOBJ()
+  s = s & SCN27() & PARAMS(o) & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Camera.Telephoto
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  GetPrimCamera "Telephoto"
+  s = s & ERRS("GetPrimCamera")
+  Set o = LASTOBJ()
+  s = s & SCN27() & PARAMS(o) & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Camera.WideAngle
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  GetPrimCamera "Wide_Angle"
+  s = s & ERRS("GetPrimCamera")
+  Set o = LASTOBJ()
+  s = s & SCN27() & PARAMS(o) & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Camera.Orthographic
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  GetPrimCamera "Orthographic"
+  s = s & ERRS("GetPrimCamera")
+  Set o = LASTOBJ()
+  s = s & SCN27() & PARAMS(o) & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Light.Infinite
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  GetPrimLight "Infinite"
+  s = s & ERRS("GetPrimLight")
+  If ActiveSceneRoot.Children.Count < 3 Then s = s & RUN27("Light Infinite")
+  s = s & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Light.LightBox
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  GetPrimLight "Light_Box"
+  s = s & ERRS("GetPrimLight")
+  If ActiveSceneRoot.Children.Count < 3 Then s = s & RUN27("Light LightBox")
+  s = s & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Light.Neon
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  GetPrimLight "Neon"
+  s = s & ERRS("GetPrimLight")
+  If ActiveSceneRoot.Children.Count < 3 Then s = s & RUN27("Light Neon")
+  s = s & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Light.Point
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  GetPrimLight "Point"
+  s = s & ERRS("GetPrimLight")
+  If ActiveSceneRoot.Children.Count < 3 Then s = s & RUN27("Light Point")
+  s = s & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Light.Spot
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  GetPrimLight "Spot"
+  s = s & ERRS("GetPrimLight")
+  If ActiveSceneRoot.Children.Count < 3 Then s = s & RUN27("Light Spot")
+  s = s & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Light.Flat
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  GetPrimLight "LightFlat"
+  s = s & ERRS("GetPrimLight")
+  If ActiveSceneRoot.Children.Count < 3 Then s = s & RUN27("Light Flat")
+  s = s & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.SkeletonManBasic
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Skeleton Man Basic")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.SkeletonManComplete
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Skeleton Man Complete")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.SkeletonWomanBasic
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Skeleton Woman Basic")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.SkeletonWomanComplete
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Skeleton Woman Complete")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.BipedBox
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Biped Box")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.BipedSI3DSkeleton
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Biped SI|3D Skeleton")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.BipedSkeleton
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Biped Skeleton")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.BipedRig
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Biped Rig")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.QuadrupedRig
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Get Quadruped Rig")
+  s = s & " count=" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & KIDS27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.FaceMan
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.FindChildren().Count
+  s = s & RUN27("Get Face Man")
+  If ActiveSceneRoot.FindChildren().Count = n0 Then s = s & RUN27("Get Model Face Man")
+  If ActiveSceneRoot.FindChildren().Count = n0 Then s = s & RUN27("Get Man Face")
+  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & NEWGEO27(0)
+  T = s & ERRS("end")
+End Function
+'=== m27.prim.Model.FaceWoman
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.FindChildren().Count
+  s = s & RUN27("Get Face Woman")
+  If ActiveSceneRoot.FindChildren().Count = n0 Then s = s & RUN27("Get Model Face Woman")
+  If ActiveSceneRoot.FindChildren().Count = n0 Then s = s & RUN27("Get Woman Face")
+  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count
+  Set o = LASTOBJ()
+  s = s & " model=" & o.Name & ":" & o.Type & NEWGEO27(0)
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.DrawCubicByCVs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 3, 0
+  s = s & ERRS("SICreateCurve")
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  s = s & ERRS("SIAddPointOnCurveAtEnd")
+  Set o = Dictionary.GetObject("crv")
+  s = s & GEO(o) & CRV27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.DrawCubicByKnotPoints
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 3, 1
+  s = s & ERRS("SICreateCurve")
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  s = s & ERRS("SIAddPointOnCurveAtEnd")
+  Set o = Dictionary.GetObject("crv")
+  s = s & GEO(o) & CRV27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.DrawCubicByBezierKnotPoints
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 3, 2
+  s = s & ERRS("SICreateCurve")
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  s = s & ERRS("SIAddPointOnCurveAtEnd")
+  Set o = Dictionary.GetObject("crv")
+  s = s & GEO(o) & CRV27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.DrawLinear
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 1, 0
+  s = s & ERRS("SICreateCurve")
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  s = s & ERRS("SIAddPointOnCurveAtEnd")
+  Set o = Dictionary.GetObject("crv")
+  s = s & GEO(o) & CRV27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.ExtractSegment
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvExtractSeg", "NurbsCurve", "arc.isopnt[0.25,0.75]", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("isopnt")
+  If ActiveSceneRoot.Children.Count = n0 Then
+    Set ops = ApplyGenOp("CrvExtractSeg", "NurbsCurve", "arc.knot[3,8]", 3, siPersistentOperation, siKeepGenOpInputs)
+    s = s & ERRS("knot")
+  End If
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.ExtractFromEdges
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvExtract", "NurbsCurve", "cube.edge[0,1,2]", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("CrvExtract")
+  If ActiveSceneRoot.Children.Count = n0 Then
+    Set ops = ApplyGenOp("ExtractEdgeLoopOp", "NurbsCurve", "cube.edge[0,1,2]", 3, siPersistentOperation, siKeepGenOpInputs)
+    s = s & ERRS("ExtractEdgeLoopOp")
+  End If
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.ExtractFromSurface
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvExtract", "NurbsCurve", "grid.uisoline[0.5]", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("uisoline")
+  If ActiveSceneRoot.Children.Count = n0 Then
+    Set ops = ApplyGenOp("CrvExtract", "NurbsCurve", "grid.knotcrv[(0,4)]", 3, siPersistentOperation, siKeepGenOpInputs)
+    s = s & ERRS("knotcrv")
+  End If
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.ExtractFromSubcurves
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("ExtractSubCrvOp", "NurbsCurve", "circle.subcrv[0]", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.FitOnCurve.circle
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFit", "NurbsCurve", "circle", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.FitOnCurve.arc
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFit", "NurbsCurve", "arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.Blend.case0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0)
+  LINE3 "b", Array(4, 2, 0), Array(8, 2, 0)
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvBlend", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.Blend.case1
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "b", Array(8, 0, 0), Array(8, 4, 0)
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvBlend", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.Blend.case2
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvBlend", "NurbsCurve", "arc;circle", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.Blend.case3
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+  Translate "arc1", 6, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvBlend", "NurbsCurve", "arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.IntersectSurfaces
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Rotate "grid1", 90, 0, 0
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("SrfIntersect", "NurbsCurve", "grid;grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.IntersectSurfaces.sphere
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Sphere", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("SrfIntersect", "NurbsCurve", "sphere;grid", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crv.Merge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Arc", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+  Rotate "arc1", 0, 0, 90
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvMerge", "NurbsCurve", "arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Loft.Mesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  Translate "circle1", 0, 3, 0
+  Translate "circle2", 0, 6, 0
+  Scale "circle1", 0.5, 0.5, 0.5
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "MeshSurface", "circle;circle1;circle2", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.CurveNet.Mesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  LINE3 "u0", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "u1", Array(0, 0, 4), Array(4, 0, 4)
+  LINE3 "v0", Array(0, 0, 0), Array(0, 0, 4)
+  LINE3 "v1", Array(4, 0, 0), Array(4, 0, 4)
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvNet", "MeshSurface", "u0;u1;v0;v1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Extrusion2Profiles.Mesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  CreatePrim "Arc", "NurbsCurve"
+  Translate "arc1", 0, 0, 3
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("ExtrusionTwoProfiles", "MeshSurface", "circle;arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.FourSided.Mesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "b", Array(4, 0, 0), Array(4, 0, 4)
+  LINE3 "c", Array(4, 0, 4), Array(0, 0, 4)
+  LINE3 "d", Array(0, 0, 4), Array(0, 0, 0)
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("FourSided", "MeshSurface", "a;b;c;d", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Blend.Mesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 10, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshBlend", "MeshSurface", "grid;grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Loft.Nurbs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  Translate "circle1", 0, 3, 0
+  Translate "circle2", 0, 6, 0
+  Scale "circle1", 0.5, 0.5, 0.5
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle;circle1;circle2", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.CurveNet.Nurbs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  LINE3 "u0", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "u1", Array(0, 0, 4), Array(4, 0, 4)
+  LINE3 "v0", Array(0, 0, 0), Array(0, 0, 4)
+  LINE3 "v1", Array(4, 0, 0), Array(4, 0, 4)
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvNet", "NurbsSurface", "u0;u1;v0;v1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Extrusion2Profiles.Nurbs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Arc", "NurbsCurve"
+
+  CreatePrim "Arc", "NurbsCurve"
+  Translate "arc1", 0, 0, 3
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("ExtrusionTwoProfiles", "NurbsSurface", "circle;arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.FourSided.Nurbs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "b", Array(4, 0, 0), Array(4, 0, 4)
+  LINE3 "c", Array(4, 0, 4), Array(0, 0, 4)
+  LINE3 "d", Array(0, 0, 4), Array(0, 0, 0)
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("FourSided", "NurbsSurface", "a;b;c;d", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Blend.Nurbs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 10, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("BlendSrf", "NurbsSurface", "grid;grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.SurfaceFit
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("SrfFit", "NurbsSurface", "grid", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.SurfaceFillet
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Rotate "grid1", 90, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("SrfFillet", "NurbsSurface", "grid;grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.SurfaceMerge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 10, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("SrfMerge", "NurbsSurface", "grid;grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Assemble
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 10, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  SelectObj "grid,grid1"
+  s = s & RUN27("Assemble Surface Mesh")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & SRF27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.SnapBoundary
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 10, 0, 0
+
+  Translate "grid1", -1, 0.5, 0
+  ApplySnapFaceOp "grid,grid1"
+  s = s & ERRS("ApplySnapFaceOp")
+  s = s & " grid1: " & GEO(Dictionary.GetObject("grid1")) & " grid: " & GEO(Dictionary.GetObject("grid"))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.ContinuityManager
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 10, 0, 0
+
+  Translate "grid1", -2, 0.5, 0
+  SelectObj "grid,grid1"
+  s = s & RUN27("Continuity Manager")
+  s = s & " grid1: " & GEO(Dictionary.GetObject("grid1")) & HIST27(Dictionary.GetObject("grid1")) & OPSW27(Dictionary.GetObject("grid1"))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Boolean.Difference
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 2, 2, 2
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("BooleanGenDifference", "MeshSurface", "cube;sphere", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Boolean.Intersect
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 2, 2, 2
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("BooleanGenIntersection", "MeshSurface", "cube;sphere", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.Boolean.Union
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 2, 2, 2
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("BooleanGenUnion", "MeshSurface", "cube;sphere", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.ExtractPolygons.delete
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("ExtractPolygonsOp", "MeshSurface", "cube.poly[0,1]", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & PARAMS(ops(0))
+  For Each x In ops(0).Parameters
+    If InStr(LCase(x.ScriptName), "delete") > 0 Or InStr(LCase(x.ScriptName), "keep") > 0 Then s = s & " <<" & x.ScriptName & ">>"
+  Next
+  s = s & NEWGEO27(n0) & " source: " & GEO(o2) & HIST27(o2)
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.ExtractPolygons.keep
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("ExtractPolygonsOp", "MeshSurface", "cube.poly[0,1]", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & PARAMS(ops(0))
+  For Each x In ops(0).Parameters
+    If InStr(LCase(x.ScriptName), "delete") > 0 Or InStr(LCase(x.ScriptName), "keep") > 0 Then s = s & " <<" & x.ScriptName & ">>"
+  Next
+  s = s & NEWGEO27(n0) & " source: " & GEO(o2) & HIST27(o2)
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.MeshMerge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "MeshSurface"
+  CreatePrim "Grid", "MeshSurface"
+  Translate "grid1", 8.2, 0, 0
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshMerge", "MeshSurface", "grid;grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.MeshSubdivide.cube
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshSubdivide", "MeshSurface", "cube", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.MeshSubdivide.grid
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "MeshSurface"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshSubdivide", "MeshSurface", "grid", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.CurvesToMesh.circle
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CurveListToMesh", "MeshSurface", "circle", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.CurvesToMesh.square
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Square", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CurveListToMesh", "MeshSurface", "square", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.CurvesToMesh.hole
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  Scale "circle1", 0.5, 0.5, 0.5
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CurveListToMesh", "MeshSurface", "circle;circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.CurvesToMesh.arc
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Arc", "NurbsCurve"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CurveListToMesh", "MeshSurface", "arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.NurbsToMesh.grid
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Grid", "NurbsSurface"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("NurbsToMesh", "MeshSurface", "grid", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.gen.NurbsToMesh.sphere
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Sphere", "NurbsSurface"
+
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("NurbsToMesh", "MeshSurface", "sphere", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) 
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.BreakChainAtBone
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  BreakChainAtBone "bone1"
+  s = s & ERRS("BreakChainAtBone") & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.SetMinRotLimit
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  Rotate "bone", 0, 0, 20, siRelative, siLocal
+  SetBoneMinRotLimit "bone"
+  s = s & ERRS("SetBoneMinRotLimit") & JOINT("bone")
+  For Each x In Dictionary.GetObject("bone").Properties
+    If x.Name = "Kinematic Joint" Then s = s & PARAMS(x)
+  Next
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.SetMaxRotLimit
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  Rotate "bone", 0, 0, 20, siRelative, siLocal
+  SetBoneMaxRotLimit "bone"
+  s = s & ERRS("SetBoneMaxRotLimit") & JOINT("bone")
+  For Each x In Dictionary.GetObject("bone").Properties
+    If x.Name = "Kinematic Joint" Then s = s & PARAMS(x)
+  Next
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.ResetBoneToPreferredRotation
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  Rotate "bone", 0, 0, 30, siRelative, siLocal
+  s = s & " before:" & LPOS(Dictionary.GetObject("bone"))
+  ResetBoneToPreferredRotation "bone"
+  s = s & ERRS("ResetBoneToPreferredRotation") & " after:" & LPOS(Dictionary.GetObject("bone")) & KIDS27(r)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.AlignRootToFirstBone
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  AlignRootToFirstBone "root"
+  s = s & ERRS("AlignRootToFirstBone") & KIDS27(ActiveSceneRoot)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.KeyAllBoneRotations
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  SelectObj "bone,bone1"
+  KeyAllBoneRotations "root"
+  s = s & ERRS("KeyAllBoneRotations") & KIDS27(r)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.CreateChainFromCurve
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Arc", "NurbsCurve"
+  CreateChainFromCurve "arc", 5, False, False
+  s = s & ERRS("CreateChainFromCurve")
+  If ActiveSceneRoot.Children.Count < 2 Then
+    SelectObj "arc"
+    s = s & RUN27("Create Chain from Curve")
+  End If
+  s = s & KIDS27(ActiveSceneRoot)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.CreateSpine
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  n0 = ActiveSceneRoot.FindChildren().Count
+  SelectObj "root"
+  s = s & RUN27("Create Spine")
+  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.CreateTail
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.FindChildren().Count
+  s = s & RUN27("MakeTail")
+  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.CreateControlSplines
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  n0 = ActiveSceneRoot.FindChildren().Count
+  SelectObj "root"
+  s = s & RUN27("Create Control Splines")
+  s = s & " count " & n0 & "->" & ActiveSceneRoot.FindChildren().Count & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.DuplicateSymmetry.chain
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  Translate "root", 2, 1, 0
+  DuplicateSymmetry "root"
+  s = s & ERRS("DuplicateSymmetry") & SCN27() & SELN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.DuplicateSymmetry.cube
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  Translate "cube", 3, 1, 2
+  Rotate "cube", 10, 20, 30
+  DuplicateSymmetry "cube"
+  s = s & ERRS("DuplicateSymmetry") & SCN27() & SELN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.StoreApplySkeletonPose
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  SelectObj "root", "BRANCH"
+  s = s & RUN27("Store Action Skeleton Pose")
+  Rotate "bone", 0, 0, 40, siRelative, siLocal
+  s = s & " moved:" & LPOS(Dictionary.GetObject("bone"))
+  SelectObj "root", "BRANCH"
+  s = s & RUN27("Apply Skeleton Pose") & " applied:" & KIDS27(r)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.SetRemoveNeutralPose
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Translate "cube", 1, 2, 3
+  Rotate "cube", 10, 20, 30
+  SetNeutralPose "cube"
+  s = s & ERRS("SetNeutralPose") & " set:" & POS(o) & LPOS(o)
+  RemoveNeutralPose "cube"
+  s = s & ERRS("RemoveNeutralPose") & " removed:" & POS(o) & LPOS(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.ChainUpVector
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  GetPrim "Null"
+  Translate "null", 0, 0, 5
+  ApplyOp "SkeletonUpVector", "bone;null", 3, siPersistentOperation
+  s = s & ERRS("SkeletonUpVector") & KIDS27(r)
+  T = s & ERRS("end")
+End Function
+'=== m27.skel.ChainPreferredAxis
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone r.Effector, 6, 3, 0
+  s = s & ERRS("chain")
+
+  GetPrim "Null"
+  Translate "null", 0, 0, 5
+  ApplyOp "SkeletonPrefAxis", "bone;null", 3, siPersistentOperation
+  s = s & ERRS("SkeletonPrefAxis") & KIDS27(r) & JOINT("bone")
+  T = s & ERRS("end")
+End Function
+'=== m27.model.NewModel
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 5, 0, 0
+  CreateModel "cube,sphere"
+  s = s & ERRS("CreateModel") & SCN27() & SELN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.model.NewEmptyReferencedModel
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  s = s & RUN27("Create Empty Referenced Model") & SCN27() & SELN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.text.Curves
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  CreatePrim "Text", "NurbsCurve"
+  s = s & ERRS("CreatePrim")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.text.PlanarMesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  s = s & RUN27("Create Planar Mesh Text")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.text.SolidMesh
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  n0 = ActiveSceneRoot.Children.Count
+  s = s & RUN27("Create Solid Mesh Text")
+  Set o = LASTOBJ()
+  s = s & NEWGEO27(n0) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Average
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  AverageUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("AverageUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Vertex
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  SetVertexUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("SetVertexUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Polygon
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  SetPolygonUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("SetPolygonUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Invert
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  InvertUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("InvertUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Normalize
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  NormalizeUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("NormalizeUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Reset
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  ResetUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("ResetUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.User
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  CreateUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("CreateUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.Auto
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  s = s & ERRS("CreateUserNormals") & " start:" & UNRM27(o)
+  RemoveUserNormals "cube.pnt[0,1]"
+  s = s & ERRS("RemoveUserNormals") & " after:" & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.unrm.CopyPaste
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateUserNormals "cube"
+  SetPolygonUserNormals "cube.pnt[0]"
+  CopyUserNormals "cube.pnt[0]"
+  s = s & ERRS("CopyUserNormals")
+  PasteUserNormals "cube.pnt[1,2]"
+  s = s & ERRS("PasteUserNormals") & UNRM27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.comp.MarkHardEdgeVertex.edge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.edge[0,1]")
+  s = s & ERRS("apply") & GEO(o) & HARD27(o) & PARAMS(ops(0)) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.comp.SetEdgeCreaseValue.edge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.edge[0,1]")
+  s = s & ERRS("apply") & GEO(o) & HARD27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0)) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.comp.MarkHardEdgeVertex.pnt
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.pnt[0]")
+  s = s & ERRS("apply") & GEO(o) & HARD27(o) & PARAMS(ops(0)) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.comp.SetEdgeCreaseValue.pnt
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.pnt[0]")
+  s = s & ERRS("apply") & GEO(o) & HARD27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0)) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.comp.AttachVolumeDeform
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = GetPrim("SphereVolume")
+  s = s & ERRS("GetPrim") & " vol=" & o2.Name
+  Translate o2.Name, 3, 0, 0
+  Set ops = ApplyOp("VolumeDeform", "sphere;" & o2.Name, 3, siPersistentOperation)
+  s = s & ERRS("VolumeDeform") & GEO(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.AddPointByCVs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SIAddPointOnCurveAtEnd "arc", 6, 2, 0, False
+  s = s & ERRS("cmd") & " " & GEO(o) & CRV27(o) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.AddPointByKnotPoints
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SIAddPointOnCurveAtEnd "arc", 6, 2, 0, True
+  s = s & ERRS("cmd") & " " & GEO(o) & CRV27(o) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.DeletePoint
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SIDeletePointOnCurve "arc", 3
+  s = s & ERRS("cmd") & " " & GEO(o) & CRV27(o) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.RemoveKnots
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("RemoveNurbsCrvKnot", "arc.knot[3]")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("RemoveNurbsCrvKnot", "arc.knot[3]")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.InsertKnot
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("InsertNurbsCrvKnot", "arc.isopnt[0.3]")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("InsertNurbsCrvKnot", "arc.isopnt[0.3]")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.Inverse
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("Inverse", "arc")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("Inverse", "arc")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.OpenClose
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("CrvOpenClose", "arc")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("CrvOpenClose", "arc")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.OpenClose.circle
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Circle", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("CrvOpenClose", "circle")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("CrvOpenClose", "circle")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.ShiftU
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Circle", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("CrvShift", "circle")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("CrvShift", "circle")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.Clean
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("CrvClean", "arc")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("CrvClean", "arc")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.RaiseDegree
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 1, 0
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  Set o = Dictionary.GetObject("crv")
+
+  Set ops = ApplyTopoOp("RaiseNurbsCrvDegree", "crv")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("RaiseNurbsCrvDegree", "crv")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.Reparameterize
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("CrvReparam", "arc")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("CrvReparam", "arc")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.SetKnotsMultiplicity
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+
+  Set ops = ApplyTopoOp("SetNurbsCrvKnotMultiplicity", "arc.knot[3]")
+  s = s & ERRS("ApplyTopoOp")
+  If IsEmpty(ops) Then
+    Set ops = ApplyOp("SetNurbsCrvKnotMultiplicity", "arc.knot[3]")
+    s = s & ERRS("ApplyOp")
+  End If
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.AlignBezierHandles
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 3, 2
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  Set o = Dictionary.GetObject("crv")
+  s = s & ERRS("setup") & " before:" & GEO(o) & CRV27(o)
+  AlignBezierKnotsTangents "crv.knot[1,2]", 0
+  s = s & ERRS("AlignBezierKnotsTangents") & " after:" & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.AlignBezierHandlesBackToForward
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 3, 2
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  Set o = Dictionary.GetObject("crv")
+  s = s & ERRS("setup") & " before:" & GEO(o) & CRV27(o)
+  AlignBezierKnotsTangents "crv.knot[1,2]", 1
+  s = s & ERRS("AlignBezierKnotsTangents") & " after:" & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.AlignBezierHandlesForwardToBack
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  SICreateCurve "crv", 3, 2
+  For Each x In Array(Array(-4, 0, 0), Array(-2, 3, 0), Array(0, 0, 0), Array(2, -3, 0), Array(4, 0, 0))
+    SIAddPointOnCurveAtEnd "crv", x(0), x(1), x(2), False
+  Next
+  Set o = Dictionary.GetObject("crv")
+  s = s & ERRS("setup") & " before:" & GEO(o) & CRV27(o)
+  AlignBezierKnotsTangents "crv.knot[1,2]", 2
+  s = s & ERRS("AlignBezierKnotsTangents") & " after:" & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.MakeKnotsBezier
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SelectGeometryComponents "arc.knot[2,3]"
+  s = s & ERRS("select") & RUN27("Make Knots Bezier")
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.MakeBezierKnotsCorners
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SelectGeometryComponents "arc.knot[2,3]"
+  s = s & ERRS("select") & RUN27("Make Bezier-Knots Corners")
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.MakeKnotSegmentsLinear
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SelectGeometryComponents "arc.knot[2,3]"
+  s = s & ERRS("select") & RUN27("Make Knot Segments Linear")
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.MakeKnotsNonBezier
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SelectGeometryComponents "arc.knot[2,3]"
+  s = s & ERRS("select") & RUN27("Make Knots Non-Bezier")
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.InsertBezierKnot
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  SelectGeometryComponents "arc.knot[2,3]"
+  s = s & ERRS("select") & RUN27("Insert Bezier-Knot")
+  s = s & " " & GEO(o) & CRV27(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.crvmod.Stitch
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  CreatePrim "Arc", "NurbsCurve"
+  Translate "arc1", 6, 0, 0
+  Set ops = ApplyTopoOp("CrvStitch", "arc;arc1")
+  s = s & ERRS("apply") & " arc:" & GEO(o) & CRV27(o) & " arc1:" & GEO(Dictionary.GetObject("arc1")) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.InsertKnotCurve
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("InsertSrfKnot", "grid.uisoline[0.3]")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.RemoveKnot
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("RemoveSrfKnot", "grid.knotcrv[(0,3)]")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.InvertNormals
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("SrfInverse", "grid")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.OpenClose
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("SrfOpenClose", "grid")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.ShiftUV
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("SrfShift", "cylinder")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.SwapUV
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("SrfSwap", "grid")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.Clean
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("SrfClean", "grid")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.Reparameterize
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+
+  Set ops = ApplyTopoOp("SrfReparam", "grid")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.ExtendToCurve
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+  CreatePrim "Arc", "NurbsCurve"
+  Translate "arc", 0, 0, -8
+
+  Set ops = ApplyTopoOp("ExtendSrfToCrv", "grid.knotcrv[(0,0)];arc")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.Stitch
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+  CreatePrim "Grid", "NurbsSurface"
+  Translate "grid1", 9, 0.5, 0
+
+  Set ops = ApplyTopoOp("SrfStitch", "grid;grid1")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o) & " grid1:" & GEO(Dictionary.GetObject("grid1")) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.Snip
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyTopoOp("Snip", "grid.uisoline[0.5]")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & NEWGEO27(n0) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.TrimByProjection
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+  CreatePrim "Circle", "NurbsCurve"
+  Scale "circle", 0.5, 0.5, 0.5
+  Rotate "circle", 90, 0, 0
+  Translate "circle", 0, 3, 0
+
+  Set ops = ApplyTopoOp("TrimByProjection", "grid;circle")
+  s = s & ERRS("apply") & " " & GEO(o) & SRF27(o) & HIST27(o)  & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.srfmod.DeleteTrim
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+  CreatePrim "Circle", "NurbsCurve"
+  Scale "circle", 0.5, 0.5, 0.5
+  Rotate "circle", 90, 0, 0
+  Translate "circle", 0, 3, 0
+  ApplyTopoOp "TrimByProjection", "grid;circle"
+  s = s & ERRS("trim") & " trimmed:" & GEO(o) & HIST27(o)
+  Set ops = ApplyTopoOp("DeleteTrim", "grid.trimcrv[0]")
+  s = s & ERRS("DeleteTrim") & " deleted:" & GEO(o) & HIST27(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.AddPolygon
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("PolygonAdd", "cube")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.AddEdge.pnts
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("AddEdge", "cube.pnt[0,3]")
+  s = s & ERRS("apply") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.AddVertex
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SplitEdge "cube.edge[0]", 0.25
+  s = s & ERRS("SplitEdge") & " " & GEO(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.WeldPointTool
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("WeldPoints", "cube.pnt[0,1]")
+  s = s & ERRS("WeldPoints") & " " & GEO(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.WeldTwoEdges
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("WeldTwoEdges", "grid.edge[0,3]")
+  s = s & ERRS("apply") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DisconnectComponent.poly
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DisconnectComponent", "cube.poly[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DisconnectComponent.edge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DisconnectComponent", "cube.edge[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DisconnectComponent.pnt
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DisconnectComponent", "cube.pnt[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DissolveClean.Cube.pnt0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DissolveClean", "cube.pnt[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DissolveClean.Grid.pnt40
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DissolveClean", "grid.pnt[40]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DissolveClean.Grid.edge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DissolveClean", "grid.edge[60,61]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DissolveClean.Cube.poly0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DissolveClean", "cube.poly[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DuplicatePolygons
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  DuplicateMeshComponent "cube.poly[0,1]"
+  s = s & ERRS("DuplicateMeshComponent") & " " & GEO(o) & HIST27(o) & OPSW27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DuplicatePolygonsAlongCurve
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  LINE3 "path", Array(0, 4, 0), Array(0, 10, 3)
+  Set ops = ApplyTopoOp("DuplicatePolygonsAlongCurve", "cube.poly[2];path")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.ExtrudeAlongCurve
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  LINE3 "path", Array(0, 4, 0), Array(0, 10, 3)
+  Set ops = ApplyTopoOp("ExtrudeComponent", "cube.poly[2];path")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.ApplyThickness.grid
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  ApplyThickness "grid"
+  s = s & ERRS("ApplyThickness") & " " & GEO(o) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.ApplySliceBetweenTwoVertices
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  ApplySliceBetweenTwoVertices "cube.pnt[0,3]"
+  s = s & ERRS("ApplySliceBetweenTwoVertices") & " " & GEO(o) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.CapHole
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  ApplyTopoOp "DeleteComponent", "cube.poly[0]"
+  s = s & ERRS("delete") & " holed:" & GEO(o)
+  CapHole "cube.pnt[0]"
+  s = s & ERRS("CapHole") & " capped:" & GEO(o) & HIST27(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.FillHole
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  ApplyTopoOp "DeleteComponent", "cylinder.poly[0]"
+  Set ops = ApplyTopoOp("FillHole", "cylinder.edge[0]")
+  s = s & ERRS("FillHole") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Triangulate.Cube.obj
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("TriangulatePolygons", "cube")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Triangulate.Cube.poly0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("TriangulatePolygons", "cube.poly[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Triangulate.Sphere.obj
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("TriangulatePolygons", "sphere")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Triangulate.Grid.poly01
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("TriangulatePolygons", "grid.poly[0,1]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.MeshSubdivideWithCenter.Cube.obj
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("MeshSubdivideWithCenter", "cube")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.MeshSubdivideWithCenter.Grid.obj
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("MeshSubdivideWithCenter", "grid")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.MeshSubdivideWithCenter.Cube.edge0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("MeshSubdivideWithCenter", "cube.edge[0]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.TurnPolygonInternalEdges
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  ApplyTopoOp "TriangulatePolygons", "grid.poly[0,1]"
+  s = s & " tri:" & GEO(o)
+  Set ops = ApplyTopoOp("TurnEdgeOp", "grid.poly[0,1]")
+  s = s & ERRS("TurnEdgeOp") & " " & GEO(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Boolean.Difference
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 2, 2, 2
+
+  Set o = Dictionary.GetObject("cube")
+  Set ops = ApplyTopoOp("BooleanDifference", "cube;sphere")
+  s = s & ERRS("apply") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Boolean.Intersect
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 2, 2, 2
+
+  Set o = Dictionary.GetObject("cube")
+  Set ops = ApplyTopoOp("BooleanIntersection", "cube;sphere")
+  s = s & ERRS("apply") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.Boolean.Union
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  Translate "sphere", 2, 2, 2
+
+  Set o = Dictionary.GetObject("cube")
+  Set ops = ApplyTopoOp("BooleanUnion", "cube;sphere")
+  s = s & ERRS("apply") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.BridgeBoundaryEdges
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  ApplyTopoOp "DeleteComponent", "cylinder.poly[0-7]"
+  s = s & ERRS("delete") & " holed:" & GEO(o)
+  Set ops = ApplyTopoOp("BridgeEdges", "cylinder.edge[0,8]")
+  s = s & ERRS("BridgeEdges") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.BridgeBoundaryEdges.grids
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("WeldEdges", "grid.edge[0,1,2,3]")
+  s = s & ERRS("WeldEdges") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.AddSmoothEdgeLoop
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & RUN27("Add Smooth Edge Loop Tool")
+  Set ops = ApplyTopoOp("SplitEdge", "cube.edge[0]")
+  ops(0).Parameters("paralleledgeloop").Value = True
+  s = s & ERRS("SplitEdge loop") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.poly.DeleteComponent.Grid.edge
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  
+  Set ops = ApplyTopoOp("DeleteComponent", "grid.edge[60,61]")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o)
+  s = s & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.byLattice
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = GetPrim("Lattice")
+  Translate "lattice.pnt[13]", 0, 3, 0
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("Lattice", "sphere;" & o2.Name, 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.byCurve
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("CrvDeform", "sphere;arc", 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.bySurface
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Grid", "NurbsSurface")
+  Translate "grid.pnt[40]", 0, 3, 0
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("SrfDeform", "sphere;grid", 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.bySpine
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  Set ops = ApplyDeformBySpine("sphere;arc")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.byCage
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5
+  s = s & ERRS("setup")
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.byVolume
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = GetPrim("SphereVolume")
+  Translate o2.Name, 3, 0, 0
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("PropVolume", "sphere;" & o2.Name, 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.ShrinkWrap
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 0.5, 0.5, 0.5
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("ShrinkWrap", "sphere;cube", 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.Wave
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("Wave", "sphere;" & o2.Name, 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.ClusterCenter
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = GetPrim("Null")
+  Translate "null", 0, 2, 0
+  s = s & ERRS("setup")
+  Set ops = ApplyOp("ClusterCenter", "sphere.pnt[1,10,11,12];null", 3, siPersistentOperation)
+  s = s & ERRS("apply") & " " & GEO(o) & HIST27(o) & PARAMS(ops(0)) & SWEEP(o, ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.ClusterCenterWithNull
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  CreateClusterCenterWithNull "sphere.pnt[1,10,11,12]"
+  s = s & ERRS("CreateClusterCenterWithNull") & SCN27() & HIST27(o)
+  Translate LASTOBJ().Name, 0, 2, 0
+  s = s & " moved:" & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.deform2.Footprints
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Translate "sphere", 0, 2, 0
+  ApplyICEOp "Footprints", "grid;sphere"
+  s = s & ERRS("ApplyICEOp") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m27.edit.SelectAll
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  SelectObj "cube"
+  SelectAll
+  s = s & ERRS("SelectAll") & SELN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.edit.DeleteSelected
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Sphere", "MeshSurface"
+  SelectObj "cube"
+  DeleteObj
+  s = s & ERRS("DeleteObj") & SCN27() & SELN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.edit.UndoRedo
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  Translate "cube", 1, 2, 3
+  Undo
+  s = s & ERRS("Undo") & " undo:" & SCN27()
+  Redo
+  s = s & ERRS("Redo") & " redo:" & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.edit.CutCopyPaste
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  CreatePrim "Cube", "MeshSurface"
+  Translate "cube", 1, 2, 3
+  SelectObj "cube"
+  s = s & RUN27("Copy")
+  s = s & RUN27("Paste") & " pasted:" & SCN27() & SELN27()
+  SelectObj "cube"
+  s = s & RUN27("Cut") & " cut:" & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m27.edit.Repeat
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, n0, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  ApplyOp "Bend", "cube"
+  SelectObj "cube"
+  s = s & RUN27("Repeat")
+  s = s & HIST27(o) & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== red7.metric1.fan.lift.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 7, 3)
+End Function
+'=== red7.metric1.bumpy.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0.0,0,1,0.39,0,2,0.26,0,3,0.13,0,0,0.13,1,1,0.0,1,2,0.39,1,3,0.26,1,0,0.26,2,1,0.13,2,2,0.0,2,3,0.39,2,0,0.39,3,1,0.26,3,2,0.13,3,3,0.0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 16, 4)
+End Function
+'=== red7.metric1.strip.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 10, 3)
+End Function
+'=== red7.metric2.fan.lift.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 2
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 7, 3)
+End Function
+'=== red7.metric2.bumpy.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0.0,0,1,0.39,0,2,0.26,0,3,0.13,0,0,0.13,1,1,0.0,1,2,0.39,1,3,0.26,1,0,0.26,2,1,0.13,2,2,0.0,2,3,0.39,2,0,0.39,3,1,0.26,3,2,0.13,3,3,0.0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 2
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 16, 4)
+End Function
+'=== red7.metric2.strip.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 2
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 10, 3)
+End Function
+'=== red7.metric1.fan.lift.bw0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("boundariesweight").Value = 0.5
+  T = STEPS(o, ops, 7, 3)
+End Function
+'=== red7.metric1.fan.lift.bw1.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("boundariesweight").Value = 1.5
+  T = STEPS(o, ops, 7, 3)
+End Function
+'=== red7.metric1.strip.bw0.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("boundariesweight").Value = 0.5
+  T = STEPS(o, ops, 10, 3)
+End Function
+'=== red7.metric1.strip.bw1.5
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("boundariesweight").Value = 1.5
+  T = STEPS(o, ops, 10, 3)
+End Function
+'=== red7.metric1.box.pulled.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,-1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,-1,1,1,-1,1,-1,1,1,1.6,1.3,1.2), Array(4,0,2,3,1,4,0,1,5,4,4,0,4,6,2,4,1,3,7,5,4,2,6,7,3,4,4,5,7,6), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("sharpnessratio").Value = 0
+  T = STEPS(o, ops, 8, 3)
+End Function
+'=== red7.metric1.box.pulled.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,-1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,-1,1,1,-1,1,-1,1,1,1.6,1.3,1.2), Array(4,0,2,3,1,4,0,1,5,4,4,0,4,6,2,4,1,3,7,5,4,2,6,7,3,4,4,5,7,6), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("sharpnessratio").Value = 1
+  T = STEPS(o, ops, 8, 3)
+End Function
+'=== red7.metric1.bumpy.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0.0,0,1,0.39,0,2,0.26,0,3,0.13,0,0,0.13,1,1,0.0,1,2,0.39,1,3,0.26,1,0,0.26,2,1,0.13,2,2,0.0,2,3,0.39,2,0,0.39,3,1,0.26,3,2,0.13,3,3,0.0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("sharpnessratio").Value = 0
+  T = STEPS(o, ops, 16, 4)
+End Function
+'=== red7.metric1.bumpy.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0.0,0,1,0.39,0,2,0.26,0,3,0.13,0,0,0.13,1,1,0.0,1,2,0.39,1,3,0.26,1,0,0.26,2,1,0.13,2,2,0.0,2,3,0.39,2,0,0.39,3,1,0.26,3,2,0.13,3,3,0.0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+  ops(0).Parameters("sharpnessratio").Value = 1
+  T = STEPS(o, ops, 16, 4)
+End Function
+'=== red7.metric1.fan.lift.fresh
+Function T()
+  NewScene , False
+  Dim o, ops, s, k
+  s = ""
+  For Each k In Array(6,5,4,3)
+    NewScene , False
+    Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,1,0,2,0,0,1,0,1.732,-1,0,1.732,-2,0,0,-1,0,-1.732,1,0,-1.732), Array(3,0,1,2,3,0,2,3,3,0,3,4,3,0,4,5,3,0,5,6,3,0,6,1), "m")
+    Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("metric").Value = 1
+    ops(0).Parameters("ratio").Value = 100 * (1 - (k - 0.5) / 7)
+    s = s & " <<keep" & k & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.metric1.Sphere
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "sphere")
+  ops(0).Parameters("metric").Value = 1
+  T = STEPS(o, ops, 58, 44)
+End Function
+'=== red7.fql.grid3.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,0,0,1,1,0,1,2,0,1,3,0,1,0,0,2,1,0,2,2,0,2,3,0,2,0,0,3,1,0,3,2,0,3,3,0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 16, 3)
+End Function
+'=== red7.fql.bumpy.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0.0,0,1,0.39,0,2,0.26,0,3,0.13,0,0,0.13,1,1,0.0,1,2,0.39,1,3,0.26,1,0,0.26,2,1,0.13,2,2,0.0,2,3,0.39,2,0,0.39,3,1,0.26,3,2,0.13,3,3,0.0,3), Array(4,0,4,5,1,4,1,5,6,2,4,2,6,7,3,4,4,8,9,5,4,5,9,10,6,4,6,10,11,7,4,8,12,13,9,4,9,13,14,10,4,10,14,15,11), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 16, 4)
+End Function
+'=== red7.fql.grid43.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1,0,0,2,1,0,2,2,0,2,3,0,2,4,0,2,0,0,3,1,0,3,2,0,3,3,0,3,4,0,3), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4,4,5,10,11,6,4,6,11,12,7,4,7,12,13,8,4,8,13,14,9,4,10,15,16,11,4,11,16,17,12,4,12,17,18,13,4,13,18,19,14), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 20, 3)
+End Function
+'=== red7.fql.grid43
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(0,0,0,1,0,0,2,0,0,3,0,0,4,0,0,0,0,1,1,0,1,2,0,1,3,0,1,4,0,1,0,0,2,1,0,2,2,0,2,3,0,2,4,0,2,0,0,3,1,0,3,2,0,3,3,0,3,4,0,3), Array(4,0,5,6,1,4,1,6,7,2,4,2,7,8,3,4,3,8,9,4,4,5,10,11,6,4,6,11,12,7,4,7,12,13,8,4,8,13,14,9,4,10,15,16,11,4,11,16,17,12,4,12,17,18,13,4,13,18,19,14), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  T = STEPS(o, ops, 20, 3)
+End Function
+'=== red7.fql.Grid.low
+Function T()
+  NewScene , False
+  Dim o, ops, s, k
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "grid")
+  ops(0).Parameters("fullquadloopcollapse").Value = True
+  s = ""
+  For Each k In Array(63, 60, 56, 50, 49, 45, 42, 36, 30, 25, 20, 16, 12, 9, 6, 4, 3)
+    ops(0).Parameters("ratio").Value = 100 * (1 - (k - 0.5) / 81)
+    s = s & " <<keep" & k & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.nbpts.Torus.steps
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  T = STEPS(o, ops, 64, 3)
+End Function
+'=== red7.nbpts.Torus.steps.nosym
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Torus", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "torus")
+  ops(0).Parameters("enforcesymmetry").Value = False
+  T = STEPS(o, ops, 64, 3)
+End Function
+'=== red7.nbpts.Torus.fresh.symTrue
+Function T()
+  NewScene , False
+  Dim o, ops, s, k
+  s = ""
+  For Each k In Array(12, 10, 8, 7, 6, 5, 4, 3)
+    NewScene , False
+    Set o = CreatePrim("Torus", "MeshSurface")
+    Set ops = ApplyTopoOp("PolygonReduction", "torus")
+    ops(0).Parameters("enforcesymmetry").Value = True
+    ops(0).Parameters("ratiomethod").Value = 1
+    ops(0).Parameters("nbpts").Value = k
+    s = s & " <<nbpts" & k & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.nbpts.Torus.fresh.symFalse
+Function T()
+  NewScene , False
+  Dim o, ops, s, k
+  s = ""
+  For Each k In Array(12, 10, 8, 7, 6, 5, 4, 3)
+    NewScene , False
+    Set o = CreatePrim("Torus", "MeshSurface")
+    Set ops = ApplyTopoOp("PolygonReduction", "torus")
+    ops(0).Parameters("enforcesymmetry").Value = False
+    ops(0).Parameters("ratiomethod").Value = 1
+    ops(0).Parameters("nbpts").Value = k
+    s = s & " <<nbpts" & k & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.geomorph.Cube
+Function T()
+  NewScene , False
+  Dim o, ops, s, r
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("PolygonReduction", "cube")
+  ops(0).Parameters("geomorph").Value = True
+  s = ""
+  For Each r In Array(50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 75, 80, 85, 90, 95)
+    ops(0).Parameters("ratio").Value = r
+    s = s & " <<ratio" & r & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.geomorph.Cube.fresh
+Function T()
+  NewScene , False
+  Dim o, ops, s, r
+  s = ""
+  For Each r In Array(50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 75, 80, 85, 90, 95)
+    NewScene , False
+    Set o = CreatePrim("Cube", "MeshSurface")
+    Set ops = ApplyTopoOp("PolygonReduction", "cube")
+    ops(0).Parameters("geomorph").Value = True
+    ops(0).Parameters("ratio").Value = r
+    s = s & " <<ratio" & r & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.geomorph.box.pulled
+Function T()
+  NewScene , False
+  Dim o, ops, s, r
+  Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,-1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,-1,1,1,-1,1,-1,1,1,1.6,1.3,1.2), Array(4,0,2,3,1,4,0,1,5,4,4,0,4,6,2,4,1,3,7,5,4,2,6,7,3,4,4,5,7,6), "m")
+  Set ops = ApplyTopoOp("PolygonReduction", "m")
+  ops(0).Parameters("geomorph").Value = True
+  s = ""
+  For Each r In Array(50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 75, 80, 85, 90, 95)
+    ops(0).Parameters("ratio").Value = r
+    s = s & " <<ratio" & r & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== red7.geomorph.box.pulled.fresh
+Function T()
+  NewScene , False
+  Dim o, ops, s, r
+  s = ""
+  For Each r In Array(50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 75, 80, 85, 90, 95)
+    NewScene , False
+    Set o = ActiveSceneRoot.AddPolygonMesh(Array(-1,-1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,-1,1,1,-1,1,-1,1,1,1.6,1.3,1.2), Array(4,0,2,3,1,4,0,1,5,4,4,0,4,6,2,4,1,3,7,5,4,2,6,7,3,4,4,5,7,6), "m")
+    Set ops = ApplyTopoOp("PolygonReduction", "m")
+    ops(0).Parameters("geomorph").Value = True
+    ops(0).Parameters("ratio").Value = r
+    s = s & " <<ratio" & r & ">> " & GEO(o)
+  Next
+  T = s
+End Function
+'=== bev7b.grid.uneven.edge0
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[0]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge1
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[1]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge2
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[2]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge3
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[3]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge4
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[4]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge5
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[5]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge6
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[6]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge7
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[7]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge8
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[8]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge9
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[9]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge10
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[10]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge11
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[11]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge12
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[12]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.grid.uneven.edge13
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Translate "grid.pnt[10]", 0.6, 0, 0.3, siRelative, siLocal, siObj
+  Translate "grid.pnt[20]", -0.4, 0, 0.5, siRelative, siLocal, siObj
+  Translate "grid.pnt[30]", 0.2, 0.7, -0.2, siRelative, siLocal, siObj
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[13]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge0
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[0]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge1
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[1]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge2
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[2]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge3
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[3]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge4
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[4]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge5
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[5]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge6
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[6]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge7
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[7]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge8
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[8]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge9
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[9]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge10
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[10]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge11
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[11]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge12
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[12]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl3.edge13
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  SetValue "cylinder.polymsh.geom.subdivu", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[13]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge0
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[0]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge1
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[1]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge2
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[2]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge3
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[3]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge4
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[4]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge5
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[5]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge6
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[6]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge7
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[7]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge8
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[8]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge9
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[9]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge10
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[10]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge11
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[11]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge12
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[12]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cyl8.edge13
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[13]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge0
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[0]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge1
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[1]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge2
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[2]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge3
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[3]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge4
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[4]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge5
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[5]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge6
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[6]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge7
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[7]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge8
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[8]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge9
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[9]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge10
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[10]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge11
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[11]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge12
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[12]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
+'=== bev7b.cone.edge13
+Function T()
+  NewScene , False
+  Dim o, ops
+  On Error Resume Next
+  Set o = CreatePrim("Cone", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", o.FullName & ".edge[13]")
+  T = T & " result:" & GEO(o) & PARAMS(ops(0)) & ERRS("bevel")
+End Function
