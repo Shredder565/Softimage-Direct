@@ -8375,6 +8375,876 @@ Function T()
   s = s & OPSET(ops(0), "lodminratio", 90)
   T = s & " " & GEO(o) & PARAMS(ops(0))
 End Function
+'=== ik24.3d.single0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 5, 1, 3, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 6, 2, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 0, 5, 5, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single4
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 5, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single5
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 7, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 7.9, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.single7
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = CHAINP("bone")
+  Translate "eff", 1, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1")) & JOINT("bone") & JOINT("bone1")
+End Function
+'=== ik24.3d.axisbyaxis
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = ""
+  For Each p In Array(Array(5, 1, 3), Array(6, 2, 0), Array(2, 0, 0), Array(0, 5, 5))
+    Translate "eff", p(0), , , siAbsolute, siGlobal
+    out = out & " x" & p(0) & ":" & TREE(r) & EFFP()
+    Translate "eff", , p(1), , siAbsolute, siGlobal
+    out = out & " y" & p(1) & ":" & TREE(r) & EFFP()
+    Translate "eff", , , p(2), siAbsolute, siGlobal
+    out = out & " z" & p(2) & ":" & TREE(r) & EFFP()
+  Next
+  T = out
+End Function
+'=== ik24.repeat2d
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = ""
+  For i = 1 To 6
+    Translate "eff", 5, 1, 3, siAbsolute, siGlobal
+    out = out & " n" & i & ":" & TREE(r)
+  Next
+  For i = 1 To 3
+    Translate "eff", 0, 0, 0, siRelative, siGlobal
+    out = out & " rel" & i & ":" & TREE(r)
+  Next
+  T = out
+End Function
+'=== ik24.repeat3d
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = ""
+  For i = 1 To 6
+    Translate "eff", 5, 1, 3, siAbsolute, siGlobal
+    out = out & " n" & i & ":" & TREE(r)
+  Next
+  For i = 1 To 3
+    Translate "eff", 0, 0, 0, siRelative, siGlobal
+    out = out & " rel" & i & ":" & TREE(r)
+  Next
+  T = out
+End Function
+'=== ik24.3d.bent3.0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 9.1, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.0.thr
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.0001
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 9.1, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 8.5, 1.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.1.thr
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.0001
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 8.5, 1.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 7, 3, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.2.thr
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.0001
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 7, 3, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 4.5, 0.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.3.thr
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.0001
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 4.5, 0.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.4
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 7, 3, 2, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.bent3.4.thr
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.0001
+  out = "rest:" & TREE(r) & CHAINP("bone")
+  Translate "eff", 7, 3, 2, siAbsolute, siGlobal
+  T = out & STEP("move") & " moved:" & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.3d.two0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 5, 0, 0)
+  AppendBone r.Effector, 7, 0, 0
+  out = "rest:" & TREE(r) & JOINT("bone") & JOINT("bone1")
+
+  For Each p In Array(Array(4, 3, 0), Array(0, 5, 5), Array(3, 1, -2), Array(0, 0, 6), Array(-4, 1, 1))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.3d.two1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 2, 0, 0)
+  AppendBone r.Effector, 7, 0, 0
+  out = "rest:" & TREE(r) & JOINT("bone") & JOINT("bone1")
+
+  For Each p In Array(Array(4, 3, 0), Array(0, 5, 5), Array(3, 1, -2), Array(0, 0, 6), Array(-4, 1, 1))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.3d.two2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 3, 2, 0)
+  AppendBone r.Effector, 7, 0, 0
+  out = "rest:" & TREE(r) & JOINT("bone") & JOINT("bone1")
+
+  For Each p In Array(Array(4, 3, 0), Array(0, 5, 5), Array(3, 1, -2), Array(0, 0, 6), Array(-4, 1, 1))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.3d.two3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0)
+  AppendBone r.Effector, 8, 0, 0
+  out = "rest:" & TREE(r) & JOINT("bone") & JOINT("bone1")
+
+  For Each p In Array(Array(4, 3, 0), Array(0, 5, 5), Array(3, 1, -2), Array(0, 0, 6), Array(-4, 1, 1))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.solver1.0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+  Translate "eff", 9.01, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.0.t2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.01
+  out = CHAINP("bone")
+  Translate "eff", 9.01, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.0.t6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+  Translate "eff", 9.01, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+  Translate "eff", 9.1, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.1.t2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.01
+  out = CHAINP("bone")
+  Translate "eff", 9.1, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.1.t6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+  Translate "eff", 9.1, 1, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+  Translate "eff", 8.5, 1.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.2.t2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.01
+  out = CHAINP("bone")
+  Translate "eff", 8.5, 1.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.2.t6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+  Translate "eff", 8.5, 1.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+  Translate "eff", 7, 3, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.3.t2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.01
+  out = CHAINP("bone")
+  Translate "eff", 7, 3, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.3.t6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+  Translate "eff", 7, 3, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.4
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+  Translate "eff", 4.5, 0.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.4.t2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.01
+  out = CHAINP("bone")
+  Translate "eff", 4.5, 0.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.4.t6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+  Translate "eff", 4.5, 0.5, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.5
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.5.t2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.01
+  out = CHAINP("bone")
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.5.t6
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1 : j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  T = out & STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2"))
+End Function
+'=== ik24.solver1.two
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("solver").Value = 1
+  out = CHAINP("bone")
+
+  For Each p In Array(Array(6, 2, 0), Array(2, 0, 0), Array(5, 1, 3))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.scale10
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 30, 20, 0, 0, 0, 1, 4)
+  AppendBone "eff", 60, 0, 0
+  AppendBone "eff", 90, 10, 0
+  out = "rest:" & TREE(r)
+
+  For Each p In Array(Array(85, 15, 0), Array(70, 30, 0), Array(45, 5, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.straight5.0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 2, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 4, 0, 0
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 8, 0, 0
+  AppendBone "eff", 10, 0, 0
+  Translate "eff", 9.99, 0, 0, siAbsolute, siGlobal
+  T = STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2", "bone3", "bone4"))
+End Function
+'=== ik24.straight5.1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 2, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 4, 0, 0
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 8, 0, 0
+  AppendBone "eff", 10, 0, 0
+  Translate "eff", 9.5, 0, 0, siAbsolute, siGlobal
+  T = STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2", "bone3", "bone4"))
+End Function
+'=== ik24.straight5.2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 2, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 4, 0, 0
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 8, 0, 0
+  AppendBone "eff", 10, 0, 0
+  Translate "eff", 6, 3, 0, siAbsolute, siGlobal
+  T = STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2", "bone3", "bone4"))
+End Function
+'=== ik24.straight5.3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 2, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 4, 0, 0
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 8, 0, 0
+  AppendBone "eff", 10, 0, 0
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  T = STEP("move") & TREE(r) & LOCALS(Array("bone", "bone1", "bone2", "bone3", "bone4"))
+End Function
+'=== ik24.thr0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-09
+  out = CHAINP("bone")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0), Array(0.5, 0, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.thr1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 1e-06
+  out = CHAINP("bone")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0), Array(0.5, 0, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.thr2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.001
+  out = CHAINP("bone")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0), Array(0.5, 0, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.thr3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Chain")
+  j.Parameters("defaultthreshold").Value = False : j.Parameters("userthreshold").Value = 0.05
+  out = CHAINP("bone")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0), Array(0.5, 0, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.joint0
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone1"), "Kinematic Joint")
+  j.Parameters("stiffness_active").Value = True : j.Parameters("stiffness").Value = 0.5
+  out = JOINT("bone1")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.joint1
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone1"), "Kinematic Joint")
+  j.Parameters("stiffness_active").Value = True : j.Parameters("stiffness").Value = 0.9
+  out = JOINT("bone1")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.joint2
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone1"), "Kinematic Joint")
+  j.Parameters("rotlim_active").Value = True : j.Parameters("rotminz").Value = -90 : j.Parameters("rotmaxz").Value = 0
+  out = JOINT("bone1")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
+'=== ik24.joint3
+Function T()
+  NewScene , False
+  Dim r, out, p, j, i
+  On Error Resume Next
+
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  Set j = PROP(Dictionary.GetObject("bone"), "Kinematic Joint")
+  j.Parameters("rotlim_active").Value = True : j.Parameters("rotminz").Value = 0 : j.Parameters("rotmaxz").Value = 50
+  out = JOINT("bone")
+
+  For Each p In Array(Array(9.1, 1, 0), Array(7, 3, 0), Array(4.5, 0.5, 0))
+    Translate "eff", p(0), p(1), p(2), siAbsolute, siGlobal
+    out = out & " eff(" & p(0) & "," & p(1) & "," & p(2) & "):" & TREE(r) & STEP("move")
+  Next
+  T = out
+End Function
 '=== opall.ApplyOp.AddEdge
 Function T()
   NewScene , False

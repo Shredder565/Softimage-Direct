@@ -193,3 +193,21 @@ Function OPSET(op, nm, v)
   If Err.Number <> 0 Then OPSET = " [set " & nm & " failed]" Else OPSET = ""
   Err.Clear
 End Function
+
+Function CHAINP(nm)
+  Dim j
+  CHAINP = ""
+  On Error Resume Next
+  Set j = PROP(Dictionary.GetObject(nm), "Kinematic Chain")
+  CHAINP = " chain.solver=" & j.Parameters("solver").Value & " solverangles=" & j.Parameters("solverangles").Value & _
+           " defaultthreshold=" & j.Parameters("defaultthreshold").Value & " userthreshold=" & R(j.Parameters("userthreshold").Value) & _
+           " forceik=" & j.Parameters("forceik").Value & " blendik=" & R(j.Parameters("blendik").Value)
+  Err.Clear
+End Function
+Function EFFP()
+  Dim k
+  On Error Resume Next
+  Set k = Dictionary.GetObject("eff").Kinematics.Global
+  EFFP = " effpos=" & R(k.Parameters("posx").Value) & "," & R(k.Parameters("posy").Value) & "," & R(k.Parameters("posz").Value)
+  Err.Clear
+End Function

@@ -57,6 +57,10 @@ for cns,drv in [("Position","cube"),("Orientation","cube"),("Direction","cube"),
   T = T & " parentmoved:" & POS(s) & LPOS(s)
 ''')
 ns={'T':T,'HELP':HELP}
+_tmp={'T':lambda n,b:None,'HELP':''}
+exec(open('/home/claude/preview-src/golden/next_batch_ik3.py').read(),_tmp)
+for _k,_v in _tmp.items():
+    if _k not in ('T','HELP','__builtins__'): ns[_k]=_v
 for f in ['/home/claude/preview-src/cmp25/next_tests.py']+EXTRA:
     exec(open(f).read(),ns)
     if 'NT_HELP' in ns: ns['HELP']+=ns.pop('NT_HELP')
