@@ -330,6 +330,9 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 .xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
 #exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
 #alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
+.xyz i{cursor:pointer} .xyz i.off{opacity:.3} .mem.on{background:var(--accent)} #exp{position:absolute;right:120px;top:60px;z-index:7;background:var(--base);border:1px solid var(--accent);border-radius:3px;min-width:200px;max-height:70vh;overflow-y:auto;box-shadow:0 4px 14px #0009;display:none}
+#exp h4{margin:0;background:var(--header);color:var(--onh);padding:3px 6px;display:flex} #exp h4 span{flex:1} #exp div.o{padding:2px 8px;cursor:pointer;white-space:nowrap} #exp div.o:hover{background:var(--hover)} #exp div.o.s{background:var(--select,#e8a23a);color:var(--ona)} #exp small{opacity:.6}
+#alt{padding:6px;display:none;overflow-y:auto;flex:1} #alt label{display:flex;gap:4px;align-items:center;padding:1px 0} #alt b{color:var(--onh);display:block;margin:6px 0 2px}
 </style></head><body><div id="app">
 <div id="top"><div id="menus"></div>
 <select id="cmode" style="width:170px;flex:none"><option>Modeling Construction Mode<option>Shape Modeling Construction Mode<option>Animation Construction Mode<option>Secondary Shape Modeling Construction Mode</select>
@@ -344,7 +347,7 @@ input,select{background:var(--field);color:var(--text);border:1px solid var(--ed
 <input id="frame" value="1"><button class="mb" id="anm" style="width:70px;flex:none">Animation</button><button data-tog>auto</button><button class="t" id="pk">◂</button><button class="t" id="nk">▸</button><button style="width:36px" id="key">Key</button></div>
 <div id="status"><span id="say">Object Select Tool: drag in the Camera view to orbit, wheel to zoom</span><span id="selc"></span><span id="cnt">0 objects</span><span>layer Layer_Default</span><span id="sf">frame 1</span></div>
 </div>
-<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
+<div id="ppg"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="exp"></div><div id="note">AfterImage, browser version. Click to select, drag a box to select several, hold S (or Alt) and drag to orbit. Press Point, Edge or Polygon and click straight away to select those. V move (arrows), C rotate (rings), X scale (boxes): drag a coloured handle to stay on one axis. M tweak: drags whichever of Object, Point, Edge or Polygon is lit. Menu entries with an amber dot work; italic ones are recorded only. Click to hide.</div>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#say').textContent=t,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 $('#note').onclick=e=>e.target.remove();
@@ -3454,7 +3457,7 @@ const TOPO22={};
 // 3k/4 = 0.3978. A true circular arc would give 0.4142 (k = 0.5523): the measured point is not on the circle. Where the two polygons on either side of
 // the bevelled edge lie flat (or one side is an open border) the strip stays flat: the points divide A-B evenly (measured on the grid).
 // NOT measured: n > 1, Sharpness other than 1, curved surfaces, so the curve type (cubic, or rational quadratic with weight 0.66) is open.
-TOPO22.K=0.5304;
+TOPO22.K=0.5304;TOPO22.JT=0.574;
 const bez=(A,B,C,k,u)=>{const P1=add(A,mul(sub(C,A),k)),P2=add(B,mul(sub(C,B),k)),w=1-u;return add(add(mul(A,w*w*w),mul(P1,3*w*w*u)),add(mul(P2,3*w*u*u),mul(B,u*u*u)))};
 // BEVEL of edges (also used for the outline of bevelled polygons): round 16's construction (Center) with these additions:
 //  Units (measured results4 bevel22.units*): 0 = Softimage units, the bevel width is Distance (h = Distance / 2); 1 = relative, h = Distance x mean
@@ -3474,7 +3477,7 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
  const cc=+P.center||0,pOf=(a,b,fi)=>{const A=D.get(a+'_'+b),B=D.get(b+'_'+a),cn=A==null||B==null?1:Math.max(-1,Math.min(1,dot(N[A],N[B]))),s=fi==null||!plus?0:plus(a,b,A,B)===fi?1:-1;
   if(type2)return p2*(1+s*cc);if(dt===0)return h*(1+s*cc);
   if(!cc)return A==null||B==null?h:h/Math.max(.2,Math.cos(Math.acos(cn)/2));const k=2*h/Math.sqrt(2+2*cc*cc+2*(1-cc*cc)*cn);return k*(1+s*cc)};
- const corner=new Map(),onEdge=new Map(),caps=[],alias=new Map();
+ const corner=new Map(),onEdge=new Map(),caps=[],alias=new Map(),weld=new Map();
  BV.forEach(c=>{const fs=[];f.forEach((l,fi)=>{const i=l.indexOf(c);if(i>=0)fs.push({fi,prev:l[(i+l.length-1)%l.length],next:l[(i+1)%l.length]})});if(!fs.length)return;
   let start=fs.find(x=>!fs.some(y=>y.next===x.prev))||fs[0];const fan=[start],open=!fs.some(y=>y.next===start.prev);while(fan.length<fs.length){const n=fs.find(x=>x.prev===fan[fan.length-1].next&&!fan.includes(x));if(!n)break;fan.push(n)}
   const tOn=new Map(),isB=x=>BE.has(ek(c,x));
@@ -3482,7 +3485,10 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
    if(bp&&bn)corner.set(F.fi+'_'+c,nv.push(add(v[c],add(mul(up,pOf(c,F.next,F.fi)/sn),mul(un,pOf(c,F.prev,F.fi)/sn))))-1);
    else if(bp)(tOn.get(F.next)||tOn.set(F.next,[]).get(F.next)).push(pOf(c,F.prev,F.fi)/sn);else if(bn)(tOn.get(F.prev)||tOn.set(F.prev,[]).get(F.prev)).push(pOf(c,F.next,F.fi)/sn)});
   const known=[...tOn.values()].map(mean),dflt=known.length?mean(known):h,others=new Set();fan.forEach(F=>{[F.prev,F.next].forEach(x=>{if(!isB(x))others.add(x)})});
-  others.forEach(x=>{const t=tOn.has(x)?mean(tOn.get(x)):dflt,L=len(sub(v[x],v[c]));onEdge.set(c+'>'+x,nv.push(add(v[c],mul(unit(sub(v[x],v[c])),Math.min(t,BV.has(x)?L/2:L))))-1)});
+  // a slide longer than its edge (Distance Type 2 between flat polygons has no limit) stops at the far point and is welded to it (Manage
+  // Collisions; measured on the cylinder cap); one that only reaches it exactly is not welded (measured: grid edge, Units 0, Distance 2)
+  others.forEach(x=>{const t=tOn.has(x)?mean(tOn.get(x)):dflt,L=len(sub(v[x],v[c])),lim=BV.has(x)?L/2:L;onEdge.set(c+'>'+x,nv.push(add(v[c],mul(unit(sub(v[x],v[c])),Math.min(t,lim))))-1);
+   if(t>lim*(1+1e-6)&&P.managecollisions!==false&&!BV.has(x))weld.set(onEdge.get(c+'>'+x),x)});
   // Uniform Miter: one shared point for the other edges where exactly two bevelled edges meet
   const bev=[...new Set(fan.flatMap(F=>[F.prev,F.next]).filter(isB))];
   if(P.miter&&bev.length===2&&others.size>=2){
@@ -3494,25 +3500,61 @@ function bevel22(v,f,es,P,plus){const ratio=P&&P.ratio!=null?+P.ratio:.5,D=dmap(
   const ring=[];if(open&&(isB(fan[0].prev)||isB(fan[fan.length-1].next)))ring.push(c);
   if(!isB(fan[0].prev))ring.push(onEdge.get(c+'>'+fan[0].prev));fan.forEach(F=>{if(isB(F.prev)&&isB(F.next))ring.push(corner.get(F.fi+'_'+c));if(!isB(F.next)){const id=onEdge.get(c+'>'+F.next);if(!ring.includes(id))ring.push(id)}});
   if(ring.length>=3)caps.push(ring.reverse())});
- const al=i=>alias.has(i)?alias.get(i):i,dedup=l=>{const m=l.map(al).filter((x,i,a)=>x!==a[(i+a.length-1)%a.length]);return m};
+ // slides that run onto the same far point together are welded to each other, not to it (measured once: the cylinder cap's centre keeps its
+ // point and gets one more where the two slides from the bevelled edge's ends meet)
+ {const byT=new Map();weld.forEach((x,id)=>(byT.get(x)||byT.set(x,[]).get(x)).push(id));byT.forEach(ids=>{if(ids.length>1)ids.forEach(id=>weld.set(id,ids[0]))})}
+ const al=i=>alias.has(i)?alias.get(i):weld.has(i)?weld.get(i):i,dedup=l=>{const m=l.map(al).filter((x,i,a)=>x!==a[(i+a.length-1)%a.length]);return m};
  const pt=(fi,c)=>{const l=f[fi],i=l.indexOf(c),p=l[(i+l.length-1)%l.length],n=l[(i+1)%l.length],bp=BE.has(ek(c,p)),bn=BE.has(ek(c,n));return bp&&bn?[corner.get(fi+'_'+c)]:bp?[onEdge.get(c+'>'+n)]:bn?[onEdge.get(c+'>'+p)]:[onEdge.get(c+'>'+p),onEdge.get(c+'>'+n)]};
  let out=f.map((l,fi)=>l.flatMap(c=>BV.has(c)?pt(fi,c):[c]));const strips=[];
  es.forEach(([a,b])=>{let A=D.get(a+'_'+b),B=D.get(b+'_'+a);if(A==null){[a,b]=[b,a];[A,B]=[B,A]}if(A==null)return;const one=(fi,c,x)=>{const q=pt(fi,c);return q.length===1?q[0]:q[x]};
   const q=B==null?[a,b,one(A,b,0),one(A,a,0)]:[one(B,a,0),one(B,b,0),one(A,b,0),one(A,a,0)];strips.push({q,a,b,flat:B==null||dot(N[A],N[B])>1-1e-6})});
- out=out.map(dedup).filter(l=>new Set(l).size>=3);caps.forEach(c=>{const d=dedup(c);if(new Set(d).size>=3)out.push(d)});strips.forEach(s=>{s.q=s.q.map(al)});
+ out=out.map(dedup).filter(l=>new Set(l).size>=3);const cap0=out.length;caps.forEach(c=>{const d=dedup(c);if(new Set(d).size>=3)out.push(d)});strips.forEach(s=>{s.q=s.q.map(al)});
  // Rounding Subdivisions: each strip becomes n + 1 strips; the n points at each strip end are shared by every polygon that has that end as an edge
  const n=Math.max(0,Math.round(+P.nbsubdivs||0));
- if(n>0){const ex=+P.roundingextrapolation||0,k=TOPO22.K*(P.tesselatesharpness==null?1:+P.tesselatesharpness),rows=new Map(),row=(p,q,c,flat)=>{const key=p<q?p+'_'+q:q+'_'+p;if(!rows.has(key)){const A=nv[p<q?p:q],B=nv[p<q?q:p],ids=[];
-    for(let i=1;i<=n;i++){const u=i/(n+1),M=lerp(A,B,.5);const Cf=flat&&(len(sub(v[c],A))<1e-9||len(sub(v[c],B))<1e-9)?M:v[c];let q=bez(A,B,Cf,k,u);
+ if(n>0){const Cover=new Map(),ex=+P.roundingextrapolation||0,k=TOPO22.K*(P.tesselatesharpness==null?1:+P.tesselatesharpness),rows=new Map(),row=(p,q,c,flat)=>{const key=p<q?p+'_'+q:q+'_'+p;if(!rows.has(key)){const A=nv[p<q?p:q],B=nv[p<q?q:p],ids=[];
+    for(let i=1;i<=n;i++){const u=i/(n+1),M=lerp(A,B,.5);const Cf=Cover.has(key)?Cover.get(key):flat&&(len(sub(v[c],A))<1e-9||len(sub(v[c],B))<1e-9)?M:v[c];let q=bez(A,B,Cf,k,u);
      // Extrapolation Amount e: the point's offset from the chord A-B, taken along the line from the chord's middle to the corner, is scaled by
      // 1 + e (measured on the cube edge and corner: e = -1 puts the points on the chord, e = 0.5 moves them 1.5 times as far)
      if(ex&&!flat){const w=unit(sub(v[c],M)),ab=sub(B,A),m11=dot(ab,ab),m12=dot(ab,w),m22=1,r=sub(q,A),b1=dot(r,ab),b2=dot(r,w),det=m11*m22-m12*m12;
       if(Math.abs(det)>1e-12){const t=(m11*b2-m12*b1)/det,f0=add(q,mul(w,-t));q=add(f0,mul(sub(q,f0),1+ex))}}
      ids.push(nv.push(q)-1)}rows.set(key,ids)}const r=rows.get(key);return p<q?r:r.slice().reverse()};
+  // ROUNDED JUNCTIONS (Tesselate Junctions on, n = 1; measured on grid cells, the octahedron and the sphere): a corner triangle (outer points O1, O2,
+  // inner corner I) left between two strips becomes three quads round a middle point.
+  //  - its two strip ends bend with the control old point + (foot of I - foot of O) along the bevelled edge (grid: 0.0625 along, octahedron 0.5);
+  //  - its outer edge O1-O2 bends with the control where its end tangents meet: each strip's edge direction laid into the polygon the outer edge
+  //    lies in (grid: the miter corner; octahedron: 1/3 of the way from the outer edge's middle to the old point); at an open-border point
+  //    (one of the outer points is the old point itself) the control is the old point;
+  //  - the middle point lies 0.574 of the way from the middle of the two strip-end points r1, r2 to where the strips' middle rows meet (the lines
+  //    through r1, r2 along the bevelled edges). Exact on the octahedron (3 sizes / distance types) and the grid's 4-edge corner, 0.003 off on the
+  //    sphere; NOT right at an open-border point (grid cell corner on the border): there the rule is not found.
+  const ends=new Map(),eKey=(p,q)=>p<q?p+'_'+q:q+'_'+p;strips.forEach(s=>{const[p0,p1,p2,p3]=s.q;const far=new Map([[p0,p1],[p3,p2],[p1,p0],[p2,p3]]);ends.set(eKey(p0,p3),{c:s.a,o:s.b,far});ends.set(eKey(p1,p2),{c:s.b,o:s.a,far})});
+  const junc=[],closest=(p1,d1,p2,d2)=>{const w=sub(p1,p2),b=dot(d1,d2),dd=dot(d1,w),ee=dot(d2,w),den=1-b*b;if(den<1e-9)return null;const s1=(b*ee-dd)/den,t1=(ee-b*dd)/den;return mul(add(add(p1,mul(d1,s1)),add(p2,mul(d2,t1))),.5)};
+  if(n===1&&P.tesselatejunctions!==false)for(let ci=cap0;ci<out.length;ci++){const l=out[ci],L=l.length;
+   // the inner corner I: the point both of whose cap edges are strip ends
+   const ii=l.findIndex((x,i)=>ends.has(eKey(x,l[(i+1)%L]))&&ends.has(eKey(l[(i+L-1)%L],x)));if(ii<0)continue;
+   const I=l[ii],chain=[];for(let q=1;q<L;q++)chain.push(l[(ii+q)%L]);if([...Array(L).keys()].filter(i=>ends.has(eKey(l[i],l[(i+1)%L]))).length!==2)continue;
+   const O1=chain[0],O2=chain[chain.length-1],E1=ends.get(eKey(O1,I)),E2=ends.get(eKey(O2,I));if(!E1||!E2||E1.c!==E2.c)continue;const c=E1.c,V=v[c];
+   const e1=unit(sub(v[E1.o],V)),e2=unit(sub(v[E2.o],V));[[O1,E1,e1],[O2,E2,e2]].forEach(([O,E,e])=>{if(len(sub(nv[O],V))>1e-9)Cover.set(eKey(O,I),add(V,mul(e,len(sub(nv[O],V)))))});
+   // the outer chain: each edge bends with the control where its end tangents meet (at O1 / O2 the strip's bevelled-edge direction laid into the plane of
+   // the old point and the edge: fits the grid and octahedron, not the cylinder cap's fan or the sphere's 4-edge corners; at a point inside the chain the direction from its previous to its next point). Edges with both ends inside the
+   // chain stay straight (measured at the sphere's pole: the ring's edges keep their middles). The first and last edge of a longer chain
+   // (sphere pole) and the outer edge at the sphere's 4-edge corners are NOT reproduced (off by 0.04-0.08).
+   const t1d=e1,t2d=e2;
+   const tan=(j,a,b)=>{const x=chain[j];let t=j===0?t1d:j===chain.length-1?t2d:sub(nv[chain[j+1]],nv[chain[j-1]]);const nF=cross(sub(nv[a],V),sub(nv[b],V));if(len(nF)>1e-12){const u=unit(nF);t=sub(t,mul(u,dot(t,u)))}return unit(t)};
+   for(let j=0;j+1<chain.length;j++){const a=chain[j],b=chain[j+1];let Ct=null;
+    if(len(sub(nv[a],V))<1e-9)Ct=V;else if(len(sub(nv[b],V))<1e-9)Ct=V;else if(j>0&&j+2<chain.length)Ct=null;else Ct=closest(nv[a],tan(j,a,b),nv[b],tan(j+1,a,b));
+    Cover.set(eKey(a,b),Ct||lerp(nv[a],nv[b],.5))}
+   junc.push({ci,O1,O2,I,c,e1,e2,chain})}
+  junc.forEach(J=>{for(let j=0;j+1<J.chain.length;j++)row(J.chain[j],J.chain[j+1],J.c,false)});
   const sq=[];strips.forEach(s=>{const[p0,p1,p2,p3]=s.q;/* p0-p3 is the end at a, p1-p2 the end at b */const ra=[p0,...row(p0,p3,s.a,s.flat),p3],rb=[p1,...row(p1,p2,s.b,s.flat),p2];
    for(let i=0;i<=n;i++)sq.push([ra[i],rb[i],rb[i+1],ra[i+1]])});
   // the other polygons get the new points where they share a strip end
   out=out.map(l=>{const g=[];l.forEach((x,i)=>{g.push(x);const y=l[(i+1)%l.length],key=x<y?x+'_'+y:y+'_'+x;if(rows.has(key))g.push(...(x<y?rows.get(key):rows.get(key).slice().reverse()))});return g});
+  junc.forEach(J=>{const r1=row(J.O1,J.I,J.c,false)[0],r2=row(J.O2,J.I,J.c,false)[0],rb=lerp(nv[r1],nv[r2],.5),X=closest(nv[r1],J.e1,nv[r2],J.e2);
+   const mid=nv.push(X?lerp(rb,X,TOPO22.JT):rb)-1,h=out[J.ci],q=[];
+   // h is the corner triangle with its three new edge points inserted: corner, edge point, corner, edge point, ...
+   for(let i=0;i<h.length;i++){const x=h[i];if(x===J.I||J.chain.includes(x))q.push([x,h[(i+1)%h.length],mid,h[(i+h.length-1)%h.length]])}out[J.ci]=null;out.push(...q)});
+  out=out.filter(Boolean);
   return{v:nv,f:out.concat(sq)}}
  return{v:nv,f:out.concat(strips.map(s=>s.q))}}
 TOPO22.bevel=bevel22;
