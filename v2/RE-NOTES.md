@@ -293,3 +293,24 @@ Four agents worked from the existing measurements; the coordinator merged and re
 Batch 4 (`golden/tests4.txt`, 1,568 tests) holds every follow-up test the agents asked for plus the unfinished operator survey; it is waiting to be
 run on the HOME PC.
 
+## Batch 4 and AfterImage 2.3 (15 December)
+
+Batch 4 ran on the HOME PC (`golden/softimage-results4.txt`); its 13 repeated tests were byte-identical to the WORK PC's. The operator survey
+stopped after a second crash (Curve To Curve Point Adaptor). Totals on the merged 2.3 build:
+
+| Area | Script | Matching |
+|---|---|---|
+| Polygon Reduction (step sequences, hand-built meshes, settings) | `cmp23/compare23.py` | 454 of 584; sphere 28/28, torus 16/16, cube, octahedron, grid exact; hand-built meshes 90/90; icosahedron 0/8 (its points differ from Softimage's by up to 7.8e-5) |
+| Polygon tools, default settings | `cmp12/compare.py` | 201 of 203 |
+| Polygon tools across settings | `cmp16/compare16.py` | 952 of 1001 |
+| Bevel, Dice, Polygon Reduction on fresh operators | `cmp22/compare.py` part 3 | 329 of 393 (distance type 78/81, units 80/80, rounding 68/84, miter 12/13, Dice 38/39; rounded junctions not built) |
+| Constraints with parenting, Pose order, Surface tangent | `cmp25/compare25.py` | 119 of 128 lines, 1314 of 1345 readings; Symmetry acting both ways not built |
+| IK batch 4 | `cmp24/compare24_ik24.py` | 45 of 57 (all 12 different are solver=1) |
+
+Rules corrected by batch 4: bevel distance type 2 (offset (h/2)/sin(half the normal angle)), bevel units 0/1, Dice grid size (writes Number of
+Slices = floor(size/Grid Size)+1), Cache Type 2 (writes Ratio 100), Polygon Reduction arithmetic order, fan walk order and the sphere/torus point
+construction, minimum 3 points, constraint Pose stretch order, Surface tangent from the NURBS control net, Direction reference rotation.
+Not built and not settled: Birail and Curve Fillet (the batch-4 inputs were evidently not connected), Use LOD stage choice, quad-loop weights,
+preserve volume (partial), IK solver=1, rounded bevel junctions.
+Softimage's Translate treats an omitted value as 0; AfterImage's keeps the current value (not changed yet).
+

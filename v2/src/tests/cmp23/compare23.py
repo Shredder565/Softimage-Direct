@@ -30,7 +30,7 @@ def pparams(s):
         for k,v in re.findall(r'(\w+)=(\S*)',m.group(1)): d[k]=conv(v)
     return d
 N={'Cube':8,'Octahedron':6,'Icosahedron':12,'Sphere':58,'Grid':81,'Torus':64}
-JS="""(a)=>{const[base,params]=a;objs=[];setSel([]);prim(base,'polymsh',1);comp='object';cs.clear();
+JS="""(a)=>{const[base,params,mesh]=a;objs=[];setSel([]);prim(base,'polymsh',1);if(mesh){sel.v=mesh[0].map(p=>p.slice());sel.f=mesh[1].map(l=>l.slice());if(typeof dirty==='function')dirty(sel)}comp='object';cs.clear();
  let ok;try{ok=topo12('PolygonReduction',params,1)}catch(e){return{err:'exception '+e.message}}return{ok,v:sel.v,f:sel.f}}"""
 def order_same(g,r):
     return len(g['P'])==len(r['v']) and all(max(abs(a[k]-b[k]) for k in range(3))<1e-3 for a,b in zip(g['P'],r['v']))
@@ -41,29 +41,60 @@ async def main():
         if not n.startswith('reduce.steps.'): continue
         base=n.split('.')[2]; P0=pparams(res.split('<<')[0])
         for m in re.finditer(r'<<keep(\d+) ratio=([\d.]+)>> (polymsh[^<]*?)(?= <<|$)',res):
-            k=int(m.group(1)); cases.append(('reduce.steps.'+base,'keep%d'%k,base,dict(P0,ratio=100*(1-(k-0.5)/N[base])),gold.parse(m.group(3).strip())))
+            k=int(m.group(1)); cases.append(('reduce.steps.'+base,'keep%d'%k,base,dict(P0,ratio=100*(1-(k-0.5)/N[base])),gold.parse(m.group(3).strip()),None))
     for n,res in R1.items():
         if (n.startswith('topo.PolygonReduction.') and n.endswith('.obj')) or n.startswith('topo.reduce.'):
             base=n.split('.')[2] if n.startswith('topo.PolygonReduction') else 'Sphere'; P0=pparams(res)
             if n.startswith('topo.reduce.'): P0['ratio']=float(n.split('ratio')[-1])
-            cases.append((n,'',base,P0,gold.parse(res)))
+            cases.append((n,'',base,P0,gold.parse(res),None))
     for n,res in R3.items():
         if not (n.startswith('toposweep.PolygonReduction.') and n.endswith('.obj')): continue
         base=n.split('.')[2]; P0=dict(pparams(R1.get('topo.PolygonReduction.%s.obj'%base,'')),ratio=0)
         for m in re.finditer(r'<<(\w+)=([^>]*)>> (polymsh[^<]*?)(?= <<|$)',res):
             g=gold.parse(m.group(3).strip())
             if g['pts']==N.get(base,-1): continue   # unchanged by the setting (ratio 0): not a reduction test
-            cases.append((n,'%s=%s'%(m.group(1),m.group(2)),base,dict(P0,**{m.group(1):conv(m.group(2))}),g))
+            cases.append((n,'%s=%s'%(m.group(1),m.group(2)),base,dict(P0,**{m.group(1):conv(m.group(2))}),g,None))
+    R4=lines('softimage-results4.txt'); T4=open(G+'tests4.txt',encoding='utf-8',errors='replace').read()
+    def mdef(name):
+        m=re.search(r"'=== "+re.escape(name)+r"\r?\n(.*?)End Function",T4,re.S); m=re.search(r'AddPolygonMesh\(Array\(([^)]*)\), Array\(([^)]*)\)',m.group(1))
+        a=[float(x) for x in m.group(1).split(',')]; b=[int(x) for x in m.group(2).split(',')]; P=[a[i:i+3] for i in range(0,len(a),3)]; F=[];i=0
+        while i<len(b): n=b[i]; F.append(b[i+1:i+1+n]); i+=n+1
+        return [P,F]
+    errs4=[]
+    for n,res in R4.items():
+        if not n.startswith('red23.'): continue
+        if res.startswith('ERROR'): errs4.append('%s %s'%(n,res.strip())); continue
+        kind=n.split('.')[1]
+        if kind=='mesh':
+            base=n[len('red23.mesh.'):].replace('.nosym',''); mesh=mdef('red23.mesh.'+base); nn=len(mesh[0])
+            P0=dict(pparams(res.split('<<')[0]) or {}); 
+            if n.endswith('.nosym'): P0['enforcesymmetry']=False
+            for m in re.finditer(r'<<keep(\d+)>> (polymsh[^<]*?)(?= <<|$)',res):
+                k=int(m.group(1)); cases.append((n,'keep%d'%k,'Cube',dict(P0,ratio=100*(1-(k-0.5)/nn)),gold.parse(m.group(2).strip()),mesh))
+        elif kind=='nosym':
+            base=n.split('.')[2]
+            for m in re.finditer(r'<<keep(\d+)>> (polymsh[^<]*?)(?= <<|$)',res):
+                k=int(m.group(1)); cases.append((n,'keep%d'%k,base,dict(enforcesymmetry=False,ratio=100*(1-(k-0.5)/N[base])),gold.parse(m.group(2).strip()),None))
+        elif kind=='set':
+            _,_,base,rest=n.split('.',3); P0=pparams(res.split('<<')[0])
+            mm=re.match(r'ratiomethod=(\d)\.(\w+)=(\S+)',rest)
+            if mm:
+                P0.update(ratiomethod=int(mm.group(1)),**{mm.group(2):conv(mm.group(3))}); g=gold.parse(res.split('}',1)[1].strip())
+                cases.append((n,'',base,P0,g,None)); continue
+            for m in re.finditer(r'<<ratio(\d+)>> (polymsh[^<]*?)(?= <<|$)',res):
+                cases.append((n,'ratio'+m.group(1),base,dict(P0,ratio=float(m.group(1))),gold.parse(m.group(2).strip()),None))
     tot=collections.OrderedDict()
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         await pg.goto(HTML); await pg.wait_for_timeout(400); await pg.click('#note')
-        for grp,label,base,params,g in cases:
+        pat=[a for a in sys.argv[1:] if not a.startswith('-')]
+        for grp,label,base,params,g,mesh in cases:
+            if pat and not re.search(pat[0],grp): continue
             t=tot.setdefault(grp,[0,0,[]])
             if g['pts']==0:
                 print('SKIP         %s %s: measured an empty mesh (0 points): the sweep is broken from Cache Type 2 on, not counted'%(grp,label)); continue
             t[1]+=1
-            r=await pg.evaluate(JS,[base,params])
+            r=await pg.evaluate(JS,[base,params,mesh])
             if r.get('err'): st,why='DIFF',[r['err']]
             else:
                 st,why=compare(g,r)
@@ -78,6 +109,12 @@ async def main():
     a=c=0
     for k,(m,n,bad) in tot.items(): print('%-45s %d/%d  still different: %s'%(k,m,n,' '.join(bad))); a+=m; c+=n
     print('TOTAL %d/%d   page errors: %s'%(a,c,errs[:3]))
+    print('red23 lines refused by Softimage (not counted):',errs4)
+    grp=collections.OrderedDict()
+    for k,(m,n,bad) in tot.items():
+        g='.'.join(k.split('.')[:2]) if k.startswith('red23.') else k.split('.')[0]+'.'+k.split('.')[1]
+        x=grp.setdefault(g,[0,0]); x[0]+=m; x[1]+=n
+    print('by group:',' | '.join('%s %d/%d'%(g,m,n) for g,(m,n) in grp.items()))
     if '--guided' in sys.argv:
         import guided, gen
         print('\n== guided (measured sequence followed; measured edge in the cheapest class of the rule?) ==')

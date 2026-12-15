@@ -108,7 +108,7 @@ for i, (srot, sscl, crot, cscl) in enumerate(POSE25):
   Rotate "cube", 0, 0, 0, siAbsolute, siGlobal : Scale "cube", 1, 1, 1, siAbsolute, siGlobal
   T = out & " cubereset:" & POS(s) & PARAMS(s.Kinematics.Constraints(0))
 ''')
-# 2b. the decomposition itself, without constraints: a sheared matrix through SITransformation (scaling, scaling orientation, rotation read back).
+# 2b. (rerun: the first run failed with 'Name redefined' because a variable t clashed with the function T) the decomposition itself, without constraints: a sheared matrix through SITransformation (scaling, scaling orientation, rotation read back).
 #     The matrices are the offsets N of cns2.Pose.scl0 and scl4 (rows, row-vector convention = transpose of the column form) and two more.
 MATS25 = {"scl0": "0.2724,0.2349,0.6672,-0.1424,0.4413,-0.3929,-0.1289,0.009,1.844",
           "scl4": "0.2617,-0.0503,1.2223,0.1497,0.9658,-0.5186,-0.5772,0.3585,4.6849",
@@ -117,20 +117,20 @@ for nm, m in MATS25.items():
     a = m.split(",")
     T(f"cns3.decomp.{nm}", f'''
   NewScene , False
-  Dim m, t, v, out
+  Dim mx, tf, vv, out
   On Error Resume Next
-  Set m = XSIMath.CreateMatrix4({a[0]}, {a[1]}, {a[2]}, 0, {a[3]}, {a[4]}, {a[5]}, 0, {a[6]}, {a[7]}, {a[8]}, 0, 0, 0, 0, 1)
+  Set mx = XSIMath.CreateMatrix4({a[0]}, {a[1]}, {a[2]}, 0, {a[3]}, {a[4]}, {a[5]}, 0, {a[6]}, {a[7]}, {a[8]}, 0, 0, 0, 0, 1)
   out = ERRS("matrix")
-  Set t = XSIMath.CreateTransform
-  t.SetMatrix4 m
+  Set tf = XSIMath.CreateTransform
+  tf.SetMatrix4 mx
   out = out & ERRS("SetMatrix4")
-  Set v = XSIMath.CreateVector3
-  t.GetScaling v
-  out = out & " scl=" & R(v.X) & "," & R(v.Y) & "," & R(v.Z) & ERRS("GetScaling")
-  t.GetScalingOrientationXYZAngles v
-  out = out & " sclori=" & R(v.X * 57.29577951) & "," & R(v.Y * 57.29577951) & "," & R(v.Z * 57.29577951) & ERRS("GetScalingOrientationXYZAngles")
-  t.GetRotationXYZAngles v
-  T = out & " rot=" & R(v.X * 57.29577951) & "," & R(v.Y * 57.29577951) & "," & R(v.Z * 57.29577951) & ERRS("GetRotationXYZAngles")
+  Set vv = XSIMath.CreateVector3
+  tf.GetScaling vv
+  out = out & " scl=" & R(vv.X) & "," & R(vv.Y) & "," & R(vv.Z) & ERRS("GetScaling")
+  tf.GetScalingOrientationXYZAngles vv
+  out = out & " sclori=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetScalingOrientationXYZAngles")
+  tf.GetRotationXYZAngles vv
+  T = out & " rot=" & R(vv.X * 57.29577951) & "," & R(vv.Y * 57.29577951) & "," & R(vv.Z * 57.29577951) & ERRS("GetRotationXYZAngles")
 ''')
 
 # 3. Surface constraint with Tangent on (settles cns2.Surface.tangent: AfterImage = shortest turn of the object's own axis onto the U direction).
@@ -176,6 +176,45 @@ for srot in ["0, 0, 0", "10, 20, 30", "170, 10, 170"]:
   out = "placed:" & POS(s)
   c.Parameters("tangent").Value = True
   T = out & " tangent:" & POS(s)
+''')
+
+
+# ---------------------------------------------------------------- round 25b follow-ups (after softimage-results4)
+# 4. Direction without up vector: does READING local values reset the turn's reference? Same driver moves, read with POS only / with LPOS / with
+#    a plain parameter read of rotx only.
+for mode, rd in [("pos", "POS(s)"), ("lpos", "BOTHPOS(s)"), ("rotx", 'POS(s) & " rx=" & R(s.Kinematics.Local.Parameters("rotx").Value)')]:
+    T(f"cns4.Direction.read.{mode}", SCENE25 + f'''
+  ApplyCns "Direction", "sphere", "cube", False
+  out = "applied:" & {rd}
+  Translate "cube", -4, 6, 1, siAbsolute, siGlobal
+  out = out & " moved1:" & {rd}
+  Translate "cube", 1, 2, 9, siAbsolute, siGlobal
+  out = out & " moved2:" & {rd}
+  Translate "cube", 5, 1, -2, siAbsolute, siGlobal
+  T = out & " back:" & {rd}
+''')
+# 5. Symmetry acts both ways? Move / turn the CONSTRAINED object and read the driver; with and without compensation.
+for comp in ["False", "True"]:
+    T(f"cns4.Symmetry.twoway.comp{comp}", SCENE25 + f'''
+  ApplyCns "Symmetry", "sphere", "cube", {comp}
+  out = "applied:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Translate "sphere", 3, 1, 2, siAbsolute, siGlobal
+  out = out & " spheremoved:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Rotate "sphere", 0, 30, 0, siAbsolute, siGlobal
+  out = out & " sphereturned:" & POS(s) & " cube:" & POS(Dictionary.GetObject("cube"))
+  Rotate "cube", 20, -30, 70, siAbsolute, siGlobal
+  out = out & " cubeturned:" & POS(s) & LPOS(s)
+  Scale "cube", 2, 1, 3, siAbsolute, siGlobal
+  T = out & " cubescaled:" & POS(s) & LPOS(s) & " again:" & POS(s)
+''')
+# 6. Pose with a uniformly scaled object (offset N N' diagonal): which order then (cns3.Pose.scl2 gave 0.125,0.25,0.5, not the driver's 0.125,0.5,0.25)
+for i, (srot, sscl, crot, cscl) in enumerate([("-20, 70, 10", "0.5, 0.5, 0.5", "10, 20, 30", "4, 1, 2"), ("-20, 70, 10", "1, 1, 1", "10, 20, 30", "4, 1, 2"),
+                                               ("0, 0, 0", "1, 1, 1", "10, 20, 30", "4, 1, 2"), ("10, 20, 30", "1, 1, 1", "0, 45, 0", "1, 4, 2"), ("10, 20, 30", "1, 1, 1", "0, 45, 0", "2, 4, 1")]):
+    T(f"cns4.Pose.uniform{i}", SCENE25 + f'''
+  Rotate "sphere", {srot}, siAbsolute, siGlobal : Scale "sphere", {sscl}, siAbsolute, siGlobal
+  Rotate "cube", {crot}, siAbsolute, siGlobal : Scale "cube", {cscl}, siAbsolute, siGlobal
+  ApplyCns "Pose", "sphere", "cube", True
+  T = POS(s) & PARAMS(s.Kinematics.Constraints(0))
 ''')
 
 if __name__ == "__main__":

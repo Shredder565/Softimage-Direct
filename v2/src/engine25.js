@@ -28,7 +28,12 @@ const depth25=o=>{let d=0;for(let q=par20(o);q&&d<50;q=par20(q))d++;return d};
 function unproxy25(mine){const changedL=[];
  for(const o of mine){const P=PX25.get(o);PX25.delete(o);const ch=!(same25(o.pos,P.set.pos)&&same25(o.rot,P.set.rot)&&same25(o.scl,P.set.scl));
   if(ch)changedL.push([o,{pos:o.pos.slice(),M:R20(o.rot),scl:o.scl.slice()}]);o.parent=P.saved.parent;o.pos=P.saved.pos;o.rot=P.saved.rot;o.scl=P.saved.scl}
- changedL.sort((a,b)=>depth25(a[0])-depth25(b[0])).forEach(([o,G])=>setG20(o,G))}
+ changedL.sort((a,b)=>depth25(a[0])-depth25(b[0])).forEach(([o,G])=>{const prev=o.rot.slice();setG20(o,G);o.rot=nearLocal25(o.rot,prev)})}
+// local angles of a constrained child, as Softimage reads them back: the angle triple with Y inside -90..90, each angle then moved by whole
+// turns to lie within 180 degrees of the previous local value (measured cns3.Direction.obj/both: -92.08,43.27,-146.61 after -55.58,55.96,-100.04;
+// cns3.Symmetry.obj: -121.47,32.94,-210.20 after -39.97,30.86,-61.96 and then -189.59,14.92,-320.71; the smallest triples were the other ones)
+function nearLocal25(r,prev){const w=(x,p)=>x+360*Math.round((p-x)/360),w0=x=>((x+180)%360+360)%360-180;let a=r.map(w0);if(Math.abs(a[1])>90)a=[w0(a[0]+180),w0(180-a[1]),w0(a[2]+180)];
+ return a.map((x,k)=>w(x,prev[k]))}
 function withG25(list,fn){const mine=proxy25(list);try{return fn()}finally{unproxy25(mine)}}
 // an undo point taken while proxies are active records the real (local, parented) state
 {const _snap25=snap;snap=function(){if(!PX25.size)return _snap25.apply(this,arguments);const L=[...PX25.entries()],cur=L.map(([o])=>({pos:o.pos,rot:o.rot,scl:o.scl}));
@@ -66,15 +71,81 @@ function svdW25(A){const a=A.map(r=>r.slice()),m=3,n=3,w=[0,0,0],rv1=[0,0,0],sg=
     z=Math.hypot(f,h);w[j]=z;if(z){z=1/z;c=f*z;s=h*z}f=c*g+s*y;x=c*y-s*g}
    rv1[l]=0;rv1[k]=f;w[k]=x}}
  return w}
+// order of the stretch factors (measured in 19 cases, cns2.Pose.scl* and cns3.Pose.scl*): N'N diagonal -> the object's own axes; else N N' diagonal
+// (object scaled uniformly) -> the driver's axes; else the order an unsorted Golub-Kahan SVD of N' gives (= the QR order of the eigenvalues of N N');
+// two equal factors -> the odd one on Z (engine18). Misses cns3.Pose.scl2 (N N' diagonal only to rounding; Softimage gave the other order).
+function poseOrder25(N){const nt=[0,1,2].map(i=>[0,1,2].map(j=>N[j][i])),G=(A,B)=>[0,1,2].map(i=>[0,1,2].map(j=>A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j])),
+  diag=M=>{const m=Math.max(...M.flat().map(Math.abs))||1;return Math.max(Math.abs(M[0][1]),Math.abs(M[0][2]),Math.abs(M[1][2]))<=1e-12*m},NtN=G(nt,N),NNt=G(N,nt);
+ let w;if(diag(NtN))w=[0,1,2].map(k=>Math.sqrt(NtN[k][k]));else if(diag(NNt))w=[0,1,2].map(k=>Math.sqrt(NNt[k][k]));else w=svdW25(nt).map(Math.abs);
+ const eq=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,a,b);if(!(eq(w[0],w[1])&&eq(w[1],w[2]))){if(eq(w[0],w[2]))w=[w[0],w[2],w[1]];else if(eq(w[1],w[2]))w=[w[1],w[2],w[0]]}
+ return w}
 {const _comp25=compensate13;compensate13=function(o,c,pre){const r=_comp25.apply(this,arguments),t=c.refs.map(byName).filter(Boolean)[0];
- if(t&&c.t==='Pose'&&c.pp&&!c.parentPose){const sc=pre.scl,uni=Math.abs(sc[0]-sc[1])<=1e-9*Math.abs(sc[0])&&Math.abs(sc[0]-sc[2])<=1e-9*Math.abs(sc[0]);
-  if(!uni){const L=mul13(tr13(R13(t.rot)),R13(pre.rot)).map((col,j)=>col.map((x,i)=>x*pre.scl[j]/(t.scl[i]||1))),A=[0,1,2].map(i=>[0,1,2].map(j=>L[j][i]));c.ps=svdW25(A)}}
+ if(t&&c.t==='Pose'&&c.pp&&!c.parentPose){const L=mul13(tr13(R13(t.rot)),R13(pre.rot)).map((col,j)=>col.map((x,i)=>x*pre.scl[j]/(t.scl[i]||1))),N=[0,1,2].map(i=>[0,1,2].map(j=>L[j][i]));c.ps=poseOrder25(N)}
  return r}}
 
-// ---- Surface constraint with Tangent on
-{const _core25=solveCore13;solveCore13=function(o,c){const r=_core25.apply(this,arguments);if(c.t!=='Surface (Param)'||c.off)return r;const t=byName(c.refs[0]);if(!t||!isSurf13(t))return r;
- if(!c.r0s)c.r0s=o.rot.slice();
- if(c.tangent){const u=Math.max(0,Math.min(1,+c.posu||0)),v=Math.max(0,Math.min(1,+c.posv||0)),h=1e-4,u0=Math.max(0,u-h),u1=Math.min(1,u+h),Tu=un13(sub(surfAt13(t,u1,v),surfAt13(t,u0,v))),
-   R0=R13(c.r0s),ax=un13(ap13(R0,[c.dirx??1,c.diry??0,c.dirz??0]));if(Tu&&ax)o.rot=eul13(mul13(arc13(ax,Tu),R0))}
- return r}}
+// ---- Surface constraint on the NURBS surface itself, and Tangent / Up vector for Surface and Path / Curve (measured: cns3.Surface.tangent.*, cns3.Path.tangent.*)
+// The surface is evaluated from its control points (tensor product of the row and column B-splines), U running along a row: a bent grid now
+// gives the measured positions and tangents (a lifted control column gave y 1/3 and a 45 degree tangent). Rules found:
+//  * Tangent on: F = the shortest turn taking the X axis of the object's own (static) rotation onto the U direction (curve direction for Path),
+//    applied to that rotation. The object's chosen axis (dirx/y/z) then goes on F's X: result = F * (shortest turn from dir to X)
+//    (measured dir Z: (90,85.41,90) from F = (4.59,0,0)). Point Along Path Normal changed nothing in any case.
+//  * Surface with the up vector on (upvct_active): X = the U direction, Y = the surface normal (U x V), times the dir turn (measured on a turned
+//    grid: exactly the grid's own rotation).
+//  * The static rotation is the object's own: rotating the constrained object changes it (measured: Rotate 0,0,40 local -> the turn starts from it).
+//    Here the object's rot holds the constrained result, so a rotation found different from the last result written is taken as a new static one.
+function surfCP25(t){const cp=t.cp;if(!cp||!cp.nu||!cp.nv||cp.p.length!==cp.nu*cp.nv||t.cpSig!==sig11(t.v))return null;return cp}
+function surfEval25(t,u,v){const cp=surfCP25(t);if(!cp)return null;const W=world(t),U={deg:cp.u.deg,closed:cp.u.closed,knots:cp.u.knots},V={deg:cp.v.deg,closed:cp.v.closed,knots:cp.v.knots},
+  rows=[];for(let j=0;j<cp.nv;j++)rows.push(cp.p.slice(j*cp.nu,(j+1)*cp.nu));const nu=NC11.spans({...U,p:rows[0]}),nv=NC11.spans({...V,p:rows.map(r=>r[0])}),
+  at=(a,b)=>{const col=rows.map(r=>NC11.at({...U,p:r},Math.max(0,Math.min(nu,a*nu))));return W(NC11.at({...V,p:col},Math.max(0,Math.min(nv,b*nv))))},cl=x=>Math.max(0,Math.min(1,+x||0));
+ u=cl(u);v=cl(v);const h=1e-5,d=(f,a0,a1)=>{const p=f(a1),q=f(a0);return p.map((x,k)=>(x-q[k]))};
+ return{p:at(u,v),du:un13(d(x=>at(x,v),Math.max(0,u-h),Math.min(1,u+h))),dv:un13(d(y=>at(u,y),Math.max(0,v-h),Math.min(1,v+h)))}}
+const sameRot25=(a,b)=>{if(!a||!b)return false;const A=R13(a),B=R13(b);return A.every((c,i)=>c.every((x,k)=>Math.abs(x-B[i][k])<1e-9))};
+{const _core25=solveCore13;solveCore13=function(o,c){const pre=o.rot.slice(),r=_core25.apply(this,arguments),T=c.t;
+ if(c.off||!(T==='Surface (Param)'||T==='Curve (Path)'||T==='Curve (Param)'))return r;const t=byName(c.refs[0]);if(!t)return r;
+ const user=!c.out25||!sameRot25(pre,c.out25);if(user||!c.r0s)c.r0s=pre;
+ let Tn=null,Nn=null;
+ if(T==='Surface (Param)'){const E=surfEval25(t,c.posu,c.posv);if(E){o.pos=E.p.map((x,k)=>x+((c.d||[0,0,0])[k]));Tn=E.du;Nn=E.dv&&E.du?un13(cr13(E.du,E.dv)):null}
+  else if(isSurf13(t)){const u=Math.max(0,Math.min(1,+c.posu||0)),v=Math.max(0,Math.min(1,+c.posv||0)),h=1e-4;Tn=un13(sub(surfAt13(t,Math.min(1,u+h),v),surfAt13(t,Math.max(0,u-h),v)))}}
+ else if(c.tangent)Tn=un13(R13(o.rot)[0]);     // engine10 put X on the curve direction
+ const dir=un13([c.dirx??1,c.diry??0,c.dirz??0])||[1,0,0],D=arc13(dir,[1,0,0]);
+ if(c.tangent&&Tn){let F=null;if(T==='Surface (Param)'&&c.upvct_active&&Nn){const Y=un13(Nn.map((x,k)=>x-Tn[k]*dot13(Nn,Tn)));if(Y)F=[Tn,Y,cr13(Tn,Y)]}
+  if(!F){const R0=R13(c.r0s),ax=un13(R0[0]);if(ax)F=mul13(arc13(ax,Tn),R0)}if(F)o.rot=eul13(mul13(F,D))}
+ else o.rot=c.r0s.slice();
+ c.out25=o.rot.slice();return r}}
+// moving control points of a NURBS surface: Translate "grid.pnt[(i,j),(i,j)]", x, y, z [, siRelative|siAbsolute, siGlobal|siLocal]  (i along U, j along V)
+{const _run25=run;run=function(text){const t=String(text).trim(),m=t.match(/^Translate\s*\(?\s*"([^".]+)\.pnt\[((?:\s*\(\s*\d+\s*,\s*\d+\s*\)\s*,?)+)\]"\s*,(.*)$/i);
+ if(m){const o=find13(m[1]);if(!o||!surfCP25(o))return say('Translate: '+m[1]+' is not a surface with control points');const cp=o.cp,ids=[...m[2].matchAll(/\(\s*(\d+)\s*,\s*(\d+)\s*\)/g)].map(q=>+q[2]*cp.nu+ +q[1]).filter(i=>i<cp.p.length),
+   rest=m[3].split(','),d=rest.slice(0,3).map(x=>+x||0),abs=/siabsolute/i.test(m[3]),loc=/silocal/i.test(m[3]);snap();const UW=unworld20(o),W=world(o);
+  ids.forEach(i=>{const w=W(cp.p[i]),nw=abs?(loc?W(d):d):(loc?W(cp.p[i].map((x,k)=>x+d[k])):w.map((x,k)=>x+d[k]));cp.p[i]=UW(nw)});
+  const rows=[];for(let j=0;j<cp.nv;j++)rows.push(cp.p.slice(j*cp.nu,(j+1)*cp.nu).map(q=>q.slice()));G11.surf(o,rows,{deg:cp.u.deg,closed:cp.u.closed,knots:cp.u.knots},{deg:cp.v.deg,closed:cp.v.closed,knots:cp.v.knots});
+  changed();return say('Moved '+ids.length+' control point(s) of '+o.name)}
+ return _run25.apply(this,arguments)}}
+
+// ---- round 25b (softimage-results4: cns3.* and cnspar.*)
+// Direction without an up vector keeps a REFERENCE rotation S (the object's own, static rotation, kept relative to its parent) and an aim axis a
+// (in the object's axes: X, or with compensation the direction to the driver at applying). Result = shortest turn from S*a (in world) to the
+// driver, applied to S. S is the first result (applying), and is replaced by the present result whenever the object's LOCAL values are read
+// (Softimage: reading Kinematics.Local; here: the transform fields in Local / Par mode, or cnsLocalRead25(o)). Measured: with only global readings
+// the turn always starts from the applying result (cns2.Direction.startrot*, moving the driver back gives back the applied rotation); with local
+// readings after every step each step turns from the previous result (cnspar.Direction.*, cns3.Direction.*: equal to 0.0003 degrees); a turned
+// parent turns S with it.
+const parRot25=o=>{const P=PX25.get(o),pn=P?P.saved.parent:o.parent,p=pn?objs.find(q=>q.name===pn&&q!==o):null;if(!p)return[[1,0,0],[0,1,0],[0,0,1]];const M=gx20(p).M;return[0,1,2].map(k=>col20(M,k))};
+function cnsLocalRead25(o){(o.cns||[]).forEach(c=>{if(c.t==='Direction'&&!c.up&&c.S25)c.S25=R13(o.rot)})}
+window.cnsLocalRead25=cnsLocalRead25;
+{const _core25b=solveCore13;solveCore13=function(o,c){const r=_core25b.apply(this,arguments);if(c.off||c.t!=='Direction'||c.up)return r;const t=byName(c.refs[0]);if(!t)return r;
+ const PM=parRot25(o);if(!c.S25){c.S25=mul13(tr13(PM),R13(o.rot));return r}
+ const Sg=mul13(PM,c.S25),a=un13(ap13(Sg,c.dir||[1,0,0])),d=un13(t.pos.map((x,k)=>x-o.pos[k]));if(a&&d)o.rot=eulG18(mul13(arc13(a,d),Sg));return r}}
+{const _f25=fields;fields=function(){if(typeof fieldsLocal20==='function'&&fieldsLocal20()&&sel&&!PX25.size)cnsLocalRead25(sel);return _f25.apply(this,arguments)}}
+// Curve (Path): the percentage is taken along the true length of the curve (sampled 400 times per span), not along its drawn points
+// (measured cns3.Path.tangent.*: 30% of the arc = (1.816, 3.564, 0); the drawn points gave 1.8146, 3.5613).
+{const _core25c=solveCore13;solveCore13=function(o,c){if(c.off||c.t!=='Curve (Path)')return _core25c.apply(this,arguments);const t=byName(c.refs[0]);
+ if(!t||!t.v||t.v.length<2||t.kind==='polymsh'||typeof G11==='undefined')return _core25c.apply(this,arguments);
+ const cp=G11.world(t),n=NC11.spans(cp),k=400,P=[];for(let i=0;i<=n*k;i++)P.push(NC11.at(cp,i/k));const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(...sub(P[i],P[i-1])));
+ const fr=Math.max(0,Math.min(1,(c.perc||0)/100)),dd=fr*L[L.length-1];let i=1;while(i<P.length-1&&L[i]<dd)i++;const a=(dd-L[i-1])/((L[i]-L[i-1])||1),pos=P[i-1].map((x,q)=>x+(P[i][q]-x)*a);
+ const rr=_core25c.apply(this,arguments);o.pos=pos.map((x,q)=>x+((c.d||[0,0,0])[q]));
+ if(c.tangent){const tp=(i-1+a)/k,T=un13(sub(NC11.at(cp,Math.min(n,tp+1e-5)),NC11.at(cp,Math.max(0,tp-1e-5))));if(T){const dir=un13([c.dirx??1,c.diry??0,c.dirz??0])||[1,0,0],R0=R13(c.r0s||o.rot),ax=un13(R0[0]);if(ax)o.rot=eul13(mul13(mul13(arc13(ax,T),R0),arc13(dir,[1,0,0])));c.out25=o.rot.slice()}}
+ return rr}}
+// evaluation can be held while a script runs several commands (Softimage evaluates constraints when values are read): cnsHold25(true/false)
+let hold25=false;window.cnsHold25=v=>{hold25=!!v};
+{const _ac25=applyCns;applyCns=function(){if(hold25)return;return _ac25.apply(this,arguments)}}
 }

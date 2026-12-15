@@ -21,3 +21,13 @@ def steps(name):
     return out
 def edgesN(name):
     return [tuple(map(int,e.split('-'))) for e in R2['edges.'+name].strip().strip(',').split(',')]
+R4=lines('softimage-results4.txt')
+def fullprim(name):
+    s=R4['red23.prim.'+name].split('FULL=')[1].strip()
+    P=[]
+    for pt in s.split(';'):
+        pt=pt.strip()
+        if not pt: continue
+        cs=[c for c in pt.split(',') if c]
+        P.append(tuple(float(c.split('~')[0])+float(c.split('~')[1]) for c in cs))
+    return P

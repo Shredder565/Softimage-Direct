@@ -24,7 +24,13 @@ class Mesh:
                 a,b=p[i],p[(i+1)%len(p)]; k=(min(a,b),max(a,b))
                 if k not in s.ek: s.ek[k]=len(s.e); s.e.append([a,b])
         s.nv=sum(s.alive)
-    def vf(s,v): return [fi for fi,p in enumerate(s.f) if p is not None and v in p]
+        s.plist=[[fi for fi,p in enumerate(s.f) if v in p] for v in range(len(s.v))]
+    def vf(s,v):
+        L=getattr(s,'plist',None)
+        if L is None or getattr(s.o,'plmode',None) is None: return [fi for fi,p in enumerate(s.f) if p is not None and v in p]
+        r=[fi for fi in L[v] if s.f[fi] is not None and v in s.f[fi]]
+        rest=[fi for fi,p in enumerate(s.f) if p is not None and v in p and fi not in r]
+        return r+rest if getattr(s.o,'restlast',True) else rest+r
     def ring(s,v):
         """ring of v: neighbours in rotational order, each followed by the other corners of the polygon after it (edge id -1)."""
         fs=s.vf(v); D=getattr(s.o,'dir',1); SR=getattr(s.o,'start','minpoly')
@@ -38,7 +44,17 @@ class Mesh:
         for fi in fs:
             if info[fi][0] not in prevs: start=fi;break
         if start is None:
-            if SR=='minpoly': start=min(fs)
+            if isinstance(SR,tuple):
+                f0=(min(fs) if SR[0]=='min' else max(fs)) if getattr(s.o,'plmode',None) is None else (fs[0] if SR[0]=='min' else fs[-1])
+                start=f0
+                for _ in range(abs(SR[1])):
+                    if SR[1]>0: start=next((g for g in fs if info[g][0]==info[start][1]),start)
+                    else: start=next((g for g in fs if info[g][1]==info[start][0]),start)
+            elif SR=='minpoly': start=min(fs)
+            elif SR=='minpoly_prev':
+                f0=min(fs); start=next((g for g in fs if info[g][1]==info[f0][0]),f0)
+            elif SR=='minpoly_last':
+                f0=min(fs); start=next((g for g in fs if info[g][0]==info[f0][1]),f0)
             elif SR=='maxpoly': start=max(fs)
             elif SR=='minnb': start=min(fs,key=lambda f:info[f][0])
             elif SR=='mineid': start=min(fs,key=lambda f:s.eid(v,info[f][0]))
@@ -53,6 +69,9 @@ class Mesh:
             if nf is None:
                 if pv!=out[0]: out.append(pv); eids.append(s.eid(v,pv))
             fi=nf
+        k=getattr(s.o,'rot',0)
+        if k and not any(e==-1 for e in eids[:0]) and len(out)>0 and start==min(fs) and not (len(out)<len(set(out))):
+            k%=len(out); out=out[k:]+out[:k]; eids=eids[k:]+eids[:k]
         return out,eids
     def eid(s,a,b): return s.ek.get((min(a,b),max(a,b)),-1)
     def boundary_edge(s,a,b):
@@ -87,21 +106,21 @@ def vquad(M,v):
         nn=cross(pr,cu)
         L=math.sqrt(dot(nn,nn))
         un=plane_add(Q,1.0,p,nn)
-        if L>1e-99: S[0]+=nn[0]/L;S[1]+=nn[1]/L;S[2]+=nn[2]/L
+        if L>1e-99: u=1.0/L; S[0]+=u*nn[0];S[1]+=u*nn[1];S[2]+=u*nn[2]
         if eids[i]!=-1 and M.boundary_edge(v,r[i]): anyb=True
     if anyb:
         for i in range(n):
             if eids[i]==-1 or not M.boundary_edge(v,r[i]): continue
-            e=rel[i]; c=cross(S,e); l=math.sqrt(dot(c,c))
-            if l>1e-12: c=(c[0]/l,c[1]/l,c[2]/l)
+            e=rel[i]; c=cross(S,e); l=math.sqrt(c[1]*c[1]+c[0]*c[0]+c[2]*c[2])
+            if l>1e-12: u=1.0/l; c=(c[0]*u,c[1]*u,c[2]*u)
             le=math.sqrt(dot(e,e)); c=(c[0]*le,c[1]*le,c[2]*le)
             plane_add(Q,BW,p,c)
     return Q
 
 def qeval(Q,x):
     X,Y,Z=x
-    return ((Q[4]*Y+Q[0]*X+Q[8]*Z+Q[12])*X+(Q[1]*X+Q[5]*Y+Q[9]*Z+Q[13])*Y+(Q[2]*X+Q[6]*Y+Q[10]*Z+Q[14])*Z
-            +Q[3]*X+Q[7]*Y+Q[11]*Z+Q[15])
+    A=Q[4]*Y+Q[0]*X+Q[8]*Z+Q[12]; B=Q[1]*X+Q[5]*Y+Q[9]*Z+Q[13]; C=Q[2]*X+Q[6]*Y+Q[10]*Z+Q[14]; D=Q[3]*X+Q[7]*Y+Q[11]*Z+Q[15]
+    return A*X+B*Y+C*Z+D
 
 def area(M,v):
     p=M.v[v]; r,_=M.ring(v); rel=[sub(M.v[x],p) for x in r]; s=0.0
@@ -109,6 +128,14 @@ def area(M,v):
         c=cross(rel[i-1],rel[i]); s+=math.sqrt(dot(c,c))
     return s
 
+def posf(o,pa,pb,t):
+    md=getattr(o,'pos','lerp')
+    if md=='lerp': return ((pb[0]-pa[0])*t+pa[0],(pb[1]-pa[1])*t+pa[1],(pb[2]-pa[2])*t+pa[2])
+    if md=='mid' and t==0.5: return ((pa[0]+pb[0])*0.5,(pa[1]+pb[1])*0.5,(pa[2]+pb[2])*0.5)
+    if md=='mid2' and t==0.5: return (pa[0]*0.5+pb[0]*0.5,pa[1]*0.5+pb[1]*0.5,pa[2]*0.5+pb[2]*0.5)
+    if md=='w': return (pa[0]*(1-t)+pb[0]*t,pa[1]*(1-t)+pb[1]*t,pa[2]*(1-t)+pb[2]*t)
+    if md=='lerpb': u=1-t; return ((pa[0]-pb[0])*u+pb[0],(pa[1]-pb[1])*u+pb[1],(pa[2]-pb[2])*u+pb[2])
+    return ((pb[0]-pa[0])*t+pa[0],(pb[1]-pa[1])*t+pa[1],(pb[2]-pa[2])*t+pa[2])
 class Red:
     def __init__(s,P,F,opt=None):
         s.o=opt or Opt(); s.M=Mesh(P,F,s.o); M=s.M
@@ -163,8 +190,16 @@ class Red:
         return st
     def collapse(s,e):
         M=s.M; a,b=M.e[e]; t=s.t[e]; pa,pb=M.v[a],M.v[b]
-        m=((pb[0]-pa[0])*t+pa[0],(pb[1]-pa[1])*t+pa[1],(pb[2]-pa[2])*t+pa[2])
+        m=posf(s.o,pa,pb,t)
         Qs=[x+y for x,y in zip(s.Q[a],s.Q[b])]; s.Q[a]=Qs; s.Q[b]=list(Qs)
+        pm=getattr(s.o,'plmode',None)
+        if pm=='a_then_b': M.plist[a]=M.plist[a]+[f for f in M.plist[b] if f not in M.plist[a]]
+        elif pm=='b_then_a': M.plist[a]=M.plist[b]+[f for f in M.plist[a] if f not in M.plist[b]]
+        elif pm=='sorted': M.plist[a]=sorted(set(M.plist[a])|set(M.plist[b]))
+        elif pm=='a_sorted_then_b': M.plist[a]=sorted(M.plist[a])+sorted(f for f in M.plist[b] if f not in M.plist[a])
+        elif pm=='b_sorted_then_a': M.plist[a]=sorted(M.plist[b])+sorted(f for f in M.plist[a] if f not in M.plist[b])
+        elif pm=='only_a': pass
+        elif pm=='only_b': M.plist[a]=list(M.plist[b])
         # polygons
         for fi,p in enumerate(M.f):
             if p is None: continue
