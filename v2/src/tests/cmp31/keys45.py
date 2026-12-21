@@ -29,7 +29,7 @@ def mset(want, others=('sphere',)):
     return f
 X('XSI', 'Create Marking Set', setup="setTool('r')", check=mset(['rotx', 'roty', 'rotz']), extra=("setTool('s')", mset(['sclx', 'scly', 'sclz'])), note='stores the marked parameters (the transform tool\'s) on the selection')
 X('XSI', 'Activate Marking Set', setup="setTool('r');MS45.create();setTool('t')", check=lambda b, a: (b['mk45'] is None and a['mk45'] == ['rotx', 'roty', 'rotz'], 'marking %s -> %s' % (b['mk45'], a['mk45'])),
-  extra=("setTool('t');setSel([objs[1]]);changed()", lambda b, a: (a['mk45'] is None, 'no set on sphere: marking %s' % a['mk45'])), note='Save Key then keys only those: see EX45 section')
+  extra=("setTool('t');setSel([objs[1]]);changed()", lambda b, a: (a['mk45'] == [], 'no set on sphere: marking %s (measured k45.ms.activate.none: nothing marked)' % a['mk45'])), note='Save Key then keys only those: see EX45 section')
 BK = "objs[1].parent='cube';prim('Cone','polymsh',1);setSel([objs[1]]);setTool('r');MS45.create();setSel([objs[0]]);setTool('t');MS45.create();setFrame(4);objs[0].pos=[1,2,3];objs[1].rot=[0,45,0];objs[2].pos=[5,0,0];changed()"
 def brkey(b, a):
     c, s, k = p45(a, 'cube'), p45(a, 'sphere'), p45(a, 'cone')
@@ -87,6 +87,25 @@ async def ex45(pg, errs):
     r = await js("setFrame(6);[objs[0].pos.map(x=>+x.toFixed(3)),objs[1].rot.map(x=>+x.toFixed(3)),objs[1].pos.slice()]")
     rec('Alt+K at frames 1 and 11: frame 6 interpolates the cube\'s position and the child\'s rotation; the child\'s position (not in its set) is left alone',
         0 < r[0][0] < 4 and 0 < r[1][1] < 90 and r[2] == [7, 7, 7], str(r))
+    # engine47: Ctrl+Shift+M on an object that has a marking set asks first (dialogs14); No keeps the old set, Yes replaces it
+    await fresh("setSel([objs[0]]);setTool('r');MS45.create();setTool('s');changed()")
+    await pg.keyboard.press('Control+Shift+M'); await pg.wait_for_timeout(15)
+    d = await js("(()=>{const b=document.querySelector('#msg36');return b&&b.style.display!=='none'?[b.dataset.title,b.dataset.text,[...b.querySelectorAll('button')].map(x=>x.textContent),objs[0].ms45]:null})()")
+    no = await pg.evaluate("()=>{const b=[...document.querySelectorAll('#msg36 button')].find(x=>x.textContent==='No');const r=b?b.getBoundingClientRect():null;return r?[r.x+r.width/2,r.y+r.height/2]:null}")
+    if no: await pg.mouse.click(*no); await pg.wait_for_timeout(15)
+    r1 = await js("objs[0].ms45")
+    await pg.keyboard.press('Control+Shift+M'); await pg.wait_for_timeout(15)
+    yes = await pg.evaluate("()=>{const b=[...document.querySelectorAll('#msg36 button')].find(x=>x.textContent==='Yes');const r=b?b.getBoundingClientRect():null;return r?[r.x+r.width/2,r.y+r.height/2]:null}")
+    if yes: await pg.mouse.click(*yes); await pg.wait_for_timeout(15)
+    r2 = await js("objs[0].ms45")
+    rec('Ctrl+Shift+M over an existing marking set asks "There are already marking sets on the selection. This will reset them. Continue?"; No keeps it, Yes replaces it',
+        d is not None and d[0] == 'Create Marking Set' and d[1] == 'There are already marking sets on the selection. This will reset them. Continue?' and d[2] == ['Yes', 'No']
+        and d[3] == ['rotx', 'roty', 'rotz'] and r1 == ['rotx', 'roty', 'rotz'] and r2 == ['sclx', 'scly', 'sclz'], 'dialog %s, after No %s, after Yes %s' % (d, r1, r2))
+    # engine47: Ctrl+M on an object with no marking set leaves nothing marked (k45.ms.activate.none); K then keys nothing
+    await fresh("setSel([objs[1]]);setTool('r');changed()")
+    await pg.keyboard.press('Control+M'); await js("setFrame(5);objs[1].rot=[0,20,0];changed()"); await pg.keyboard.press('KeyK'); await pg.wait_for_timeout(15)
+    r = await js("[MS45.MK,objs[1].keys||null]")
+    rec('Ctrl+M with no marking set: nothing marked, K keys nothing', r[0] == [] and r[1] is None, str(r))
     for st, name, msg in rows: print(f'{st:9} {name} | {msg}')
     c = collections.Counter(st for st, _, _ in rows)
     print(f'EX45 totals: MATCH {c["MATCH"]}  DIFFERENT {c["DIFFERENT"]}')
