@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 191,
-  "DIFFERENT": 91,
+  "MATCHED": 189,
+  "DIFFERENT": 93,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 60,
   "RECORDED-ONLY": 36
@@ -1982,8 +1982,8 @@
    "afterimage": "live; new polymsh polymsh (32pts/1f); selection circle,arc->polymsh / says: Made a polygon from circle",
    "category": "MATCHED",
    "category_before": "DIFFERENT",
-   "evidence": "compare27.py: results4 opall.ApplyGenOp.CurveListToMesh MATCH (48 points in order, 1 polygon; F=same-set, measured polygon starts at point 17). Only measured case; open/degree-1/holed inputs untested | before: measured: results4 opall.ApplyGenOp.CurveListToMesh (circle: one 48-point polygon, 3 points per span); AfterImage made a 32-point polygon; gen.CurveToMesh.* ERROR | compare27 round 34 (a27b): gen.CurvesToMesh.circle MATCH, gen.CurvesToMesh.square MATCH, gen.CurvesToMesh.hole MATCH, gen.CurvesToMesh.arc MATCH",
-   "tests": "m27.gen.CurvesToMesh.circle/.square/.hole/.arc"
+   "evidence": "compare27.py: results4 opall.ApplyGenOp.CurveListToMesh MATCH (48 points in order, 1 polygon; F=same-set, measured polygon starts at point 17). Only measured case; open/degree-1/holed inputs untested | before: measured: results4 opall.ApplyGenOp.CurveListToMesh (circle: one 48-point polygon, 3 points per span); AfterImage made a 32-point polygon; gen.CurveToMesh.* ERROR | compare27 round 34 (a27b): gen.CurvesToMesh.circle MATCH, gen.CurvesToMesh.square MATCH, gen.CurvesToMesh.hole MATCH, gen.CurvesToMesh.arc MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): ctm.radius MATCH, ctm.moved MATCH",
+   "tests": "m27.gen.CurvesToMesh.circle/.square/.hole/.arc; m39.ctm.radius, m39.ctm.moved"
   },
   {
    "entry": "Create > Poly. Mesh > Nurbs To Mesh",
@@ -2153,8 +2153,8 @@
    "afterimage": "live; new null root1 (6pts/3f); selection root->root1 / says: Mirrored root across the YZ plane",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.DuplicateSymmetry.chain MATCH, skel.DuplicateSymmetry.cube MATCH",
-   "tests": "m27.skel.DuplicateSymmetry.chain/.cube"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.DuplicateSymmetry.chain MATCH, skel.DuplicateSymmetry.cube MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): symm.bone MATCH",
+   "tests": "m27.skel.DuplicateSymmetry.chain/.cube; m39.symm.bone"
   },
   {
    "entry": "Create > Skeleton > Store Skeleton Pose",
@@ -2216,8 +2216,8 @@
    "afterimage": "live; new group Model (0pts/0f); selection cube->Model / says: Model holds cube",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): model.NewModel MATCH",
-   "tests": "m27.model.NewModel"
+   "evidence": "never measured | compare27 round 34 (a27b): model.NewModel MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): model.place MATCH",
+   "tests": "m27.model.NewModel; m39.model.place"
   },
   {
    "entry": "Create > Model > New Referenced Model",
@@ -2916,10 +2916,10 @@
    "entry": "Modify > Poly. Mesh > Disconnect Components",
    "softimage": "Disconnect Component (operator DisconnectComponent)",
    "afterimage": "live; geometry cube 8/6->12/6; components polygon[0]->polygon[] / says: Disconnected 1 polygon(s) on cube: 12 points, 6 polygons",
-   "category": "MATCHED",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly MATCH, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt MATCH",
-   "tests": "m27.poly.DisconnectComponent.poly/.edge/.pnt"
+   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly MATCH, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): disconnect.cube.pnt5 MATCH, disconnect.cube.pnt07 MATCH, disconnect.sphere.pnt20 DIFF, disconnect.cube.poly3 MATCH, disconnect.sphere.poly30 MATCH, disconnect.grid.poly40 MATCH",
+   "tests": "m27.poly.DisconnectComponent.poly/.edge/.pnt; m39.disconnect.cube.pnt5, m39.disconnect.cube.pnt07, m39.disconnect.sphere.pnt20, m39.disconnect.cube.poly3, m39.disconnect.sphere.poly30, m39.disconnect.grid.poly40"
   },
   {
    "entry": "Modify > Poly. Mesh > Dissolve Components",
@@ -2943,10 +2943,10 @@
    "entry": "Modify > Poly. Mesh > Duplicate Polygons",
    "softimage": "Duplicate Mesh Component (DuplicateMeshComponent)",
    "afterimage": "live; geometry cube 8/6->12/7; components polygon[0]->polygon[6] / says: Duplicated 1 polygon(s) on cube as 1 piece. Drag with the Translate tool to move them",
-   "category": "MATCHED",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons MATCH",
-   "tests": "m27.poly.DuplicatePolygons"
+   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): duplicate.cube.poly3 MATCH, duplicate.cube.poly25 MATCH, duplicate.sphere.poly30 MATCH, duplicate.grid.poly40 DIFF",
+   "tests": "m27.poly.DuplicatePolygons; m39.duplicate.cube.poly3, m39.duplicate.cube.poly25, m39.duplicate.sphere.poly30, m39.duplicate.grid.poly40"
   },
   {
    "entry": "Modify > Poly. Mesh > Duplicate Polygons Along Curve",
@@ -2981,8 +2981,8 @@
    "afterimage": "live; geometry cube 8/6->32/30 / says: Extruded 1 polygon(s) along arc",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.ExtrudeComponent.* ERROR (needs a curve input) | compare27 round 34 (a27b): poly.ExtrudeAlongCurve MATCH",
-   "tests": "m27.poly.ExtrudeAlongCurve"
+   "evidence": "topo.ExtrudeComponent.* ERROR (needs a curve input) | compare27 round 34 (a27b): poly.ExtrudeAlongCurve MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): extrude.arc MATCH",
+   "tests": "m27.poly.ExtrudeAlongCurve; m39.extrude.arc"
   },
   {
    "entry": "Modify > Poly. Mesh > Inset Polygons",
@@ -3008,8 +3008,8 @@
    "afterimage": "live; geometry cube 8/6->16/12; components polygon[0]->polygon[] / says: Applied thickness 0.4 on cube: 16 points, 12 polygons",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplyThickness.grid MATCH",
-   "tests": "m27.poly.ApplyThickness.grid"
+   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplyThickness.grid MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): thick.grid2 MATCH, thick.cube MATCH",
+   "tests": "m27.poly.ApplyThickness.grid; m39.thick.grid2, m39.thick.cube"
   },
   {
    "entry": "Modify > Poly. Mesh > Apply Slice Between Two Vertices",
@@ -3422,8 +3422,8 @@
    "afterimage": "live; new null cluster_center (6pts/3f); stack cube: center; selection cube->cluster_center; components point[0,1]->object[] / says: cluster_center now carries 2 points of cube: move it",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.ClusterCenter NOCHANGE, deform2.ClusterCenterWithNull MATCH",
-   "tests": "m27.deform2.ClusterCenter(+WithNull)"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.ClusterCenter NOCHANGE, deform2.ClusterCenterWithNull MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): clsctr.edge MATCH",
+   "tests": "m27.deform2.ClusterCenter(+WithNull); m39.clsctr.edge"
   },
   {
    "entry": "Modify > Model > Convert To Reference...",
@@ -3619,5 +3619,12 @@
   "UNMEASURED-BUILT": 123,
   "NOT-APPLICABLE": 21,
   "RECORDED-ONLY": 50
+ },
+ "totals_round41": {
+  "MATCHED": 191,
+  "DIFFERENT": 91,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 60,
+  "RECORDED-ONLY": 36
  }
 }
