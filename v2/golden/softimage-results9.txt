@@ -1,0 +1,58 @@
+cap36.footprints	 TREE Footprints [[Footprints# Name|Name|31||||||Footprints|4 ;; mute|Mute|11|False|True|False|True|False|False|5 ;; ]] NODE Footprints [[Footprints# Name|Name|31||||||Footprints|4 ;; ]] ports{feet=;Cutoff_Distance=2;Enable_Cutoff_Distance=False;} NODE Footprints [[Footprints# Name|Name|31||||||Footprints|4 ;; ]] ports{feet=;Cutoff_Distance=2;Enable_Cutoff_Distance=False;}
+k36.nbr.sphere.Up.NODE.set	 sel[cube;]
+k36.nbr.sphere.Up.BRANCH.set	 sel[cube;]
+k36.nbr.cube.Down.NODE.set	 sel[sphere;]
+k36.nbr.cube.Down.BRANCH.set	 sel[sphere;]
+k36.nbr.sphere.Down.NODE.set	 sel[sphere;]
+k36.nbr.sphere.Right.NODE.set	 sel[cylinder;]
+k36.nbr.sphere.Left.NODE.set	 sel[disc;]
+k36.nbr.disc.Right.NODE.set	 sel[sphere;]
+k36.nbr.cube.Right.NODE.set	 sel[cone;]
+k36.nbr.cone.Right.NODE.set	 sel[Camera_Root;]
+k36.nbr.sphere.First.NODE.set	 sel[cube;]
+k36.nbr.sphere.First.BRANCH.set	 sel[cube;]
+k36.nbr.cube.Last.NODE.set	 sel[sphere;]
+k36.nbr.sphere.Right.BRANCH.add	 sel[sphere;cylinder;]
+k36.nbr.sphere.Left.NODE.add	 sel[sphere;disc;]
+k36.nbr.sphere+cylinder.Up.NODE.set	 sel[cube;]
+k36.nbr.sphere+cone.Right.NODE.set	 sel[cylinder;Camera_Root;]
+k36.nbr.cube.pnt3.Up	 sel[cube.pnt[4];]
+k36.nbr.cube.pnt3.Down	 sel[cube.pnt[2];]
+k36.nbr.cube.pnt3.First	 sel[cube.pnt[0];]
+k36.nbr.cube.pnt3.Last	 sel[cube.pnt[LAST];]
+k36.nbr.cube.pnt7.Up	 sel[cube.pnt[0];]
+k36.nbr.cube.pnt7.Down	 sel[cube.pnt[6];]
+k36.nbr.cube.pnt7.First	 sel[cube.pnt[0];]
+k36.nbr.cube.pnt7.Last	 sel[cube.pnt[LAST];]
+k36.nbr.cube.pnt0.Up	 sel[cube.pnt[1];]
+k36.nbr.cube.pnt0.Down	 sel[cube.pnt[LAST];]
+k36.nbr.cube.pnt0.First	 sel[cube.pnt[0];]
+k36.nbr.cube.pnt0.Last	 sel[cube.pnt[LAST];]
+k36.nbr.cube.edge11.Up	 sel[cube.edge[0];]
+k36.nbr.cube.edge11.Down	 sel[cube.edge[10];]
+k36.nbr.cube.edge11.First	 sel[cube.edge[0];]
+k36.nbr.cube.edge11.Last	 sel[cube.edge[LAST];]
+k36.nbr.cube.poly5.Up	 sel[cube.poly[0];]
+k36.nbr.cube.poly5.Down	 sel[cube.poly[4];]
+k36.nbr.cube.poly5.First	 sel[cube.poly[0];]
+k36.nbr.cube.poly5.Last	 sel[cube.poly[LAST];]
+k36.shrink.Grid.poly.32	 sel[grid.poly[27];]
+k36.shrink.Grid.poly.13	 sel[]
+k36.shrink.Grid.pnt.6	 sel[grid.pnt[10-16,19-25,28-34,37-43,46-52,55-61,64-70];]
+k36.shrink.Grid.edge.7	 sel[grid.edge[1,2,5,6,8,9,11,12,14,15,17,18,20,21,24-26,28-39,41-43,45-56,58-60,62-73,75-77,79-90,92-94,96-107,109-111,113-124,126,127,130,132,134,136,138,140];]
+k36.shrink.Grid.poly.7	 sel[grid.poly[9-14,17-22,25-30,33-38,41-46,49-54];]
+k36.shrink.Cube.pnt.18	 sel[cube.pnt[LAST];]
+k36.shrink.Cube.poly.15	 sel[cube.poly[0];]
+k36.shrink.Cube.pnt.6	 sel[cube.pnt[*];]
+k36.nudge.Left	 before: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1 after: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.nudge.Right	 before: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1 after: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.nudge.Up	 before: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1 after: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.nudge.Down	 before: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1 after: cam:Camera@0,2,20,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.frame.cube.len4	 cam:Camera@0,1.0604,10.6039,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.frame.cube.len16	 cam:Camera@0,4.2416,42.4156,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.frame.sphere.r4	 cam:Camera@0,2.1208,21.2078,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.frame.grid	 cam:Camera@0,1.2621,12.6205,-5.7106,0,0,1,1,1, interest:Camera_Interest@0,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.frame.pnt2	 cam:Camera@-4,4.2422,-1.578,-5.7106,0,0,1,1,1, interest:Camera_Interest@-4,4,-4,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+k36.frame.pnt0+6	 cam:Camera@-4,2.1208,21.2078,-5.7106,0,0,1,1,1, interest:Camera_Interest@-4,0,0,0,0,0,1,1,1, fov=53.638 fovtype=1 aspect=1.77777777777778 projplane=False projplanewidth=0.346456692913386 projplaneheight=0.19488188976378 projplaneoffx=0 projplaneoffy=0 orthoheight=0.1
+DONE	56
+DONE	56
