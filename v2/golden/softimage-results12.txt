@@ -1,0 +1,22 @@
+k40.xfo.two	 grp=transfogroup parent=Scene_Root transfogroup@0,0,0,0,0,0,1,1,1, kids{cube;sphere;} cube@2,0,0,0,0,0,1,1,1, local@2,0,0,0,0,0,1,1,1, sphere@-2,1,4,0,0,0,0.5,0.5,0.5, local@-2,1,4,0,0,0,0.5,0.5,0.5,
+k40.xfo.sharedparent	 grp=transfogroup parent=null transfogroup@0,5,0,0,0,0,1,1,1, local@0,0,0,0,0,0,1,1,1, kids{cube;sphere;}
+k40.xfo.mixedparents	 grp=transfogroup parent=Scene_Root transfogroup@0,0,0,0,0,0,1,1,1, kids{cube;sphere;} root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;null<Scene_Root>;transfogroup<Scene_Root>;cube<transfogroup>;sphere<transfogroup>;}
+k40.xfo.secondname	 first=transfogroup second=transfogroup1 transfogroup1@0,0,0,0,0,0,1,1,1,
+k40.xfo.selected	 grp=transfogroup sel=B:transfogroup
+k40.xfo.remove	 before cube@1.366,3,-0.366,0,30,0,1,1,1, sphere@-0.0981,4,5.0981,0,30,0,0.5,0.5,0.5, after cube@1.366,3,-0.366,0,30,0,1,1,1, local@1.366,3,-0.366,0,30,0,1,1,1, sphere@-0.0981,4,5.0981,0,30,0,0.5,0.5,0.5, local@-0.0981,4,5.0981,0,30,0,0.5,0.5,0.5, root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;cube<Scene_Root>;sphere<Scene_Root>;}
+k40.texsup.toggle	 before supports{Texture_Support<cube>=True;Texture_Support1<sphere>=True;} after supports{Texture_Support<cube>=False;Texture_Support1<sphere>=True;}
+k40.texsup.hide	 before supports{Texture_Support<cube>=True;Texture_Support1<sphere>=True;} after supports{Texture_Support<cube>=False;Texture_Support1<sphere>=True;}
+k40.texsup.toggle2	 before supports{Texture_Support<cube>=True;Texture_Support1<sphere>=True;} after supports{Texture_Support<cube>=True;Texture_Support1<sphere>=True;}
+k40.texsup.hide.unhide	 before supports{Texture_Support<cube>=True;Texture_Support1<sphere>=True;} after supports{Texture_Support<cube>=True;Texture_Support1<sphere>=True;}
+k40.seq.first	 before frame=50 after frame=50
+k40.seq.last	 before frame=50 after frame=50
+k40.seq.next	 before frame=50 after frame=50
+k40.seq.prev	 before frame=50 after frame=50
+k40.seq.first0	 before frame=50 after frame=1
+k40.rename.used	 name=cone1 child parent=cone1 root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;cone<Scene_Root>;cone1<Scene_Root>;cylinder<cone1>;}
+k40.rename.used2	 name=cone1 child parent=cone1 root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;cone<Scene_Root>;cone1<Scene_Root>;cylinder<cone1>;}
+k40.rename.space	 name=my_box child parent=my_box root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;cone<Scene_Root>;my_box<Scene_Root>;cylinder<my_box>;}
+k40.rename.dot	 name=a_b child parent=a_b root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;cone<Scene_Root>;a_b<Scene_Root>;cylinder<a_b>;}
+k40.rename.digits	 name=cone7 child parent=cone7 root{Scene_Root<Scene>;Camera_Root<Scene_Root>;Camera<Camera_Root>;Camera_Interest<Camera_Root>;light<Scene_Root>;cone<Scene_Root>;cone7<Scene_Root>;cylinder<cone7>;}
+k40.mark.pos	 [end failed: Type mismatch]
+DONE	21
