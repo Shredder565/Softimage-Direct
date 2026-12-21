@@ -1,10 +1,10 @@
 {
  "totals": {
-  "MATCHED": 199,
-  "DIFFERENT": 81,
+  "MATCHED": 245,
+  "DIFFERENT": 83,
   "NOT-APPLICABLE": 21,
-  "UNMEASURED-BUILT": 62,
-  "RECORDED-ONLY": 36
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
  },
  "totals_before_fixes": {
   "MATCHED": 63,
@@ -677,8 +677,8 @@
    "afterimage": "live / says: Associate Light: select a light and the objects it should light (Shift-click)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; changes light associations only (no geometry, selection or transform): no test",
-   "tests": ""
+   "evidence": "never measured; changes light associations only (no geometry, selection or transform): no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.light N.A.",
+   "tests": "m16.cmd.light"
   },
   {
    "entry": "Get > Primitive > Light > Light Rig from Image",
@@ -686,8 +686,8 @@
    "afterimage": "live; new light rig_light (14pts/7f); new light rig_light1 (14pts/7f); new light rig_light2 (14pts/7f); selection ->rig_light2 / says: Three-light rig made (placed by hand; the preview does not read an image)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; needs an image file and a wizard in Softimage: no scripted test",
-   "tests": ""
+   "evidence": "never measured; needs an image file and a wizard in Softimage: no scripted test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.light N.A.",
+   "tests": "m16.cmd.light"
   },
   {
    "entry": "Get > Primitive > Model > Skeleton - Man - Basic",
@@ -1080,10 +1080,10 @@
    "entry": "Get > Property > Texture Projection > Create New Projection...",
    "softimage": "Create Texture Projection (CreateProjection)",
    "afterimage": "live; props cube: Create New Projection... / says: Added property \"Create New Projection...\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zprop.createprojection.default MATCH, m16:cmd.tex N.A.",
+   "tests": "m16.zprop.createprojection.default, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Texture Projection > UV",
@@ -1107,19 +1107,19 @@
    "entry": "Get > Property > Texture Projection > Planar YZ",
    "softimage": "?",
    "afterimage": "live; props cube: Planar YZ / says: Added property \"Planar YZ\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.PlanarYZ MATCH, m16:prop.proj.PlanarYZ.p123 MATCH",
+   "tests": "m16.prop.proj.PlanarYZ, m16.prop.proj.PlanarYZ.p123"
   },
   {
    "entry": "Get > Property > Texture Projection > Planar XZ",
    "softimage": "?",
    "afterimage": "live; props cube: Planar XZ / says: Added property \"Planar XZ\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.PlanarXZ MATCH, m16:prop.proj.PlanarXZ.p123 MATCH",
+   "tests": "m16.prop.proj.PlanarXZ, m16.prop.proj.PlanarXZ.p123"
   },
   {
    "entry": "Get > Property > Texture Projection > Cylindrical",
@@ -1163,17 +1163,17 @@
    "afterimage": "live; props cube: Camera Projection / says: Added property \"Camera Projection\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.Camera UNMEASURABLE, m16:zprop.cameratextureproj UNMEASURABLE, m16:cmd.tex N.A.",
+   "tests": "m16.prop.proj.Camera, m16.zprop.cameratextureproj, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Texture Projection > Unique UVs (polymesh)",
    "softimage": "Create 2D Texture Map with Unique UVs Projection / CreateProjection",
    "afterimage": "live; props cube: Unique UVs (polymesh) / says: Added property \"Unique UVs (polymesh)\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF",
+   "tests": "m16.prop.proj.UniqueUV, m16.prop.proj.UniqueUV.sphere"
   },
   {
    "entry": "Get > Property > Texture Projection > Contour Stretch UVs",
@@ -1181,8 +1181,8 @@
    "afterimage": "live; props cube: Contour Stretch UVs / says: Added property \"Contour Stretch UVs\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzprop.contourstretch N.A., m16:cmd.tex N.A.",
+   "tests": "m16.zzprop.contourstretch, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Texture Projection > Connect to Projection",
@@ -1190,8 +1190,8 @@
    "afterimage": "live; props cube: Connect to Projection / says: Added property \"Connect to Projection\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zprop.connectproj UNMEASURABLE, m16:zprop.connectproj.si UNMEASURABLE, m16:cmd.tex N.A.",
+   "tests": "m16.zprop.connectproj, m16.zprop.connectproj.si, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Texture Projection > Connect to Support",
@@ -1199,8 +1199,8 @@
    "afterimage": "live; props cube: Connect to Support / says: Added property \"Connect to Support\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zprop.connectsupport UNMEASURABLE, m16:cmd.tex N.A.",
+   "tests": "m16.zprop.connectsupport, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Texture Projection > Constrain Support to Bounding Box",
@@ -1208,26 +1208,26 @@
    "afterimage": "live; props cube: Constrain Support to Bounding Box / says: Added property \"Constrain Support to Bounding Box\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zprop.supportbbox UNMEASURABLE",
+   "tests": "m16.zprop.supportbbox"
   },
   {
    "entry": "Get > Property > Texture Map > Texture Map",
    "softimage": "Create 2D Texture Map (Create2DMap)",
    "afterimage": "live; props cube: Texture Map / says: Added property \"Texture Map\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.TextureMap.withproj MATCH, m16:prop.tmap.TextureMap.bare MATCH, m16:cmd.tex N.A.",
+   "tests": "m16.prop.tmap.TextureMap.withproj, m16.prop.tmap.TextureMap.bare, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Texture Map > UV",
    "softimage": "?",
    "afterimage": "live; props cube: UV / says: Added property \"UV\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid DIFF",
+   "tests": "m16.prop.tmap.UV, m16.prop.tmap.UV.nurbsgrid"
   },
   {
    "entry": "Get > Property > Texture Map > XY",
@@ -1278,10 +1278,10 @@
    "entry": "Get > Property > Texture Map > Camera",
    "softimage": "?",
    "afterimage": "live; props cube: Camera / says: Added property \"Camera\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.Camera MATCH",
+   "tests": "m16.prop.tmap.Camera"
   },
   {
    "entry": "Get > Property > Texture Map > Cubic",
@@ -1305,37 +1305,37 @@
    "entry": "Get > Property > Color At Vertices Map",
    "softimage": "Create Vertex Color Support (CreateVertexColorSupport)",
    "afterimage": "live; props cube: Color At Vertices Map / says: Added property \"Color At Vertices Map\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.cav MATCH, m16:cmd.tex N.A.",
+   "tests": "m16.prop.cav, m16.cmd.tex"
   },
   {
    "entry": "Get > Property > Render Map",
    "softimage": "Render Map property (AddProp \"RenderMap\")",
    "afterimage": "live; props cube: Render Map / says: Added property \"Render Map\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.rendermap MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.rendermap, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Symmetry Map",
    "softimage": "Symmetry Map (CreateSymmetryMap)",
    "afterimage": "live; props cube: Symmetry Map / says: Added property \"Symmetry Map\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.symmap.cube MATCH, m16:prop.symmap.sphere MATCH, m16:cmd.prop N.A.",
+   "tests": "m16.prop.symmap.cube, m16.prop.symmap.sphere, m16.cmd.prop"
   },
   {
    "entry": "Get > Property > User Data Map > New Template",
    "softimage": "User data template (AddProp \"MappingTemplate\")",
    "afterimage": "live; props cube: New Template / says: Added property \"New Template\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.udtemplate MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.udtemplate, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > User Data Map > New Template Parameter",
@@ -1343,8 +1343,8 @@
    "afterimage": "live; props cube: New Template Parameter / says: Added property \"New Template Parameter\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.udtparam UNMEASURABLE",
+   "tests": "m16.prop.udtparam"
   },
   {
    "entry": "Get > Property > User Data Map > New Templated Data Map",
@@ -1352,44 +1352,44 @@
    "afterimage": "live; props cube: New Templated Data Map / says: Added property \"New Templated Data Map\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.udmap.templated UNMEASURABLE, m16:cmd.prop N.A.",
+   "tests": "m16.prop.udmap.templated, m16.cmd.prop"
   },
   {
    "entry": "Get > Property > User Data Map > Set User Data Value",
    "softimage": "user data value (UserDataMap item)",
    "afterimage": "live; props cube: Set User Data Value / says: Added property \"Set User Data Value\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.udmap.om MATCH, m16:prop.udmap.cmd UNMEASURABLE",
+   "tests": "m16.prop.udmap.om, m16.prop.udmap.cmd"
   },
   {
    "entry": "Get > Property > User Data Map > Edit User Data Value",
    "softimage": "Inspect User Data Command (InspectUserData)",
    "afterimage": "live; props cube: Edit User Data Value / says: Added property \"Edit User Data Value\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.udmap.om MATCH, m16:cmd.prop N.A.",
+   "tests": "m16.prop.udmap.om, m16.cmd.prop"
   },
   {
    "entry": "Get > Property > Weight Map",
    "softimage": "Weight Map (CreateWeightMap)",
    "afterimage": "live; props cube: Weight Map / says: Added property \"Weight Map\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.weightmap MATCH",
+   "tests": "m16.prop.weightmap"
   },
   {
    "entry": "Get > Property > GATOR",
    "softimage": "Gator (ApplyGenOp)",
    "afterimage": "live; props cube: GATOR / says: Added property \"GATOR\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zprop.gator MATCH, m16:cmd.prop N.A.",
+   "tests": "m16.zprop.gator, m16.cmd.prop"
   },
   {
    "entry": "Get > Property > Map Paint Tools > Paint Tool",
@@ -1431,127 +1431,127 @@
    "entry": "Get > Property > Annotation",
    "softimage": "Annotation (GetPrim)",
    "afterimage": "live; props cube: Annotation / says: Added property \"Annotation\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.annotation.getprim UNMEASURABLE, m16:prop.annotation.addprop MATCH",
+   "tests": "m16.prop.annotation.getprim, m16.prop.annotation.addprop"
   },
   {
    "entry": "Get > Property > Attribute Display",
    "softimage": "Object Attribute Display Property (AddProp)",
    "afterimage": "live; props cube: Attribute Display / says: Added property \"Attribute Display\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.attrdisplay MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.attrdisplay, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Display",
    "softimage": "Display Property (AddProp \"Display Property\")",
    "afterimage": "live; props cube: Display / says: Added property \"Display\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.display MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.display, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Polygon Cluster Visibility",
    "softimage": "Polygon Cluster Visibility Property (AddProp)",
    "afterimage": "live; props cube: Polygon Cluster Visibility / says: Added property \"Polygon Cluster Visibility\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.pcvis MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.pcvis, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Geometry Approximation",
    "softimage": "Geometry Approximation (AddProp)",
    "afterimage": "live; props cube: Geometry Approximation / says: Added property \"Geometry Approximation\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.geomapprox MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.geomapprox, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Static KineState",
    "softimage": "Static Kinematic State Property (AddProp)",
    "afterimage": "live; props cube: Static KineState / says: Added property \"Static KineState\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.statickine MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.statickine, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Synoptic",
    "softimage": "Synoptic Property (AddProp)",
    "afterimage": "live; props cube: Synoptic / says: Added property \"Synoptic\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.synoptic MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.synoptic, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Transform Setup",
    "softimage": "Transform Setup Property (AddProp)",
    "afterimage": "live; props cube: Transform Setup / says: Added property \"Transform Setup\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.xfsetup MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.xfsetup, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Override",
    "softimage": "Override (AddProp)",
    "afterimage": "live; props cube: Override / says: Added property \"Override\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.override MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.override, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Store in Override > Materials",
    "softimage": "Override with material entries (AddProp \"Override\" + SIAddEntryToOverride)",
    "afterimage": "live; props cube: Materials / says: Added property \"Materials\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.store.material MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.store.material, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Store in Override > Visibility",
    "softimage": "Override with visibility entries (AddProp \"Override\" + SIAddEntryToOverride)",
    "afterimage": "live; props cube: Visibility / says: Added property \"Visibility\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.store.visibility MATCH, m16:prop.store.visibility.cmd MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.store.visibility, m16.prop.store.visibility.cmd, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Store in Override > Geometry Approximation",
    "softimage": "Geometry Approximation (AddProp)",
    "afterimage": "live; props cube: Geometry Approximation / says: Added property \"Geometry Approximation\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.store.geomapprox MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.store.geomapprox, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Store in Override > Selected Properties",
    "softimage": "Override with marked parameters (SIAddParameterEntryToOverride)",
    "afterimage": "live; props cube: Selected Properties / says: Added property \"Selected Properties\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.store.param MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.store.param, m16.cmd.addprop"
   },
   {
    "entry": "Get > Property > Delete Override",
    "softimage": "Delete Override (DeleteOverride)",
    "afterimage": "live; props cube: Delete Override / says: Added property \"Delete Override\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
-   "tests": ""
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.deleteoverride MATCH, m16:cmd.addprop N.A.",
+   "tests": "m16.prop.deleteoverride, m16.cmd.addprop"
   },
   {
    "entry": "Create > Curve > Draw Cubic by CVs",
@@ -1595,7 +1595,7 @@
    "afterimage": "live; starts tool draw / says: Sketch: drag in a view to sketch; Enter, Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; freehand tool with no scripted equivalent: no test",
+   "evidence": "never measured; freehand tool with no scripted equivalent: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -1622,8 +1622,8 @@
    "afterimage": "live; new crvlist crvlist (17pts/1f); selection grid->crvlist / says: Extracted the middle row of grid as crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused (isoline names wrong) | never measured | compare27 round 34 (a27b): crv.ExtractFromSurface UNMEASURABLE | compare41 round 41 (a41): class kept: m10.crv.ExtractFromSurface.* MATCH through E41.extractSurfCurve, which the menu entry does not call (no knot-curve / boundary pick in AfterImage)",
-   "tests": "m27.crv.ExtractFromSurface"
+   "evidence": "results7b: refused (isoline names wrong) | never measured | compare27 round 34 (a27b): crv.ExtractFromSurface UNMEASURABLE | compare41 round 41 (a41): class kept: m10.crv.ExtractFromSurface.* MATCH through E41.extractSurfCurve, which the menu entry does not call (no knot-curve / boundary pick in AfterImage) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.curve N.A.",
+   "tests": "m27.crv.ExtractFromSurface; m16.cmd.curve"
   },
   {
    "entry": "Create > Curve > Extract from Subcurves",
@@ -1676,8 +1676,8 @@
    "afterimage": "live; new crvlist crvlist (49pts/1f); selection circle,arc->crvlist / says: Merged two curves into crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: CrvMerge refused | never measured | compare27 round 34 (a27b): crv.Merge UNMEASURABLE | compare41 round 41 (a41): crv.Merge.comma UNMEASURABLE, crv.Merge.gap UNMEASURABLE, crv.Merge.three UNMEASURABLE",
-   "tests": "m27.crv.Merge"
+   "evidence": "results7b: CrvMerge refused | never measured | compare27 round 34 (a27b): crv.Merge UNMEASURABLE | compare41 round 41 (a41): crv.Merge.comma UNMEASURABLE, crv.Merge.gap UNMEASURABLE, crv.Merge.three UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:crv.merge.touching UNMEASURABLE, m16:crv.merge.gap UNMEASURABLE, m16:crv.merge.lines UNMEASURABLE, m16:cmd.curve N.A.",
+   "tests": "m27.crv.Merge; m16.crv.merge.touching, m16.crv.merge.gap, m16.crv.merge.lines, m16.cmd.curve"
   },
   {
    "entry": "Create > Surf. Mesh > Birail",
@@ -1737,10 +1737,10 @@
    "entry": "Create > Surf. Mesh > Loft",
    "softimage": "NURBS Loft (ApplyGenOp)",
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:loft.equal UNMEASURABLE, m44:loft.equal.z UNMEASURABLE, m44:loft.half.z UNMEASURABLE, m44:loft.double.z UNMEASURABLE, m44:loft.lines UNMEASURABLE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:loft.equal MATCH, m46:loft.equal.z MATCH, m46:loft.half.z DIFF, m46:loft.double.z DIFF, m46:loft.half.y DIFF, m46:loft.lines MATCH, m46:loft.lines.slant MATCH | round 50 (a50, engine50.js; softimage-results18 via cmp50/compare50.py): m48.loft.lines.len MATCH, m48.loft.lines.len.shift MATCH, m48.loft.lines.len.rev MATCH, m48.loft.circle.half MATCH, m48.loft.circle.quarter MATCH, m48.loft.circle.double MATCH, m48.loft.circle.ten MATCH",
-   "tests": "m27.gen.Loft.Nurbs; m44.loft.equal, m44.loft.equal.z, m44.loft.half.z, m44.loft.double.z, m44.loft.lines; m46.loft.equal, m46.loft.equal.z, m46.loft.half.z, m46.loft.double.z, m46.loft.half.y, m46.loft.lines, m46.loft.lines.slant; m48.loft.lines.len, m48.loft.lines.len.shift, m48.loft.lines.len.rev, m48.loft.circle.half, m48.loft.circle.quarter, m48.loft.circle.double, m48.loft.circle.ten"
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:loft.equal UNMEASURABLE, m44:loft.equal.z UNMEASURABLE, m44:loft.half.z UNMEASURABLE, m44:loft.double.z UNMEASURABLE, m44:loft.lines UNMEASURABLE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:loft.equal MATCH, m46:loft.equal.z MATCH, m46:loft.half.z DIFF, m46:loft.double.z DIFF, m46:loft.half.y DIFF, m46:loft.lines MATCH, m46:loft.lines.slant MATCH | round 50 (a50, engine50.js; softimage-results18 via cmp50/compare50.py): m48.loft.lines.len MATCH, m48.loft.lines.len.shift MATCH, m48.loft.lines.len.rev MATCH, m48.loft.circle.half MATCH, m48.loft.circle.quarter MATCH, m48.loft.circle.double MATCH, m48.loft.circle.ten MATCH | round 52 (a52, engine52.js; softimage-results19/20 via cmp52/compare52.py): m10.gen.Loft.Nurbs.comma DIFF->MATCH, m10.gen.Loft.Nurbs.two DIFF->MATCH, m46.loft.half.z DIFF->MATCH, m46.loft.double.z DIFF->MATCH, m46.loft.half.y DIFF->MATCH, m50.loft.lines.len MATCH, m50.loft.lines.len.shift MATCH, m50.loft.lines.len.rev MATCH, m50.loft.lines.far MATCH, m50.loft.circle.half MATCH, m50.loft.circle.double MATCH, m50.loft.circle.ten MATCH, m50.loft.circle.same MATCH, m50.loft.circle.side MATCH, m52.loft.cubic4.scaled MATCH, m52.loft.cubic7.scaled MATCH, m52.loft.circle.flat.r3 MATCH, m52.loft.circle.flat.r2 MATCH",
+   "tests": "m27.gen.Loft.Nurbs; m44.loft.equal, m44.loft.equal.z, m44.loft.half.z, m44.loft.double.z, m44.loft.lines; m46.loft.equal, m46.loft.equal.z, m46.loft.half.z, m46.loft.double.z, m46.loft.half.y, m46.loft.lines, m46.loft.lines.slant"
   },
   {
    "entry": "Create > Surf. Mesh > Revolution Around Axis",
@@ -1811,7 +1811,7 @@
    "afterimage": "live; geometry grid1 289/256->289/256 / says: Continuity Manager on grid: 17 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "test removed: it opened an interactive pick and stalled the batch | never measured",
+   "evidence": "test removed: it opened an interactive pick and stalled the batch | never measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -1910,8 +1910,8 @@
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: MeshBlend refused | never measured | compare27 round 34 (a27b): gen.Blend.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Mesh.bndry UNMEASURABLE, gen.Blend.Mesh.meshgrids UNMEASURABLE",
-   "tests": "m27.gen.Blend.Mesh"
+   "evidence": "results7b: MeshBlend refused | never measured | compare27 round 34 (a27b): gen.Blend.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Mesh.bndry UNMEASURABLE, gen.Blend.Mesh.meshgrids UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:poly.blend.edges UNMEASURABLE, m16:poly.blend.nurbsbndry UNMEASURABLE, m16:cmd.surface N.A.",
+   "tests": "m27.gen.Blend.Mesh; m16.poly.blend.edges, m16.poly.blend.nurbsbndry, m16.cmd.surface"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Difference",
@@ -1946,8 +1946,8 @@
    "afterimage": "live; new polymsh polymsh (4pts/1f); geometry cube 8/6->8/5; selection cube->polymsh; components polygon[0]->polygon[] / says: Extracted 1 polygon(s) into polymsh",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.ExtractPolygons.delete N.A. | compare41 round 41 (a41): class kept: m10.gen.ExtractPolygons.cmd.delete: the measured source kept its polygons (the delete argument form was not honoured); the delete is not measured",
-   "tests": "m27.gen.ExtractPolygons.delete"
+   "evidence": "never measured | compare27 round 34 (a27b): gen.ExtractPolygons.delete N.A. | compare41 round 41 (a41): class kept: m10.gen.ExtractPolygons.cmd.delete: the measured source kept its polygons (the delete argument form was not honoured); the delete is not measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:poly.extract.params UNMEASURABLE, m16:zpoly.extract.deletecmd UNMEASURABLE, m16:cmd.poly N.A.",
+   "tests": "m27.gen.ExtractPolygons.delete; m16.poly.extract.params, m16.zpoly.extract.deletecmd, m16.cmd.poly"
   },
   {
    "entry": "Create > Poly. Mesh > Extract Polygons (keep)",
@@ -2000,7 +2000,7 @@
    "afterimage": "live; starts tool draw / says: 2D Chain: click in a view to place points; Enter, Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "drawing tool: the scripted equivalents Create2DSkeleton / Create3DSkeleton / AppendBone are MATCHED (compare14, compare19, compare24 ik.*, ik2.*, ik3.*) but the menu tool builds AfterImage's own chain object, a different code path, not compared",
+   "evidence": "drawing tool: the scripted equivalents Create2DSkeleton / Create3DSkeleton / AppendBone are MATCHED (compare14, compare19, compare24 ik.*, ik2.*, ik3.*) but the menu tool builds AfterImage's own chain object, a different code path, not compared | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2009,7 +2009,7 @@
    "afterimage": "live; starts tool draw / says: 3D Chain: click in a view to place points; Enter, Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "drawing tool: the scripted equivalents Create2DSkeleton / Create3DSkeleton / AppendBone are MATCHED (compare14, compare19, compare24 ik.*, ik2.*, ik3.*) but the menu tool builds AfterImage's own chain object, a different code path, not compared",
+   "evidence": "drawing tool: the scripted equivalents Create2DSkeleton / Create3DSkeleton / AppendBone are MATCHED (compare14, compare19, compare24 ik.*, ik2.*, ik3.*) but the menu tool builds AfterImage's own chain object, a different code path, not compared | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2045,17 +2045,17 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; its scripted equivalent AppendBone is MATCHED (compare19) on script-made chains, not on the tool path",
-   "tests": ""
+   "evidence": "interactive tool; its scripted equivalent AppendBone is MATCHED (compare19) on script-made chains, not on the tool path | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.skel N.A.",
+   "tests": "m16.cmd.skel"
   },
   {
    "entry": "Create > Skeleton > Break Chain at Bone",
    "softimage": "Break Chain at Bone (BreakChainAtBone)",
    "afterimage": "live / says: Select a chain or curve first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.BreakChainAtBone NOCHANGE | compare41 round 41 (a41): skel.BreakChainAtBone.bone1 NOCHANGE, skel.BreakChainAtBone.selected NOCHANGE",
-   "tests": "m27.skel.BreakChainAtBone"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.BreakChainAtBone NOCHANGE | compare41 round 41 (a41): skel.BreakChainAtBone.bone1 NOCHANGE, skel.BreakChainAtBone.selected NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.break.bone1 MATCH, m16:skel.break.bone2 MATCH, m16:skel.break.twice MATCH",
+   "tests": "m27.skel.BreakChainAtBone; m16.skel.break.bone1, m16.skel.break.bone2, m16.skel.break.twice"
   },
   {
    "entry": "Create > Skeleton > Move Joint/Branch",
@@ -2063,7 +2063,7 @@
    "afterimage": "live; starts tool tweak / says: Tweak Component Tool: drag an object to move it; click to select it. Press Point, Edge or Polygon to change what it grabs",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; no scripted equivalent: no test",
+   "evidence": "interactive tool; no scripted equivalent: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2090,8 +2090,8 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ResetBoneToPreferredRotation UNMEASURABLE | compare41 round 41 (a41): skel.ResetBoneToPreferredRotation.selected UNMEASURABLE, skel.ResetBoneToPreferredRotation.collection UNMEASURABLE",
-   "tests": "m27.skel.ResetBoneToPreferredRotation"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ResetBoneToPreferredRotation UNMEASURABLE | compare41 round 41 (a41): skel.ResetBoneToPreferredRotation.selected UNMEASURABLE, skel.ResetBoneToPreferredRotation.collection UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.resetbone.name UNMEASURABLE, m16:skel.resetbone.list UNMEASURABLE, m16:skel.resetbone.selected.noarg UNMEASURABLE, m16:cmd.skel N.A.",
+   "tests": "m27.skel.ResetBoneToPreferredRotation; m16.skel.resetbone.name, m16.skel.resetbone.list, m16.skel.resetbone.selected.noarg, m16.cmd.skel"
   },
   {
    "entry": "Create > Skeleton > Align Root to First Bone",
@@ -2126,8 +2126,8 @@
    "afterimage": "live; new chain spine (5pts/1f); selection ->spine / says: Created spine",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): zskel.CreateSpine N.A.",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | compare41 round 41 (a41): zskel.CreateSpine N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.spine.six.slanted N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.skel.spine.six.slanted"
   },
   {
    "entry": "Create > Skeleton > Create Tail",
@@ -2135,8 +2135,8 @@
    "afterimage": "live; new chain tail (5pts/1f); selection ->tail / says: Created tail",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): zskel.MakeTail UNMEASURABLE",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | compare41 round 41 (a41): zskel.MakeTail UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zskel.tail.rootparent UNMEASURABLE, m16:zskel.tail.names UNMEASURABLE, m16:zskel.tail.five UNMEASURABLE, m16:cmd.skel N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.zskel.tail.rootparent, m16.zskel.tail.names, m16.zskel.tail.five, m16.cmd.skel"
   },
   {
    "entry": "Create > Skeleton > Create Control Splines",
@@ -2144,8 +2144,8 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzskel.controlsplines UNMEASURABLE, m16:cmd.skel N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.zzskel.controlsplines, m16.cmd.skel"
   },
   {
    "entry": "Create > Skeleton > Duplicate Symmetry",
@@ -2162,17 +2162,17 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.storepose.modes MATCH (not deciding), m16:cmd.storeaction N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.skel.storepose.modes, m16.cmd.storeaction"
   },
   {
    "entry": "Create > Skeleton > Apply Skeleton Pose",
    "softimage": "Apply Action (ApplyAction of a stored skeleton pose)",
    "afterimage": "live / says: Select a chain or curve first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.storepose.modes MATCH, m16:cmd.storeaction N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.skel.storepose.modes, m16.cmd.storeaction"
   },
   {
    "entry": "Create > Skeleton > Set Neutral Pose",
@@ -2189,8 +2189,8 @@
    "afterimage": "live / says: The selection has no neutral pose",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): class kept: Softimage refused RemoveNeutralPose in m27.skel.SetRemoveNeutralPose and in m10.skel.RemoveNeutralPose.*: not measured (as update_ledger34.py)",
-   "tests": "m27.skel.SetRemoveNeutralPose"
+   "evidence": "never measured | compare41 round 41 (a41): class kept: Softimage refused RemoveNeutralPose in m27.skel.SetRemoveNeutralPose and in m10.skel.RemoveNeutralPose.*: not measured (as update_ledger34.py) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.neutral.one UNMEASURABLE, m16:skel.neutral.two UNMEASURABLE, m16:skel.neutral.sel UNMEASURABLE, m16:cmd.skel N.A.",
+   "tests": "m27.skel.SetRemoveNeutralPose; m16.skel.neutral.one, m16.skel.neutral.two, m16.skel.neutral.sel, m16.cmd.skel"
   },
   {
    "entry": "Create > Skeleton > SI|3D Skeleton Drawing",
@@ -2234,8 +2234,8 @@
    "afterimage": "live; new group RefModel (0pts/0f); selection ->RefModel / says: Referenced model RefModel is empty (its source file is a stand-in in the preview)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.emptyref UNMEASURABLE, m16:cmd.ref N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.zzref.emptyref, m16.cmd.ref"
   },
   {
    "entry": "Create > Text > Curves",
@@ -2270,7 +2270,7 @@
    "afterimage": "live; components point[0,1]->point[] / says: Tweak Component Tool: drag a point to move it; click to select it. Press Point, Edge or Polygon to change what it grabs",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; the scripted component transforms (Translate/Rotate/Scale on pnt/edge/poly) are MATCHED by compare20 xformcomp.* 6/6, the tool drag itself is not compared",
+   "evidence": "interactive tool; the scripted component transforms (Translate/Rotate/Scale on pnt/edge/poly) are MATCHED by compare20 xformcomp.* 6/6, the tool drag itself is not compared | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2279,7 +2279,7 @@
    "afterimage": "live; components point[0,1]->point[] / says: Tweak Component Tool: drag a point to move it; click to select it. Press Point, Edge or Polygon to change what it grabs",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; the scripted component transforms (Translate/Rotate/Scale on pnt/edge/poly) are MATCHED by compare20 xformcomp.* 6/6, the tool drag itself is not compared",
+   "evidence": "interactive tool; the scripted component transforms (Translate/Rotate/Scale on pnt/edge/poly) are MATCHED by compare20 xformcomp.* 6/6, the tool drag itself is not compared | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2288,8 +2288,8 @@
    "afterimage": "live; starts tool tool2 / says: Tweak User Normals Tool: click points of cube to aim their normals at you; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; no scripted equivalent: no test",
-   "tests": ""
+   "evidence": "interactive tool; no scripted equivalent: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.poly N.A.",
+   "tests": "m16.cmd.poly"
   },
   {
    "entry": "Modify > Component > Set User Normals > Average",
@@ -2342,8 +2342,8 @@
    "afterimage": "live; opens a dialog / says: Created cube",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; opens a dialog for the value then sets it",
-   "tests": ""
+   "evidence": "never measured; opens a dialog for the value then sets it | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.poly N.A.",
+   "tests": "m16.cmd.poly"
   },
   {
    "entry": "Modify > Component > Set User Normals > Copy",
@@ -2405,7 +2405,7 @@
    "afterimage": "live; components point[0,1]->point[] / says: Tweak Component Tool: drag a point to move it; click to select it. Press Point, Edge or Polygon to change what it grabs",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; no scripted equivalent: no test",
+   "evidence": "interactive tool; no scripted equivalent: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2414,7 +2414,7 @@
    "afterimage": "live; starts tool r / says: View Plane Pivot Transform Tool: drag to turn the selection about the view axis, around its own centre",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; no scripted equivalent: no test",
+   "evidence": "interactive tool; no scripted equivalent: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2448,10 +2448,10 @@
    "entry": "Modify > Component > Attach/Detach Volume Deform",
    "softimage": "Deform by Volume (ApplyPropVolumeOp)",
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: Attach/Detach Volume Deform: cube now acts on sphere; move it (scale it to change its reach)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE",
-   "tests": "m27.comp.AttachVolumeDeform; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled"
+   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m16:cmd.deform N.A.",
+   "tests": "m27.comp.AttachVolumeDeform; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled; m16.vol.sigetprim, m16.vol.init, m16.vol.profile.ramp, m16.cmd.deform"
   },
   {
    "entry": "Modify > Component > Inspect Volume Deform...",
@@ -2495,7 +2495,7 @@
    "afterimage": "live; starts tool tweak / says: Tweak Component Tool: drag an object to move it; click to select it. Press Point, Edge or Polygon to change what it grabs",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool (point tweak; scripted point moves are covered by compare20 xformcomp.pnt.translate on meshes only)",
+   "evidence": "interactive tool (point tweak; scripted point moves are covered by compare20 xformcomp.pnt.translate on meshes only) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2547,28 +2547,28 @@
    "entry": "Modify > Curve > Align Bezier Handles",
    "softimage": "AlignBezierKnotsTangents (mode 0)",
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles: arc now runs smoothly through its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandles UNMEASURABLE | compare41 round 41 (a41): class kept: m10.crvmod.AlignBezier.mode0-2: which menu entry runs which align mode is not established (their constants printed empty)",
-   "tests": "m27.crvmod.AlignBezierHandles"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandles UNMEASURABLE | compare41 round 41 (a41): class kept: m10.crvmod.AlignBezier.mode0-2: which menu entry runs which align mode is not established (their constants printed empty) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:bezier.broken.mode0 MATCH, m16:bezier.broken.mode1 MATCH, m16:bezier.broken.mode2 MATCH, m16:bezier.broken.mode3 MATCH, m16:bezier.broken.mode4 MATCH, m16:bezier.broken.mode5 MATCH, m16:bezier.broken.mode6 NOCHANGE, m16:bezier.broken.mode7 MATCH, m16:bezier.uneven.mode0 MATCH, m16:bezier.uneven.mode1 MATCH, m16:bezier.uneven.mode2 MATCH, m16:bezier.broken.allknots.mode0 MATCH, m16:cmd.curve N.A.",
+   "tests": "m27.crvmod.AlignBezierHandles; m16.bezier.broken.mode0, m16.bezier.broken.mode1, m16.bezier.broken.mode2, m16.bezier.broken.mode3, m16.bezier.broken.mode4, m16.bezier.broken.mode5, m16.bezier.broken.mode6, m16.bezier.broken.mode7, m16.bezier.uneven.mode0, m16.bezier.uneven.mode1, m16.bezier.uneven.mode2, m16.bezier.broken.allknots.mode0, m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Align Bezier Handles Back to Forward",
    "softimage": "AlignBezierKnotsTangents (mode 1)",
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles Back to Forward: arc now runs smoothly through its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesBackToForward UNMEASURABLE | compare41 round 41 (a41): class kept: see entry 282",
-   "tests": "m27.crvmod.AlignBezierHandlesBackToForward"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesBackToForward UNMEASURABLE | compare41 round 41 (a41): class kept: see entry 282 | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:bezier.broken.mode0 MATCH, m16:bezier.broken.mode1 MATCH, m16:bezier.broken.mode2 MATCH, m16:bezier.broken.mode3 MATCH, m16:bezier.broken.mode4 MATCH, m16:bezier.broken.mode5 MATCH, m16:bezier.broken.mode6 NOCHANGE, m16:bezier.broken.mode7 MATCH, m16:bezier.uneven.mode0 MATCH, m16:bezier.uneven.mode1 MATCH, m16:bezier.uneven.mode2 MATCH, m16:bezier.broken.allknots.mode0 MATCH, m16:cmd.curve N.A.",
+   "tests": "m27.crvmod.AlignBezierHandlesBackToForward; m16.bezier.broken.mode0, m16.bezier.broken.mode1, m16.bezier.broken.mode2, m16.bezier.broken.mode3, m16.bezier.broken.mode4, m16.bezier.broken.mode5, m16.bezier.broken.mode6, m16.bezier.broken.mode7, m16.bezier.uneven.mode0, m16.bezier.uneven.mode1, m16.bezier.uneven.mode2, m16.bezier.broken.allknots.mode0, m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Align Bezier Handles Forward to Back",
    "softimage": "AlignBezierKnotsTangents (mode 2)",
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles Forward to Back: arc now runs smoothly through its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesForwardToBack UNMEASURABLE | compare41 round 41 (a41): class kept: see entry 282",
-   "tests": "m27.crvmod.AlignBezierHandlesForwardToBack"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesForwardToBack UNMEASURABLE | compare41 round 41 (a41): class kept: see entry 282 | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:bezier.broken.mode0 MATCH, m16:bezier.broken.mode1 MATCH, m16:bezier.broken.mode2 MATCH, m16:bezier.broken.mode3 MATCH, m16:bezier.broken.mode4 MATCH, m16:bezier.broken.mode5 MATCH, m16:bezier.broken.mode6 NOCHANGE, m16:bezier.broken.mode7 MATCH, m16:bezier.uneven.mode0 MATCH, m16:bezier.uneven.mode1 MATCH, m16:bezier.uneven.mode2 MATCH, m16:bezier.broken.allknots.mode0 MATCH, m16:cmd.curve N.A.",
+   "tests": "m27.crvmod.AlignBezierHandlesForwardToBack; m16.bezier.broken.mode0, m16.bezier.broken.mode1, m16.bezier.broken.mode2, m16.bezier.broken.mode3, m16.bezier.broken.mode4, m16.bezier.broken.mode5, m16.bezier.broken.mode6, m16.bezier.broken.mode7, m16.bezier.uneven.mode0, m16.bezier.uneven.mode1, m16.bezier.uneven.mode2, m16.bezier.broken.allknots.mode0, m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Make Knots Bezier",
@@ -2583,19 +2583,19 @@
    "entry": "Modify > Curve > Make Bezier-Knots Corners",
    "softimage": "Set Curve Knot Multiplicity / AlignBezierKnotsTangents (corner)",
    "afterimage": "live / says: Make Bezier-Knots Corners: arc now runs in straight segments between its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): class kept: MakeCorner (7) not measured",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | compare41 round 41 (a41): class kept: MakeCorner (7) not measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:bezier.broken.mode0 MATCH, m16:bezier.broken.mode1 MATCH, m16:bezier.broken.mode2 MATCH, m16:bezier.broken.mode3 MATCH, m16:bezier.broken.mode4 MATCH, m16:bezier.broken.mode5 MATCH, m16:bezier.broken.mode6 NOCHANGE, m16:bezier.broken.mode7 MATCH, m16:bezier.uneven.mode0 MATCH, m16:bezier.uneven.mode1 MATCH, m16:bezier.uneven.mode2 MATCH, m16:bezier.broken.allknots.mode0 MATCH, m16:cmd.curve N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.bezier.broken.mode0, m16.bezier.broken.mode1, m16.bezier.broken.mode2, m16.bezier.broken.mode3, m16.bezier.broken.mode4, m16.bezier.broken.mode5, m16.bezier.broken.mode6, m16.bezier.broken.mode7, m16.bezier.uneven.mode0, m16.bezier.uneven.mode1, m16.bezier.uneven.mode2, m16.bezier.broken.allknots.mode0, m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Make Knot Segments Linear",
    "softimage": "curve make linear (SetCurveKnotMultiplicity / CurveKnotAlignTangent)",
    "afterimage": "live / says: Make Knot Segments Linear: arc now runs in straight segments between its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): class kept: which mode Make Knot Segments Linear runs is not established",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | compare41 round 41 (a41): class kept: which mode Make Knot Segments Linear runs is not established | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:bezier.broken.mode0 MATCH, m16:bezier.broken.mode1 MATCH, m16:bezier.broken.mode2 MATCH, m16:bezier.broken.mode3 MATCH, m16:bezier.broken.mode4 MATCH, m16:bezier.broken.mode5 MATCH, m16:bezier.broken.mode6 NOCHANGE, m16:bezier.broken.mode7 MATCH, m16:bezier.uneven.mode0 MATCH, m16:bezier.uneven.mode1 MATCH, m16:bezier.uneven.mode2 MATCH, m16:bezier.broken.allknots.mode0 MATCH, m16:cmd.curve N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.bezier.broken.mode0, m16.bezier.broken.mode1, m16.bezier.broken.mode2, m16.bezier.broken.mode3, m16.bezier.broken.mode4, m16.bezier.broken.mode5, m16.bezier.broken.mode6, m16.bezier.broken.mode7, m16.bezier.uneven.mode0, m16.bezier.uneven.mode1, m16.bezier.uneven.mode2, m16.bezier.broken.allknots.mode0, m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Make Knots Non-Bezier",
@@ -2612,8 +2612,8 @@
    "afterimage": "live; geometry arc 17/1->33/1 / says: Inserted a knot in every segment of arc: 33 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
+   "evidence": "never measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.curve N.A.",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Insert Knot",
@@ -2621,8 +2621,8 @@
    "afterimage": "live; geometry arc 17/1->33/1 / says: Inserted a knot in every segment of arc: 33 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.InsertKnot UNMEASURABLE",
-   "tests": "m27.crvmod.InsertKnot"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.InsertKnot UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.curve N.A.",
+   "tests": "m27.crvmod.InsertKnot; m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Inverse",
@@ -2648,8 +2648,8 @@
    "afterimage": "live / says: Shifted the start of arc: 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.ShiftU UNMEASURABLE | compare41 round 41 (a41): class kept: m10.zcrv.ShiftU.knot MATCH through E41.shiftU, which the menu entry does not call",
-   "tests": "m27.crvmod.ShiftU"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.ShiftU UNMEASURABLE | compare41 round 41 (a41): class kept: m10.zcrv.ShiftU.knot MATCH through E41.shiftU, which the menu entry does not call | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.curve N.A.",
+   "tests": "m27.crvmod.ShiftU; m16.cmd.curve"
   },
   {
    "entry": "Modify > Curve > Clean",
@@ -2673,10 +2673,10 @@
    "entry": "Modify > Curve > Reparameterize",
    "softimage": "Curve Reparameterize (ApplyTopoOp)",
    "afterimage": "live / says: Reparameterized arc: 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE | compare41 round 41 (a41): crvmod.Reparameterize.uneven NOCHANGE",
-   "tests": "m27.crvmod.Reparameterize"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE | compare41 round 41 (a41): crvmod.Reparameterize.uneven NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:crv.reparam.knots MATCH, m16:crv.reparam.arc UNMEASURABLE",
+   "tests": "m27.crvmod.Reparameterize; m16.crv.reparam.knots, m16.crv.reparam.arc"
   },
   {
    "entry": "Modify > Curve > Set Knots Multiplicity",
@@ -2693,17 +2693,17 @@
    "afterimage": "live; new crvlist crvlist (49pts/1f); selection circle,arc->crvlist / says: Merged two curves into crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Stitch UNMEASURABLE | compare41 round 41 (a41): crvmod.Stitch.arcs UNMEASURABLE, crvmod.Stitch.bndry UNMEASURABLE",
-   "tests": "m27.crvmod.Stitch"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Stitch UNMEASURABLE | compare41 round 41 (a41): crvmod.Stitch.arcs UNMEASURABLE, crvmod.Stitch.bndry UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:crv.stitch.touching UNMEASURABLE, m16:crv.stitch.gap UNMEASURABLE, m16:cmd.curve N.A.",
+   "tests": "m27.crvmod.Stitch; m16.crv.stitch.touching, m16.crv.stitch.gap, m16.cmd.curve"
   },
   {
    "entry": "Modify > Surf. Mesh > Insert Knot Curve",
    "softimage": "Insert Surface Knot (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->306/272 / says: Insert Knot Curve on grid: 18 by 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.InsertKnotCurve UNMEASURABLE | compare41 round 41 (a41): zsrf.InsertKnotCurve.isolineu UNMEASURABLE, zsrf.InsertKnotCurve.isolinev UNMEASURABLE",
-   "tests": "m27.srfmod.InsertKnotCurve"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.InsertKnotCurve UNMEASURABLE | compare41 round 41 (a41): zsrf.InsertKnotCurve.isolineu UNMEASURABLE, zsrf.InsertKnotCurve.isolinev UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.insertknot.knotcrvu3 MATCH, m16:srf.insertknot.knotcrvv3 MATCH, m16:cmd.surface N.A.",
+   "tests": "m27.srfmod.InsertKnotCurve; m16.srf.insertknot.knotcrvu3, m16.srf.insertknot.knotcrvv3, m16.cmd.surface"
   },
   {
    "entry": "Modify > Surf. Mesh > Remove Knot",
@@ -2711,8 +2711,8 @@
    "afterimage": "live; geometry grid 289/256->272/240 / says: Remove Knot on grid: 16 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.RemoveKnot UNMEASURABLE | compare41 round 41 (a41): class kept: m10.srfmod.RemoveKnot.* MATCH through E41.removeSrfKnot, which the menu entry does not call",
-   "tests": "m27.srfmod.RemoveKnot"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.RemoveKnot UNMEASURABLE | compare41 round 41 (a41): class kept: m10.srfmod.RemoveKnot.* MATCH through E41.removeSrfKnot, which the menu entry does not call | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.surface N.A.",
+   "tests": "m27.srfmod.RemoveKnot; m16.cmd.surface"
   },
   {
    "entry": "Modify > Surf. Mesh > Invert Normals",
@@ -2727,10 +2727,10 @@
    "entry": "Modify > Surf. Mesh > Open/Close",
    "softimage": "Surface Open/Close (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->289/272 / says: Open/Close on grid: 17 by 17 points, closed across",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE | compare41 round 41 (a41): srfmod.OpenClose.grid NOCHANGE, srfmod.OpenClose.cylinder NOCHANGE",
-   "tests": "m27.srfmod.OpenClose"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE | compare41 round 41 (a41): srfmod.OpenClose.grid NOCHANGE, srfmod.OpenClose.cylinder NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.openclose.grid MATCH, m16:srf.openclose.cylinder MATCH",
+   "tests": "m27.srfmod.OpenClose; m16.srf.openclose.grid, m16.srf.openclose.cylinder"
   },
   {
    "entry": "Modify > Surf. Mesh > Shift UV",
@@ -2765,8 +2765,8 @@
    "afterimage": "live / says: Reparameterize on grid: 17 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Reparameterize NOCHANGE | compare41 round 41 (a41): srfmod.Reparameterize.moved NOCHANGE",
-   "tests": "m27.srfmod.Reparameterize"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Reparameterize NOCHANGE | compare41 round 41 (a41): srfmod.Reparameterize.moved NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.reparam.knots N.A.",
+   "tests": "m27.srfmod.Reparameterize; m16.srf.reparam.knots"
   },
   {
    "entry": "Modify > Surf. Mesh > Extend to Curve",
@@ -2790,10 +2790,10 @@
    "entry": "Modify > Surf. Mesh > Snip",
    "softimage": "Surface Snip (ApplyTopoOp)",
    "afterimage": "live; new surfmsh grid_a (153pts/128f); new surfmsh grid_b (153pts/128f); removed grid; selection grid->grid_a,grid_b / says: Snipped grid into grid_a and grid_b",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Snip UNMEASURABLE | compare41 round 41 (a41): zsrf.Snip.isolineu UNMEASURABLE, zsrf.Snip.isolinev UNMEASURABLE",
-   "tests": "m27.srfmod.Snip"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Snip UNMEASURABLE | compare41 round 41 (a41): zsrf.Snip.isolineu UNMEASURABLE, zsrf.Snip.isolinev UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.snip.knotcrvu3 MATCH, m16:srf.snip.knotcrvv3 MATCH, m16:cmd.surface N.A.",
+   "tests": "m27.srfmod.Snip; m16.srf.snip.knotcrvu3, m16.srf.snip.knotcrvv3, m16.cmd.surface"
   },
   {
    "entry": "Modify > Surf. Mesh > Trim by Projection",
@@ -2810,8 +2810,8 @@
    "afterimage": "live / says: Nothing is trimmed",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.DeleteTrim NOCHANGE | compare41 round 41 (a41): srfmod.DeleteTrim.flat UNMEASURABLE",
-   "tests": "m27.srfmod.DeleteTrim"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.DeleteTrim NOCHANGE | compare41 round 41 (a41): srfmod.DeleteTrim.flat UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.deletetrim UNMEASURABLE, m16:cmd.surface N.A.",
+   "tests": "m27.srfmod.DeleteTrim; m16.srf.deletetrim, m16.cmd.surface"
   },
   {
    "entry": "Modify > Poly. Mesh > Add/Edit Polygon Tool",
@@ -2819,8 +2819,8 @@
    "afterimage": "live; starts tool tool2 / says: Add/Edit Polygon Tool: click three or more points, then press Enter; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; operator PolygonAdd tested | compare27 round 34 (a27b): poly.AddPolygon UNMEASURABLE | compare41 round 41 (a41): poly.AddPolygon.points N.A., poly.CreatePolygon.cube N.A.",
-   "tests": "m27.poly.AddPolygon"
+   "evidence": "interactive tool; operator PolygonAdd tested | compare27 round 34 (a27b): poly.AddPolygon UNMEASURABLE | compare41 round 41 (a41): poly.AddPolygon.points N.A., poly.CreatePolygon.cube N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.poly N.A.",
+   "tests": "m27.poly.AddPolygon; m16.cmd.poly"
   },
   {
    "entry": "Modify > Poly. Mesh > Add Edge Tool",
@@ -2828,8 +2828,8 @@
    "afterimage": "live; starts tool tool2 / says: Add Edge Tool: click two points of one polygon to join them; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; its operator AddEdge is MATCHED (cmp12 4/4, cmp16 3/3) when applied by script, the tool path is not compared | compare27 round 34 (a27b): poly.AddEdge.pnts NOCHANGE | compare41 round 41 (a41): poly.AddEdge.edges UNMEASURABLE",
-   "tests": "m27.poly.AddEdge.pnts"
+   "evidence": "interactive tool; its operator AddEdge is MATCHED (cmp12 4/4, cmp16 3/3) when applied by script, the tool path is not compared | compare27 round 34 (a27b): poly.AddEdge.pnts NOCHANGE | compare41 round 41 (a41): poly.AddEdge.edges UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:cmd.poly N.A.",
+   "tests": "m27.poly.AddEdge.pnts; m16.cmd.poly"
   },
   {
    "entry": "Modify > Poly. Mesh > Add Smooth Edge Loop Tool",
@@ -2855,7 +2855,7 @@
    "afterimage": "live; starts tool tool2 / says: Knife Tool: click where the cut starts, then where it ends; the cut goes straight through along the view; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool (cut along a drawn line); no scripted equivalent tested",
+   "evidence": "interactive tool (cut along a drawn line); no scripted equivalent tested | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2864,7 +2864,7 @@
    "afterimage": "live; geometry cube 8/6->20/6; components polygon[0]->polygon[] / says: Split 12 edge(s) on cube: 20 points, 6 polygons",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; AfterImage splits every edge of the selection at once; operator SplitEdge MATCHED by script (cmp12), tool path not compared",
+   "evidence": "interactive tool; AfterImage splits every edge of the selection at once; operator SplitEdge MATCHED by script (cmp12), tool path not compared | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -2873,7 +2873,7 @@
    "afterimage": "live; starts tool tool2 / says: Split Polygon Tool: click polygons to split them to their centre; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; operator SplitPolygon MATCHED by script (cmp12 4/4, cmp16 8/8), tool path not compared",
+   "evidence": "interactive tool; operator SplitPolygon MATCHED by script (cmp12 4/4, cmp16 8/8), tool path not compared | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": ""
   },
   {
@@ -3276,10 +3276,10 @@
    "entry": "Modify > Deform > by Volume",
    "softimage": "Deform by Volume (ApplyPropVolumeOp)",
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: by Volume: cube now acts on sphere; move it (scale it to change its reach)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE",
-   "tests": "m27.deform2.byVolume; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m16:cmd.deform N.A.",
+   "tests": "m27.deform2.byVolume; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled; m16.vol.sigetprim, m16.vol.init, m16.vol.profile.ramp, m16.cmd.deform"
   },
   {
    "entry": "Modify > Deform > Bend",
@@ -3341,8 +3341,8 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: foot; selection sphere,cube->cube / says: Footprints  (ice): cube now acts on sphere; move it",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.Footprints UNMEASURABLE | compare41 round 41 (a41): deform.Footprints.feet UNMEASURABLE",
-   "tests": "m27.deform2.Footprints"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.Footprints UNMEASURABLE | compare41 round 41 (a41): deform.Footprints.feet UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:foot.onegrid NOCHANGE, m16:foot.gridsphere UNMEASURABLE, m16:cmd.deform N.A.",
+   "tests": "m27.deform2.Footprints; m16.foot.onegrid, m16.foot.gridsphere, m16.cmd.deform"
   },
   {
    "entry": "Modify > Deform > Push",
@@ -3393,10 +3393,10 @@
    "entry": "Modify > Deform > Wave",
    "softimage": "Deform by Wave (ApplyOp)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: wave / says: Wave on sphere: ampl=0.5, wavelength=4, phase=0, axis=0",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A.",
-   "tests": "m27.deform2.Wave"
+   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A.",
+   "tests": "m27.deform2.Wave; m16.wave.grid.default, m16.wave.grid.vel5, m16.wave.grid.type1, m16.wave.grid.dir1, m16.wave.grid.opampl1, m16.wave.grid.moved, m16.cmd.deform"
   },
   {
    "entry": "Modify > Deform > Randomize",
@@ -3440,53 +3440,53 @@
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.update NOCHANGE",
+   "tests": "m16.zzref.import, m16.zzref.update"
   },
   {
    "entry": "Modify > Model > Set Resolution > OffLoaded",
    "softimage": "SetResolutionOfRefModels_OffLoaded",
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.resolution.OffLoaded MATCH, m16:zzref.resolution.Low MATCH, m16:zzref.resolution.Medium MATCH, m16:zzref.resolution.High MATCH, m16:zzref.resolution.numbers MATCH, m16:cmd.ref N.A.",
+   "tests": "m16.zzref.import, m16.zzref.resolution.OffLoaded, m16.zzref.resolution.Low, m16.zzref.resolution.Medium, m16.zzref.resolution.High, m16.zzref.resolution.numbers, m16.cmd.ref"
   },
   {
    "entry": "Modify > Model > Set Resolution > First Resolution",
    "softimage": "SetResolutionOfRefModels (1)",
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.resolution.OffLoaded MATCH, m16:zzref.resolution.Low MATCH, m16:zzref.resolution.Medium MATCH, m16:zzref.resolution.High MATCH, m16:zzref.resolution.numbers MATCH, m16:cmd.ref N.A.",
+   "tests": "m16.zzref.import, m16.zzref.resolution.OffLoaded, m16.zzref.resolution.Low, m16.zzref.resolution.Medium, m16.zzref.resolution.High, m16.zzref.resolution.numbers, m16.cmd.ref"
   },
   {
    "entry": "Modify > Model > Set Resolution > Second Resolution",
    "softimage": "SetResolutionOfRefModels (2)",
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.resolution.OffLoaded MATCH, m16:zzref.resolution.Low MATCH, m16:zzref.resolution.Medium MATCH, m16:zzref.resolution.High MATCH, m16:zzref.resolution.numbers MATCH, m16:cmd.ref N.A.",
+   "tests": "m16.zzref.import, m16.zzref.resolution.OffLoaded, m16.zzref.resolution.Low, m16.zzref.resolution.Medium, m16.zzref.resolution.High, m16.zzref.resolution.numbers, m16.cmd.ref"
   },
   {
    "entry": "Modify > Model > Set Resolution > Third Resolution",
    "softimage": "SetResolutionOfRefModels (3)",
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.resolution.OffLoaded MATCH, m16:zzref.resolution.Low MATCH, m16:zzref.resolution.Medium MATCH, m16:zzref.resolution.High MATCH, m16:zzref.resolution.numbers MATCH, m16:cmd.ref N.A.",
+   "tests": "m16.zzref.import, m16.zzref.resolution.OffLoaded, m16.zzref.resolution.Low, m16.zzref.resolution.Medium, m16.zzref.resolution.High, m16.zzref.resolution.numbers, m16.cmd.ref"
   },
   {
    "entry": "Modify > Model > Make Referenced Model Local",
    "softimage": "Make Model Local (MakeModelLocal)",
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.makelocal MATCH",
+   "tests": "m16.zzref.import, m16.zzref.makelocal"
   },
   {
    "entry": "Modify > Model > Advanced > Commit To Reference",
@@ -3494,8 +3494,8 @@
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.commit NOCHANGE",
+   "tests": "m16.zzref.import, m16.zzref.commit"
   },
   {
    "entry": "Modify > Model > Add Empty Delta",
@@ -3503,8 +3503,8 @@
    "afterimage": "live / says: Model is a local model. Use Modify > Model > Convert To Reference first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test",
-   "tests": ""
+   "evidence": "referenced-model bookkeeping (resolution / delta state); no geometry, selection or transform change in a test scene: no test | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:zzref.import MATCH (not deciding), m16:zzref.adddelta NOCHANGE",
+   "tests": "m16.zzref.import, m16.zzref.adddelta"
   },
   {
    "entry": "Modify > Model > Import Delta",
@@ -3548,7 +3548,7 @@
    "afterimage": "live; geometry cube 8/6->8/6; stack cube: bend,bend / says: Bend on cube: angle=90, axis=1, dir=0, radius=2, bottom=false, usebbox=false, offx=0, offy=0, offz=0, mute=false",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): no m16 test",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -3654,5 +3654,6 @@
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
- }
+ },
+ "totals_round50_carried": "entry 217 Mesh Merge kept MATCHED from round 50 (engine50)"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""compare52.py: the m50.* tests (golden/tests19.txt, measured in golden/softimage-results19.txt): Loft (NURBS) through two curves, control points and knots against AfterImage.
+"""compare52.py: the m50.* tests (golden/tests19.txt, softimage-results19.txt) and m52.* tests (golden/tests20.txt, softimage-results20.txt): Loft (NURBS) through two curves, control points and knots against AfterImage.
 Classes as compare41.py (whose parse / cmpgeo it reuses): MATCH / DIFF / NOCHANGE (measured unchanged and ours too: proves nothing) /
 UNMEASURABLE (the test did not produce its result; reason given).
 Usage: compare46.py [file:///...html] [regex] [-v]   (default build: $AI_OUT or /home/claude/afterimage.html)"""
@@ -14,7 +14,7 @@ parse, cmpgeo, HTML = ns['parse'], ns['cmpgeo'], ns['HTML']
 if len(sys.argv) > 1 and sys.argv[1].startswith('file:'): sys.argv.pop(1)
 PAT = ([a for a in sys.argv[1:] if not a.startswith('-')] + ['.'])[0]; VERB = '-v' in sys.argv
 L = {}
-for l in open(os.path.join(ROOT, 'golden', 'softimage-results19.txt')):
+for l in open(os.path.join(ROOT, 'golden', 'softimage-results19.txt')).readlines() + open(os.path.join(ROOT, 'golden', 'softimage-results20.txt')).readlines():
     if '\t' in l:
         n, r = l.rstrip('\r\n').split('\t', 1); L[n] = re.sub(r';([-\d.,E]*), vknots=', r'; uknots=\1, vknots=', r)   # GEO prints a surface's U knots after P without a label
 from cases41 import chk_xf, nums, close
@@ -31,6 +31,13 @@ for nm, a, b in [('len', '[0,0,0],[4,0,0]', '[0,0,3],[2,0,3]'), ('len.shift', '[
 for nm, r in [('half', .5), ('double', 2), ('ten', 10), ('same', 1)]:
     G('m50.loft.circle.' + nm, gen("H27.P('Circle','crvlist');H27.P('Circle','crvlist');H27.sc('circle',.25,.25,.25);H27.sc('circle1',%s,%s,%s);H27.tr('circle1',0,0,3);" % (r / 4, r / 4, r / 4), CS, 'Loft', ['circle', 'circle1']), ' NEW ')
 G('m50.loft.circle.side', gen("H27.P('Circle','crvlist');H27.P('Circle','crvlist');H27.tr('circle1',2,0,3);", CS, 'Loft', ['circle', 'circle1']), ' NEW ')
+
+# m52 (results20): open cubic curves and a copy scaled x2 three above, concentric circles in one plane
+CV3 = lambda nm, pts: "H27.crv('%s',3,%s);" % (nm, pts)
+G('m52.loft.cubic4.scaled', gen(CV3('a', '[[0,0,0],[1,2,0],[3,2,0],[4,0,0]]') + CV3('b', '[[0,0,3],[2,4,3],[6,4,3],[8,0,3]]'), CS, 'Loft', ['a', 'b']), ' NEW ')
+G('m52.loft.cubic7.scaled', gen(CV3('a', '[[0,0,0],[1,1,0],[2,0,0],[3,1,0],[4,0,0],[5,1,0],[6,0,0]]') + CV3('b', '[[0,0,3],[2,2,3],[4,0,3],[6,2,3],[8,0,3],[10,2,3],[12,0,3]]'), CS, 'Loft', ['a', 'b']), ' NEW ')
+for nm, r in [('r3', 3), ('r2', 2)]:
+    G('m52.loft.circle.flat.' + nm, gen("H27.P('Circle','crvlist');H27.P('Circle','crvlist');H27.sc('circle',.25,.25,.25);H27.sc('circle1',%s,%s,%s);" % (r / 4, r / 4, r / 4), CS, 'Loft', ['circle', 'circle1']), ' NEW ')
 
 async def main():
     res = {}
@@ -64,7 +71,7 @@ async def main():
     # measured unchanged: volume (sphere as created) -> NOCHANGE, not MATCH
     SAME = set()
     cls = {}
-    for n in [n for n in L if n.startswith('m50.')]:
+    for n in [n for n in L if n.startswith('m50.') or n.startswith('m52.')]:
         if not re.search(PAT, n): continue
         if n in res:
             ok = all(o for o, _ in res[n]); cls[n] = ('NOCHANGE' if n in SAME or all(o == 'same' for o, _ in res[n]) else 'MATCH') if ok else 'DIFF'
@@ -73,7 +80,7 @@ async def main():
         else: cls[n] = 'NOT-LISTED'; txt = ''
         print('%-12s %s  %s' % (cls[n], n, txt if VERB or cls[n] != 'MATCH' else txt[:160]))
     c = Counter(cls.values())
-    print('m50 tests %d: %s' % (sum(c.values()), dict(c)))
+    print('m50/m52 tests %d: %s' % (sum(c.values()), dict(c)))
     print('TOTAL %d/%d  (MATCH / compared)  page errors: %s' % (c['MATCH'], c['MATCH'] + c['DIFF'], errs[:3]))
     if PAT == '.': json.dump(cls, open(os.path.join(HERE, 'compare52_last.json'), 'w'), indent=1)
 asyncio.run(main())
