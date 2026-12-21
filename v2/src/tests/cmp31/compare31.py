@@ -72,7 +72,7 @@ for name, t, c in (('Lasso Select Tool', 'lasso', None), ('Freeform Select Tool'
     X('XSI', name, setup=TOOLKEY, check=all_(eq('tool', 'select'), eq('selt', t), *( [eq('comp', c)] if c else [])), hold=('t', c))
 X('XSI', 'Rectangle Select Tool', setup=TOOLKEY + ";S31.SELT='lasso'", check=all_(eq('tool', 'select'), eq('selt', 'rect')), hold=('t', None))
 X('XSI', 'Grow Selection', setup="comp='polygon';setComp();cs.add(0)", menu=('MCP Select', 'Grow Selection'))
-X('XSI', 'Shrink Selection', setup="comp='point';setComp();[1,2,3,4,5,6,7].forEach(i=>cs.add(i))", menu=('MCP Select', 'Shrink Selection'), extra=("comp='point';setComp();[1,2,3,4,5,6,7].forEach(i=>cs.add(i))", lambda b, a: (len(a['cs']) == 4, 'cs %s' % a['cs'])))
+X('XSI', 'Shrink Selection', setup="comp='point';setComp();[1,2,3,4,5,6,7].forEach(i=>cs.add(i))", menu=('MCP Select', 'Shrink Selection'), extra=("comp='point';setComp();[1,2,3,4,5,6,7].forEach(i=>cs.add(i))", lambda b, a: (a['cs'] == [7], 'cs %s' % a['cs'])))   # measured k36.shrink.Cube.pnt.18 (results9): cube points 1-7 shrink to 7 (was a guess: 4 points)
 HIER = "prim('Cone','polymsh',1);prim('Cylinder','polymsh',1);prim('Disc','polymsh',1);objs[1].parent='cube';objs[3].parent='cube';objs[4].parent='cube';"
 def S(*names): return eq('sels', list(names))
 for name, pick, want in (('Select Parent', 1, ['cube']), ('Select Parent in Branch', 1, ['cube', 'sphere', 'cylinder', 'disc']), ('Add Parent to Selection', 1, ['sphere', 'cube']),

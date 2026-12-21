@@ -139,12 +139,10 @@ def cases():
     def frame_judge(r, o):
         m = p_cams(r); res = []; st = 'PARTIAL'
         for i, (oc, mc) in enumerate(zip(o['c'], m)):
-            if i == 1:   # after CameraUndo: back to the start, fully judged
-                ok, s = cam_full(oc, mc)
-            else: ok, s = cam_dir(oc, mc)
+            ok, s = cam_full(oc, mc)     # round 36b: the distance rule is known (engine38, k36.frame.*), so every camera is judged
             res.append(s)
             if not ok: st = 'DIFF'
-        return st, ' | '.join(res) + ' -- ' + FRAME
+        return ('MATCH' if st != 'DIFF' else 'DIFF'), ' | '.join(res)
     C.append(('cam.frameSelection', R + "prim('Cube','polymsh',1);sel.pos=[5,0,0];setSel([sel]);changed();const a=[];M31.key('Frame Selection');a.push(M31.cam());M31.key('Undo Camera');a.push(M31.cam());M31.key('Redo Camera');a.push(M31.cam());return{c:a}", frame_judge))
     C.append(('cam.frameSelection.point', R + "prim('Cube','polymsh',1);setSel([sel]);comp='point';setComp();cs.clear();cs.add(2);M31.key('Frame Selection');return{c:[M31.cam()]}", frame_judge))
     C.append(('cam.frameAll', R + "prim('Cube','polymsh',1);sel.pos=[6,0,0];prim('Sphere','polymsh',1);setSel([]);changed();M31.key('Frame All');return{c:[M31.cam()]}", frame_judge))
