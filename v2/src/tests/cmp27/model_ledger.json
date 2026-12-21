@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 198,
-  "DIFFERENT": 82,
+  "MATCHED": 199,
+  "DIFFERENT": 81,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
@@ -1739,8 +1739,8 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:loft.equal UNMEASURABLE, m44:loft.equal.z UNMEASURABLE, m44:loft.half.z UNMEASURABLE, m44:loft.double.z UNMEASURABLE, m44:loft.lines UNMEASURABLE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:loft.equal MATCH, m46:loft.equal.z MATCH, m46:loft.half.z DIFF, m46:loft.double.z DIFF, m46:loft.half.y DIFF, m46:loft.lines MATCH, m46:loft.lines.slant MATCH",
-   "tests": "m27.gen.Loft.Nurbs; m44.loft.equal, m44.loft.equal.z, m44.loft.half.z, m44.loft.double.z, m44.loft.lines; m46.loft.equal, m46.loft.equal.z, m46.loft.half.z, m46.loft.double.z, m46.loft.half.y, m46.loft.lines, m46.loft.lines.slant"
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:loft.equal UNMEASURABLE, m44:loft.equal.z UNMEASURABLE, m44:loft.half.z UNMEASURABLE, m44:loft.double.z UNMEASURABLE, m44:loft.lines UNMEASURABLE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:loft.equal MATCH, m46:loft.equal.z MATCH, m46:loft.half.z DIFF, m46:loft.double.z DIFF, m46:loft.half.y DIFF, m46:loft.lines MATCH, m46:loft.lines.slant MATCH | round 50 (a50, engine50.js; softimage-results18 via cmp50/compare50.py): m48.loft.lines.len MATCH, m48.loft.lines.len.shift MATCH, m48.loft.lines.len.rev MATCH, m48.loft.circle.half MATCH, m48.loft.circle.quarter MATCH, m48.loft.circle.double MATCH, m48.loft.circle.ten MATCH",
+   "tests": "m27.gen.Loft.Nurbs; m44.loft.equal, m44.loft.equal.z, m44.loft.half.z, m44.loft.double.z, m44.loft.lines; m46.loft.equal, m46.loft.equal.z, m46.loft.half.z, m46.loft.double.z, m46.loft.half.y, m46.loft.lines, m46.loft.lines.slant; m48.loft.lines.len, m48.loft.lines.len.shift, m48.loft.lines.len.rev, m48.loft.circle.half, m48.loft.circle.quarter, m48.loft.circle.double, m48.loft.circle.ten"
   },
   {
    "entry": "Create > Surf. Mesh > Revolution Around Axis",
@@ -1962,10 +1962,10 @@
    "entry": "Create > Poly. Mesh > Merge",
    "softimage": "Mesh Merge (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept); 0 pair(s) of border points within 0.5 were welded",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE | compare41 round 41 (a41): gen.MeshMerge.comma DIFF, gen.MeshMerge.touching DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:meshmerge.left DIFF, m44:meshmerge.swapped DIFF, m44:meshmerge.alongz DIFF | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:meshmerge.minusz DIFF, m46:meshmerge.diag MATCH, m46:meshmerge.cubes MATCH",
-   "tests": "m27.gen.MeshMerge; m44.meshmerge.left, m44.meshmerge.swapped, m44.meshmerge.alongz; m46.meshmerge.minusz, m46.meshmerge.diag, m46.meshmerge.cubes"
+   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE | compare41 round 41 (a41): gen.MeshMerge.comma DIFF, gen.MeshMerge.touching DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:meshmerge.left DIFF, m44:meshmerge.swapped DIFF, m44:meshmerge.alongz DIFF | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:meshmerge.minusz DIFF, m46:meshmerge.diag MATCH, m46:meshmerge.cubes MATCH | round 50 (a50, engine50.js; softimage-results18 via cmp50/compare50.py): m10.gen.MeshMerge.comma DIFF->MATCH, m10.gen.MeshMerge.touching DIFF->MATCH, m44.meshmerge.left DIFF->MATCH, m44.meshmerge.swapped DIFF->MATCH, m44.meshmerge.alongz DIFF->MATCH, m46.meshmerge.minusz DIFF->MATCH, m48.meshmerge.px MATCH, m48.meshmerge.px.swapped MATCH, m48.meshmerge.mz MATCH, m48.meshmerge.pz MATCH",
+   "tests": "m27.gen.MeshMerge; m44.meshmerge.left, m44.meshmerge.swapped, m44.meshmerge.alongz; m46.meshmerge.minusz, m46.meshmerge.diag, m46.meshmerge.cubes; m48.meshmerge.px, m48.meshmerge.px.swapped, m48.meshmerge.mz, m48.meshmerge.pz"
   },
   {
    "entry": "Create > Poly. Mesh > Subdivision",
@@ -3644,6 +3644,13 @@
  "totals_round46": {
   "MATCHED": 197,
   "DIFFERENT": 83,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 62,
+  "RECORDED-ONLY": 36
+ },
+ "totals_round48": {
+  "MATCHED": 198,
+  "DIFFERENT": 82,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
