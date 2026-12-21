@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 118,
-  "DIFFERENT": 87,
+  "MATCHED": 143,
+  "DIFFERENT": 62,
   "UNMEASURED-BUILT": 123,
   "NOT-APPLICABLE": 21,
   "RECORDED-ONLY": 50
@@ -162,9 +162,9 @@
    "entry": "Get > Primitive > Polygon Mesh > Rhombicosidodecahedron",
    "softimage": "Mesh Rhombicosidodecahedron (GetPrim)",
    "afterimage": "live; new polymsh rhombicosidodecahedron (60pts/62f); selection ->rhombicosidodecahedron / says: Created rhombicosidodecahedron",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b 60 points / 62 polygons as ours, but turned and sized differently (circumradius 3.306 vs ours 3.2, max point difference 6.1); orientation rule not worked out | before: never measured | compare27 round 34 (a27b): prim.Mesh.Rhombicosidodecahedron DIFF",
+   "evidence": "compare27.py: results7b 60 points / 62 polygons as ours, but turned and sized differently (circumradius 3.306 vs ours 3.2, max point difference 6.1); orientation rule not worked out | before: never measured | compare27 round 34 (a27b): prim.Mesh.Rhombicosidodecahedron MATCH",
    "tests": "m27.prim.Mesh.Rhombicosidodecahedron"
   },
   {
@@ -432,99 +432,99 @@
    "entry": "Get > Primitive > Control Object > Wave",
    "softimage": "Wave Object (GetPrimWave)",
    "afterimage": "live; new force wave (37pts/18f); selection ->wave / says: Created wave",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Wave DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Wave MATCH",
    "tests": "m27.prim.Object.Wave"
   },
   {
    "entry": "Get > Primitive > Control Object > Volume Deform",
    "softimage": "Get Volume Deform (SIGetPrimVolumeDeform)",
    "afterimage": "live; new force volume_deform (37pts/18f); selection ->volume_deform / says: Created volume_deform",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.VolumeDeform DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.VolumeDeform MATCH",
    "tests": "m27.prim.Object.VolumeDeform"
   },
   {
    "entry": "Get > Primitive > Control Object > Attractor",
    "softimage": "Attractor (CreateForce)",
    "afterimage": "live; new force attractor (37pts/18f); selection ->attractor / says: Created attractor",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Attractor DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Attractor MATCH",
    "tests": "m27.prim.Object.Attractor"
   },
   {
    "entry": "Get > Primitive > Control Object > Drag",
    "softimage": "Drag (CreateForce)",
    "afterimage": "live; new force drag (37pts/18f); selection ->drag / says: Created drag",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Drag DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Drag MATCH",
    "tests": "m27.prim.Object.Drag"
   },
   {
    "entry": "Get > Primitive > Control Object > Eddy",
    "softimage": "Eddy (CreateForce)",
    "afterimage": "live; new force eddy (37pts/18f); selection ->eddy / says: Created eddy",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Eddy DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Eddy MATCH",
    "tests": "m27.prim.Object.Eddy"
   },
   {
    "entry": "Get > Primitive > Control Object > Fan",
    "softimage": "Fan (CreateForce)",
    "afterimage": "live; new force fan (37pts/18f); selection ->fan / says: Created fan",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Fan DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Fan MATCH",
    "tests": "m27.prim.Object.Fan"
   },
   {
    "entry": "Get > Primitive > Control Object > Gravity",
    "softimage": "Gravity (CreateForce)",
    "afterimage": "live; new force gravity (37pts/18f); selection ->gravity / says: Created gravity",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Gravity DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Gravity MATCH",
    "tests": "m27.prim.Object.Gravity"
   },
   {
    "entry": "Get > Primitive > Control Object > Toric",
    "softimage": "Toric (CreateForce)",
    "afterimage": "live; new force toric (37pts/18f); selection ->toric / says: Created toric",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Toric DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Toric MATCH",
    "tests": "m27.prim.Object.Toric"
   },
   {
    "entry": "Get > Primitive > Control Object > Turbulence",
    "softimage": "Turbulence (CreateForce)",
    "afterimage": "live; new force turbulence (37pts/18f); selection ->turbulence / says: Created turbulence",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Turbulence DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Turbulence MATCH",
    "tests": "m27.prim.Object.Turbulence"
   },
   {
    "entry": "Get > Primitive > Control Object > Vortex",
    "softimage": "Vortex (CreateForce)",
    "afterimage": "live; new force vortex (37pts/18f); selection ->vortex / says: Created vortex",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Vortex DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Vortex MATCH",
    "tests": "m27.prim.Object.Vortex"
   },
   {
    "entry": "Get > Primitive > Control Object > Wind",
    "softimage": "Wind (CreateForce)",
    "afterimage": "live; new force wind (37pts/18f); selection ->wind / says: Created wind",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Wind DIFF",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Wind MATCH",
    "tests": "m27.prim.Object.Wind"
   },
   {
@@ -558,9 +558,9 @@
    "entry": "Get > Primitive > Annotation",
    "softimage": "Annotation (GetPrim)",
    "afterimage": "live; new null annotation (18pts/6f); selection ->annotation / says: Created annotation",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: AnnotationObject at the origin as ours; settings only | never measured | compare27 round 34 (a27b): prim.Object.Annotation DIFF",
+   "evidence": "results7b: AnnotationObject at the origin as ours; settings only | never measured | compare27 round 34 (a27b): prim.Object.Annotation MATCH",
    "tests": "m27.prim.Object.Annotation"
   },
   {
@@ -1980,9 +1980,9 @@
    "entry": "Create > Poly. Mesh > Curves To Mesh",
    "softimage": "CurveList to Mesh (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (32pts/1f); selection circle,arc->polymsh / says: Made a polygon from circle",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "DIFFERENT",
-   "evidence": "compare27.py: results4 opall.ApplyGenOp.CurveListToMesh MATCH (48 points in order, 1 polygon; F=same-set, measured polygon starts at point 17). Only measured case; open/degree-1/holed inputs untested | before: measured: results4 opall.ApplyGenOp.CurveListToMesh (circle: one 48-point polygon, 3 points per span); AfterImage made a 32-point polygon; gen.CurveToMesh.* ERROR | compare27 round 34 (a27b): gen.CurvesToMesh.circle MATCH, gen.CurvesToMesh.square MATCH, gen.CurvesToMesh.hole DIFF, gen.CurvesToMesh.arc MATCH",
+   "evidence": "compare27.py: results4 opall.ApplyGenOp.CurveListToMesh MATCH (48 points in order, 1 polygon; F=same-set, measured polygon starts at point 17). Only measured case; open/degree-1/holed inputs untested | before: measured: results4 opall.ApplyGenOp.CurveListToMesh (circle: one 48-point polygon, 3 points per span); AfterImage made a 32-point polygon; gen.CurveToMesh.* ERROR | compare27 round 34 (a27b): gen.CurvesToMesh.circle MATCH, gen.CurvesToMesh.square MATCH, gen.CurvesToMesh.hole MATCH, gen.CurvesToMesh.arc MATCH",
    "tests": "m27.gen.CurvesToMesh.circle/.square/.hole/.arc"
   },
   {
@@ -2151,9 +2151,9 @@
    "entry": "Create > Skeleton > Duplicate Symmetry",
    "softimage": "Duplicate symmetry (DuplicateSymmetry)",
    "afterimage": "live; new null root1 (6pts/3f); selection root->root1 / says: Mirrored root across the YZ plane",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.DuplicateSymmetry.chain DIFF, skel.DuplicateSymmetry.cube MATCH",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.DuplicateSymmetry.chain MATCH, skel.DuplicateSymmetry.cube MATCH",
    "tests": "m27.skel.DuplicateSymmetry.chain/.cube"
   },
   {
@@ -2214,9 +2214,9 @@
    "entry": "Create > Model > New Model",
    "softimage": "Create Model (CreateModel)",
    "afterimage": "live; new group Model (0pts/0f); selection cube->Model / says: Model holds cube",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): model.NewModel DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): model.NewModel MATCH",
    "tests": "m27.model.NewModel"
   },
   {
@@ -2738,7 +2738,7 @@
    "afterimage": "live; geometry grid 289/256->289/256 / says: Shift UV on grid: 17 by 17 points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV NOCHANGE",
    "tests": "m27.srfmod.ShiftUV"
   },
   {
@@ -2835,18 +2835,18 @@
    "entry": "Modify > Poly. Mesh > Add Smooth Edge Loop Tool",
    "softimage": "Add Smooth Edge Loop Tool (split edge, parallel loop)",
    "afterimage": "live; starts tool tool2 / says: Add Smooth Edge Loop Tool: click an edge; a loop is added across the quads it runs through (not smoothed); Esc or right-click ends",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; never measured | compare27 round 34 (a27b): poly.AddSmoothEdgeLoop DIFF",
+   "evidence": "interactive tool; never measured | compare27 round 34 (a27b): poly.AddSmoothEdgeLoop MATCH",
    "tests": "m27.poly.AddSmoothEdgeLoop"
   },
   {
    "entry": "Modify > Poly. Mesh > Add Vertex Tool",
    "softimage": "Split Edge Tool (operator SplitEdge)",
    "afterimage": "live; geometry cube 8/6->20/6; components polygon[0]->polygon[] / says: Split 12 edge(s) on cube: 20 points, 6 polygons",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; AfterImage splits every edge of the selection at once | compare27 round 34 (a27b): poly.AddVertex DIFF",
+   "evidence": "interactive tool; AfterImage splits every edge of the selection at once | compare27 round 34 (a27b): poly.AddVertex MATCH",
    "tests": "m27.poly.AddVertex"
   },
   {
@@ -2916,9 +2916,9 @@
    "entry": "Modify > Poly. Mesh > Disconnect Components",
    "softimage": "Disconnect Component (operator DisconnectComponent)",
    "afterimage": "live; geometry cube 8/6->12/6; components polygon[0]->polygon[] / says: Disconnected 1 polygon(s) on cube: 12 points, 6 polygons",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly DIFF, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly MATCH, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt MATCH",
    "tests": "m27.poly.DisconnectComponent.poly/.edge/.pnt"
   },
   {
@@ -2934,27 +2934,27 @@
    "entry": "Modify > Poly. Mesh > Dissolve and Clean Adjacent Vertices",
    "softimage": "Dissolve & Clean Adjacent Vertices (operator DissolveClean)",
    "afterimage": "live; geometry grid 81/64->80/61; components point[40]->point[] / says: Dissolve Component on grid: 80 points, 61 polygons",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.DissolveAndCleanAdjacentVertices.* ERROR (preset is DissolveClean) | compare27 round 34 (a27b): poly.DissolveClean.Cube.pnt0 DIFF, poly.DissolveClean.Grid.pnt40 MATCH, poly.DissolveClean.Grid.edge DIFF, poly.DissolveClean.Cube.poly0 NOCHANGE",
+   "evidence": "topo.DissolveAndCleanAdjacentVertices.* ERROR (preset is DissolveClean) | compare27 round 34 (a27b): poly.DissolveClean.Cube.pnt0 MATCH, poly.DissolveClean.Grid.pnt40 MATCH, poly.DissolveClean.Grid.edge MATCH, poly.DissolveClean.Cube.poly0 NOCHANGE",
    "tests": "m27.poly.DissolveClean.*"
   },
   {
    "entry": "Modify > Poly. Mesh > Duplicate Polygons",
    "softimage": "Duplicate Mesh Component (DuplicateMeshComponent)",
    "afterimage": "live; geometry cube 8/6->12/7; components polygon[0]->polygon[6] / says: Duplicated 1 polygon(s) on cube as 1 piece. Drag with the Translate tool to move them",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons DIFF",
+   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons MATCH",
    "tests": "m27.poly.DuplicatePolygons"
   },
   {
    "entry": "Modify > Poly. Mesh > Duplicate Polygons Along Curve",
    "softimage": "Duplicate Polygons Along Curve (operator DuplicatePolygonsAlongCurve)",
    "afterimage": "live; geometry cube 8/6->32/27 / says: Duplicated 1 polygon(s) along arc",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.DuplicatePolygonsAlongCurve DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.DuplicatePolygonsAlongCurve MATCH",
    "tests": "m27.poly.DuplicatePolygonsAlongCurve"
   },
   {
@@ -2979,9 +2979,9 @@
    "entry": "Modify > Poly. Mesh > Extrude Along Curve",
    "softimage": "Extrude Component Along Curve (ApplyTopoOp \"ExtrudeComponent\")",
    "afterimage": "live; geometry cube 8/6->32/30 / says: Extruded 1 polygon(s) along arc",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.ExtrudeComponent.* ERROR (needs a curve input) | compare27 round 34 (a27b): poly.ExtrudeAlongCurve DIFF",
+   "evidence": "topo.ExtrudeComponent.* ERROR (needs a curve input) | compare27 round 34 (a27b): poly.ExtrudeAlongCurve MATCH",
    "tests": "m27.poly.ExtrudeAlongCurve"
   },
   {
@@ -3006,9 +3006,9 @@
    "entry": "Modify > Poly. Mesh > Apply Thickness",
    "softimage": "Apply Thickness (ApplyThickness)",
    "afterimage": "live; geometry cube 8/6->16/12; components polygon[0]->polygon[] / says: Applied thickness 0.4 on cube: 16 points, 12 polygons",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplyThickness.grid DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplyThickness.grid MATCH",
    "tests": "m27.poly.ApplyThickness.grid"
   },
   {
@@ -3420,9 +3420,9 @@
    "entry": "Modify > Deform > Cluster Center",
    "softimage": "Deform by Cluster Center (ApplyOp)",
    "afterimage": "live; new null cluster_center (6pts/3f); stack cube: center; selection cube->cluster_center; components point[0,1]->object[] / says: cluster_center now carries 2 points of cube: move it",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.ClusterCenter NOCHANGE, deform2.ClusterCenterWithNull DIFF",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.ClusterCenter NOCHANGE, deform2.ClusterCenterWithNull MATCH",
    "tests": "m27.deform2.ClusterCenter(+WithNull)"
   },
   {

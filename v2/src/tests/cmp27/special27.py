@@ -84,7 +84,18 @@ def chk_ctl(line, r):
     if not close(xf, r['xf']): bad.append('transform %s, measured %s' % (r['xf'], xf))
     held = r.get('params')
     if not held: bad.append('its settings (%s) are not kept by AfterImage' % m.group(5).strip()[:80])
-    return not bad, '; '.join(bad) or 'name, transform and settings'
+    else:   # round 39: every measured setting must be held with the measured value (and no extra ones)
+        meas = dict(re.findall(r'(\w+)=(.*?)(?= \w+=| ?$)', m.group(5).strip()))
+        hp = {k: ('True' if v is True else 'False' if v is False else str(v)) for k, v in held['p'].items()}
+        def same(a, b):
+            try: return abs(float(a) - float(b)) <= 1e-6
+            except ValueError: return a.strip() == b.strip()
+        for k, v in meas.items():
+            if k not in hp: bad.append('setting %s not held' % k)
+            elif not same(v, hp[k]): bad.append('%s=%s, measured %s' % (k, hp[k], v))
+        bad += ['extra setting %s' % k for k in hp if k not in meas]
+        if held.get('title') != m.group(4).strip(): bad.append('title %s, measured %s' % (held.get('title'), m.group(4).strip()))
+    return not bad, '; '.join(bad) or 'name, transform and every setting value (%d)' % len(r['params']['p'])
 for t, lab in [('Wave', 'Wave'), ('Attractor', 'Attractor'), ('Drag', 'Drag'), ('Eddy', 'Eddy'), ('Fan', 'Fan'), ('Gravity', 'Gravity'), ('Toric', 'Toric'),
                ('Turbulence', 'Turbulence'), ('Vortex', 'Vortex'), ('Wind', 'Wind'), ('VolumeDeform', 'Volume Deform')]:
     C('m27.prim.Object.' + t, OURXF + "act('Get > Primitive > Control Object','%s');const o=sel;return {name:o.name,xf:XF()[o.name],params:o.ctl34||null}" % lab, chk_ctl)

@@ -71,7 +71,7 @@ TRIMSET = "H27.P('Grid','surfmsh');H27.P('Circle','crvlist');H27.sc('circle',.5,
 G('m27.srfmod.TrimByProjection', TRIMSET + "H27.pick('grid','circle');H27.menu('%s','Trim by Projection');return H27.G(H27.by('grid'))" % MS)
 G('m27.srfmod.DeleteTrim', TRIMSET + "H27.pick('grid','circle');H27.menu('%s','Trim by Projection');return H27.G(H27.by('grid'))" % MS, ' trimmed:')
 # ---- Modify > Poly. Mesh
-G('m27.poly.AddVertex', "H27.P('Cube','polymsh');H27.comps('cube','edge',[0]);H27.menu('%s','Add Vertex Tool');return H27.G(H27.by('cube'))" % MP)
+G('m27.poly.AddVertex', "H27.P('Cube','polymsh');run('SplitEdge \"cube.edge[0]\", 0.25');return H27.G(H27.by('cube'))")   # the test's own script command (round 39)
 G('m27.poly.WeldPointTool', mod("H27.P('Cube','polymsh');", MP, 'Weld Point Tool', 'cube', ('point', '[0,1]')))
 for nm, c in [('poly', 'polygon'), ('edge', 'edge'), ('pnt', 'point')]:
     G('m27.poly.DisconnectComponent.' + nm, mod("H27.P('Cube','polymsh');", MP, 'Disconnect Components', 'cube', (c, '[0]')))
