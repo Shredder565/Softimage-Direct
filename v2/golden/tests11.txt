@@ -1,0 +1,220 @@
+'=== m39.ctm.radius
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  Set o2 = CreatePrim("Circle", "NurbsCurve")
+  SetValue o2.Name & ".circle.radius", 2
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CurveListToMesh", "MeshSurface", "circle;circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply") & NEWGEO39(n0)
+  T = s & ERRS("end")
+End Function
+'=== m39.ctm.moved
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  Translate "circle1", 20, 0, 0
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CurveListToMesh", "MeshSurface", "circle;circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply") & NEWGEO39(n0)
+  T = s & ERRS("end")
+End Function
+'=== m39.model.place
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Cube", "MeshSurface"
+  CreatePrim "Grid", "MeshSurface"
+  Translate "grid", 10, 0, 0
+  Scale "grid", 3, 1, 1
+  CreateModel "cube,grid"
+  s = s & ERRS("CreateModel") & SCN39()
+  T = s & ERRS("end")
+End Function
+'=== m39.disconnect.cube.pnt5
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DisconnectComponent", o.Name & ".pnt[5]")
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.disconnect.cube.pnt07
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DisconnectComponent", o.Name & ".pnt[0,7]")
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.disconnect.sphere.pnt20
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("DisconnectComponent", o.Name & ".pnt[20]")
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.disconnect.cube.poly3
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyTopoOp("DisconnectComponent", o.Name & ".poly[3]")
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.disconnect.sphere.poly30
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyTopoOp("DisconnectComponent", o.Name & ".poly[30]")
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.disconnect.grid.poly40
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyTopoOp("DisconnectComponent", o.Name & ".poly[40]")
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.duplicate.cube.poly3
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  DuplicateMeshComponent o.Name & ".poly[3]"
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.duplicate.cube.poly25
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  DuplicateMeshComponent o.Name & ".poly[2,5]"
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.duplicate.sphere.poly30
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  DuplicateMeshComponent o.Name & ".poly[30]"
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.duplicate.grid.poly40
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  DuplicateMeshComponent o.Name & ".poly[40]"
+  s = s & ERRS("apply") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.thick.grid2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue o.Name & ".polymsh.geom.subdivu", 2
+  SetValue o.Name & ".polymsh.geom.subdivv", 2
+  ApplyThickness o.Name
+  s = s & ERRS("ApplyThickness") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.thick.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  Set o = CreatePrim("Cube", "MeshSurface")
+  ApplyThickness o.Name
+  s = s & ERRS("ApplyThickness") & " " & GEO(o)
+  T = s & ERRS("end")
+End Function
+'=== m39.extrude.arc
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  Translate o2.Name, 0, 4, 0
+  Set ops = ApplyTopoOp("ExtrudeComponent", o.Name & ".poly[2];" & o2.Name)
+  s = s & ERRS("apply") & " " & GEO(o) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m39.clsctr.edge
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  CreateClusterCenterWithNull "sphere.edge[1,2]"
+  s = s & ERRS("CreateClusterCenterWithNull") & SCN39()
+  T = s & ERRS("end")
+End Function
+'=== m39.symm.bone
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  Set o = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone o.Effector, 6, 3, 0
+  DuplicateSymmetry "bone1"
+  s = s & ERRS("DuplicateSymmetry") & SCN39()
+  T = s & ERRS("end")
+End Function
