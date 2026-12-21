@@ -258,7 +258,9 @@ X('', 'Window Switching', setup=FWS, check=lambda b, a: (a['front'] == '#exp' an
 X('Global', 'Previous Floating Window', setup=FWS, check=lambda b, a: (a['front'] == '#se40' and a['z'][1] > a['z'][0], 'front %s z %s' % (a['front'], a['z'])))
 '''
 i = SRC.index("CTX = {")
-SRC = SRC[:i] + NEW + NEW40 + "\n" + SRC[i:]
+import os as _os45
+_k45 = _os45.path.join(_os45.path.dirname(_os45.path.abspath(__file__)), 'keys45.py'); _K45 = {}; exec(open(_k45).read(), _K45)   # engine45: pivot keys, marking sets
+SRC = SRC[:i] + NEW + NEW40 + _K45["NEW45"] + "\n" + SRC[i:]
 
 # engine40: the Walk / Drive / Virtual Slider keylists are reachable now (their tool is started by the context below)
 for _k in ("'Walk Tool': 'no Walk tool in AfterImage', ", "'Drive Tool': 'no Drive tool in AfterImage',", "\n               'Virtual Slider Interactive Tool': 'no virtual slider in AfterImage', "):
@@ -279,12 +281,12 @@ SRC = SRC.replace("start = {'nav': 't'}.get(h, h[0] if isinstance(h, tuple) else
 SRC = SRC.replace("                    if h == 'nav':\n                        await pg.mouse.move", "                    if str(h).startswith('nav'):\n                        await pg.mouse.move")
 SRC = SRC.replace("                    if h == 'nav':\n                        hok = ", "                    if str(h).startswith(('nav', 'ses')) and h != 'nav':\n                        hok, hm = hold31(h, before_h, during, end, start)\n                    elif h == 'nav':\n                        hok = ")
 assert "hold31(h, before_h" in SRC and "str(h).startswith('nav')" in SRC
-SRC = SRC.replace("await pg.evaluate(INIT)", "await pg.evaluate(INIT); await pg.evaluate(INIT31); await pg.evaluate(INIT40)")
+SRC = SRC.replace("await pg.evaluate(INIT)", "await pg.evaluate(INIT); await pg.evaluate(INIT31); await pg.evaluate(INIT40); await pg.evaluate(INIT45)")
 # the expectation of an 'extra' case may be None (handled above); the MOUSE section runs after the key rows
-SRC = SRC.replace("        print('page errors:', errs[:5]); await br.close()", "        await mouse31(pg, errs)\n        await ex40(pg, errs)\n        print('page errors:', errs[:5]); await br.close()")
+SRC = SRC.replace("        print('page errors:', errs[:5]); await br.close()", "        await mouse31(pg, errs)\n        await ex40(pg, errs)\n        await ex45(pg, errs)\n        print('page errors:', errs[:5]); await br.close()")
 import os as _os
 _ex40 = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'ex40.py')
-SRC = SRC.replace("asyncio.run(main())", open('/home/claude/preview-src/cmp31/mouse31.py').read() + "\n" + open(_ex40).read() + "\nasyncio.run(main())")
+SRC = SRC.replace("asyncio.run(main())", open('/home/claude/preview-src/cmp31/mouse31.py').read() + "\n" + open(_ex40).read() + "\n" + open(_k45).read() + "\nasyncio.run(main())")
 if '--measured' in sys.argv:   # the k31.* Softimage measurements instead of the key-map rows: see measured31.py
     import os
     _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'measured31.py')

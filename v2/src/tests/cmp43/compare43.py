@@ -2,8 +2,9 @@
 # Each case builds the same scene with AfterImage's own functions (prim, parent20, xfoGroup40 / unXfoGroup40, E32.projection, texSup40, rename40)
 # and prints MATCH / DIFF per measured value. Global transforms are compared on position and scaling (rotation read-back is not compared).
 # k40.xfo.remove: Softimage's Rotate turned the group about its pivot, which CreateTransformGroup puts at the selection's bounding-box centre
-# (1,0,1) while the null itself sits at the origin; AfterImage has no pivot, so the case sets the group's transform to that same result
-# (translate +3 Y, 30 degrees Y about (1,0,1)) and compares what RemoveTransformGroup does from there.
+# (1,0,1) while the null itself sits at the origin. Since engine45 AfterImage has object pivots and gives the group that pivot, so the case
+# runs the same Translate (0,3,0 relative, parent) and Rotate (0,30,0 relative, parent) as the test and compares before and after
+# RemoveTransformGroup (before engine45 the case set the group's transform to the measured result by hand).
 # NOT BUILT: the Sequence keys (Transport 1): measured, but AfterImage has no camera sequencer to act on. NO DATA: the test failed in Softimage.
 import asyncio, re, sys
 from playwright.async_api import async_playwright
@@ -27,7 +28,7 @@ CASES = {
  'k40.xfo.mixedparents': TWO + NUL + "parent20(s,nl);setSel([c,s]);xfoGroup40();" + ST,
  'k40.xfo.secondname': TWO + "setSel([c]);xfoGroup40();setSel([s]);xfoGroup40();" + ST,
  'k40.xfo.selected': TWO + "setSel([c,s]);xfoGroup40();" + ST,
- 'k40.xfo.remove': TWO + "setSel([c,s]);xfoGroup40();const g=sel;const C=[1,0,1],k=Math.PI/6;g.rot=[0,30,0];g.pos=[C[0]-Math.cos(k)-Math.sin(k),3,C[2]+Math.sin(k)-Math.cos(k)];changed();const B=ST43();setSel([g]);unXfoGroup40();({before:B,after:ST43()})",
+ 'k40.xfo.remove': TWO + "setSel([c,s]);xfoGroup40();const g=sel;xformObj20(g,'translate',[0,3,0],false,'Par');xformObj20(g,'rotate',[0,30,0],false,'Par');changed();const B=ST43();setSel([g]);unXfoGroup40();({before:B,after:ST43()})",
 }
 for nm, how in (('toggle', '-1'), ('hide', '0'), ('toggle2', '-1);texSup40(-1'), ('hide.unhide', '0);texSup40(1')):
     CASES['k40.texsup.' + nm] = "objs=[];setSel([]);prim('Cube','polymsh',1);prim('Sphere','polymsh',1);E32.projection(objs[0],'planarxy',0,1);E32.projection(objs[1],'planarxy',0,1);setSel([objs[0]]);texSup40(" + how + ");objs.filter(o=>o.support32).map(o=>[o.name,o.parent,!o.hidden])"
