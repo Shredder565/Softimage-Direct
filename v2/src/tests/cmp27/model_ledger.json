@@ -1,9 +1,9 @@
 {
  "totals": {
-  "MATCHED": 189,
-  "DIFFERENT": 93,
+  "MATCHED": 196,
+  "DIFFERENT": 84,
   "NOT-APPLICABLE": 21,
-  "UNMEASURED-BUILT": 60,
+  "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
  },
  "totals_before_fixes": {
@@ -1764,9 +1764,9 @@
    "entry": "Create > Surf. Mesh > Blend",
    "softimage": "Surface Blend (ApplyGenOp)",
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Nurbs.bndry DIFF",
+   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Nurbs.bndry DIFF | round 44 (a44, engine44.js): gen.Blend.Nurbs.bndry DIFF->MATCH; still: gen.Blend.Nurbs UNMEASURABLE",
    "tests": "m27.gen.Blend.Nurbs"
   },
   {
@@ -1791,9 +1791,9 @@
    "entry": "Create > Surf. Mesh > Merge",
    "softimage": "Surface Merge (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE | compare41 round 41 (a41): gen.SurfaceMerge.comma DIFF",
+   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE | compare41 round 41 (a41): gen.SurfaceMerge.comma DIFF | round 44 (a44, engine44.js): gen.SurfaceMerge.comma DIFF->MATCH; still: gen.SurfaceMerge UNMEASURABLE",
    "tests": "m27.gen.SurfaceMerge"
   },
   {
@@ -1818,9 +1818,9 @@
    "entry": "Create > Surf. Mesh > Snap Boundary",
    "softimage": "Snap Boundary (ApplySnapFaceOp)",
    "afterimage": "live; geometry grid1 289/256->289/256 / says: Snap Boundary on grid: 17 by 17 points",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE | compare41 round 41 (a41): gen.SnapBoundary.objects UNMEASURABLE, gen.SnapBoundary.bndry DIFF",
+   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE | compare41 round 41 (a41): gen.SnapBoundary.objects UNMEASURABLE, gen.SnapBoundary.bndry DIFF | round 44 (a44, engine44.js): gen.SnapBoundary.bndry DIFF->MATCH; still: gen.SnapBoundary UNMEASURABLE, gen.SnapBoundary.objects UNMEASURABLE",
    "tests": "m27.gen.SnapBoundary"
   },
   {
@@ -1881,9 +1881,9 @@
    "entry": "Create > Poly. Mesh > Loft",
    "softimage": "Mesh Loft (ApplyGenOp)",
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Mesh.comma DIFF, gen.Loft.Mesh.two DIFF",
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Mesh.comma DIFF, gen.Loft.Mesh.two DIFF | round 44 (a44, engine44.js): gen.Loft.Mesh.comma DIFF->MATCH, gen.Loft.Mesh.two DIFF->MATCH; still: gen.Loft.Mesh UNMEASURABLE",
    "tests": "m27.gen.Loft.Mesh"
   },
   {
@@ -1989,9 +1989,9 @@
    "entry": "Create > Poly. Mesh > Nurbs To Mesh",
    "softimage": "Nurbs to Mesh (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (289pts/256f); selection grid->polymsh / says: Converted to polygon mesh polymsh",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.NurbsToMesh.grid MATCH, gen.NurbsToMesh.sphere DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.NurbsToMesh.grid MATCH, gen.NurbsToMesh.sphere DIFF | round 44 (a44, engine44.js): gen.NurbsToMesh.sphere DIFF->MATCH; still: gen.NurbsToMesh.grid MATCH",
    "tests": "m27.gen.NurbsToMesh.grid/.sphere"
   },
   {
@@ -2025,9 +2025,9 @@
    "entry": "Create > Skeleton > Chain Up-Vector",
    "softimage": "Chain Up-Vector (ApplyOp)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainUpVector DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainUpVector DIFF | round 44 (a44, engine44.js): skel.ChainUpVector DIFF->MATCH",
    "tests": "m27.skel.ChainUpVector"
   },
   {
@@ -2448,9 +2448,9 @@
    "entry": "Modify > Component > Attach/Detach Volume Deform",
    "softimage": "Deform by Volume (ApplyPropVolumeOp)",
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: Attach/Detach Volume Deform: cube now acts on sphere; move it (scale it to change its reach)",
-   "category": "DIFFERENT",
+   "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE",
+   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE",
    "tests": "m27.comp.AttachVolumeDeform"
   },
   {
@@ -2781,9 +2781,9 @@
    "entry": "Modify > Surf. Mesh > Stitch",
    "softimage": "Surface Stitch (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->289/256; geometry grid1 289/256->289/256 / says: Stitch on grid: 17 by 17 points",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE | compare41 round 41 (a41): srfmod.Stitch.objects UNMEASURABLE, srfmod.Stitch.bndry DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE | compare41 round 41 (a41): srfmod.Stitch.objects UNMEASURABLE, srfmod.Stitch.bndry DIFF | round 44 (a44, engine44.js): srfmod.Stitch.bndry DIFF->MATCH; still: srfmod.Stitch UNMEASURABLE, srfmod.Stitch.objects UNMEASURABLE",
    "tests": "m27.srfmod.Stitch"
   },
   {
@@ -3276,9 +3276,9 @@
    "entry": "Modify > Deform > by Volume",
    "softimage": "Deform by Volume (ApplyPropVolumeOp)",
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: by Volume: cube now acts on sphere; move it (scale it to change its reach)",
-   "category": "DIFFERENT",
+   "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE",
    "tests": "m27.deform2.byVolume"
   },
   {
@@ -3623,6 +3623,13 @@
  "totals_round41": {
   "MATCHED": 191,
   "DIFFERENT": 91,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 60,
+  "RECORDED-ONLY": 36
+ },
+ "totals_round43": {
+  "MATCHED": 189,
+  "DIFFERENT": 93,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 60,
   "RECORDED-ONLY": 36
