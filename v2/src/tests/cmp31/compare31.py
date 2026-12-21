@@ -237,9 +237,9 @@ def tgroup(b, a):
     g = [o for o in a['objs'] if o[0] == 'transfogroup']
     w0 = {n: p for n, p, k in b['wpos']}; w1 = {n: p for n, p, k in a['wpos']}
     keep = all(near(w0[n], w1[n], 1e-4) for n in ('cube', 'sphere'))
-    return (len(g) == 1 and obj(a, 'cube')[6] == 'transfogroup' and obj(a, 'sphere')[6] == 'transfogroup' and a['sels'] == ['transfogroup'] and keep and near(w1['transfogroup'], [1.0, 0.0, 1.0], 1e-4),
+    return (len(g) == 1 and obj(a, 'cube')[6] == 'transfogroup' and obj(a, 'sphere')[6] == 'transfogroup' and a['sels'] == ['transfogroup'] and keep and near(w1['transfogroup'], [0.0, 0.0, 0.0], 1e-4),
             'group %s at %s, parents %s %s, global kept %s' % (g[:1], w1.get('transfogroup'), obj(a, 'cube')[6], obj(a, 'sphere')[6], keep))
-X('XSI', 'Create Transform Group', setup=TG, check=tgroup, note='centre of the global bounding box: x -4..6 (cube 2+-4, sphere -2+-2), y -4..4, z -4..6')
+X('XSI', 'Create Transform Group', setup=TG, check=tgroup, note='measured k40.xfo.two: the null at the scene origin (no common parent), children keep their transforms')
 X('XSI', 'Remove Transform Group', setup=TG + ";xfoGroup40();objs[0].parent&&0", check=lambda b, a: (obj(a, 'transfogroup') is None and obj(a, 'cube')[6] is None and obj(a, 'sphere')[6] is None and all(near(dict((n, p) for n, p, k in b['wpos'])[n], dict((n, p) for n, p, k in a['wpos'])[n], 1e-4) for n in ('cube', 'sphere')), str(a['wpos'])))
 
 # ---- texture supports, last tool
