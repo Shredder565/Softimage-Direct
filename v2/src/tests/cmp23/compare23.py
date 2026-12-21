@@ -4,6 +4,8 @@ Cases: reduce.steps.* (softimage-results3.txt, one point more removed each step)
 toposweep.PolygonReduction.* settings that change the result (results3).
 MATCH = same counts, every point within 0.001, same polygon loops (point ORDER may differ: printed as MATCH(order) when it differs);
 MATCH(set) = polygons equal as point sets.
+--r7b: only the red7.* lines of softimage-results7b (STEPS / Ratio loops on one operator are replayed in order on one live operator;
+.fresh groups get a new operator per line).
 --guided: also runs the Python model in py/guided.py, which follows the MEASURED sequence and reports, step by step, whether the measured edge was
 in the cheapest class of the rule (shows the rule is right where the original's choice among equal-cost edges cannot be predicted)."""
 import sys,re,asyncio,collections
@@ -96,6 +98,10 @@ async def main():
         num=re.findall(r'results(\d+)\.txt',f)
         if not num or int(num[0])<7 or not _o.path.exists(G+'tests%s.txt'%num[0]): continue
         RT.append((lines(_o.path.basename(f)),open(G+'tests%s.txt'%num[0],encoding='utf-8',errors='replace').read(),'red7.'))
+    R7B='--r7b' in sys.argv
+    if R7B:
+        cases.clear(); psets23_skip=True
+        RT=[(lines('softimage-results7b.txt'),open(G+'tests7b.txt',encoding='utf-8',errors='replace').read(),'red7.')]
     for R6x,T6x,pre in RT:
      for n,res in R6x.items():
         T6=T6x
@@ -120,9 +126,9 @@ async def main():
             else: P1['nbpts']=int(val)
             g=gold.parse(re.sub(r' EDGES=\S*','',m2.group(3)).strip())
             cases.append((n,kind+m2.group(2),base,P1,g,mesh))
-    T6=RT[0][1]
+    T6=open(G+'tests6.txt',encoding='utf-8',errors='replace').read()
     psets23={}
-    for n,res in R6.items():
+    for n,res in ({} if R7B else R6).items():
         if not n.startswith('reduce23.') or res.startswith('ERROR'): continue
         m=re.search(r"'=== "+re.escape(n)+r"\r?\n(.*?)End Function",T6,re.S); body=m.group(1)
         base=re.search(r'CreatePrim\("(\w+)"',body).group(1); P0={}
@@ -140,15 +146,22 @@ async def main():
         # are replayed through the live operator page (setTopo16) in the measured order
         for grp in sorted(set(c[0] for c in cases)):
             cs_=[c for c in cases if c[0]==grp]
-            if not cs_ or not cs_[0][3].get('preservevolumeamount') or grp.endswith('.fresh') or not (grp.startswith('red5.') or grp.startswith('red23.set')): continue
+            r7live=R7B and grp.startswith('red7.') and '.fresh' not in grp
+            if not cs_ or (not r7live and (not cs_[0][3].get('preservevolumeamount') or grp.endswith('.fresh') or not (grp.startswith('red5.') or grp.startswith('red23.set')))): continue
             if pat and not re.search(pat[0],grp): continue
-            P0=dict(cs_[0][3]); sets=[[k,v] for k,v in P0.items() if k not in ('ratio',) and k in ('preservevolumeamount','sharpnessratio','metric','quadlineweight','geomorph','fullquadloopcollapse')]
+            P0=dict(cs_[0][3]); sets=[[k,v] for k,v in P0.items() if k not in ('ratio',) and k in ('preservevolumeamount','sharpnessratio','metric','quadlineweight','geomorph','fullquadloopcollapse')] if not r7live else [[k,v] for k,v in P0.items() if k not in ('ratio','nbpts')]
             r=await pg.evaluate(JSLIVE,[cs_[0][2],cs_[0][5],sets,[['ratio',c[3]['ratio']] for c in cs_]])
             if r.get('out'):
                 for c,o in zip(cs_,r['out']): live[(grp,c[1])]=o
         for grp,label,base,params,g,mesh in cases:
             if pat and not re.search(pat[0],grp): continue
             t=tot.setdefault(grp,[0,0,[]])
+            if g['pts']==0 and R7B:
+                # results7b: an empty mesh here is a real result (Geomorph's last step complete), not the broken Cache Type 2 sweep: counted
+                t[1]+=1; r=live.get((grp,label)) or await pg.evaluate(JS,[base,params,mesh,psets23.get(grp)]); ok=not r.get('err') and len(r['v'])==0
+                if ok: t[0]+=1
+                else: t[2].append(label)
+                print('%-12s %s %s (measured empty)%s'%('MATCH' if ok else 'DIFF',grp,label,'' if ok else ' ours %d points'%len(r.get('v') or []))); continue
             if g['pts']==0:
                 print('SKIP         %s %s: measured an empty mesh (0 points): the sweep is broken from Cache Type 2 on, not counted'%(grp,label)); continue
             t[1]+=1

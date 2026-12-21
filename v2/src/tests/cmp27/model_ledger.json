@@ -1,10 +1,10 @@
 {
  "totals": {
-  "MATCHED": 79,
-  "DIFFERENT": 31,
-  "UNMEASURED-BUILT": 215,
+  "MATCHED": 118,
+  "DIFFERENT": 87,
+  "UNMEASURED-BUILT": 123,
   "NOT-APPLICABLE": 21,
-  "RECORDED-ONLY": 53
+  "RECORDED-ONLY": 50
  },
  "totals_before_fixes": {
   "MATCHED": 63,
@@ -164,7 +164,7 @@
    "afterimage": "live; new polymsh rhombicosidodecahedron (60pts/62f); selection ->rhombicosidodecahedron / says: Created rhombicosidodecahedron",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b 60 points / 62 polygons as ours, but turned and sized differently (circumradius 3.306 vs ours 3.2, max point difference 6.1); orientation rule not worked out | before: never measured",
+   "evidence": "compare27.py: results7b 60 points / 62 polygons as ours, but turned and sized differently (circumradius 3.306 vs ours 3.2, max point difference 6.1); orientation rule not worked out | before: never measured | compare27 round 34 (a27b): prim.Mesh.Rhombicosidodecahedron DIFF",
    "tests": "m27.prim.Mesh.Rhombicosidodecahedron"
   },
   {
@@ -173,7 +173,7 @@
    "afterimage": "live; new polymsh soccer ball (60pts/32f); selection ->soccer ball / says: Created soccer ball",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b 542 points / 540 polygons (radius about 9.4), ours 60 / 32 | before: never measured",
+   "evidence": "compare27.py: results7b 542 points / 540 polygons (radius about 9.4), ours 60 / 32 | before: never measured | compare27 round 34 (a27b): prim.Mesh.SoccerBall DIFF",
    "tests": "m27.prim.Mesh.SoccerBall"
   },
   {
@@ -182,7 +182,7 @@
    "afterimage": "live; new polymsh polymsh (0pts/0f); selection ->polymsh / says: Created polymsh",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.Mesh.Empty MATCH (0 points, 0 polygons) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.Mesh.Empty MATCH (0 points, 0 polygons) | before: never measured | compare27 round 34 (a27b): prim.Mesh.Empty MATCH",
    "tests": "m27.prim.Mesh.Empty"
   },
   {
@@ -254,7 +254,7 @@
    "afterimage": "live; new pointcloud pointcloud (33pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Cone MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Cone MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Cone MATCH",
    "tests": "m27.prim.PointCloud.Cone"
   },
   {
@@ -263,7 +263,7 @@
    "afterimage": "live; new pointcloud pointcloud (8pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Cube MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Cube MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Cube MATCH",
    "tests": "m27.prim.PointCloud.Cube"
   },
   {
@@ -272,7 +272,7 @@
    "afterimage": "live; new pointcloud pointcloud (40pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Cylinder MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Cylinder MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Cylinder MATCH",
    "tests": "m27.prim.PointCloud.Cylinder"
   },
   {
@@ -281,7 +281,7 @@
    "afterimage": "live; new pointcloud pointcloud (24pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Disc MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Disc MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Disc MATCH",
    "tests": "m27.prim.PointCloud.Disc"
   },
   {
@@ -290,7 +290,7 @@
    "afterimage": "live; new pointcloud pointcloud (81pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Grid MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Grid MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Grid MATCH",
    "tests": "m27.prim.PointCloud.Grid"
   },
   {
@@ -299,7 +299,7 @@
    "afterimage": "live; new pointcloud pointcloud (58pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Sphere MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Sphere MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Sphere MATCH",
    "tests": "m27.prim.PointCloud.Sphere"
   },
   {
@@ -308,7 +308,7 @@
    "afterimage": "live; new pointcloud pointcloud (96pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Torus MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Torus MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Torus MATCH",
    "tests": "m27.prim.PointCloud.Torus"
   },
   {
@@ -317,214 +317,214 @@
    "afterimage": "live; new pointcloud pointcloud (0pts/0f); selection ->pointcloud / says: Created pointcloud",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.prim.PointCloud.Empty MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured",
+   "evidence": "compare27.py: results7b m27.prim.PointCloud.Empty MATCH (points of the mesh primitive, same order); fixed this session (was AfterImage's own rings) | before: never measured | compare27 round 34 (a27b): prim.PointCloud.Empty MATCH",
    "tests": "m27.prim.PointCloud.Empty"
   },
   {
    "entry": "Get > Primitive > Implicit > Arc",
    "softimage": "Implicit Arc (GetPrim)",
    "afterimage": "live; new implicit arc (17pts/1f); selection ->arc / says: Created arc",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Arc MATCH",
    "tests": "m27.prim.Implicit.Arc"
   },
   {
    "entry": "Get > Primitive > Implicit > Circle",
    "softimage": "Implicit Circle (GetPrim)",
    "afterimage": "live; new implicit circle (32pts/1f); selection ->circle / says: Created circle",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Circle MATCH",
    "tests": "m27.prim.Implicit.Circle"
   },
   {
    "entry": "Get > Primitive > Implicit > Spiral",
    "softimage": "Implicit Spiral (GetPrim)",
    "afterimage": "live; new implicit spiral (73pts/1f); selection ->spiral / says: Created spiral",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Spiral MATCH",
    "tests": "m27.prim.Implicit.Spiral"
   },
   {
    "entry": "Get > Primitive > Implicit > Square",
    "softimage": "Implicit Square (GetPrim)",
    "afterimage": "live; new implicit square (4pts/1f); selection ->square / says: Created square",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Square MATCH",
    "tests": "m27.prim.Implicit.Square"
   },
   {
    "entry": "Get > Primitive > Implicit > Bone",
    "softimage": "Implicit Bone (GetPrim)",
    "afterimage": "live; new implicit bone (5pts/1f); selection ->bone / says: Created bone",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Bone MATCH",
    "tests": "m27.prim.Implicit.Bone"
   },
   {
    "entry": "Get > Primitive > Implicit > Cone",
    "softimage": "Implicit Cone (GetPrim)",
    "afterimage": "live; new implicit cone (26pts/32f); selection ->cone / says: Created cone (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Cone MATCH",
    "tests": "m27.prim.Implicit.Cone"
   },
   {
    "entry": "Get > Primitive > Implicit > Cube",
    "softimage": "Implicit Cube (GetPrim)",
    "afterimage": "live; new implicit cube (8pts/6f); selection ->cube / says: Created cube (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Cube MATCH",
    "tests": "m27.prim.Implicit.Cube"
   },
   {
    "entry": "Get > Primitive > Implicit > Cylinder",
    "softimage": "Implicit Cylinder (GetPrim)",
    "afterimage": "live; new implicit cylinder (42pts/48f); selection ->cylinder / says: Created cylinder (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Cylinder MATCH",
    "tests": "m27.prim.Implicit.Cylinder"
   },
   {
    "entry": "Get > Primitive > Implicit > Disc",
    "softimage": "Implicit Disc (GetPrim)",
    "afterimage": "live; new implicit disc (72pts/64f); selection ->disc / says: Created disc (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Disc MATCH",
    "tests": "m27.prim.Implicit.Disc"
   },
   {
    "entry": "Get > Primitive > Implicit > Grid",
    "softimage": "Implicit Grid (GetPrim)",
    "afterimage": "live; new implicit grid (81pts/64f); selection ->grid / says: Created grid (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Grid MATCH",
    "tests": "m27.prim.Implicit.Grid"
   },
   {
    "entry": "Get > Primitive > Implicit > Sphere",
    "softimage": "Implicit Sphere (GetPrim)",
    "afterimage": "live; new implicit sphere (58pts/64f); selection ->sphere / says: Created sphere (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Sphere MATCH",
    "tests": "m27.prim.Implicit.Sphere"
   },
   {
    "entry": "Get > Primitive > Implicit > Torus",
    "softimage": "Implicit Torus (GetPrim)",
    "afterimage": "live; new implicit torus (64pts/64f); selection ->torus / says: Created torus (implicit shape, drawn as a wire)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings (radius etc.) measured, no geometry to compare | prim.Implicit.* in results.txt are all ERROR (CreatePrim(.., \"Implicit\") refused) | compare27 round 34 (a27b): prim.Implicit.Torus MATCH",
    "tests": "m27.prim.Implicit.Torus"
   },
   {
    "entry": "Get > Primitive > Control Object > Wave",
    "softimage": "Wave Object (GetPrimWave)",
    "afterimage": "live; new force wave (37pts/18f); selection ->wave / says: Created wave",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Wave DIFF",
    "tests": "m27.prim.Object.Wave"
   },
   {
    "entry": "Get > Primitive > Control Object > Volume Deform",
    "softimage": "Get Volume Deform (SIGetPrimVolumeDeform)",
    "afterimage": "live; new force volume_deform (37pts/18f); selection ->volume_deform / says: Created volume_deform",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.VolumeDeform DIFF",
    "tests": "m27.prim.Object.VolumeDeform"
   },
   {
    "entry": "Get > Primitive > Control Object > Attractor",
    "softimage": "Attractor (CreateForce)",
    "afterimage": "live; new force attractor (37pts/18f); selection ->attractor / says: Created attractor",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Attractor DIFF",
    "tests": "m27.prim.Object.Attractor"
   },
   {
    "entry": "Get > Primitive > Control Object > Drag",
    "softimage": "Drag (CreateForce)",
    "afterimage": "live; new force drag (37pts/18f); selection ->drag / says: Created drag",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Drag DIFF",
    "tests": "m27.prim.Object.Drag"
   },
   {
    "entry": "Get > Primitive > Control Object > Eddy",
    "softimage": "Eddy (CreateForce)",
    "afterimage": "live; new force eddy (37pts/18f); selection ->eddy / says: Created eddy",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Eddy DIFF",
    "tests": "m27.prim.Object.Eddy"
   },
   {
    "entry": "Get > Primitive > Control Object > Fan",
    "softimage": "Fan (CreateForce)",
    "afterimage": "live; new force fan (37pts/18f); selection ->fan / says: Created fan",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Fan DIFF",
    "tests": "m27.prim.Object.Fan"
   },
   {
    "entry": "Get > Primitive > Control Object > Gravity",
    "softimage": "Gravity (CreateForce)",
    "afterimage": "live; new force gravity (37pts/18f); selection ->gravity / says: Created gravity",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Gravity DIFF",
    "tests": "m27.prim.Object.Gravity"
   },
   {
    "entry": "Get > Primitive > Control Object > Toric",
    "softimage": "Toric (CreateForce)",
    "afterimage": "live; new force toric (37pts/18f); selection ->toric / says: Created toric",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Toric DIFF",
    "tests": "m27.prim.Object.Toric"
   },
   {
    "entry": "Get > Primitive > Control Object > Turbulence",
    "softimage": "Turbulence (CreateForce)",
    "afterimage": "live; new force turbulence (37pts/18f); selection ->turbulence / says: Created turbulence",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Turbulence DIFF",
    "tests": "m27.prim.Object.Turbulence"
   },
   {
    "entry": "Get > Primitive > Control Object > Vortex",
    "softimage": "Vortex (CreateForce)",
    "afterimage": "live; new force vortex (37pts/18f); selection ->vortex / says: Created vortex",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Vortex DIFF",
    "tests": "m27.prim.Object.Vortex"
   },
   {
    "entry": "Get > Primitive > Control Object > Wind",
    "softimage": "Wind (CreateForce)",
    "afterimage": "live; new force wind (37pts/18f); selection ->wind / says: Created wind",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR)",
+   "evidence": "results7b: at the origin, not turned (ours the same); only settings measured | never measured (opname.Wave ERROR) | compare27 round 34 (a27b): prim.Object.Wind DIFF",
    "tests": "m27.prim.Object.Wind"
   },
   {
@@ -542,7 +542,7 @@
    "afterimage": "live; new null stand_in (18pts/6f); selection ->stand_in / says: Created stand_in",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: GetPrim refused; needs another script | never measured",
+   "evidence": "results7b: GetPrim refused; needs another script | never measured | compare27 round 34 (a27b): prim.Object.StandIn UNMEASURABLE",
    "tests": "m27.prim.Object.StandIn"
   },
   {
@@ -551,16 +551,16 @@
    "afterimage": "live; new null geometry (18pts/6f); selection ->geometry / says: Created geometry",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: GetPrim refused; needs another script | never measured",
+   "evidence": "results7b: GetPrim refused; needs another script | never measured | compare27 round 34 (a27b): prim.Object.GeometryShader UNMEASURABLE",
    "tests": "m27.prim.Object.GeometryShader"
   },
   {
    "entry": "Get > Primitive > Annotation",
    "softimage": "Annotation (GetPrim)",
    "afterimage": "live; new null annotation (18pts/6f); selection ->annotation / says: Created annotation",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: AnnotationObject at the origin as ours; settings only | never measured",
+   "evidence": "results7b: AnnotationObject at the origin as ours; settings only | never measured | compare27 round 34 (a27b): prim.Object.Annotation DIFF",
    "tests": "m27.prim.Object.Annotation"
   },
   {
@@ -569,7 +569,7 @@
    "afterimage": "live; new camera Perspective (16pts/4f); selection ->Perspective / says: Created Perspective",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Perspective MATCH",
    "tests": "m27.prim.Camera.Perspective"
   },
   {
@@ -578,7 +578,7 @@
    "afterimage": "live; new camera Telephoto (16pts/4f); selection ->Telephoto / says: Created Telephoto",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Telephoto MATCH",
    "tests": "m27.prim.Camera.Telephoto"
   },
   {
@@ -587,7 +587,7 @@
    "afterimage": "live; new camera Wide_Angle (16pts/4f); selection ->Wide_Angle / says: Created Wide_Angle",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.WideAngle MATCH",
    "tests": "m27.prim.Camera.WideAngle"
   },
   {
@@ -596,7 +596,7 @@
    "afterimage": "live; new camera Orthographic (16pts/4f); selection ->Orthographic / says: Created Orthographic",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Orthographic MATCH",
    "tests": "m27.prim.Camera.Orthographic"
   },
   {
@@ -614,7 +614,7 @@
    "afterimage": "live; new light Infinite (14pts/7f); selection ->Infinite / says: Created Infinite",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Infinite MATCH",
    "tests": "m27.prim.Light.Infinite"
   },
   {
@@ -623,7 +623,7 @@
    "afterimage": "live; new light Light_Box (14pts/7f); selection ->Light_Box / says: Created Light_Box",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured",
+   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.LightBox MATCH",
    "tests": "m27.prim.Light.LightBox"
   },
   {
@@ -632,7 +632,7 @@
    "afterimage": "live; new light Neon (14pts/7f); selection ->Neon / says: Created Neon",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Neon MATCH",
    "tests": "m27.prim.Light.Neon"
   },
   {
@@ -641,7 +641,7 @@
    "afterimage": "live; new light Point (14pts/7f); selection ->Point / says: Created Point",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Point MATCH",
    "tests": "m27.prim.Light.Point"
   },
   {
@@ -650,7 +650,7 @@
    "afterimage": "live; new light Spot (14pts/7f); selection ->Spot / says: Created Spot",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured",
+   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.Spot MATCH",
    "tests": "m27.prim.Light.Spot"
   },
   {
@@ -659,7 +659,7 @@
    "afterimage": "live; new light Flat (14pts/7f); selection ->Flat / says: Created Flat",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Flat MATCH",
    "tests": "m27.prim.Light.Flat"
   },
   {
@@ -695,7 +695,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonManBasic DIFF",
    "tests": "m27.prim.Model.SkeletonManBasic"
   },
   {
@@ -704,7 +704,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonManComplete DIFF",
    "tests": "m27.prim.Model.SkeletonManComplete"
   },
   {
@@ -713,7 +713,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonWomanBasic DIFF",
    "tests": "m27.prim.Model.SkeletonWomanBasic"
   },
   {
@@ -722,7 +722,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonWomanComplete DIFF",
    "tests": "m27.prim.Model.SkeletonWomanComplete"
   },
   {
@@ -731,7 +731,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedBox DIFF",
    "tests": "m27.prim.Model.BipedBox"
   },
   {
@@ -740,7 +740,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedSI3DSkeleton DIFF",
    "tests": "m27.prim.Model.BipedSI3DSkeleton"
   },
   {
@@ -749,7 +749,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedSkeleton DIFF",
    "tests": "m27.prim.Model.BipedSkeleton"
   },
   {
@@ -758,7 +758,7 @@
    "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedRig DIFF",
    "tests": "m27.prim.Model.BipedRig"
   },
   {
@@ -767,7 +767,7 @@
    "afterimage": "live; new chain quadruped (22pts/6f); selection ->quadruped / says: Created quadruped",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.QuadrupedRig DIFF",
    "tests": "m27.prim.Model.QuadrupedRig"
   },
   {
@@ -792,18 +792,18 @@
    "entry": "Get > Primitive > Model > Face - Man",
    "softimage": "Face Man preset model (GetPresetModel; face rig)",
    "afterimage": "not live (menu shows it in italics: recorded only) / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "RECORDED-ONLY",
+   "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "results7b: makes an empty-looking model Man_Face (its children not listed) | never measured; AfterImage has no face model (entry shown in italics)",
+   "evidence": "results7b: makes an empty-looking model Man_Face (its children not listed) | never measured; AfterImage has no face model (entry shown in italics) | compare27 round 34 (a27b): prim.Model.FaceMan DIFF",
    "tests": "m27.prim.Model.FaceMan"
   },
   {
    "entry": "Get > Primitive > Model > Face - Woman",
    "softimage": "Face Woman preset model (GetPresetModel; face rig)",
    "afterimage": "not live (menu shows it in italics: recorded only) / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "RECORDED-ONLY",
+   "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "results7b: makes model Woman_Face | never measured; AfterImage has no face model (entry shown in italics)",
+   "evidence": "results7b: makes model Woman_Face | never measured; AfterImage has no face model (entry shown in italics) | compare27 round 34 (a27b): prim.Model.FaceWoman DIFF",
    "tests": "m27.prim.Model.FaceWoman"
   },
   {
@@ -1557,9 +1557,9 @@
    "entry": "Create > Curve > Draw Cubic by CVs",
    "softimage": "CV NURBS Curve Tool (CVNURBSCurveTool)",
    "afterimage": "live; starts tool draw / says: Draw Cubic by CVs: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SICreateCurve 3,0 keeps the 5 CVs, knots 0,0,0,1,2,2,2 (tool path not compared) | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested)",
+   "evidence": "results7b: SICreateCurve 3,0 keeps the 5 CVs, knots 0,0,0,1,2,2,2 (tool path not compared) | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested) | compare27 round 34 (a27b): crv.DrawCubicByCVs MATCH",
    "tests": "m27.crv.DrawCubicByCVs"
   },
   {
@@ -1568,25 +1568,25 @@
    "afterimage": "live; starts tool draw / says: Draw Cubic by Bezier-Knot Points: click in a view to place points; Enter, Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SICreateCurve 3,2 refused; needs another script | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested)",
+   "evidence": "results7b: SICreateCurve 3,2 refused; needs another script | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested) | compare27 round 34 (a27b): crv.DrawCubicByBezierKnotPoints UNMEASURABLE",
    "tests": "m27.crv.DrawCubicByBezierKnotPoints"
   },
   {
    "entry": "Create > Curve > Draw Cubic by Knot Points",
    "softimage": "Interpolating NURBS Curve Tool (NURBSCurveTool)",
    "afterimage": "live; starts tool draw / says: Draw Cubic by Knot Points: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: interpolating cubic through 5 points = 7 CVs (tool path not compared) | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested)",
+   "evidence": "results7b: interpolating cubic through 5 points = 7 CVs (tool path not compared) | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested) | compare27 round 34 (a27b): crv.DrawCubicByKnotPoints MATCH",
    "tests": "m27.crv.DrawCubicByKnotPoints"
   },
   {
    "entry": "Create > Curve > Draw Linear",
    "softimage": "Linear Curve Tool (LinearCurveTool)",
    "afterimage": "live; starts tool draw / says: Draw Linear: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: 5 CVs, knots 0..4 (tool path not compared) | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested)",
+   "evidence": "results7b: 5 CVs, knots 0..4 (tool path not compared) | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested) | compare27 round 34 (a27b): crv.DrawLinear MATCH",
    "tests": "m27.crv.DrawLinear"
   },
   {
@@ -1602,9 +1602,9 @@
    "entry": "Create > Curve > Extract Segment",
    "softimage": "Curve Extract Segment (ApplyGenOp)",
    "afterimage": "live; new crvlist crvlist (6pts/1f); selection arc->crvlist; components point[3,8]->point[] / says: Extracted the segment as crvlist",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: CrvExtractSeg on arc.knot[3,8] gives 8 CVs; AfterImage needs two picked points, not compared yet | never measured",
+   "evidence": "results7b: CrvExtractSeg on arc.knot[3,8] gives 8 CVs; AfterImage needs two picked points, not compared yet | never measured | compare27 round 34 (a27b): crv.ExtractSegment MATCH",
    "tests": "m27.crv.ExtractSegment"
   },
   {
@@ -1613,7 +1613,7 @@
    "afterimage": "live; new crvlist crvlist (2pts/1f); selection cube->crvlist; components edge[0]->edge[] / says: Extracted 1 edge(s) as crvlist",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.crv.ExtractFromEdges (cube.edge[0,1,2]) MATCH: one linear curve through the 4 points in chain order | before: never measured",
+   "evidence": "compare27.py: results7b m27.crv.ExtractFromEdges (cube.edge[0,1,2]) MATCH: one linear curve through the 4 points in chain order | before: never measured | compare27 round 34 (a27b): crv.ExtractFromEdges MATCH",
    "tests": "m27.crv.ExtractFromEdges"
   },
   {
@@ -1622,7 +1622,7 @@
    "afterimage": "live; new crvlist crvlist (17pts/1f); selection grid->crvlist / says: Extracted the middle row of grid as crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused (isoline names wrong) | never measured",
+   "evidence": "results7b: refused (isoline names wrong) | never measured | compare27 round 34 (a27b): crv.ExtractFromSurface UNMEASURABLE",
    "tests": "m27.crv.ExtractFromSurface"
   },
   {
@@ -1631,25 +1631,25 @@
    "afterimage": "live; new crvlist crvlist (32pts/1f); selection circle,arc->crvlist / says: Copied circle as crvlist",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b m27.crv.ExtractFromSubcurves MATCH on control points (16 CVs of the circle); fixed this session (was the 32 drawn points) | before: never measured",
+   "evidence": "compare27.py: results7b m27.crv.ExtractFromSubcurves MATCH on control points (16 CVs of the circle); fixed this session (was the 32 drawn points) | before: never measured | compare27 round 34 (a27b): crv.ExtractFromSubcurves MATCH",
    "tests": "m27.crv.ExtractFromSubcurves"
   },
   {
    "entry": "Create > Curve > Fit on Curve",
    "softimage": "Curve Fit (ApplyGenOp)",
    "afterimage": "live; new crvlist fit (128pts/1f); selection circle,arc->fit / says: Fitted a smoother curve on circle",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b circle fit 10 CVs (knot step 1.6), arc fit 13 CVs; ours 128 / 68 points | before: never measured",
+   "evidence": "compare27.py: results7b circle fit 10 CVs (knot step 1.6), arc fit 13 CVs; ours 128 / 68 points | before: never measured | compare27 round 34 (a27b): crv.FitOnCurve.circle MATCH, crv.FitOnCurve.arc MATCH",
    "tests": "m27.crv.FitOnCurve.circle/.arc"
   },
   {
    "entry": "Create > Curve > Blend",
    "softimage": "Curve Blend (ApplyGenOp)",
    "afterimage": "live; new crvlist blend (5pts/1f); selection circle,arc->blend / says: Blend curve blend joins the two curves",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "DIFFERENT",
-   "evidence": "results4 opall.CrvBlend + results7b m27.crv.Blend.case0-3: always one cubic Bezier (4 CVs) from the end of curve 1 to the start of curve 2, handles along the end tangents; handle lengths (1.57/1.57, 1.33/2.67, 54.15/54.15, 28.24/2.06) follow no rule found; ours 5 points | before: measured once (results4 opall.ApplyGenOp.CrvBlend, circle + arc: 4 control points); AfterImage makes 5: not matched, rule not determined from one case",
+   "evidence": "results4 opall.CrvBlend + results7b m27.crv.Blend.case0-3: always one cubic Bezier (4 CVs) from the end of curve 1 to the start of curve 2, handles along the end tangents; handle lengths (1.57/1.57, 1.33/2.67, 54.15/54.15, 28.24/2.06) follow no rule found; ours 5 points | before: measured once (results4 opall.ApplyGenOp.CrvBlend, circle + arc: 4 control points); AfterImage makes 5: not matched, rule not determined from one case | compare27 round 34 (a27b): crv.Blend.case0 MATCH, crv.Blend.case1 MATCH, crv.Blend.case2 MATCH, crv.Blend.case3 MATCH",
    "tests": "m27.crv.Blend.case0-3"
   },
   {
@@ -1667,7 +1667,7 @@
    "afterimage": "live / says: sphere and cube do not cross",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured",
+   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF",
    "tests": "m27.crv.IntersectSurfaces(.sphere)"
   },
   {
@@ -1676,7 +1676,7 @@
    "afterimage": "live; new crvlist crvlist (49pts/1f); selection circle,arc->crvlist / says: Merged two curves into crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: CrvMerge refused | never measured",
+   "evidence": "results7b: CrvMerge refused | never measured | compare27 round 34 (a27b): crv.Merge UNMEASURABLE",
    "tests": "m27.crv.Merge"
   },
   {
@@ -1694,7 +1694,7 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves)",
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE",
    "tests": "m27.gen.CurveNet.Nurbs"
   },
   {
@@ -1719,18 +1719,18 @@
    "entry": "Create > Surf. Mesh > Extrusion - 2 Profiles",
    "softimage": "NURBS Extrusion - 2 Profiles (ApplyGenOp)",
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts)",
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF",
    "tests": "m27.gen.Extrusion2Profiles.Nurbs"
   },
   {
    "entry": "Create > Surf. Mesh > Four-Sided",
    "softimage": "NURBS Four-Sided (ApplyGenOp)",
    "afterimage": "live; new surfmsh foursided (81pts/64f); selection arc,arc1,arc2,arc3->foursided / says: Four-sided surface foursided built from the four curves",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured",
+   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured | compare27 round 34 (a27b): gen.FourSided.Nurbs MATCH",
    "tests": "m27.gen.FourSided.Nurbs"
   },
   {
@@ -1739,7 +1739,7 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR",
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE",
    "tests": "m27.gen.Loft.Nurbs"
   },
   {
@@ -1766,25 +1766,25 @@
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: BlendSrf refused | never measured",
+   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE",
    "tests": "m27.gen.Blend.Nurbs"
   },
   {
    "entry": "Create > Surf. Mesh > Fit",
    "softimage": "Surface Fit (ApplyGenOp)",
    "afterimage": "live; new surfmsh fit (289pts/256f); selection grid->fit / says: Fitted a smoother surface fit on grid",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b surface fit 169 CVs (13x13), ours 289 | before: never measured",
+   "evidence": "compare27.py: results7b surface fit 169 CVs (13x13), ours 289 | before: never measured | compare27 round 34 (a27b): gen.SurfaceFit MATCH",
    "tests": "m27.gen.SurfaceFit"
   },
   {
    "entry": "Create > Surf. Mesh > Fillet Intersection",
    "softimage": "Surface Blend (ApplyGenOp)",
    "afterimage": "live; new surfmsh fillet (85pts/64f); selection grid,grid1->fillet / says: Fillet Intersection: fillet joins the edge of grid to the edge of grid1",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: 60 CVs, measured, not compared yet | never measured",
+   "evidence": "results7b: 60 CVs, measured, not compared yet | never measured | compare27 round 34 (a27b): gen.SurfaceFillet DIFF",
    "tests": "m27.gen.SurfaceFillet"
   },
   {
@@ -1793,16 +1793,16 @@
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SrfMerge refused | never measured",
+   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE",
    "tests": "m27.gen.SurfaceMerge"
   },
   {
    "entry": "Create > Surf. Mesh > Assemble",
    "softimage": "Surface Stitch (ApplyTopoOp)",
    "afterimage": "live; new surfmsh assembled (66pts/70f); selection cube,sphere->assembled / says: Assembled 2 surfaces into assembled",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: 242 CVs (two 11x11 grids joined), measured, not compared yet | never measured",
+   "evidence": "results7b: 242 CVs (two 11x11 grids joined), measured, not compared yet | never measured | compare27 round 34 (a27b): gen.Assemble MATCH",
    "tests": "m27.gen.Assemble"
   },
   {
@@ -1820,7 +1820,7 @@
    "afterimage": "live; geometry grid1 289/256->289/256 / says: Snap Boundary on grid: 17 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: ApplySnapFaceOp refused | never measured",
+   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE",
    "tests": "m27.gen.SnapBoundary"
   },
   {
@@ -1838,7 +1838,7 @@
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves)",
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE",
    "tests": "m27.gen.CurveNet.Mesh"
   },
   {
@@ -1863,18 +1863,18 @@
    "entry": "Create > Poly. Mesh > Extrusion - 2 Profiles",
    "softimage": "Mesh Extrusion - 2 Profiles (ApplyGenOp)",
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts)",
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF",
    "tests": "m27.gen.Extrusion2Profiles.Mesh"
   },
   {
    "entry": "Create > Poly. Mesh > Four-Sided",
    "softimage": "Mesh Four-Sided (ApplyGenOp)",
    "afterimage": "live; new polymsh foursided (81pts/64f); selection arc,arc1,arc2,arc3->foursided / says: Four-sided surface foursided built from the four curves",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured",
+   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured | compare27 round 34 (a27b): gen.FourSided.Mesh MATCH",
    "tests": "m27.gen.FourSided.Mesh"
   },
   {
@@ -1883,7 +1883,7 @@
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR",
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Mesh UNMEASURABLE",
    "tests": "m27.gen.Loft.Mesh"
   },
   {
@@ -1910,34 +1910,34 @@
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: MeshBlend refused | never measured",
+   "evidence": "results7b: MeshBlend refused | never measured | compare27 round 34 (a27b): gen.Blend.Mesh UNMEASURABLE",
    "tests": "m27.gen.Blend.Mesh"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Difference",
    "softimage": "Boolean Difference (ApplyTopoOp)",
    "afterimage": "live; new polymsh boolean (244pts/273f); selection cube,sphere->boolean / says: Boolean difference of cube and sphere made boolean (273 polygons; the originals are kept)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR)",
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Difference DIFF",
    "tests": "m27.gen.Boolean.Difference"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Intersect",
    "softimage": "Boolean Intersection (ApplyTopoOp)",
    "afterimage": "live; new polymsh boolean (58pts/112f); selection cube,sphere->boolean / says: Boolean intersect of cube and sphere made boolean (112 polygons; the originals are kept)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR)",
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Intersect DIFF",
    "tests": "m27.gen.Boolean.Intersect"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Union",
    "softimage": "Boolean Union (ApplyTopoOp)",
    "afterimage": "live; new polymsh boolean (192pts/161f); selection cube,sphere->boolean / says: Boolean union of cube and sphere made boolean (161 polygons; the originals are kept)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR)",
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Union DIFF",
    "tests": "m27.gen.Boolean.Union"
   },
   {
@@ -1946,16 +1946,16 @@
    "afterimage": "live; new polymsh polymsh (4pts/1f); geometry cube 8/6->8/5; selection cube->polymsh; components polygon[0]->polygon[] / says: Extracted 1 polygon(s) into polymsh",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.ExtractPolygons.delete N.A.",
    "tests": "m27.gen.ExtractPolygons.delete"
   },
   {
    "entry": "Create > Poly. Mesh > Extract Polygons (keep)",
    "softimage": "Extract polygons (ApplyGenOp \"ExtractPolygonsOp\", keep)",
    "afterimage": "live; new polymsh polymsh (4pts/1f); selection cube->polymsh; components polygon[0]->polygon[] / says: Extracted 1 polygon(s) into polymsh (kept on cube)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.ExtractPolygons.keep MATCH",
    "tests": "m27.gen.ExtractPolygons.keep"
   },
   {
@@ -1964,34 +1964,34 @@
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept); 0 pair(s) of border points within 0.5 were welded",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE",
    "tests": "m27.gen.MeshMerge"
   },
   {
    "entry": "Create > Poly. Mesh > Subdivision",
    "softimage": "Apply MeshSubdivide (ApplyGenOp)",
    "afterimage": "live; new polymsh subdivision (242pts/240f); selection cube,sphere->subdivision / says: Subdivision surface subdivision made from sphere",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.MeshSubdivide.* ERROR (it is a generator, not a topology operator)",
+   "evidence": "topo.MeshSubdivide.* ERROR (it is a generator, not a topology operator) | compare27 round 34 (a27b): gen.MeshSubdivide.cube MATCH, gen.MeshSubdivide.grid MATCH",
    "tests": "m27.gen.MeshSubdivide.cube/.grid"
   },
   {
    "entry": "Create > Poly. Mesh > Curves To Mesh",
    "softimage": "CurveList to Mesh (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (32pts/1f); selection circle,arc->polymsh / says: Made a polygon from circle",
-   "category": "MATCHED",
+   "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "compare27.py: results4 opall.ApplyGenOp.CurveListToMesh MATCH (48 points in order, 1 polygon; F=same-set, measured polygon starts at point 17). Only measured case; open/degree-1/holed inputs untested | before: measured: results4 opall.ApplyGenOp.CurveListToMesh (circle: one 48-point polygon, 3 points per span); AfterImage made a 32-point polygon; gen.CurveToMesh.* ERROR",
+   "evidence": "compare27.py: results4 opall.ApplyGenOp.CurveListToMesh MATCH (48 points in order, 1 polygon; F=same-set, measured polygon starts at point 17). Only measured case; open/degree-1/holed inputs untested | before: measured: results4 opall.ApplyGenOp.CurveListToMesh (circle: one 48-point polygon, 3 points per span); AfterImage made a 32-point polygon; gen.CurveToMesh.* ERROR | compare27 round 34 (a27b): gen.CurvesToMesh.circle MATCH, gen.CurvesToMesh.square MATCH, gen.CurvesToMesh.hole DIFF, gen.CurvesToMesh.arc MATCH",
    "tests": "m27.gen.CurvesToMesh.circle/.square/.hole/.arc"
   },
   {
    "entry": "Create > Poly. Mesh > Nurbs To Mesh",
    "softimage": "Nurbs to Mesh (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (289pts/256f); selection grid->polymsh / says: Converted to polygon mesh polymsh",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.NurbsToMesh.grid MATCH, gen.NurbsToMesh.sphere DIFF",
    "tests": "m27.gen.NurbsToMesh.grid/.sphere"
   },
   {
@@ -2025,9 +2025,9 @@
    "entry": "Create > Skeleton > Chain Up-Vector",
    "softimage": "Chain Up-Vector (ApplyOp)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainUpVector DIFF",
    "tests": "m27.skel.ChainUpVector"
   },
   {
@@ -2036,7 +2036,7 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE",
    "tests": "m27.skel.ChainPreferredAxis"
   },
   {
@@ -2054,7 +2054,7 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.BreakChainAtBone NOCHANGE",
    "tests": "m27.skel.BreakChainAtBone"
   },
   {
@@ -2070,18 +2070,18 @@
    "entry": "Create > Skeleton > Set Minimum Rotation Limit",
    "softimage": "Set Bone Min Rot Limit (SetBoneMinRotLimit)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.SetMinRotLimit MATCH",
    "tests": "m27.skel.SetMinRotLimit"
   },
   {
    "entry": "Create > Skeleton > Set Maximum Rotation Limit",
    "softimage": "Set Bone Max Rot Limit (SetBoneMaxRotLimit)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.SetMaxRotLimit MATCH",
    "tests": "m27.skel.SetMaxRotLimit"
   },
   {
@@ -2090,7 +2090,7 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ResetBoneToPreferredRotation UNMEASURABLE",
    "tests": "m27.skel.ResetBoneToPreferredRotation"
   },
   {
@@ -2099,7 +2099,7 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.AlignRootToFirstBone NOCHANGE",
    "tests": "m27.skel.AlignRootToFirstBone"
   },
   {
@@ -2108,7 +2108,7 @@
    "afterimage": "live / says: Key set at frame 1 on root",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.KeyAllBoneRotations NOCHANGE",
    "tests": "m27.skel.KeyAllBoneRotations"
   },
   {
@@ -2117,7 +2117,7 @@
    "afterimage": "live; new chain chain (6pts/1f); selection arc->chain / says: Made chain chain with 5 bones along arc",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE",
    "tests": "m27.skel.CreateChainFromCurve"
   },
   {
@@ -2151,9 +2151,9 @@
    "entry": "Create > Skeleton > Duplicate Symmetry",
    "softimage": "Duplicate symmetry (DuplicateSymmetry)",
    "afterimage": "live; new null root1 (6pts/3f); selection root->root1 / says: Mirrored root across the YZ plane",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.DuplicateSymmetry.chain DIFF, skel.DuplicateSymmetry.cube MATCH",
    "tests": "m27.skel.DuplicateSymmetry.chain/.cube"
   },
   {
@@ -2178,9 +2178,9 @@
    "entry": "Create > Skeleton > Set Neutral Pose",
    "softimage": "Set Neutral Pose (SetNeutralPose)",
    "afterimage": "live / says: Neutral pose set: the transform fields read zero and the shape stays where it is",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.SetRemoveNeutralPose MATCH",
    "tests": "m27.skel.SetRemoveNeutralPose"
   },
   {
@@ -2214,9 +2214,9 @@
    "entry": "Create > Model > New Model",
    "softimage": "Create Model (CreateModel)",
    "afterimage": "live; new group Model (0pts/0f); selection cube->Model / says: Model holds cube",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): model.NewModel DIFF",
    "tests": "m27.model.NewModel"
   },
   {
@@ -2241,9 +2241,9 @@
    "entry": "Create > Text > Curves",
    "softimage": "Curve Text (CreatePrim)",
    "afterimage": "live; opens a dialog / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws its own block font; the operator CurveListToPlanar/SolidMeshForText was measured on a circle only)",
+   "evidence": "never measured (AfterImage draws its own block font; the operator CurveListToPlanar/SolidMeshForText was measured on a circle only) | compare27 round 34 (a27b): text.Curves DIFF",
    "tests": "m27.text.Curves"
   },
   {
@@ -2295,45 +2295,45 @@
    "entry": "Modify > Component > Set User Normals > Average",
    "softimage": "Average User Normals (AverageUserNormals)",
    "afterimage": "live / says: Average: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Average DIFF",
    "tests": "m27.unrm.Average"
   },
   {
    "entry": "Modify > Component > Set User Normals > Vertex",
    "softimage": "Set Vertex User Normals (SetVertexUserNormals)",
    "afterimage": "live / says: Vertex: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Vertex DIFF",
    "tests": "m27.unrm.Vertex"
   },
   {
    "entry": "Modify > Component > Set User Normals > Polygon",
    "softimage": "Set Polygon User Normals (SetPolygonUserNormals)",
    "afterimage": "live / says: Polygon: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Polygon DIFF",
    "tests": "m27.unrm.Polygon"
   },
   {
    "entry": "Modify > Component > Set User Normals > Invert",
    "softimage": "Invert User Normals (InvertUserNormals)",
    "afterimage": "live / says: Invert: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Invert DIFF",
    "tests": "m27.unrm.Invert"
   },
   {
    "entry": "Modify > Component > Set User Normals > Normalize",
    "softimage": "Normalize User Normals (NormalizeUserNormals)",
    "afterimage": "live / says: Normalize: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Normalize DIFF",
    "tests": "m27.unrm.Normalize"
   },
   {
@@ -2349,45 +2349,45 @@
    "entry": "Modify > Component > Set User Normals > Copy",
    "softimage": "Copy User Normals (CopyUserNormals)",
    "afterimage": "live / says: Copied the normal of point 0",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.CopyPaste DIFF",
    "tests": "m27.unrm.CopyPaste"
   },
   {
    "entry": "Modify > Component > Set User Normals > Paste",
    "softimage": "Paste User Normals (PasteUserNormals)",
    "afterimage": "live / says: Copy a normal first",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.CopyPaste DIFF",
    "tests": "m27.unrm.CopyPaste"
   },
   {
    "entry": "Modify > Component > Set User Normals > Reset",
    "softimage": "Reset User Normals (ResetUserNormals)",
    "afterimage": "live / says: User normals removed from cube; normals are automatic again",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Reset DIFF",
    "tests": "m27.unrm.Reset"
   },
   {
    "entry": "Modify > Component > Set User Normals > User",
    "softimage": "Create User Normals (CreateUserNormals)",
    "afterimage": "live / says: User: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.User DIFF",
    "tests": "m27.unrm.User"
   },
   {
    "entry": "Modify > Component > Set User Normals > Auto",
    "softimage": "Remove User Normals (RemoveUserNormals)",
    "afterimage": "live / says: User normals removed from cube; normals are automatic again",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines)",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Auto DIFF",
    "tests": "m27.unrm.Auto"
   },
   {
@@ -2450,7 +2450,7 @@
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: Attach/Detach Volume Deform: cube now acts on sphere; move it (scale it to change its reach)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.VolumeDeform ERROR)",
+   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE",
    "tests": "m27.comp.AttachVolumeDeform"
   },
   {
@@ -2475,9 +2475,9 @@
    "entry": "Modify > Component > Mark Hard Edge/Vertex",
    "softimage": "Mark Hard Edge Vertex (ApplyOp \"MarkHardEdgeVertex\")",
    "afterimage": "live / says: Marked 2 point(s) hard on cube (stored; shading is not affected in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage stores the flag only (shading unchanged)",
+   "evidence": "never measured; AfterImage stores the flag only (shading unchanged) | compare27 round 34 (a27b): comp.MarkHardEdgeVertex.edge MATCH, comp.MarkHardEdgeVertex.pnt NOCHANGE",
    "tests": "m27.comp.MarkHardEdgeVertex.edge/.pnt"
   },
   {
@@ -2486,7 +2486,7 @@
    "afterimage": "live / says: Crease value 1 stored on 2 point(s) of cube (stored; not drawn in the preview)",
    "category": "RECORDED-ONLY",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage stores the value only (not used by any subdivision)",
+   "evidence": "never measured; AfterImage stores the value only (not used by any subdivision) | compare27 round 34 (a27b): comp.SetEdgeCreaseValue.edge NOCHANGE, comp.SetEdgeCreaseValue.pnt NOCHANGE",
    "tests": "m27.comp.SetEdgeCreaseValue.edge/.pnt"
   },
   {
@@ -2502,45 +2502,45 @@
    "entry": "Modify > Curve > Add-Point Tool by CVs",
    "softimage": "Add Point on Curve Tool by CVs (AddPointOnCurveToolByCVs)",
    "afterimage": "live; starts tool draw / says: Add-Point Tool by CVs: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByCVs DIFF",
    "tests": "m27.crvmod.AddPointByCVs"
   },
   {
    "entry": "Modify > Curve > Add-Point Tool by Bezier-Knot Points",
    "softimage": "Add Point on Curve Tool by Bezier-Knot Points (AddPointOnCurveToolByBezierKnotPoints)",
    "afterimage": "live; starts tool draw / says: Add-Point Tool by Bezier-Knot Points: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByKnotPoints DIFF",
    "tests": "m27.crvmod.AddPointByKnotPoints"
   },
   {
    "entry": "Modify > Curve > Add-Point Tool by Knot Points",
    "softimage": "Add Point on Curve Tool by Knot Points (AddPointOnCurveToolByKnotPoints)",
    "afterimage": "live; starts tool draw / says: Add-Point Tool by Knot Points: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByKnotPoints DIFF",
    "tests": "m27.crvmod.AddPointByKnotPoints"
   },
   {
    "entry": "Modify > Curve > Delete Point Tool",
    "softimage": "Delete Point on Curve Tool (DelPointOnCurveTool)",
    "afterimage": "live; starts tool draw / says: Delete Point Tool: click points of the selected curve to delete them; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.DeletePoint DIFF",
    "tests": "m27.crvmod.DeletePoint"
   },
   {
    "entry": "Modify > Curve > Remove Knots",
    "softimage": "Curve Remove Knot (ApplyTopoOp)",
    "afterimage": "live; geometry arc 17/1->15/1; components point[3,8]->point[] / says: Removed the selected knots of arc: 15 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.RemoveKnots DIFF",
    "tests": "m27.crvmod.RemoveKnots"
   },
   {
@@ -2549,7 +2549,7 @@
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles: arc now runs smoothly through its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandles UNMEASURABLE",
    "tests": "m27.crvmod.AlignBezierHandles"
   },
   {
@@ -2558,7 +2558,7 @@
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles Back to Forward: arc now runs smoothly through its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesBackToForward UNMEASURABLE",
    "tests": "m27.crvmod.AlignBezierHandlesBackToForward"
   },
   {
@@ -2567,7 +2567,7 @@
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles Forward to Back: arc now runs smoothly through its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesForwardToBack UNMEASURABLE",
    "tests": "m27.crvmod.AlignBezierHandlesForwardToBack"
   },
   {
@@ -2621,7 +2621,7 @@
    "afterimage": "live; geometry arc 17/1->33/1 / says: Inserted a knot in every segment of arc: 33 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.InsertKnot UNMEASURABLE",
    "tests": "m27.crvmod.InsertKnot"
   },
   {
@@ -2630,7 +2630,7 @@
    "afterimage": "live / says: Inverted arc",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Inverse UNMEASURABLE",
    "tests": "m27.crvmod.Inverse"
   },
   {
@@ -2639,7 +2639,7 @@
    "afterimage": "live / says: arc is now closed",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.OpenClose NOCHANGE, crvmod.OpenClose.circle NOCHANGE",
    "tests": "m27.crvmod.OpenClose(.circle)"
   },
   {
@@ -2648,25 +2648,25 @@
    "afterimage": "live / says: Shifted the start of arc: 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.ShiftU UNMEASURABLE",
    "tests": "m27.crvmod.ShiftU"
   },
   {
    "entry": "Modify > Curve > Clean",
    "softimage": "Curve Clean (ApplyTopoOp)",
    "afterimage": "live / says: Cleaned arc: 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Clean DIFF",
    "tests": "m27.crvmod.Clean"
   },
   {
    "entry": "Modify > Curve > Raise Degree",
    "softimage": "Raise Nurbs Curve Degree (ApplyTopoOp)",
    "afterimage": "live; geometry arc 17/1->34/1 / says: Raised the degree of (smoothed) arc: 34 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.RaiseDegree MATCH",
    "tests": "m27.crvmod.RaiseDegree"
   },
   {
@@ -2675,7 +2675,7 @@
    "afterimage": "live / says: Reparameterized arc: 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE",
    "tests": "m27.crvmod.Reparameterize"
   },
   {
@@ -2684,7 +2684,7 @@
    "afterimage": "live; opens a dialog / says: Created arc",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.SetKnotsMultiplicity NOCHANGE",
    "tests": "m27.crvmod.SetKnotsMultiplicity"
   },
   {
@@ -2693,7 +2693,7 @@
    "afterimage": "live; new crvlist crvlist (49pts/1f); selection circle,arc->crvlist / says: Merged two curves into crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Stitch UNMEASURABLE",
    "tests": "m27.crvmod.Stitch"
   },
   {
@@ -2702,7 +2702,7 @@
    "afterimage": "live; geometry grid 289/256->306/272 / says: Insert Knot Curve on grid: 18 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.InsertKnotCurve UNMEASURABLE",
    "tests": "m27.srfmod.InsertKnotCurve"
   },
   {
@@ -2711,16 +2711,16 @@
    "afterimage": "live; geometry grid 289/256->272/240 / says: Remove Knot on grid: 16 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.RemoveKnot UNMEASURABLE",
    "tests": "m27.srfmod.RemoveKnot"
   },
   {
    "entry": "Modify > Surf. Mesh > Invert Normals",
    "softimage": "Surface Curve Inverse (ApplyTopoOp)",
    "afterimage": "live / says: Invert Polygon on grid: 289 points, 256 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.InvertNormals MATCH",
    "tests": "m27.srfmod.InvertNormals"
   },
   {
@@ -2729,34 +2729,34 @@
    "afterimage": "live; geometry grid 289/256->289/272 / says: Open/Close on grid: 17 by 17 points, closed across",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE",
    "tests": "m27.srfmod.OpenClose"
   },
   {
    "entry": "Modify > Surf. Mesh > Shift UV",
    "softimage": "Surface Shift (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->289/256 / says: Shift UV on grid: 17 by 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV DIFF",
    "tests": "m27.srfmod.ShiftUV"
   },
   {
    "entry": "Modify > Surf. Mesh > Swap UV",
    "softimage": "Surface Swap (ApplyTopoOp)",
    "afterimage": "live / says: Swap UV on grid: 17 by 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.SwapUV MATCH",
    "tests": "m27.srfmod.SwapUV"
   },
   {
    "entry": "Modify > Surf. Mesh > Clean",
    "softimage": "Surface Clean (ApplyTopoOp)",
    "afterimage": "live / says: Cleaned on grid: 289 points, 256 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Clean DIFF",
    "tests": "m27.srfmod.Clean"
   },
   {
@@ -2765,7 +2765,7 @@
    "afterimage": "live / says: Reparameterize on grid: 17 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Reparameterize NOCHANGE",
    "tests": "m27.srfmod.Reparameterize"
   },
   {
@@ -2774,7 +2774,7 @@
    "afterimage": "live; geometry grid 289/256->306/272 / says: Extend to Curve on grid: 18 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE",
    "tests": "m27.srfmod.ExtendToCurve"
   },
   {
@@ -2783,7 +2783,7 @@
    "afterimage": "live; geometry grid 289/256->289/256; geometry grid1 289/256->289/256 / says: Stitch on grid: 17 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE",
    "tests": "m27.srfmod.Stitch"
   },
   {
@@ -2792,7 +2792,7 @@
    "afterimage": "live; new surfmsh grid_a (153pts/128f); new surfmsh grid_b (153pts/128f); removed grid; selection grid->grid_a,grid_b / says: Snipped grid into grid_a and grid_b",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Snip UNMEASURABLE",
    "tests": "m27.srfmod.Snip"
   },
   {
@@ -2801,7 +2801,7 @@
    "afterimage": "live / says: The curve, seen from above, does not cover any part of grid",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.TrimByProjection NOCHANGE",
    "tests": "m27.srfmod.TrimByProjection"
   },
   {
@@ -2810,7 +2810,7 @@
    "afterimage": "live / says: Nothing is trimmed",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.DeleteTrim NOCHANGE",
    "tests": "m27.srfmod.DeleteTrim"
   },
   {
@@ -2819,7 +2819,7 @@
    "afterimage": "live; starts tool tool2 / says: Add/Edit Polygon Tool: click three or more points, then press Enter; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; operator PolygonAdd tested",
+   "evidence": "interactive tool; operator PolygonAdd tested | compare27 round 34 (a27b): poly.AddPolygon UNMEASURABLE",
    "tests": "m27.poly.AddPolygon"
   },
   {
@@ -2828,25 +2828,25 @@
    "afterimage": "live; starts tool tool2 / says: Add Edge Tool: click two points of one polygon to join them; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; its operator AddEdge is MATCHED (cmp12 4/4, cmp16 3/3) when applied by script, the tool path is not compared",
+   "evidence": "interactive tool; its operator AddEdge is MATCHED (cmp12 4/4, cmp16 3/3) when applied by script, the tool path is not compared | compare27 round 34 (a27b): poly.AddEdge.pnts NOCHANGE",
    "tests": "m27.poly.AddEdge.pnts"
   },
   {
    "entry": "Modify > Poly. Mesh > Add Smooth Edge Loop Tool",
    "softimage": "Add Smooth Edge Loop Tool (split edge, parallel loop)",
    "afterimage": "live; starts tool tool2 / says: Add Smooth Edge Loop Tool: click an edge; a loop is added across the quads it runs through (not smoothed); Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; never measured",
+   "evidence": "interactive tool; never measured | compare27 round 34 (a27b): poly.AddSmoothEdgeLoop DIFF",
    "tests": "m27.poly.AddSmoothEdgeLoop"
   },
   {
    "entry": "Modify > Poly. Mesh > Add Vertex Tool",
    "softimage": "Split Edge Tool (operator SplitEdge)",
    "afterimage": "live; geometry cube 8/6->20/6; components polygon[0]->polygon[] / says: Split 12 edge(s) on cube: 20 points, 6 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; AfterImage splits every edge of the selection at once",
+   "evidence": "interactive tool; AfterImage splits every edge of the selection at once | compare27 round 34 (a27b): poly.AddVertex DIFF",
    "tests": "m27.poly.AddVertex"
   },
   {
@@ -2880,9 +2880,9 @@
    "entry": "Modify > Poly. Mesh > Weld Point Tool",
    "softimage": "Weld Point Tool (operator WeldPoints)",
    "afterimage": "live; geometry cube 8/6->5/5; components polygon[0]->polygon[] / says: Collapse on cube: 5 points, 5 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; AfterImage collapses the selection instead of welding one point onto another",
+   "evidence": "interactive tool; AfterImage collapses the selection instead of welding one point onto another | compare27 round 34 (a27b): poly.WeldPointTool MATCH",
    "tests": "m27.poly.WeldPointTool"
   },
   {
@@ -2916,9 +2916,9 @@
    "entry": "Modify > Poly. Mesh > Disconnect Components",
    "softimage": "Disconnect Component (operator DisconnectComponent)",
    "afterimage": "live; geometry cube 8/6->12/6; components polygon[0]->polygon[] / says: Disconnected 1 polygon(s) on cube: 12 points, 6 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly DIFF, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt DIFF",
    "tests": "m27.poly.DisconnectComponent.poly/.edge/.pnt"
   },
   {
@@ -2934,27 +2934,27 @@
    "entry": "Modify > Poly. Mesh > Dissolve and Clean Adjacent Vertices",
    "softimage": "Dissolve & Clean Adjacent Vertices (operator DissolveClean)",
    "afterimage": "live; geometry grid 81/64->80/61; components point[40]->point[] / says: Dissolve Component on grid: 80 points, 61 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.DissolveAndCleanAdjacentVertices.* ERROR (preset is DissolveClean)",
+   "evidence": "topo.DissolveAndCleanAdjacentVertices.* ERROR (preset is DissolveClean) | compare27 round 34 (a27b): poly.DissolveClean.Cube.pnt0 DIFF, poly.DissolveClean.Grid.pnt40 MATCH, poly.DissolveClean.Grid.edge DIFF, poly.DissolveClean.Cube.poly0 NOCHANGE",
    "tests": "m27.poly.DissolveClean.*"
   },
   {
    "entry": "Modify > Poly. Mesh > Duplicate Polygons",
    "softimage": "Duplicate Mesh Component (DuplicateMeshComponent)",
    "afterimage": "live; geometry cube 8/6->12/7; components polygon[0]->polygon[6] / says: Duplicated 1 polygon(s) on cube as 1 piece. Drag with the Translate tool to move them",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset)",
+   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons DIFF",
    "tests": "m27.poly.DuplicatePolygons"
   },
   {
    "entry": "Modify > Poly. Mesh > Duplicate Polygons Along Curve",
    "softimage": "Duplicate Polygons Along Curve (operator DuplicatePolygonsAlongCurve)",
    "afterimage": "live; geometry cube 8/6->32/27 / says: Duplicated 1 polygon(s) along arc",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.DuplicatePolygonsAlongCurve DIFF",
    "tests": "m27.poly.DuplicatePolygonsAlongCurve"
   },
   {
@@ -2979,9 +2979,9 @@
    "entry": "Modify > Poly. Mesh > Extrude Along Curve",
    "softimage": "Extrude Component Along Curve (ApplyTopoOp \"ExtrudeComponent\")",
    "afterimage": "live; geometry cube 8/6->32/30 / says: Extruded 1 polygon(s) along arc",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.ExtrudeComponent.* ERROR (needs a curve input)",
+   "evidence": "topo.ExtrudeComponent.* ERROR (needs a curve input) | compare27 round 34 (a27b): poly.ExtrudeAlongCurve DIFF",
    "tests": "m27.poly.ExtrudeAlongCurve"
   },
   {
@@ -3006,27 +3006,27 @@
    "entry": "Modify > Poly. Mesh > Apply Thickness",
    "softimage": "Apply Thickness (ApplyThickness)",
    "afterimage": "live; geometry cube 8/6->16/12; components polygon[0]->polygon[] / says: Applied thickness 0.4 on cube: 16 points, 12 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplyThickness.grid DIFF",
    "tests": "m27.poly.ApplyThickness.grid"
   },
   {
    "entry": "Modify > Poly. Mesh > Apply Slice Between Two Vertices",
    "softimage": "Apply Slice Between Two Vertices (ApplySliceBetweenTwoVertices)",
    "afterimage": "live / says: The two points are already joined by an edge",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplySliceBetweenTwoVertices DIFF",
    "tests": "m27.poly.ApplySliceBetweenTwoVertices"
   },
   {
    "entry": "Modify > Poly. Mesh > Cap Hole",
    "softimage": "Cap Hole (CapHole)",
    "afterimage": "live; geometry cube 8/5->8/6 / says: Capped holes on cube: 8 points, 6 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.Cap.* ERROR (Cap is a curve operator; Cap Hole is an ICE compound)",
+   "evidence": "topo.Cap.* ERROR (Cap is a curve operator; Cap Hole is an ICE compound) | compare27 round 34 (a27b): poly.CapHole MATCH, poly.FillHole UNMEASURABLE",
    "tests": "m27.poly.CapHole / FillHole"
   },
   {
@@ -3116,34 +3116,34 @@
    "afterimage": "live; components polygon[0]->polygon[] / says: Turned the internal edge of the quads on cube: 8 points, 6 polygons",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.TurnPolygonInternalEdges UNMEASURABLE",
    "tests": "m27.poly.TurnPolygonInternalEdges"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Difference",
    "softimage": "Boolean Difference (ApplyTopoOp)",
    "afterimage": "live; geometry cube 8/6->244/273; selection cube,sphere->cube / says: Boolean difference applied to cube (sphere is hidden): 273 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Difference DIFF",
    "tests": "m27.poly.Boolean.Difference"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Intersect",
    "softimage": "Boolean Intersection (ApplyTopoOp)",
    "afterimage": "live; geometry cube 8/6->58/112; selection cube,sphere->cube / says: Boolean intersect applied to cube (sphere is hidden): 112 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Intersect DIFF",
    "tests": "m27.poly.Boolean.Intersect"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Union",
    "softimage": "Boolean Union (ApplyTopoOp)",
    "afterimage": "live; geometry cube 8/6->192/161; selection cube,sphere->cube / says: Boolean union applied to cube (sphere is hidden): 161 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Union DIFF",
    "tests": "m27.poly.Boolean.Union"
   },
   {
@@ -3195,9 +3195,9 @@
    "entry": "Modify > Poly. Mesh > Triangulate",
    "softimage": "Triangulate ()",
    "afterimage": "live; geometry cube 8/6->8/12 / says: Triangulated cube: 12 triangles",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.Triangulate.* ERROR (preset is TriangulatePolygons)",
+   "evidence": "topo.Triangulate.* ERROR (preset is TriangulatePolygons) | compare27 round 34 (a27b): poly.Triangulate.Cube.obj MATCH, poly.Triangulate.Cube.poly0 MATCH, poly.Triangulate.Sphere.obj MATCH, poly.Triangulate.Grid.poly01 MATCH",
    "tests": "m27.poly.Triangulate.*"
   },
   {
@@ -3224,16 +3224,16 @@
    "afterimage": "live / says: cube needs two open borders with the same number of points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "opall.ApplyOp.BridgeEdges measured settings only",
+   "evidence": "opall.ApplyOp.BridgeEdges measured settings only | compare27 round 34 (a27b): poly.BridgeBoundaryEdges UNMEASURABLE, poly.BridgeBoundaryEdges.grids NOCHANGE",
    "tests": "m27.poly.BridgeBoundaryEdges(.grids)"
   },
   {
    "entry": "Modify > Deform > by Curve",
    "softimage": "Deform by Curve (ApplyOp)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycurve; selection sphere,arc->sphere / says: by Curve: sphere now follows arc (position along the curve only, no twisting)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCurve MATCH",
    "tests": "m27.deform2.byCurve"
   },
   {
@@ -3242,43 +3242,43 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycage; selection sphere,cube->cube / says: by Cage: sphere now follows cube; drag the cage's points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE",
    "tests": "m27.deform2.byCage"
   },
   {
    "entry": "Modify > Deform > by Lattice",
    "softimage": "Deform by Lattice (ApplyOp)",
    "afterimage": "live; new lattice lattice (125pts/75f); stack sphere: bylattice; selection sphere->lattice / says: Lattice lattice (4 subdivisions each way) now deforms sphere: drag its points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byLattice DIFF",
    "tests": "m27.deform2.byLattice"
   },
   {
    "entry": "Modify > Deform > by Spine",
    "softimage": "Deform by Spine (ApplyDeformBySpine)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycurve; selection sphere,arc->sphere / says: by Spine: sphere now follows arc (position along the curve only, no twisting)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySpine DIFF",
    "tests": "m27.deform2.bySpine"
   },
   {
    "entry": "Modify > Deform > by Surface",
    "softimage": "Deform by Surface (ApplyOp)",
    "afterimage": "live; stack sphere: bysurf; selection sphere,grid->grid / says: by Surface: grid now acts on sphere; move it",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySurface DIFF",
    "tests": "m27.deform2.bySurface"
   },
   {
    "entry": "Modify > Deform > by Volume",
    "softimage": "Deform by Volume (ApplyPropVolumeOp)",
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: by Volume: cube now acts on sphere; move it (scale it to change its reach)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF",
    "tests": "m27.deform2.byVolume"
   },
   {
@@ -3341,7 +3341,7 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: foot; selection sphere,cube->cube / says: Footprints  (ice): cube now acts on sphere; move it",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.Footprints UNMEASURABLE",
    "tests": "m27.deform2.Footprints"
   },
   {
@@ -3375,9 +3375,9 @@
    "entry": "Modify > Deform > Shrink Wrap",
    "softimage": "Shrink Wrap (ApplyOp)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: shrink; selection sphere,cube->sphere / says: Shrink Wrap: sphere now follows cube",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.ShrinkWrap MATCH",
    "tests": "m27.deform2.ShrinkWrap"
   },
   {
@@ -3395,7 +3395,7 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: wave / says: Wave on sphere: ampl=0.5, wavelength=4, phase=0, axis=0",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "deform.Wave.* ERROR (needs a wave control object)",
+   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE",
    "tests": "m27.deform2.Wave"
   },
   {
@@ -3420,9 +3420,9 @@
    "entry": "Modify > Deform > Cluster Center",
    "softimage": "Deform by Cluster Center (ApplyOp)",
    "afterimage": "live; new null cluster_center (6pts/3f); stack cube: center; selection cube->cluster_center; components point[0,1]->object[] / says: cluster_center now carries 2 points of cube: move it",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused)",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.ClusterCenter NOCHANGE, deform2.ClusterCenterWithNull DIFF",
    "tests": "m27.deform2.ClusterCenter(+WithNull)"
   },
   {
@@ -3528,18 +3528,18 @@
    "entry": "Edit > Undo",
    "softimage": "Undo",
    "afterimage": "live; removed cube; selection cube-> / says: Undo",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): edit.UndoRedo MATCH",
    "tests": "m27.edit.UndoRedo"
   },
   {
    "entry": "Edit > Redo",
    "softimage": "Redo",
    "afterimage": "live; removed cube; selection cube-> / says: Redo",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): edit.UndoRedo MATCH",
    "tests": "m27.edit.UndoRedo"
   },
   {
@@ -3582,18 +3582,18 @@
    "entry": "Edit > Delete Selected",
    "softimage": "Delete Selected ()",
    "afterimage": "live; removed cube; selection cube-> / says: Deleted cube",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): edit.DeleteSelected MATCH",
    "tests": "m27.edit.DeleteSelected"
   },
   {
    "entry": "Edit > Select All",
    "softimage": "Select All Objects (SelectAll)",
    "afterimage": "live / says: Selected all 1 objects",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare27 round 34 (a27b): edit.SelectAll MATCH",
    "tests": "m27.edit.SelectAll"
   },
   {
@@ -3605,5 +3605,12 @@
    "evidence": "a tool to move the pivot interactively (AfterImage opens a pick list)",
    "tests": ""
   }
- ]
+ ],
+ "totals_round33": {
+  "MATCHED": 79,
+  "DIFFERENT": 31,
+  "UNMEASURED-BUILT": 215,
+  "NOT-APPLICABLE": 21,
+  "RECORDED-ONLY": 53
+ }
 }

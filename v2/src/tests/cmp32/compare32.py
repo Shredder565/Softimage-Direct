@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """compare32.py: the m32.* tests of next_tests_32.py against the measurements, run in AfterImage (this workspace's build).
-No m32 line is measured yet: every case then prints UNMEASURED and AfterImage's own result (what it predicts), so the compare is ready
-when a batch with these tests comes back (it reads every golden/softimage-results*.txt).
+The m32 lines are measured in softimage-results8.txt (52 tests); a case missing from every golden/softimage-results*.txt prints UNMEASURED.
+Where a test lists the same thing twice (" again:", " after:"), the LAST listing is compared: AfterImage's side reports the state at the end of the test.
 MATCH rules once measured:
  - geometry (hard.*, crease.*): same point count, polygon count, every point within 0.001 in the same order (P), polygons the same lists (F);
  - clusters (wmap.*, symmap.*, vcolor.*): the same clusters (name, type pnt/sample, element count) with the same property names, in order;
@@ -80,8 +80,9 @@ def parse_geo(r):
     return dict(pts=int(m.group(2)), polys=int(m.group(3)) if m.group(3) else None, P=P, F=F)
 
 def parse_cls(r):
-    m = re.search(r' cls\[(.*?)\] props\[', r)
-    if not m: return None
+    ms = list(re.finditer(r' cls\[(.*?)\] props\[', r))  # the last listing: the state at the end of the test (ours is the end state)
+    if not ms: return None
+    m = ms[-1]
     out = []
     for c in re.finditer(r'([^:;{}\[\]]+):(\w+):(\d+)\{([^}]*)\};', m.group(1)):
         out.append([c.group(1), c.group(2), int(c.group(3)), [p.split('/')[0] for p in c.group(4).split(';') if p]])
@@ -92,7 +93,7 @@ def parse_kids(r):
     if not m: return None
     out = []
     for k in m[-1].split(';'):
-        q = re.match(r'([^:]+):\S+ \S+@[^ ]* local@([^ ;]*)', k.strip())
+        q = re.match(r'([^:]+):[^@]*@[^ ]* local@([^ ;]*)', k.strip())  # the type may hold a space ("Texture Support")
         if q:
             v = [float(x) for x in q.group(2).split(',') if x]
             out.append([q.group(1), v[0:3], v[3:6], v[6:9]])
@@ -153,6 +154,19 @@ async def measured_cases(pg, verbose):
     bad = len(r['v']) != g['pts'] or len(r['f']) != g['polys'] or any(max(abs(a - b) for a, b in zip(p, r['v'][i])) > 1e-3 for i, p in enumerate(g['P'])) or r['f'] != g['F']
     tot += 1; ok += not bad
     print('%-10s %s (by index: %d points, %d polygons, the first %d points and every polygon list)' % ('DIFF' if bad else 'MATCH', SYM, g['pts'], g['polys'], len(g['P'])))
+    # Local Subdivision Refinement numbering (engine37): the earlier measurements, now compared by point index and polygon list
+    # (cmp12 / cmp16 compare them by position, which does not see the numbering)
+    for f, name, prim, ids, lvl in [('softimage-results.txt', 'topo.MeshLocalSubdivision.Cube.poly0', 'Cube', [0], 1),
+                                    ('softimage-results.txt', 'topo.MeshLocalSubdivision.Cube.poly01', 'Cube', [0, 1], 1),
+                                    ('softimage-results.txt', 'topo.MeshLocalSubdivision.Grid.poly0', 'Grid', [0], 1),
+                                    ('softimage-results.txt', 'topo.MeshLocalSubdivision.Sphere.poly0', 'Sphere', [0], 1),
+                                    ('softimage-results3.txt', 'toposweep.MeshLocalSubdivision.Cube.poly0', 'Cube', [0], 2),
+                                    ('softimage-results3.txt', 'toposweep.MeshLocalSubdivision.Grid.poly0', 'Grid', [0], 2)]:
+        l = meas_line(f, name); g = parse_geo(l[l.index('polymsh'):])
+        r = await pg.evaluate("()=>{objs=[];setSel([]);prim('%s','polymsh',1);const o=sel;setSel([o]);comp='polygon';cs.clear();%s.forEach(i=>cs.add(i));topo12('MeshLocalSubdivision',{subdivisionlevel:%d});return {v:o.v,f:o.f}}" % (prim, json.dumps(ids), lvl))
+        bad = len(r['v']) != g['pts'] or len(r['f']) != g['polys'] or any(max(abs(a - b) for a, b in zip(p, r['v'][i])) > 1e-3 for i, p in enumerate(g['P'])) or (g['F'] is not None and r['f'] != g['F'])
+        tot += 1; ok += not bad
+        print('%-10s %s (by index: %d points, %d polygons%s)' % ('DIFF' if bad else 'MATCH', name, g['pts'], g['polys'], '' if g['F'] is not None else '; polygon list not in the measurement'))
     print('MEASURED-CASES %d/%d' % (ok, tot))
 
 async def main():

@@ -1,4 +1,4 @@
-# compare31.py: compare28 (every default-key-map binding of the UI/Model keylists, pressed in AfterImage) extended with an expectation for
+# compare31.py [--measured [regex] [-v]]: with --measured, the k31.* Softimage measurements (measured31.py); otherwise compare28 (every default-key-map binding of the UI/Model keylists, pressed in AfterImage) extended with an expectation for
 # each command engine31 builds, plus a MOUSE section that drives the navigation, selection and tweak tools with the mouse.
 # It runs compare28.py's own code (read from src/cmp28/compare28.py, unchanged) with:
 #   - the paths pointed at this workspace's build,
@@ -19,7 +19,7 @@ const _S=window.S28;window.S28=()=>{const s=_S(),vis=q=>{const b=document.queryS
  s.p29=vis('#ppg29')?document.querySelector('#ppg29').firstChild.textContent:null;s.cl=objs.map(o=>(o.clusters||[]).length);
  s.kf=objs.map(o=>o.keys?Object.keys(o.keys).join(','):'');s.xf=objs.map(o=>[o.name,o.pos.map(r4),o.rot.map(r4),o.scl.map(r4)]);s.act=V.findIndex(v=>v.d.classList.contains('act'));return s};
 const _R=window.R28;window.R28=()=>{O31.endSes();_R();S15.interest=[0,0,0];E31.ROLL=0;S15.v['Camera.camera'].fov=53.638;E31.NAV='nav';V.forEach(v=>{v.pan=[0,0,0];v.zoom=1;v.cu=[];v.cr=[]});
- S31.SELT='rect';S31.BR=20;Object.assign(T31.TW,{m:'t',slide:false,weld:false});window.propBias=.5;O31.PREF.copies=2;['#dup31','#ppg29'].forEach(q=>{const b=document.querySelector(q);if(b)b.style.display='none'});
+ S31.SELT='rect';S31.BR=20;Object.assign(T31.TW,{m:'t',slide:false,weld:false});window.propBias=.5;O31.PREF.copies=2;['#dup31','#ppg29','#msg36'].forEach(q=>{const b=document.querySelector(q);if(b)b.style.display='none'});
  window.propR=3;$('#say').textContent='ready'}}"""
 
 NEW = r'''
@@ -150,4 +150,11 @@ SRC = SRC.replace("await pg.evaluate(INIT)", "await pg.evaluate(INIT); await pg.
 # the expectation of an 'extra' case may be None (handled above); the MOUSE section runs after the key rows
 SRC = SRC.replace("        print('page errors:', errs[:5]); await br.close()", "        await mouse31(pg, errs)\n        print('page errors:', errs[:5]); await br.close()")
 SRC = SRC.replace("asyncio.run(main())", open('/home/claude/preview-src/cmp31/mouse31.py').read() + "\nasyncio.run(main())")
-exec(compile(SRC, 'compare31', 'exec'))
+if '--measured' in sys.argv:   # the k31.* Softimage measurements instead of the key-map rows: see measured31.py
+    import os
+    _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'measured31.py')
+    if not os.path.exists(_f): _f = '/home/claude/preview-src/cmp31/measured31.py'
+    HTML = re.search(r"HTML = '([^']*)'", SRC).group(1)
+    exec(compile(open(_f).read(), 'measured31', 'exec'))
+else:
+    exec(compile(SRC, 'compare31', 'exec'))

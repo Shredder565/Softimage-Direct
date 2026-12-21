@@ -6,11 +6,50 @@ list / option buttons / text / profile curve / button), list entries (captions a
 operator is applied. That is compared with ppg.json. Prints per page MATCH or the differences, then totals.
 Captions that the install does not give (parameters defined in a file missing from the install) and starting values that no source gives
 (default_src 'type') are not compared; they are counted under 'not sourced'.
-Usage: compare29.py [regex] [-v]"""
+Usage: compare29.py [regex] [-v]
+       compare29.py --measured [regex] [-v]   compares the cap33.* measurements instead (cap33.py)
+       compare29.py --files-only ...          expects the pages exactly as the install files give them (no cap33 overlay)"""
 import sys, re, json, asyncio
 from playwright.async_api import async_playwright
 HTML = 'file:///home/claude/afterimage.html'
 PPG = json.load(open('/home/claude/preview-src/cmp33/ppg33.json'))
+# ---- round 36: what Softimage reported (cap33.* of results8, read by cap33.py's parser) takes precedence over the install files, as ppg33's own
+# default_src order says (measured > preset > spdl > type). Unless --files-only is given, the expected pages are adjusted where the measurement
+# settles something the files did not or got wrong:
+#   * a caption the files did not give (label None / label_src) becomes Softimage's parameter Name (without the "[n]" it adds to repeated names);
+#   * a slider whose range differs from Softimage's SuggestedMin/Max expects the measured range (Display: 0-10 for the files' 0-8; Near Distance 0-1000);
+#   * a property set Softimage has with parameters and the page lacks is expected first (Icosahedron/Octahedron/Tetrahedron: Radius).
+OVERLAY = {'captions': 0, 'ranges': 0, 'sets': 0}
+def _overlay():
+    import os, re as _r
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cap33.py')
+    if not os.path.exists(f): f = '/home/claude/preview-src/cmp33/cap33.py'
+    ns = {}; exec(open(f).read().split('FLAT = ')[0].split('def cap_name')[0].replace('import re as _re, glob as _glob, json as _json, asyncio as _aio', 'import re as _re, glob as _glob, json as _json'), ns)
+    M = ns['cap_measured']()
+    fin = lambda x: x not in ('', '?', 'True', 'False') and 'E+308' not in x
+    for t, target in ns['CAP_PAGES'].items():
+        if target is None or t not in M: continue
+        for sname, ps in ns['cap_parse'](M[t]):
+            key = target.get(sname) if isinstance(target, dict) else target
+            if not ps or key is None or key not in PPG['pages'] or sname == 'NURBS Curve List': continue
+            page = PPG['pages'][key]; S = next((x for x in page['sets'] if x['name'] == sname), None)
+            if S is None:
+                S = {'name': sname, 'files': [], 'params': {}, 'layout': [{'t': 'tab', 'label': sname, 'children': [{'t': 'param', 'id': p['id'].lower()} for p in ps]}]}
+                for p in ps:
+                    v = p['value']; dv = True if v == 'True' else False if v == 'False' else float(v)
+                    S['params'][p['id'].lower()] = {'id': p['id'].lower(), 'label': _r.sub(r'\[\d+\]$', '', p['name']), 'widget': 'number', 'widget_src': 'measured value type only',
+                                                    'range': None, 'uirange': None, 'default': dv, 'default_src': 'measured'}
+                page['sets'].insert(0, S); OVERLAY['sets'] += 1; continue
+            for p in ps:
+                P = S['params'].get(p['id'].lower())
+                if P is None: continue
+                if P.get('label') is None or P.get('label_src'):
+                    P['label'] = _r.sub(r'\[\d+\]$', '', p['name']); P.pop('label_src', None); OVERLAY['captions'] += 1
+                if P.get('widget') == 'slider' and fin(p['smin']) and fin(p['smax']):
+                    r = P.get('uirange') or P.get('range'); lo, hi = float(p['smin']), float(p['smax'])
+                    if not r or r[0] in ('MIN', 'MAX') or r[1] in ('MIN', 'MAX') or abs(float(r[0]) - lo) > 1e-9 or abs(float(r[1]) - hi) > 1e-9:
+                        P['uirange'] = [lo, hi]; OVERLAY['ranges'] += 1
+if '--files-only' not in sys.argv: _overlay()
 GOLD = '/home/claude/preview-src/golden/softimage-results.txt'
 
 # ---------------------------------------------------------------- scenes that open each page
@@ -224,6 +263,13 @@ async def main():
     print('settings compared %d (%d work, %d recorded only); captions not sourced %d; controls not sourced %d; starting values not sourced %d; starting values differing %d' % (
         sums.get('params', 0), sums.get('used', 0), sums.get('stored', 0), sums.get('nolabelsrc', 0), sums.get('nowidgetsrc', 0), sums.get('nodefsrc', 0), sums.get('default_diff', 0)))
     if diffkinds: print('differences by kind:', diffkinds)
+    print('expected pages adjusted by the cap33 measurements (--files-only turns this off): %s' % OVERLAY)
     print('not a property page:', ', '.join(PPG.get('not_a_page', {})))
     print('pages not sourced (no SPDL in the install):', ', '.join('%s (%s)' % (k, v['title']) for k, v in PPG['unsourced'].items()))
-asyncio.run(main())
+if '--measured' in sys.argv:   # the cap33.* measurements (captions, ranges and starting values Softimage reports): see cap33.py
+    import os as _os
+    _f = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'cap33.py')
+    if not _os.path.exists(_f): _f = '/home/claude/preview-src/cmp33/cap33.py'
+    exec(open(_f).read())
+else:
+    asyncio.run(main())

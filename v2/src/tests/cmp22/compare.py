@@ -6,7 +6,8 @@ Part 2: PolygonReduction toposweep lines (cube and grid, whole object), REPLAYED
         apply the tool, then for each setting: SetValue to the new value, read the mesh, SetValue back. Empty measured meshes are compared too.
 MATCH = same counts, every point within 0.001 (point order free), same polygons (MATCH(set): same polygons as point sets).
 Part 3: softimage-results4 bevel22.*, dice22.*, reduce22.* (tests from next_tests.py), fresh operator per test.
-Usage: compare.py [-v] [--part 1|2|3] [--pat regex]"""
+Part r7b (--r7b): softimage-results7b bev7b.* (one edge of a measured base mesh, default bevel).
+Usage: compare.py [-v] [--part 1|2|3] [--pat regex] | compare.py --r7b [--pat regex] [-v]"""
 import sys,re,asyncio,subprocess
 sys.path.insert(0,'/home/claude/preview-src/cmp16/cmp'); sys.path.insert(0,'/home/claude/preview-src/cmp16/tools')
 import gold
@@ -146,8 +147,51 @@ async def part3(verbose,pat):
     a=c=0
     for k,(m,t,bad) in sorted(tot.items()): print('%-28s %d/%d %s'%(k,m,t,' '.join(bad) if verbose else ' '.join(bad)[:400])); a+=m; c+=t
     print('part 3 (results4: fresh operators): %d/%d   page errors: %s'%(a,c,errs[:3]))
+# ---------------------------------------------------------------- part r7b: softimage-results7b bev7b.* (one edge of a primitive, default bevel)
+# The object is built from the MEASURED base mesh (base: in each line) so the test is the bevel alone; Softimage numbers edges in order of
+# first appearance walking the polygons (checked on all 7 primitives' measured edge lists), which is also AfterImage's edges(o) order.
+# A second check (prim) reports whether AfterImage's own primitive equals the measured base.
+R7B='/home/claude/preview-src/golden/softimage-results7b.txt'; T7B='/home/claude/preview-src/golden/tests7b.txt'
+JS7B="""(a)=>{const[P,F,eid,base,sub,mv]=a;objs=[];setSel([]);prim(base,'polymsh',1);const o=sel;
+ if(sub.length){sub.forEach(([k,v])=>{o.gen17.p[k]=v});PRIM17.build(o)}mv.forEach(([i,d])=>{o.v[i]=o.v[i].map((x,k)=>x+d[k])});
+ const same=o.v.length===P.length&&o.f.length===F.length&&o.v.every((p,i)=>p.every((x,k)=>Math.abs(x-P[i][k])<2e-3))&&o.f.every((l,i)=>l.join()===F[i].join());
+ o.v=P.map(p=>p.slice());o.f=F.map(l=>l.slice());if(typeof dirty==='function')dirty(o);comp='edge';cs.clear();cs.add(eid);
+ let ok;try{ok=topo12('BevelComponent',{},1)}catch(e){return{err:'exception '+e.message}}if(!ok)return{err:'tool refused'};return{v:sel.v.map(p=>p.slice()),f:sel.f.map(l=>l.slice()),same}}"""
+async def part_r7b(verbose,pat):
+    R={};B={};cur=None
+    for l in open(R7B):
+        if '\t' in l: n,r=l.rstrip('\n').split('\t',1); R[n]=r.strip()
+    for l in open(T7B):
+        l=l.rstrip('\r\n')
+        if l.startswith("'=== "): cur=l[5:]; B[cur]=[]
+        elif cur: B[cur].append(l)
+    tot={}; primbad=[]
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
+        await pg.goto(HTML); await pg.wait_for_timeout(400); await pg.click('#note')
+        for n in R:
+            if not n.startswith('bev7b.') or not re.search(pat,n): continue
+            res=R[n]; body='\n'.join(B[n]); gb=gold.parse(res.split('base:',1)[1].split(' result:')[0].strip()); gr=gold.parse(res.split('result:',1)[1].strip())
+            base=re.search(r'CreatePrim\("(\w+)"',body).group(1); eid=int(re.search(r'\.edge\[(\d+)\]',body).group(1))
+            sub=[[k,int(v)] for k,v in re.findall(r'SetValue "\w+\.polymsh\.geom\.(\w+)", (\d+)',body)]
+            mv=[[int(i),[float(x),float(y),float(z)]] for i,x,y,z in re.findall(r'Translate "\w+\.pnt\[(\d+)\]", ([-\d.]+), ([-\d.]+), ([-\d.]+)',body)]
+            r=await pg.evaluate(JS7B,[gb['P'],gb['F'],eid,base,sub,mv]); grp='.'.join(n.split('.')[:2]); t=tot.setdefault(grp,[0,0,[]]); t[1]+=1
+            if r.get('err'): st,why='DIFF',[r['err']]
+            else:
+                st,why=compare(gr,r)
+                if not r['same']: primbad.append(n)
+            if st.startswith('MATCH'): t[0]+=1
+            else: t[2].append(n.split('.',2)[2])
+            print('%-10s %s'%(st,n))
+            for w in why: print('           ',w if verbose else w[:300])
+        await b.close()
+    a=c=0
+    for k,(m,t_,bad) in sorted(tot.items()): print('%-28s %d/%d %s'%(k,m,t_,' '.join(bad))); a+=m; c+=t_
+    print('our primitive differs from the measured base in:',sorted(set('.'.join(x.split('.')[:2]) for x in primbad)) or 'none')
+    print('part r7b (results7b bev7b, fresh operators): %d/%d   page errors: %s'%(a,c,errs[:3]))
 def main():
     verbose='-v' in sys.argv; part=sys.argv[sys.argv.index('--part')+1] if '--part' in sys.argv else 'all'
+    if '--r7b' in sys.argv: asyncio.run(part_r7b(verbose,sys.argv[sys.argv.index('--pat')+1] if '--pat' in sys.argv else '.')); return
     if part in('all','1'):
         out=subprocess.run([sys.executable,'/home/claude/preview-src/cmp22/cmp/compare16.py','toposweep\\.(BevelComponent|DicePolygons)']+(['-v'] if verbose else []),capture_output=True,text=True).stdout
         print(out.split('\n== summary ==')[0]); m=re.search(r'TOTAL (\d+)/(\d+)',out); print('part 1 (Bevel, Dice, one setting at a time): %s/%s'%m.groups())
