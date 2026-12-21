@@ -1,10 +1,10 @@
 {
  "totals": {
-  "MATCHED": 143,
-  "DIFFERENT": 62,
-  "UNMEASURED-BUILT": 123,
+  "MATCHED": 191,
+  "DIFFERENT": 91,
   "NOT-APPLICABLE": 21,
-  "RECORDED-ONLY": 50
+  "UNMEASURED-BUILT": 60,
+  "RECORDED-ONLY": 36
  },
  "totals_before_fixes": {
   "MATCHED": 63,
@@ -540,18 +540,18 @@
    "entry": "Get > Primitive > Stand-in",
    "softimage": "StandIn (GetPrim)",
    "afterimage": "live; new null stand_in (18pts/6f); selection ->stand_in / says: Created stand_in",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: GetPrim refused; needs another script | never measured | compare27 round 34 (a27b): prim.Object.StandIn UNMEASURABLE",
+   "evidence": "results7b: GetPrim refused; needs another script | never measured | compare27 round 34 (a27b): prim.Object.StandIn UNMEASURABLE | compare41 round 41 (a41): zprim.StandIn MATCH",
    "tests": "m27.prim.Object.StandIn"
   },
   {
    "entry": "Get > Primitive > Geometry Shader Primitive",
    "softimage": "Get Prim CustomPrimitive (GetPrim \"CustomPrimitive\")",
    "afterimage": "live; new null geometry (18pts/6f); selection ->geometry / says: Created geometry",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: GetPrim refused; needs another script | never measured | compare27 round 34 (a27b): prim.Object.GeometryShader UNMEASURABLE",
+   "evidence": "results7b: GetPrim refused; needs another script | never measured | compare27 round 34 (a27b): prim.Object.GeometryShader UNMEASURABLE | compare41 round 41 (a41): zprim.GeoShader MATCH",
    "tests": "m27.prim.Object.GeometryShader"
   },
   {
@@ -774,18 +774,18 @@
    "entry": "Get > Primitive > Model > Body - Man",
    "softimage": "Get Model Man (GetPresetModel)",
    "afterimage": "live; new pointcloud man (1191pts/0f); selection ->man / says: Loaded Body - Man from your install: man (1191 points, points only: its polygons could not be read)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Man DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Body - Woman",
    "softimage": "Get Model Woman (GetPresetModel)",
    "afterimage": "live; new pointcloud woman (1191pts/0f); selection ->woman / says: Loaded Body - Woman from your install: woman (1191 points, points only: its polygons could not be read)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Woman DIFF",
    "tests": ""
   },
   {
@@ -810,261 +810,261 @@
    "entry": "Get > Primitive > Model > Character - Man",
    "softimage": "Get Man Character (GetPresetModel)",
    "afterimage": "live; new pointcloud character (1744pts/0f); selection ->character / says: Loaded Character - Man from your install: character (1744 points, points only: its polygons could not be read)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.ManCharacter DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Bull",
    "softimage": "?",
    "afterimage": "live; new polymsh bull (2554pts/2552f); selection ->bull / says: Loaded Mesh - Bull from your install: bull (2554 points, 2552 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Bull DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Car",
    "softimage": "?",
    "afterimage": "live; new polymsh car (2084pts/2074f); selection ->car / says: Loaded Mesh - Car from your install: car (2084 points, 2074 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Car DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Fish",
    "softimage": "?",
    "afterimage": "live; new polymsh fish (420pts/418f); selection ->fish / says: Loaded Mesh - Fish from your install: fish (420 points, 418 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Fish DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Horse",
    "softimage": "?",
    "afterimage": "live; new polymsh horse (1298pts/1296f); selection ->horse / says: Loaded Mesh - Horse from your install: horse (1298 points, 1296 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Horse DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Lizard",
    "softimage": "?",
    "afterimage": "live; new polymsh lizard (1360pts/1358f); selection ->lizard / says: Loaded Mesh - Lizard from your install: lizard (1360 points, 1358 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Lizard DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Male",
    "softimage": "?",
    "afterimage": "live; new polymsh man (8274pts/8272f); selection ->man / says: Loaded Mesh - Male from your install: man (8274 points, 8272 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Male DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - T.rex",
    "softimage": "?",
    "afterimage": "live; new polymsh trex (1814pts/1812f); selection ->trex / says: Loaded Mesh - T.rex from your install: trex (1814 points, 1812 polygons)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Trex DIFF",
    "tests": ""
   },
   {
    "entry": "Get > Material > Assign Material",
    "softimage": "AssignMaterial (AssignMaterial)",
    "afterimage": "live / says: Scene material material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Assign MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > UnAssign Material",
    "softimage": "UnAssignMaterial (SIUnAssignMaterial)",
    "afterimage": "live / says: Material removed from cube",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.UnAssign MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Make Material Local",
    "softimage": "Make Local (MakeLocal)",
    "afterimage": "live / says: Material of cube is its own copy now (materials are per object in the preview)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.MakeLocal.shared MATCH, mat.MakeLocal.scene MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Phong",
    "softimage": "?",
    "afterimage": "live / says: Phong material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Phong MATCH, mat.Phong.ApplyShader MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Lambert",
    "softimage": "?",
    "afterimage": "live / says: Lambert material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Lambert MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Blinn",
    "softimage": "?",
    "afterimage": "live / says: Blinn material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Blinn MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Cook-Torrance",
    "softimage": "?",
    "afterimage": "live / says: Cook-Torrance material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.CookTorrance MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Strauss",
    "softimage": "?",
    "afterimage": "live / says: Strauss material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Strauss MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Anisotropic",
    "softimage": "?",
    "afterimage": "live / says: Anisotropic material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Anisotropic MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Constant",
    "softimage": "?",
    "afterimage": "live / says: Constant material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Constant MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > ICE Particle Volume",
    "softimage": "?",
    "afterimage": "live / says: ICE Particle Volume material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ICEParticleVolume MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Ambient Occlusion",
    "softimage": "?",
    "afterimage": "live / says: Ambient Occlusion material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.AmbientOcclusion MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Architectural",
    "softimage": "?",
    "afterimage": "live / says: Architectural material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.Architectural MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Car Paint",
    "softimage": "?",
    "afterimage": "live / says: Car Paint material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.CarPaint MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Host",
    "softimage": "?",
    "afterimage": "live / says: Toon Host material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonHost MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Paint",
    "softimage": "?",
    "afterimage": "live / says: Toon Paint material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonPaint MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Paint Ambient",
    "softimage": "?",
    "afterimage": "live / says: Toon Paint Ambient material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonPaintAmbient MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Paint and Host",
    "softimage": "?",
    "afterimage": "live / says: Toon Paint and Host material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonPaintandHost MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Paint Highlight",
    "softimage": "?",
    "afterimage": "live / says: Toon Paint Highlight material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonPaintHighlight MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Paint Rimlight",
    "softimage": "?",
    "afterimage": "live / says: Toon Paint Rimlight material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonPaintRimlight MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Material > Toon Paint Rounded",
    "softimage": "?",
    "afterimage": "live / says: Toon Paint Rounded material on cube (views switched to Shaded)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test",
+   "evidence": "never measured; assigns a material: no geometry, selection or transform change, so no test | compare41 round 41 (a41): mat.ToonPaintRounded MATCH",
    "tests": ""
   },
   {
@@ -1089,18 +1089,18 @@
    "entry": "Get > Property > Texture Projection > UV",
    "softimage": "?",
    "afterimage": "live; props cube: UV / says: Added property \"UV\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): proj.place.cylinder.p123.UV MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Projection > Planar XY",
    "softimage": "?",
    "afterimage": "live; props cube: Planar XY / says: Added property \"Planar XY\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): proj.place.cube.px3.PlanarXY MATCH, proj.place.cube.py2.PlanarXY MATCH, proj.place.cube.pzm5.PlanarXY MATCH, proj.place.cube.p123.PlanarXY MATCH, proj.place.cylinder.p123.PlanarXY MATCH, proj.place.cube.objrot.PlanarXY MATCH, proj.place.cube.pntscale.PlanarXY MATCH",
    "tests": ""
   },
   {
@@ -1125,36 +1125,36 @@
    "entry": "Get > Property > Texture Projection > Cylindrical",
    "softimage": "?",
    "afterimage": "live; props cube: Cylindrical / says: Added property \"Cylindrical\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): proj.place.cube.px3.Cylindrical MATCH, proj.place.cube.py2.Cylindrical MATCH, proj.place.cube.pzm5.Cylindrical MATCH, proj.place.cube.p123.Cylindrical MATCH, proj.place.cylinder.p123.Cylindrical MATCH, proj.place.cube.objscale.Cylindrical MATCH, proj.place.cube.pntscale.Cylindrical MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Projection > Spherical",
    "softimage": "?",
    "afterimage": "live; props cube: Spherical / says: Added property \"Spherical\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): proj.place.cube.px3.Spherical MATCH, proj.place.cube.py2.Spherical MATCH, proj.place.cube.pzm5.Spherical MATCH, proj.place.cube.p123.Spherical MATCH, proj.place.cylinder.p123.Spherical MATCH, proj.place.cube.pntrot.Spherical MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Projection > Spatial",
    "softimage": "?",
    "afterimage": "live; props cube: Spatial / says: Added property \"Spatial\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): proj.place.cube.px3.Spatial MATCH, proj.place.cube.py2.Spatial MATCH, proj.place.cube.pzm5.Spatial MATCH, proj.place.cube.p123.Spatial MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Projection > Cubic",
    "softimage": "?",
    "afterimage": "live; props cube: Cubic / says: Added property \"Cubic\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): proj.place.cube.px3.Cubic MATCH, proj.place.cube.py2.Cubic MATCH, proj.place.cube.pzm5.Cubic MATCH, proj.place.cube.p123.Cubic MATCH",
    "tests": ""
   },
   {
@@ -1233,45 +1233,45 @@
    "entry": "Get > Property > Texture Map > XY",
    "softimage": "?",
    "afterimage": "live; props cube: XY / says: Added property \"XY\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.twice.cube MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Map > YZ",
    "softimage": "?",
    "afterimage": "live; props cube: YZ / says: Added property \"YZ\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.PlanarYZ.cube MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Map > XZ",
    "softimage": "?",
    "afterimage": "live; props cube: XZ / says: Added property \"XZ\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.PlanarXZ.cube MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Map > Cylindrical",
    "softimage": "?",
    "afterimage": "live; props cube: Cylindrical / says: Added property \"Cylindrical\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.Cylindrical.cube MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Map > Spherical",
    "softimage": "?",
    "afterimage": "live; props cube: Spherical / says: Added property \"Spherical\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.Spherical.cube MATCH",
    "tests": ""
   },
   {
@@ -1287,18 +1287,18 @@
    "entry": "Get > Property > Texture Map > Cubic",
    "softimage": "?",
    "afterimage": "live; props cube: Cubic / says: Added property \"Cubic\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.Cubic.cube MATCH",
    "tests": ""
   },
   {
    "entry": "Get > Property > Texture Map > Spatial",
    "softimage": "?",
    "afterimage": "live; props cube: Spatial / says: Added property \"Spatial\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test)",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | compare41 round 41 (a41): tmap.Spatial.cube MATCH",
    "tests": ""
   },
   {
@@ -1566,9 +1566,9 @@
    "entry": "Create > Curve > Draw Cubic by Bezier-Knot Points",
    "softimage": "Interpolating NURBS Curve Tool (NURBSCurveTool)",
    "afterimage": "live; starts tool draw / says: Draw Cubic by Bezier-Knot Points: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SICreateCurve 3,2 refused; needs another script | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested) | compare27 round 34 (a27b): crv.DrawCubicByBezierKnotPoints UNMEASURABLE",
+   "evidence": "results7b: SICreateCurve 3,2 refused; needs another script | never measured (interactive tool; the scripted equivalent SICreateCurve + SIAddPointOnCurveAtEnd is tested) | compare27 round 34 (a27b): crv.DrawCubicByBezierKnotPoints UNMEASURABLE | compare41 round 41 (a41): crv.MakeKnotsBezier.interior MATCH, crv.MakeKnotsBezier.all MATCH, crv.KnotPointsCubic MATCH",
    "tests": "m27.crv.DrawCubicByBezierKnotPoints"
   },
   {
@@ -1622,7 +1622,7 @@
    "afterimage": "live; new crvlist crvlist (17pts/1f); selection grid->crvlist / says: Extracted the middle row of grid as crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused (isoline names wrong) | never measured | compare27 round 34 (a27b): crv.ExtractFromSurface UNMEASURABLE",
+   "evidence": "results7b: refused (isoline names wrong) | never measured | compare27 round 34 (a27b): crv.ExtractFromSurface UNMEASURABLE | compare41 round 41 (a41): class kept: m10.crv.ExtractFromSurface.* MATCH through E41.extractSurfCurve, which the menu entry does not call (no knot-curve / boundary pick in AfterImage)",
    "tests": "m27.crv.ExtractFromSurface"
   },
   {
@@ -1667,7 +1667,7 @@
    "afterimage": "live / says: sphere and cube do not cross",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF",
+   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF | compare41 round 41 (a41): intersect.sphere.gridy1 DIFF, intersect.sphere.gridvertical DIFF, intersect.sphere.grid45 DIFF, intersect.cylinder.grid DIFF, intersect.sphere.sphere DIFF, intersect.torus.grid DIFF, intersect.grid.sphere.order DIFF",
    "tests": "m27.crv.IntersectSurfaces(.sphere)"
   },
   {
@@ -1676,7 +1676,7 @@
    "afterimage": "live; new crvlist crvlist (49pts/1f); selection circle,arc->crvlist / says: Merged two curves into crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: CrvMerge refused | never measured | compare27 round 34 (a27b): crv.Merge UNMEASURABLE",
+   "evidence": "results7b: CrvMerge refused | never measured | compare27 round 34 (a27b): crv.Merge UNMEASURABLE | compare41 round 41 (a41): crv.Merge.comma UNMEASURABLE, crv.Merge.gap UNMEASURABLE, crv.Merge.three UNMEASURABLE",
    "tests": "m27.crv.Merge"
   },
   {
@@ -1692,9 +1692,9 @@
    "entry": "Create > Surf. Mesh > Curve Net",
    "softimage": "NURBS Curve Net (ApplyGenOp)",
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE",
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Nurbs.groups DIFF, gen.CurveNet.Nurbs.curved DIFF",
    "tests": "m27.gen.CurveNet.Nurbs"
   },
   {
@@ -1721,7 +1721,7 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF",
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Nurbs.forms DIFF",
    "tests": "m27.gen.Extrusion2Profiles.Nurbs"
   },
   {
@@ -1730,16 +1730,16 @@
    "afterimage": "live; new surfmsh foursided (81pts/64f); selection arc,arc1,arc2,arc3->foursided / says: Four-sided surface foursided built from the four curves",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured | compare27 round 34 (a27b): gen.FourSided.Nurbs MATCH",
+   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured | compare27 round 34 (a27b): gen.FourSided.Nurbs MATCH | compare41 round 41 (a41): foursided.Nurbs.curved MATCH, foursided.Nurbs.bulge3d MATCH, foursided.Nurbs.dense MATCH, foursided.Nurbs.reversed MATCH",
    "tests": "m27.gen.FourSided.Nurbs"
   },
   {
    "entry": "Create > Surf. Mesh > Loft",
    "softimage": "NURBS Loft (ApplyGenOp)",
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE",
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF",
    "tests": "m27.gen.Loft.Nurbs"
   },
   {
@@ -1764,9 +1764,9 @@
    "entry": "Create > Surf. Mesh > Blend",
    "softimage": "Surface Blend (ApplyGenOp)",
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE",
+   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Nurbs.bndry DIFF",
    "tests": "m27.gen.Blend.Nurbs"
   },
   {
@@ -1791,9 +1791,9 @@
    "entry": "Create > Surf. Mesh > Merge",
    "softimage": "Surface Merge (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE",
+   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE | compare41 round 41 (a41): gen.SurfaceMerge.comma DIFF",
    "tests": "m27.gen.SurfaceMerge"
   },
   {
@@ -1802,7 +1802,7 @@
    "afterimage": "live; new surfmsh assembled (66pts/70f); selection cube,sphere->assembled / says: Assembled 2 surfaces into assembled",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: 242 CVs (two 11x11 grids joined), measured, not compared yet | never measured | compare27 round 34 (a27b): gen.Assemble MATCH",
+   "evidence": "results7b: 242 CVs (two 11x11 grids joined), measured, not compared yet | never measured | compare27 round 34 (a27b): gen.Assemble MATCH | compare41 round 41 (a41): assemble.gap2 MATCH, assemble.touching MATCH, assemble.corner MATCH, assemble.vgap MATCH",
    "tests": "m27.gen.Assemble"
   },
   {
@@ -1818,9 +1818,9 @@
    "entry": "Create > Surf. Mesh > Snap Boundary",
    "softimage": "Snap Boundary (ApplySnapFaceOp)",
    "afterimage": "live; geometry grid1 289/256->289/256 / says: Snap Boundary on grid: 17 by 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE",
+   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE | compare41 round 41 (a41): gen.SnapBoundary.objects UNMEASURABLE, gen.SnapBoundary.bndry DIFF",
    "tests": "m27.gen.SnapBoundary"
   },
   {
@@ -1836,9 +1836,9 @@
    "entry": "Create > Poly. Mesh > Curve Net",
    "softimage": "Mesh Curve Net (ApplyGenOp)",
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE",
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Mesh.groups DIFF, gen.CurveNet.Mesh.curved DIFF",
    "tests": "m27.gen.CurveNet.Mesh"
   },
   {
@@ -1865,7 +1865,7 @@
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF",
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Mesh.forms DIFF",
    "tests": "m27.gen.Extrusion2Profiles.Mesh"
   },
   {
@@ -1874,16 +1874,16 @@
    "afterimage": "live; new polymsh foursided (81pts/64f); selection arc,arc1,arc2,arc3->foursided / says: Four-sided surface foursided built from the four curves",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured | compare27 round 34 (a27b): gen.FourSided.Mesh MATCH",
+   "evidence": "results7b m27.gen.FourSided.Mesh/.Nurbs: four straight boundary lines give a single 2x2 patch (4 points, 1 polygon); ours 81 points / 64 polygons | before: never measured | compare27 round 34 (a27b): gen.FourSided.Mesh MATCH | compare41 round 41 (a41): foursided.Mesh.curved MATCH, foursided.Mesh.bulge3d MATCH, foursided.Mesh.dense MATCH, foursided.Mesh.reversed MATCH",
    "tests": "m27.gen.FourSided.Mesh"
   },
   {
    "entry": "Create > Poly. Mesh > Loft",
    "softimage": "Mesh Loft (ApplyGenOp)",
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Mesh UNMEASURABLE",
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Mesh.comma DIFF, gen.Loft.Mesh.two DIFF",
    "tests": "m27.gen.Loft.Mesh"
   },
   {
@@ -1910,7 +1910,7 @@
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: MeshBlend refused | never measured | compare27 round 34 (a27b): gen.Blend.Mesh UNMEASURABLE",
+   "evidence": "results7b: MeshBlend refused | never measured | compare27 round 34 (a27b): gen.Blend.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Mesh.bndry UNMEASURABLE, gen.Blend.Mesh.meshgrids UNMEASURABLE",
    "tests": "m27.gen.Blend.Mesh"
   },
   {
@@ -1946,7 +1946,7 @@
    "afterimage": "live; new polymsh polymsh (4pts/1f); geometry cube 8/6->8/5; selection cube->polymsh; components polygon[0]->polygon[] / says: Extracted 1 polygon(s) into polymsh",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.ExtractPolygons.delete N.A.",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.ExtractPolygons.delete N.A. | compare41 round 41 (a41): class kept: m10.gen.ExtractPolygons.cmd.delete: the measured source kept its polygons (the delete argument form was not honoured); the delete is not measured",
    "tests": "m27.gen.ExtractPolygons.delete"
   },
   {
@@ -1962,9 +1962,9 @@
    "entry": "Create > Poly. Mesh > Merge",
    "softimage": "Mesh Merge (ApplyGenOp)",
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept); 0 pair(s) of border points within 0.5 were welded",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE | compare41 round 41 (a41): gen.MeshMerge.comma DIFF, gen.MeshMerge.touching DIFF",
    "tests": "m27.gen.MeshMerge"
   },
   {
@@ -2034,9 +2034,9 @@
    "entry": "Create > Skeleton > Chain Preferred Axis",
    "softimage": "Chain Preferred Axis (ApplyOp)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE",
    "tests": "m27.skel.ChainPreferredAxis"
   },
   {
@@ -2054,7 +2054,7 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.BreakChainAtBone NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.BreakChainAtBone NOCHANGE | compare41 round 41 (a41): skel.BreakChainAtBone.bone1 NOCHANGE, skel.BreakChainAtBone.selected NOCHANGE",
    "tests": "m27.skel.BreakChainAtBone"
   },
   {
@@ -2090,34 +2090,34 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ResetBoneToPreferredRotation UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ResetBoneToPreferredRotation UNMEASURABLE | compare41 round 41 (a41): skel.ResetBoneToPreferredRotation.selected UNMEASURABLE, skel.ResetBoneToPreferredRotation.collection UNMEASURABLE",
    "tests": "m27.skel.ResetBoneToPreferredRotation"
   },
   {
    "entry": "Create > Skeleton > Align Root to First Bone",
    "softimage": "Align Root to First Bone (AlignRootToFirstBone)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.AlignRootToFirstBone NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.AlignRootToFirstBone NOCHANGE | compare41 round 41 (a41): skel.AlignRootToFirstBone.slanted MATCH, skel.AlignRootToFirstBone.movedroot MATCH",
    "tests": "m27.skel.AlignRootToFirstBone"
   },
   {
    "entry": "Create > Skeleton > Key All Bone Rotations",
    "softimage": "Key All Bone Rotations (KeyAllBoneRotations)",
    "afterimage": "live / says: Key set at frame 1 on root",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.KeyAllBoneRotations NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.KeyAllBoneRotations NOCHANGE | compare41 round 41 (a41): skel.KeyAllBoneRotations.eff MATCH, skel.KeyAllBoneRotations.root MATCH",
    "tests": "m27.skel.KeyAllBoneRotations"
   },
   {
    "entry": "Create > Skeleton > Create Chain from Curve",
    "softimage": "Create Chain from Curve (CreateChainfromCurve)",
    "afterimage": "live; new chain chain (6pts/1f); selection arc->chain / says: Made chain chain with 5 bones along arc",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE | compare41 round 41 (a41): skel.CreateChainFromCurve.arc5 DIFF, skel.CreateChainFromCurve.arc3cns DIFF",
    "tests": "m27.skel.CreateChainFromCurve"
   },
   {
@@ -2126,7 +2126,7 @@
    "afterimage": "live; new chain spine (5pts/1f); selection ->spine / says: Created spine",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): zskel.CreateSpine N.A.",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2135,7 +2135,7 @@
    "afterimage": "live; new chain tail (5pts/1f); selection ->tail / says: Created tail",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): zskel.MakeTail UNMEASURABLE",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2162,7 +2162,7 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2171,7 +2171,7 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2189,7 +2189,7 @@
    "afterimage": "live / says: The selection has no neutral pose",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): class kept: Softimage refused RemoveNeutralPose in m27.skel.SetRemoveNeutralPose and in m10.skel.RemoveNeutralPose.*: not measured (as update_ledger34.py)",
    "tests": "m27.skel.SetRemoveNeutralPose"
   },
   {
@@ -2250,18 +2250,18 @@
    "entry": "Create > Text > Planar Mesh",
    "softimage": "Create Planar Mesh Text (CreateMeshText; CurveListToPlanarMeshForText)",
    "afterimage": "live; opens a dialog / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws its own block font; the operator CurveListToPlanar/SolidMeshForText was measured on a circle only)",
+   "evidence": "never measured (AfterImage draws its own block font; the operator CurveListToPlanar/SolidMeshForText was measured on a circle only) | compare41 round 41 (a41): text.PlanarMesh DIFF",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
    "entry": "Create > Text > Solid Mesh",
    "softimage": "Create Solid Mesh Text (CreateMeshText; CurveListToSolidMeshForText)",
    "afterimage": "live; opens a dialog / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws its own block font; the operator CurveListToPlanar/SolidMeshForText was measured on a circle only)",
+   "evidence": "never measured (AfterImage draws its own block font; the operator CurveListToPlanar/SolidMeshForText was measured on a circle only) | compare41 round 41 (a41): text.SolidMesh DIFF",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2448,9 +2448,9 @@
    "entry": "Modify > Component > Attach/Detach Volume Deform",
    "softimage": "Deform by Volume (ApplyPropVolumeOp)",
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: Attach/Detach Volume Deform: cube now acts on sphere; move it (scale it to change its reach)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE",
+   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE",
    "tests": "m27.comp.AttachVolumeDeform"
   },
   {
@@ -2484,9 +2484,9 @@
    "entry": "Modify > Component > Set Edge/Vertex Crease Value",
    "softimage": "Set Edge Crease Value (ApplyOp \"SetEdgeCreaseValueOp\")",
    "afterimage": "live / says: Crease value 1 stored on 2 point(s) of cube (stored; not drawn in the preview)",
-   "category": "RECORDED-ONLY",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage stores the value only (not used by any subdivision) | compare27 round 34 (a27b): comp.SetEdgeCreaseValue.edge NOCHANGE, comp.SetEdgeCreaseValue.pnt NOCHANGE",
+   "evidence": "never measured; AfterImage stores the value only (not used by any subdivision) | compare27 round 34 (a27b): comp.SetEdgeCreaseValue.edge NOCHANGE, comp.SetEdgeCreaseValue.pnt NOCHANGE | compare41 round 41 (a41): crease.edge.0_1.v0p5.lvl1 MATCH, crease.edge.0_1.v0p5.lvl2 MATCH, crease.edge.0_1.v0p5.lvl3 MATCH, crease.edge.0_1.v1.lvl1 MATCH, crease.edge.0_1.v1.lvl2 MATCH, crease.edge.0_1.v1.lvl3 MATCH, crease.edge.0_1.v2.lvl1 MATCH, crease.edge.0_1.v2.lvl2 MATCH, crease.edge.0_1.v2.lvl3 MATCH, crease.edge.0_1.v0p25.lvl1 MATCH, crease.edge.0_1.v0p75.lvl1 MATCH, crease.edge.0_1.v1p5.lvl1 MATCH, crease.pnt.0.v0p5.lvl1 MATCH, crease.pnt.0.v0p5.lvl2 MATCH, crease.pnt.0.v0p5.lvl3 MATCH, crease.pnt.0.v1.lvl1 MATCH, crease.pnt.0.v1.lvl2 MATCH, crease.pnt.0.v1.lvl3 MATCH, crease.pnt.0.v2.lvl1 MATCH, crease.pnt.0.v2.lvl2 MATCH, crease.pnt.0.v2.lvl3 MATCH, crease.pnt.0.v0p25.lvl1 MATCH, crease.pnt.0.v0p75.lvl1 MATCH, crease.pnt.0.v1p5.lvl1 MATCH, crease.cube.edge0.v0p5.lvl1 MATCH, crease.cube.edge0.v1.lvl1 MATCH, crease.grid.edge60.v1.lvl1 MATCH, crease.grid.pnt40.v0p5.lvl1 MATCH",
    "tests": "m27.comp.SetEdgeCreaseValue.edge/.pnt"
   },
   {
@@ -2549,7 +2549,7 @@
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles: arc now runs smoothly through its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandles UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandles UNMEASURABLE | compare41 round 41 (a41): class kept: m10.crvmod.AlignBezier.mode0-2: which menu entry runs which align mode is not established (their constants printed empty)",
    "tests": "m27.crvmod.AlignBezierHandles"
   },
   {
@@ -2558,7 +2558,7 @@
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles Back to Forward: arc now runs smoothly through its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesBackToForward UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesBackToForward UNMEASURABLE | compare41 round 41 (a41): class kept: see entry 282",
    "tests": "m27.crvmod.AlignBezierHandlesBackToForward"
   },
   {
@@ -2567,16 +2567,16 @@
    "afterimage": "live; geometry arc 17/1->97/1 / says: Align Bezier Handles Forward to Back: arc now runs smoothly through its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesForwardToBack UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AlignBezierHandlesForwardToBack UNMEASURABLE | compare41 round 41 (a41): class kept: see entry 282",
    "tests": "m27.crvmod.AlignBezierHandlesForwardToBack"
   },
   {
    "entry": "Modify > Curve > Make Knots Bezier",
    "softimage": "Set Curve Knot Multiplicity (to 3: bezier knots)",
    "afterimage": "live; geometry arc 17/1->97/1 / says: Make Knots Bezier: arc now runs smoothly through its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): crv.MakeKnotsBezier.interior MATCH, crv.MakeKnotsBezier.all MATCH",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2585,7 +2585,7 @@
    "afterimage": "live / says: Make Bezier-Knots Corners: arc now runs in straight segments between its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): class kept: MakeCorner (7) not measured",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2594,16 +2594,16 @@
    "afterimage": "live / says: Make Knot Segments Linear: arc now runs in straight segments between its 17 knots",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): class kept: which mode Make Knot Segments Linear runs is not established",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
    "entry": "Modify > Curve > Make Knots Non-Bezier",
    "softimage": "Set Curve Knot Multiplicity (to 1)",
    "afterimage": "live / says: Make Knots Non-Bezier: arc now runs in straight segments between its 17 knots",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): crv.MakeKnotsNonBezier MATCH",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -2628,18 +2628,18 @@
    "entry": "Modify > Curve > Inverse",
    "softimage": "Curve Inverse (ApplyTopoOp)",
    "afterimage": "live / says: Inverted arc",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Inverse UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Inverse UNMEASURABLE | compare41 round 41 (a41): crvmod.Inverse.arc MATCH, crvmod.Inverse.cubic MATCH",
    "tests": "m27.crvmod.Inverse"
   },
   {
    "entry": "Modify > Curve > Open/Close",
    "softimage": "Curve Open/Close (ApplyTopoOp)",
    "afterimage": "live / says: arc is now closed",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.OpenClose NOCHANGE, crvmod.OpenClose.circle NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.OpenClose NOCHANGE, crvmod.OpenClose.circle NOCHANGE | compare41 round 41 (a41): crvmod.OpenClose.cubic MATCH, crvmod.OpenClose.circle MATCH, crvmod.OpenClose.line MATCH",
    "tests": "m27.crvmod.OpenClose(.circle)"
   },
   {
@@ -2648,7 +2648,7 @@
    "afterimage": "live / says: Shifted the start of arc: 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.ShiftU UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.ShiftU UNMEASURABLE | compare41 round 41 (a41): class kept: m10.zcrv.ShiftU.knot MATCH through E41.shiftU, which the menu entry does not call",
    "tests": "m27.crvmod.ShiftU"
   },
   {
@@ -2666,7 +2666,7 @@
    "afterimage": "live; geometry arc 17/1->34/1 / says: Raised the degree of (smoothed) arc: 34 points",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.RaiseDegree MATCH",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.RaiseDegree MATCH | compare41 round 41 (a41): raisedeg.arc NOCHANGE, raisedeg.arc.d4 NOCHANGE, raisedeg.arc.d5 NOCHANGE, raisedeg.circle NOCHANGE, raisedeg.cubic4 NOCHANGE, raisedeg.deg2 MATCH, raisedeg.deg1.d2 MATCH, raisedeg.deg1.d5 MATCH",
    "tests": "m27.crvmod.RaiseDegree"
   },
   {
@@ -2675,16 +2675,16 @@
    "afterimage": "live / says: Reparameterized arc: 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE | compare41 round 41 (a41): crvmod.Reparameterize.uneven NOCHANGE",
    "tests": "m27.crvmod.Reparameterize"
   },
   {
    "entry": "Modify > Curve > Set Knots Multiplicity",
    "softimage": "Set Curve Knot Multiplicity (SetCurveKnotMultiplicity)",
    "afterimage": "live; opens a dialog / says: Created arc",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.SetKnotsMultiplicity NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.SetKnotsMultiplicity NOCHANGE | compare41 round 41 (a41): crvmod.SetKnotsMultiplicity.arc.m2 MATCH, crvmod.SetKnotsMultiplicity.arc.m3 MATCH",
    "tests": "m27.crvmod.SetKnotsMultiplicity"
   },
   {
@@ -2693,7 +2693,7 @@
    "afterimage": "live; new crvlist crvlist (49pts/1f); selection circle,arc->crvlist / says: Merged two curves into crvlist",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Stitch UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Stitch UNMEASURABLE | compare41 round 41 (a41): crvmod.Stitch.arcs UNMEASURABLE, crvmod.Stitch.bndry UNMEASURABLE",
    "tests": "m27.crvmod.Stitch"
   },
   {
@@ -2702,7 +2702,7 @@
    "afterimage": "live; geometry grid 289/256->306/272 / says: Insert Knot Curve on grid: 18 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.InsertKnotCurve UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.InsertKnotCurve UNMEASURABLE | compare41 round 41 (a41): zsrf.InsertKnotCurve.isolineu UNMEASURABLE, zsrf.InsertKnotCurve.isolinev UNMEASURABLE",
    "tests": "m27.srfmod.InsertKnotCurve"
   },
   {
@@ -2711,7 +2711,7 @@
    "afterimage": "live; geometry grid 289/256->272/240 / says: Remove Knot on grid: 16 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.RemoveKnot UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.RemoveKnot UNMEASURABLE | compare41 round 41 (a41): class kept: m10.srfmod.RemoveKnot.* MATCH through E41.removeSrfKnot, which the menu entry does not call",
    "tests": "m27.srfmod.RemoveKnot"
   },
   {
@@ -2729,7 +2729,7 @@
    "afterimage": "live; geometry grid 289/256->289/272 / says: Open/Close on grid: 17 by 17 points, closed across",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE | compare41 round 41 (a41): srfmod.OpenClose.grid NOCHANGE, srfmod.OpenClose.cylinder NOCHANGE",
    "tests": "m27.srfmod.OpenClose"
   },
   {
@@ -2765,25 +2765,25 @@
    "afterimage": "live / says: Reparameterize on grid: 17 by 17 points",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Reparameterize NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Reparameterize NOCHANGE | compare41 round 41 (a41): srfmod.Reparameterize.moved NOCHANGE",
    "tests": "m27.srfmod.Reparameterize"
   },
   {
    "entry": "Modify > Surf. Mesh > Extend to Curve",
    "softimage": "Surface Extend to Curve (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->306/272 / says: Extend to Curve on grid: 18 by 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE | compare41 round 41 (a41): srfmod.ExtendToCurve.bndry DIFF, srfmod.ExtendToCurve.object UNMEASURABLE, zsrf.ExtendToCurve.knotcrvu UNMEASURABLE",
    "tests": "m27.srfmod.ExtendToCurve"
   },
   {
    "entry": "Modify > Surf. Mesh > Stitch",
    "softimage": "Surface Stitch (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->289/256; geometry grid1 289/256->289/256 / says: Stitch on grid: 17 by 17 points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE | compare41 round 41 (a41): srfmod.Stitch.objects UNMEASURABLE, srfmod.Stitch.bndry DIFF",
    "tests": "m27.srfmod.Stitch"
   },
   {
@@ -2792,16 +2792,16 @@
    "afterimage": "live; new surfmsh grid_a (153pts/128f); new surfmsh grid_b (153pts/128f); removed grid; selection grid->grid_a,grid_b / says: Snipped grid into grid_a and grid_b",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Snip UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Snip UNMEASURABLE | compare41 round 41 (a41): zsrf.Snip.isolineu UNMEASURABLE, zsrf.Snip.isolinev UNMEASURABLE",
    "tests": "m27.srfmod.Snip"
   },
   {
    "entry": "Modify > Surf. Mesh > Trim by Projection",
    "softimage": "Trim by Projection (ApplyTopoOp)",
    "afterimage": "live / says: The curve, seen from above, does not cover any part of grid",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.TrimByProjection NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.TrimByProjection NOCHANGE | compare41 round 41 (a41): srfmod.TrimByProjection.rotated.above MATCH, srfmod.TrimByProjection.flat.above MATCH, srfmod.TrimByProjection.flat.on DIFF",
    "tests": "m27.srfmod.TrimByProjection"
   },
   {
@@ -2810,7 +2810,7 @@
    "afterimage": "live / says: Nothing is trimmed",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.DeleteTrim NOCHANGE",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.DeleteTrim NOCHANGE | compare41 round 41 (a41): srfmod.DeleteTrim.flat UNMEASURABLE",
    "tests": "m27.srfmod.DeleteTrim"
   },
   {
@@ -2819,7 +2819,7 @@
    "afterimage": "live; starts tool tool2 / says: Add/Edit Polygon Tool: click three or more points, then press Enter; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; operator PolygonAdd tested | compare27 round 34 (a27b): poly.AddPolygon UNMEASURABLE",
+   "evidence": "interactive tool; operator PolygonAdd tested | compare27 round 34 (a27b): poly.AddPolygon UNMEASURABLE | compare41 round 41 (a41): poly.AddPolygon.points N.A., poly.CreatePolygon.cube N.A.",
    "tests": "m27.poly.AddPolygon"
   },
   {
@@ -2828,7 +2828,7 @@
    "afterimage": "live; starts tool tool2 / says: Add Edge Tool: click two points of one polygon to join them; Esc or right-click ends",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; its operator AddEdge is MATCHED (cmp12 4/4, cmp16 3/3) when applied by script, the tool path is not compared | compare27 round 34 (a27b): poly.AddEdge.pnts NOCHANGE",
+   "evidence": "interactive tool; its operator AddEdge is MATCHED (cmp12 4/4, cmp16 3/3) when applied by script, the tool path is not compared | compare27 round 34 (a27b): poly.AddEdge.pnts NOCHANGE | compare41 round 41 (a41): poly.AddEdge.edges UNMEASURABLE",
    "tests": "m27.poly.AddEdge.pnts"
   },
   {
@@ -2880,9 +2880,9 @@
    "entry": "Modify > Poly. Mesh > Weld Point Tool",
    "softimage": "Weld Point Tool (operator WeldPoints)",
    "afterimage": "live; geometry cube 8/6->5/5; components polygon[0]->polygon[] / says: Collapse on cube: 5 points, 5 polygons",
-   "category": "MATCHED",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; AfterImage collapses the selection instead of welding one point onto another | compare27 round 34 (a27b): poly.WeldPointTool MATCH",
+   "evidence": "interactive tool; AfterImage collapses the selection instead of welding one point onto another | compare27 round 34 (a27b): poly.WeldPointTool MATCH | compare41 round 41 (a41): weld.cube.p012 MATCH, weld.cube.p0123 DIFF, weld.cube.p07 MATCH, weld.cube.p0167 MATCH, weld.grid.p012 MATCH, weld.grid.p40_41_49_50 MATCH, weld.grid.p0_80 MATCH",
    "tests": "m27.poly.WeldPointTool"
   },
   {
@@ -3114,9 +3114,9 @@
    "entry": "Modify > Poly. Mesh > Turn Polygon Internal Edges",
    "softimage": "Turn Polygon Internal Edges (operator TurnEdgeOp)",
    "afterimage": "live; components polygon[0]->polygon[] / says: Turned the internal edge of the quads on cube: 8 points, 6 polygons",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.TurnPolygonInternalEdges UNMEASURABLE",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.TurnPolygonInternalEdges UNMEASURABLE | compare41 round 41 (a41): poly.TurnPolygonInternalEdges.topo.poly UNMEASURABLE, poly.TurnPolygonInternalEdges.applyop.poly MATCH, poly.TurnPolygonInternalEdges.topo.edges UNMEASURABLE",
    "tests": "m27.poly.TurnPolygonInternalEdges"
   },
   {
@@ -3222,9 +3222,9 @@
    "entry": "Modify > Poly. Mesh > Bridge Boundary Points/Edges",
    "softimage": "Bridge Edges (operator BridgeEdges (WeldEdges bridge=True))",
    "afterimage": "live / says: cube needs two open borders with the same number of points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "opall.ApplyOp.BridgeEdges measured settings only | compare27 round 34 (a27b): poly.BridgeBoundaryEdges UNMEASURABLE, poly.BridgeBoundaryEdges.grids NOCHANGE",
+   "evidence": "opall.ApplyOp.BridgeEdges measured settings only | compare27 round 34 (a27b): poly.BridgeBoundaryEdges UNMEASURABLE, poly.BridgeBoundaryEdges.grids NOCHANGE | compare41 round 41 (a41): poly.BridgeBoundary.points DIFF, poly.BridgeBoundary.edges DIFF, poly.BridgeBoundary.twosets DIFF",
    "tests": "m27.poly.BridgeBoundaryEdges(.grids)"
   },
   {
@@ -3240,9 +3240,9 @@
    "entry": "Modify > Deform > by Cage",
    "softimage": "Deform by Cage (ApplyDeformByCage)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycage; selection sphere,cube->cube / says: by Cage: sphere now follows cube; drag the cage's points",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE | compare41 round 41 (a41): deform.byCage.movedpoint DIFF, deform.byCage.scaledcage DIFF",
    "tests": "m27.deform2.byCage"
   },
   {
@@ -3341,7 +3341,7 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: foot; selection sphere,cube->cube / says: Footprints  (ice): cube now acts on sphere; move it",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.Footprints UNMEASURABLE",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.Footprints UNMEASURABLE | compare41 round 41 (a41): deform.Footprints.feet UNMEASURABLE",
    "tests": "m27.deform2.Footprints"
   },
   {
@@ -3395,7 +3395,7 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: wave / says: Wave on sphere: ampl=0.5, wavelength=4, phase=0, axis=0",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE",
+   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A.",
    "tests": "m27.deform2.Wave"
   },
   {
@@ -3555,27 +3555,27 @@
    "entry": "Edit > Cut",
    "softimage": "Cut (Cut)",
    "afterimage": "live; removed cube; selection cube-> / says: Deleted cube",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): edit.CutPaste MATCH",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
    "entry": "Edit > Copy",
    "softimage": "Copy (Copy)",
    "afterimage": "live / says: Copied cube",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): edit.CopyPaste MATCH",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
    "entry": "Edit > Paste",
    "softimage": "Paste (Paste)",
    "afterimage": "live; new polymsh cube1 (8pts/6f); selection cube->cube1 / says: Created cube1",
-   "category": "UNMEASURED-BUILT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured",
+   "evidence": "never measured | compare41 round 41 (a41): edit.CopyPaste MATCH, edit.CutPaste MATCH",
    "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form)"
   },
   {
@@ -3612,5 +3612,12 @@
   "UNMEASURED-BUILT": 215,
   "NOT-APPLICABLE": 21,
   "RECORDED-ONLY": 53
+ },
+ "totals_round39": {
+  "MATCHED": 143,
+  "DIFFERENT": 62,
+  "UNMEASURED-BUILT": 123,
+  "NOT-APPLICABLE": 21,
+  "RECORDED-ONLY": 50
  }
 }
