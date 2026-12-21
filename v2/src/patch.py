@@ -109,7 +109,7 @@ rep("g.stroke();g.strokeStyle='#2c2c2c';g.beginPath();","g.stroke();g.strokeStyl
 rep(" const x=6+(w-12)*(frame-1)/99;g.strokeStyle='#d43a2a'"," if(sel&&sel.keys)Object.keys(sel.keys).forEach(f=>{g.fillStyle='#e8a23a';g.fillRect(6+(w-12)*(f-1)/99-1,12,3,8)});\n const x=6+(w-12)*(frame-1)/99;g.strokeStyle='#d43a2a'")
 # pickObj skip hidden
 rep("let best=null,bd=7;objs.forEach(o=>{const W=world(o),pv=ev(o).map(p=>P(W(p)));","let best=null,bd=7;objs.forEach(o=>{if(o.hidden)return;const W=world(o),pv=ev(o).map(p=>P(W(p)));")
-e+=open('/tmp/audit/engine2.js').read()+open('/tmp/audit/engine3.js').read()+open('/tmp/audit/engine4.js').read()+open('/tmp/audit/engine5.js').read()+open(SRC+'engine6.js').read().replace('__MODELS__',open(SRC+'models.json').read()).replace('__FONT__',open(SRC+'font.json').read())+open(SRC+'engine7.js').read()+open(SRC+'engine8.js').read()+open(SRC+'engine9.js').read()+open(SRC+'engine10.js').read()+''.join(open(SRC+f).read() for f in tuple('engine%d.js'%i for i in range(11,31)) if os.path.exists(SRC+f))
+e+=open('/tmp/audit/engine2.js').read()+open('/tmp/audit/engine3.js').read()+open('/tmp/audit/engine4.js').read()+open('/tmp/audit/engine5.js').read()+open(SRC+'engine6.js').read().replace('__MODELS__',open(SRC+'models.json').read()).replace('__FONT__',open(SRC+'font.json').read())+open(SRC+'engine7.js').read()+open(SRC+'engine8.js').read()+open(SRC+'engine9.js').read()+open(SRC+'engine10.js').read()+''.join(open(SRC+f).read() for f in tuple('engine%d.js'%i for i in range(11,81)) if os.path.exists(SRC+f))
 s=open('/home/claude/afterimage.html').read()
 a=s.index("let yaw="); b=s.index("function setFrame(")
 s=s[:a]+e.replace('__DEFS__',open('/tmp/audit/defs.json').read())+s[b:]

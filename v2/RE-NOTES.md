@@ -314,3 +314,27 @@ Not built and not settled: Birail and Curve Fillet (the batch-4 inputs were evid
 preserve volume (partial), IK solver=1, rounded bevel junctions.
 Softimage's Translate treats an omitted value as 0; AfterImage's keeps the current value (not changed yet).
 
+
+## Engines 27–38 and batches 5–9 (16–21 December)
+
+Batches 5 to 9 ran on the HOME PC in the background (`golden/softimage-results5.txt` … `softimage-results9.txt`). Three tests can't be measured:
+Continuity Manager and Insert Knot crash Softimage every time, and one test had a script error that its batch 9 replacement fixes. Instancing an object
+that isn't a model opens a modal message (`golden/dialogs8.txt`).
+
+| Engine | What it does | Proven by |
+|---|---|---|
+| 27 | Model ledger fixes; `cmp27/model_ledger.md` lists every Model entry | `cmp27/compare27.py` |
+| 28, 31 | Softimage's default key map; navigation tools (S: left pans, middle dollies, right orbits), hierarchy selection, lasso/raycast/paint selection, Duplicate/Delete tools, tweak rotate/scale/slide/weld | `cmp31/compare31.py`: 211 of 345 bindings, 0 different; 40 of 40 mouse checks |
+| 29 | Settings pages from the SPDL files | `cmp33/compare29.py`: 71 of 71 pages |
+| 30, 33 | Panels and menus from the DLL resources | `cmp33/compare30.py`: 145 controls, 0 missing, 0 dead; 1293 menu items |
+| 32, 37 | Curve Blend, Symmetrize, hard edges and creases, texture projections, weight and symmetry maps, Catmull-Clark Subdivision with Softimage's point numbering | `cmp32/compare32.py`: 42 of 52; 28 of 28 older measured cases |
+| 34 | Curve fits (least-squares cubic, 10 spans), Four-Sided (Coons), Surface Fit, Intersect Surfaces (straight cuts), Nurbs To Mesh, Triangulate, Raise Degree (degree 1), skeleton limits and neutral pose, delete/dissolve renumbering, Weld Point Tool | `cmp27/compare27.py`: 77 of 150 |
+| 35 | Polygon Reduction: Geomorph last step, Full Quad Loop Collapse, Metric on end quads | `cmp23/compare23.py`: 1241 of 1324; `--r7b` 336 of 390 |
+| 36 | Grow Selection on points, Duplicate of a child, Instance Single message, cluster names, Save Key channels, 130 measured settings captions and 7 slider ranges | `cmp31/compare31.py --measured`, `cmp33/compare29.py --measured` (31 of 31 with data) |
+| 38 | Frame Selection/Frame All distance (0.9341539·height + 1.4999234·depth in camera axes; Camera view, default lens only), Shrink Selection on points | `cmp36/compare36.py`: 47 of 56 |
+
+Model ledger (399 entries): 118 match, 87 measured and different, 123 built but unmeasured, 50 recorded only, 21 not applicable.
+`suite.sh` runs every comparison and regression check in one go against the current build.
+
+Not settled: the rule for an edge crease of 0.5; Quadrangulate's 135° corner (rounding decides); the torus's last Polygon Reduction steps;
+Metric cost on bumpy meshes; View Nudge in an interactive session; branch selection; the scene camera and light as scene objects; the Footprints page.
