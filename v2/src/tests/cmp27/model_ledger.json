@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 196,
-  "DIFFERENT": 84,
+  "MATCHED": 197,
+  "DIFFERENT": 83,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
@@ -533,8 +533,8 @@
    "afterimage": "live; new lattice lattice (125pts/75f); selection ->lattice / says: Created lattice",
    "category": "MATCHED",
    "category_before": "MATCHED",
-   "evidence": "compare11 prim.Lattice MATCH",
-   "tests": ""
+   "evidence": "compare11 prim.Lattice MATCH | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:lattice.points MATCH",
+   "tests": "m44.lattice.points"
   },
   {
    "entry": "Get > Primitive > Stand-in",
@@ -1739,8 +1739,8 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF",
-   "tests": "m27.gen.Loft.Nurbs"
+   "evidence": "results7b: Loft refused again | gen.Loft.* in results.txt are ERROR | compare27 round 34 (a27b): gen.Loft.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Loft.Nurbs.comma DIFF, gen.Loft.Nurbs.two DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:loft.equal UNMEASURABLE, m44:loft.equal.z UNMEASURABLE, m44:loft.half.z UNMEASURABLE, m44:loft.double.z UNMEASURABLE, m44:loft.lines UNMEASURABLE",
+   "tests": "m27.gen.Loft.Nurbs; m44.loft.equal, m44.loft.equal.z, m44.loft.half.z, m44.loft.double.z, m44.loft.lines"
   },
   {
    "entry": "Create > Surf. Mesh > Revolution Around Axis",
@@ -1766,8 +1766,8 @@
    "afterimage": "live; new surfmsh blend (85pts/64f); selection grid,grid1->blend / says: Blend: blend joins the edge of grid to the edge of grid1",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Nurbs.bndry DIFF | round 44 (a44, engine44.js): gen.Blend.Nurbs.bndry DIFF->MATCH; still: gen.Blend.Nurbs UNMEASURABLE",
-   "tests": "m27.gen.Blend.Nurbs"
+   "evidence": "results7b: BlendSrf refused | never measured | compare27 round 34 (a27b): gen.Blend.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.Blend.Nurbs.bndry DIFF | round 44 (a44, engine44.js): gen.Blend.Nurbs.bndry DIFF->MATCH; still: gen.Blend.Nurbs UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:blend.curved UNMEASURABLE",
+   "tests": "m27.gen.Blend.Nurbs; m44.blend.curved"
   },
   {
    "entry": "Create > Surf. Mesh > Fit",
@@ -1793,8 +1793,8 @@
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE | compare41 round 41 (a41): gen.SurfaceMerge.comma DIFF | round 44 (a44, engine44.js): gen.SurfaceMerge.comma DIFF->MATCH; still: gen.SurfaceMerge UNMEASURABLE",
-   "tests": "m27.gen.SurfaceMerge"
+   "evidence": "results7b: SrfMerge refused | never measured | compare27 round 34 (a27b): gen.SurfaceMerge UNMEASURABLE | compare41 round 41 (a41): gen.SurfaceMerge.comma DIFF | round 44 (a44, engine44.js): gen.SurfaceMerge.comma DIFF->MATCH; still: gen.SurfaceMerge UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:srfmerge.gap UNMEASURABLE",
+   "tests": "m27.gen.SurfaceMerge; m44.srfmerge.gap"
   },
   {
    "entry": "Create > Surf. Mesh > Assemble",
@@ -1820,8 +1820,8 @@
    "afterimage": "live; geometry grid1 289/256->289/256 / says: Snap Boundary on grid: 17 by 17 points",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE | compare41 round 41 (a41): gen.SnapBoundary.objects UNMEASURABLE, gen.SnapBoundary.bndry DIFF | round 44 (a44, engine44.js): gen.SnapBoundary.bndry DIFF->MATCH; still: gen.SnapBoundary UNMEASURABLE, gen.SnapBoundary.objects UNMEASURABLE",
-   "tests": "m27.gen.SnapBoundary"
+   "evidence": "results7b: ApplySnapFaceOp refused | never measured | compare27 round 34 (a27b): gen.SnapBoundary UNMEASURABLE | compare41 round 41 (a41): gen.SnapBoundary.objects UNMEASURABLE, gen.SnapBoundary.bndry DIFF | round 44 (a44, engine44.js): gen.SnapBoundary.bndry DIFF->MATCH; still: gen.SnapBoundary UNMEASURABLE, gen.SnapBoundary.objects UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:snap.vrows MATCH, m44:snap.vrows2 MATCH",
+   "tests": "m27.gen.SnapBoundary; m44.snap.vrows, m44.snap.vrows2"
   },
   {
    "entry": "Create > Poly. Mesh > Birail",
@@ -1964,8 +1964,8 @@
    "afterimage": "live; new polymsh polymsh (66pts/70f); selection cube,sphere->polymsh / says: Merged 2 meshes into polymsh (the originals are kept); 0 pair(s) of border points within 0.5 were welded",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE | compare41 round 41 (a41): gen.MeshMerge.comma DIFF, gen.MeshMerge.touching DIFF",
-   "tests": "m27.gen.MeshMerge"
+   "evidence": "never measured | compare27 round 34 (a27b): gen.MeshMerge UNMEASURABLE | compare41 round 41 (a41): gen.MeshMerge.comma DIFF, gen.MeshMerge.touching DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:meshmerge.left DIFF, m44:meshmerge.swapped DIFF, m44:meshmerge.alongz DIFF",
+   "tests": "m27.gen.MeshMerge; m44.meshmerge.left, m44.meshmerge.swapped, m44.meshmerge.alongz"
   },
   {
    "entry": "Create > Poly. Mesh > Subdivision",
@@ -1991,8 +1991,8 @@
    "afterimage": "live; new polymsh polymsh (289pts/256f); selection grid->polymsh / says: Converted to polygon mesh polymsh",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): gen.NurbsToMesh.grid MATCH, gen.NurbsToMesh.sphere DIFF | round 44 (a44, engine44.js): gen.NurbsToMesh.sphere DIFF->MATCH; still: gen.NurbsToMesh.grid MATCH",
-   "tests": "m27.gen.NurbsToMesh.grid/.sphere"
+   "evidence": "never measured | compare27 round 34 (a27b): gen.NurbsToMesh.grid MATCH, gen.NurbsToMesh.sphere DIFF | round 44 (a44, engine44.js): gen.NurbsToMesh.sphere DIFF->MATCH; still: gen.NurbsToMesh.grid MATCH | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:n2m.cylinder MATCH, m44:n2m.torus MATCH, m44:n2m.cone MATCH",
+   "tests": "m27.gen.NurbsToMesh.grid/.sphere; m44.n2m.cylinder, m44.n2m.torus, m44.n2m.cone"
   },
   {
    "entry": "Create > Skeleton > 2D Chain",
@@ -2027,8 +2027,8 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainUpVector DIFF | round 44 (a44, engine44.js): skel.ChainUpVector DIFF->MATCH",
-   "tests": "m27.skel.ChainUpVector"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainUpVector DIFF | round 44 (a44, engine44.js): skel.ChainUpVector DIFF->MATCH | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:upvector.moved MATCH",
+   "tests": "m27.skel.ChainUpVector; m44.upvector.moved"
   },
   {
    "entry": "Create > Skeleton > Chain Preferred Axis",
@@ -2036,8 +2036,8 @@
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE",
-   "tests": "m27.skel.ChainPreferredAxis"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:prefaxis.bone1.up MATCH",
+   "tests": "m27.skel.ChainPreferredAxis; m44.prefaxis.bone1.up"
   },
   {
    "entry": "Create > Skeleton > Add Bone to Chain",
@@ -2450,8 +2450,8 @@
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: Attach/Detach Volume Deform: cube now acts on sphere; move it (scale it to change its reach)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE",
-   "tests": "m27.comp.AttachVolumeDeform"
+   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE",
+   "tests": "m27.comp.AttachVolumeDeform; m44.volume.moveafter"
   },
   {
    "entry": "Modify > Component > Inspect Volume Deform...",
@@ -2783,8 +2783,8 @@
    "afterimage": "live; geometry grid 289/256->289/256; geometry grid1 289/256->289/256 / says: Stitch on grid: 17 by 17 points",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE | compare41 round 41 (a41): srfmod.Stitch.objects UNMEASURABLE, srfmod.Stitch.bndry DIFF | round 44 (a44, engine44.js): srfmod.Stitch.bndry DIFF->MATCH; still: srfmod.Stitch UNMEASURABLE, srfmod.Stitch.objects UNMEASURABLE",
-   "tests": "m27.srfmod.Stitch"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Stitch UNMEASURABLE | compare41 round 41 (a41): srfmod.Stitch.objects UNMEASURABLE, srfmod.Stitch.bndry DIFF | round 44 (a44, engine44.js): srfmod.Stitch.bndry DIFF->MATCH; still: srfmod.Stitch UNMEASURABLE, srfmod.Stitch.objects UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:stitch.second UNMEASURABLE",
+   "tests": "m27.srfmod.Stitch; m44.stitch.second"
   },
   {
    "entry": "Modify > Surf. Mesh > Snip",
@@ -2882,8 +2882,8 @@
    "afterimage": "live; geometry cube 8/6->5/5; components polygon[0]->polygon[] / says: Collapse on cube: 5 points, 5 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "interactive tool; AfterImage collapses the selection instead of welding one point onto another | compare27 round 34 (a27b): poly.WeldPointTool MATCH | compare41 round 41 (a41): weld.cube.p012 MATCH, weld.cube.p0123 DIFF, weld.cube.p07 MATCH, weld.cube.p0167 MATCH, weld.grid.p012 MATCH, weld.grid.p40_41_49_50 MATCH, weld.grid.p0_80 MATCH",
-   "tests": "m27.poly.WeldPointTool"
+   "evidence": "interactive tool; AfterImage collapses the selection instead of welding one point onto another | compare27 round 34 (a27b): poly.WeldPointTool MATCH | compare41 round 41 (a41): weld.cube.p012 MATCH, weld.cube.p0123 DIFF, weld.cube.p07 MATCH, weld.cube.p0167 MATCH, weld.grid.p012 MATCH, weld.grid.p40_41_49_50 MATCH, weld.grid.p0_80 MATCH | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:weld.cube.p02 MATCH, m44:weld.cube.p13 MATCH, m44:weld.cube.p23 MATCH, m44:weld.cube.p013 MATCH, m44:weld.cube.p123 MATCH, m44:weld.cube.p0145 DIFF, m44:weld.cube.p4567 MATCH, m44:weld.cube.p26 MATCH, m44:weld.grid.p0_9 MATCH, m44:weld.grid.p0_1 MATCH, m44:weld.grid.p0_1_9_10 MATCH, m44:weld.grid.p1_2 MATCH, m44:weld.grid.p10_11_19_20 MATCH",
+   "tests": "m27.poly.WeldPointTool; m44.weld.cube.p02, m44.weld.cube.p13, m44.weld.cube.p23, m44.weld.cube.p013, m44.weld.cube.p123, m44.weld.cube.p0145, m44.weld.cube.p4567, m44.weld.cube.p26, m44.weld.grid.p0_9, m44.weld.grid.p0_1, m44.weld.grid.p0_1_9_10, m44.weld.grid.p1_2, m44.weld.grid.p10_11_19_20"
   },
   {
    "entry": "Modify > Poly. Mesh > Bevel Components",
@@ -3224,8 +3224,8 @@
    "afterimage": "live / says: cube needs two open borders with the same number of points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "opall.ApplyOp.BridgeEdges measured settings only | compare27 round 34 (a27b): poly.BridgeBoundaryEdges UNMEASURABLE, poly.BridgeBoundaryEdges.grids NOCHANGE | compare41 round 41 (a41): poly.BridgeBoundary.points DIFF, poly.BridgeBoundary.edges DIFF, poly.BridgeBoundary.twosets DIFF",
-   "tests": "m27.poly.BridgeBoundaryEdges(.grids)"
+   "evidence": "opall.ApplyOp.BridgeEdges measured settings only | compare27 round 34 (a27b): poly.BridgeBoundaryEdges UNMEASURABLE, poly.BridgeBoundaryEdges.grids NOCHANGE | compare41 round 41 (a41): poly.BridgeBoundary.points DIFF, poly.BridgeBoundary.edges DIFF, poly.BridgeBoundary.twosets DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:bridge.near UNMEASURABLE, m44:bridge.distance10 UNMEASURABLE, m44:bridge.edges.distance10 UNMEASURABLE",
+   "tests": "m27.poly.BridgeBoundaryEdges(.grids); m44.bridge.near, m44.bridge.distance10, m44.bridge.edges.distance10"
   },
   {
    "entry": "Modify > Deform > by Curve",
@@ -3249,9 +3249,9 @@
    "entry": "Modify > Deform > by Lattice",
    "softimage": "Deform by Lattice (ApplyOp)",
    "afterimage": "live; new lattice lattice (125pts/75f); stack sphere: bylattice; selection sphere->lattice / says: Lattice lattice (4 subdivisions each way) now deforms sphere: drag its points",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byLattice DIFF",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byLattice DIFF | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): deform2.byLattice DIFF->MATCH",
    "tests": "m27.deform2.byLattice"
   },
   {
@@ -3278,8 +3278,8 @@
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: by Volume: cube now acts on sphere; move it (scale it to change its reach)",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE",
-   "tests": "m27.deform2.byVolume"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE",
+   "tests": "m27.deform2.byVolume; m44.volume.moveafter"
   },
   {
    "entry": "Modify > Deform > Bend",
@@ -3632,6 +3632,13 @@
   "DIFFERENT": 93,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 60,
+  "RECORDED-ONLY": 36
+ },
+ "totals_round44": {
+  "MATCHED": 196,
+  "DIFFERENT": 84,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
  }
 }

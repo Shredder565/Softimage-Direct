@@ -39,4 +39,5 @@ t c36 python3 cmp36/compare36.py
 t c41 python3 cmp41/compare41.py
 t c42 python3 cmp42/compare42.py
 t c43 python3 cmp43/compare43.py
+t c46 python3 cmp46/compare46.py
 L=3 t shot10 bash -c "python3 /tmp/shot10.py | grep -E '^(Model|Animate|Render) '"
