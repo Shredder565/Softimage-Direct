@@ -117,12 +117,13 @@ def chk_proj(line, r):
         ours = [p for p in r['props'] if p.startswith('_')]
         if tp != ours: bad.append('object texture properties %s, measured %s' % (ours, tp))
         else: good.append('object properties')
+    ms = re.search(r'cls10\[Texture_Coordinates_AUTO:sample:(\d+)', line); ns = int(ms.group(1)) if ms else None
     mu = re.search(r'uv\[Texture_Projection=([^ \]]*)', line)
     if mu:
         U = [nums(x) for x in mu.group(1).split(';') if x]
         ou = (r.get('uv') or {}).get('Texture_Projection')
         if not ou: bad.append('UVs: AfterImage computes none')
-        elif len(ou) != len(U) or any(not close(a, b) for a, b in zip(U, ou)):
+        elif (len(ou) != len(U) and not (len(U) == 49 and ns and len(ou) == ns)) or any(not close(a, b) for a, b in zip(U, ou)):   # measured lists stop at 49 UVs (UV10 in the helpers): then the first 49 and the sample count
             i = next((i for i, (a, b) in enumerate(zip(U, ou)) if not close(a, b)), min(len(U), len(ou)))
             bad.append('UVs differ (%d samples, first at %d: measured %s ours %s)' % (len(U), i, U[i] if i < len(U) else None, [round(x, 4) for x in ou[i]] if i < len(ou) else None))
         else: good.append('UVs')

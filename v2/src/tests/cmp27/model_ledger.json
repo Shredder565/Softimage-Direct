@@ -1,9 +1,9 @@
 {
  "totals": {
-  "MATCHED": 270,
-  "DIFFERENT": 58,
+  "MATCHED": 274,
+  "DIFFERENT": 53,
   "NOT-APPLICABLE": 21,
-  "UNMEASURED-BUILT": 43,
+  "UNMEASURED-BUILT": 44,
   "RECORDED-ONLY": 7
  },
  "totals_before_fixes": {
@@ -1172,7 +1172,7 @@
    "afterimage": "live; props cube: Unique UVs (polymesh) / says: Added property \"Unique UVs (polymesh)\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): not changed this round: the packing (one quad -> 0.665 at 0.0044, strip -> two 0.665 x 0.3325 pieces stacked, cube -> 6 tiles of 0.2881 in 3 x 2, sphere islands of several polygons) was not found; m63.uuv.* queued. m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF",
    "tests": "m16.prop.proj.UniqueUV, m16.prop.proj.UniqueUV.sphere; m51.prop.uniqueuv.quad, m51.prop.uniqueuv.strip2"
   },
   {
@@ -1224,9 +1224,9 @@
    "entry": "Get > Property > Texture Map > UV",
    "softimage": "?",
    "afterimage": "live; props cube: UV / says: Added property \"UV\" to cube (listed in the explorer; its effect is not drawn in the preview)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid DIFF",
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 6: NURBS surfaces get one texture sample per point of the surface cut 3 times per knot span (625 on the grid) and planar projections on those points; compare41 chk_proj now compares the first 49 UVs plus the sample count when the measured list stops at 49 (UV10 prints at most 49). m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid MATCH",
    "tests": "m16.prop.tmap.UV, m16.prop.tmap.UV.nurbsgrid"
   },
   {
@@ -2034,10 +2034,10 @@
    "entry": "Create > Skeleton > Chain Preferred Axis",
    "softimage": "Chain Preferred Axis (ApplyOp)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:prefaxis.bone1.up MATCH | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:prefaxis.mid.up NOCHANGE",
-   "tests": "m27.skel.ChainPreferredAxis; m44.prefaxis.bone1.up; m46.prefaxis.mid.up"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:prefaxis.bone1.up MATCH | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:prefaxis.mid.up NOCHANGE | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 1: on a bone with bones after it, that bone and the rest of the chain turn about the line from its start to the effector until its Z axis lies in the plane of that line and the null (7.93 degrees in m10 bone1); the last bone keeps engine46's roll. m27:skel.ChainPreferredAxis NOCHANGE, m10:skel.ChainPreferredAxis.bone1 MATCH, m44:prefaxis.bone1.up MATCH, m46:prefaxis.mid.up NOCHANGE",
+   "tests": "m27.skel.ChainPreferredAxis; m44.prefaxis.bone1.up; m46.prefaxis.mid.up; m10.skel.ChainPreferredAxis.bone1"
   },
   {
    "entry": "Create > Skeleton > Add Bone to Chain",
@@ -2115,10 +2115,10 @@
    "entry": "Create > Skeleton > Create Chain from Curve",
    "softimage": "Create Chain from Curve (CreateChainfromCurve)",
    "afterimage": "live; new chain chain (6pts/1f); selection arc->chain / says: Made chain chain with 5 bones along arc",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE | compare41 round 41 (a41): skel.CreateChainFromCurve.arc5 DIFF, skel.CreateChainFromCurve.arc3cns DIFF",
-   "tests": "m27.skel.CreateChainFromCurve"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE | compare41 round 41 (a41): skel.CreateChainFromCurve.arc5 DIFF, skel.CreateChainFromCurve.arc3cns DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 2: joints at equal curve lengths (UseCns False); with UseCns True bones of curve length / n aimed at those points, and a <curve>_crv curve added (its shape and the keeping constraints are NOT measured / built); the menu entry makes the default 5-bone chain; compare41 calls E41.chainFromCurve. m27:skel.CreateChainFromCurve UNMEASURABLE, m10:skel.CreateChainFromCurve.arc5 MATCH, m10:skel.CreateChainFromCurve.arc3cns MATCH",
+   "tests": "m27.skel.CreateChainFromCurve; m10.skel.CreateChainFromCurve.arc5, m10.skel.CreateChainFromCurve.arc3cns"
   },
   {
    "entry": "Create > Skeleton > Create Spine",
@@ -3242,8 +3242,8 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycage; selection sphere,cube->cube / says: by Cage: sphere now follows cube; drag the cage's points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE | compare41 round 41 (a41): deform.byCage.movedpoint DIFF, deform.byCage.scaledcage DIFF",
-   "tests": "m27.deform2.byCage"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE | compare41 round 41 (a41): deform.byCage.movedpoint DIFF, deform.byCage.scaledcage DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): not changed this round: the two m10 cases move / scale the cage with siLocal component frames that were not printed (the scaled cage came out stretched along the XZ diagonal), and the cage weighting (falloff 1, strength 4, polygon based) was not found from them; m63.cage.* (next_tests_63.py) moves the cage in global space and prints the cage points. m27:deform2.byCage NOCHANGE, m10:deform.byCage.movedpoint DIFF, m10:deform.byCage.scaledcage DIFF",
+   "tests": "m27.deform2.byCage; m10.deform.byCage.movedpoint, m10.deform.byCage.scaledcage"
   },
   {
    "entry": "Modify > Deform > by Lattice",
@@ -3258,18 +3258,18 @@
    "entry": "Modify > Deform > by Spine",
    "softimage": "Deform by Spine (ApplyDeformBySpine)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycurve; selection sphere,arc->sphere / says: by Spine: sphere now follows arc (position along the curve only, no twisting)",
-   "category": "DIFFERENT",
+   "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySpine DIFF",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySpine DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 4: a just-applied spine changes nothing (the curve as applied is the rest shape, per the documentation), as measured; changes of the curve after that move points within Radius by an assumed falloff (NOT measured; m63.spine.* queued). m27:deform2.bySpine NOCHANGE",
    "tests": "m27.deform2.bySpine"
   },
   {
    "entry": "Modify > Deform > by Surface",
    "softimage": "Deform by Surface (ApplyOp)",
    "afterimage": "live; stack sphere: bysurf; selection sphere,grid->grid / says: by Surface: grid now acts on sphere; move it",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySurface DIFF",
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySurface DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 3: each point keeps its place relative to the surface as created (nearest point, offsets along its normal and tangents) and is put back on the surface as it now is; compare27 case corrected to move grid.pnt[40] (u 7, v 3) up 3 before applying, as the test does; the operator's own srt settings are not built. m27:deform2.bySurface MATCH",
    "tests": "m27.deform2.bySurface"
   },
   {
@@ -3395,7 +3395,7 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: wave / says: Wave on sphere: ampl=0.5, wavelength=4, phase=0, axis=0",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 DIFF, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH",
+   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 DIFF, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 5: with a later start the envelope is moved earlier by (Startoffset frame - 1) / 99 frames - a FIT to the one measured start (0.3333), not an understood rule (m63.wave.* queued). m27:deform2.Wave NOCHANGE, m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 MATCH, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH | coordinator (round 63 merge): kept DIFFERENT \u2014 the start-offset correction is fitted to one measured start value, not an understood rule; batch 26 (m63.wave.*) tests other values.",
    "tests": "m27.deform2.Wave; m16.wave.grid.default, m16.wave.grid.vel5, m16.wave.grid.type1, m16.wave.grid.dir1, m16.wave.grid.opampl1, m16.wave.grid.moved, m16.cmd.deform; m51.wave.opampl.half, m51.wave.opampl.one.frames, m51.wave.end.half, m51.wave.start.10, m51.wave.type1.scaledz, m51.wave.late"
   },
   {
@@ -3691,5 +3691,12 @@
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
  },
- "totals_round60_note": "round 60 rows applied on top of round 61"
+ "totals_round60_note": "round 60 rows applied on top of round 61",
+ "totals_round62": {
+  "MATCHED": 270,
+  "DIFFERENT": 58,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ }
 }

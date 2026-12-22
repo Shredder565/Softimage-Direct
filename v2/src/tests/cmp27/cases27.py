@@ -97,7 +97,7 @@ G('m27.poly.DeleteComponent.Grid.edge', mod("H27.P('Grid','polymsh');", MP, 'Del
 SPH = "H27.P('Sphere','polymsh');"
 G('m27.deform2.byLattice', SPH + "H27.menu('Get > Primitive','Lattice');const L=sel;L.v[13][1]+=3;dirty(L);H27.pick('sphere',L.name);H27.menu('%s','by Lattice');return H27.G(H27.by('sphere'))" % MD)
 G('m27.deform2.byCurve', SPH + "H27.P('Arc','crvlist');H27.pick('sphere','arc');H27.menu('%s','by Curve');return H27.G(H27.by('sphere'))" % MD)
-G('m27.deform2.bySurface', SPH + "H27.P('Grid','surfmsh');H27.pick('sphere','grid');H27.menu('%s','by Surface');return H27.G(H27.by('sphere'))" % MD)
+G('m27.deform2.bySurface', SPH + "H27.P('Grid','surfmsh');run('Translate \"grid.pnt[(7,3)]\", 0, 3, 0');H27.pick('sphere','grid');H27.menu('%s','by Surface');return H27.G(H27.by('sphere'))" % MD)
 G('m27.deform2.bySpine', SPH + "H27.P('Arc','crvlist');H27.pick('sphere','arc');H27.menu('%s','by Spine');return H27.G(H27.by('sphere'))" % MD)
 G('m27.deform2.byCage', SPH + "H27.P('Cube','polymsh');H27.sc('cube',1.5,1.5,1.5);H27.pick('sphere','cube');H27.menu('%s','by Cage');return H27.G(H27.by('sphere'))" % MD)
 G('m27.deform2.ShrinkWrap', SPH + "H27.P('Cube','polymsh');H27.sc('cube',.5,.5,.5);H27.pick('sphere','cube');H27.menu('%s','Shrink Wrap');return H27.G(H27.by('sphere'))" % MD)
