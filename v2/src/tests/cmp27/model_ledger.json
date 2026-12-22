@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 260,
-  "DIFFERENT": 68,
+  "MATCHED": 261,
+  "DIFFERENT": 67,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
@@ -2297,8 +2297,8 @@
    "afterimage": "live / says: Average: user normals set on 2 point(s) of cube (drawn as cyan lines)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Average DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Average MATCH",
-   "tests": "m27.unrm.Average"
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Average DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Average MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:unrm.Average MATCH, m55:unrm.AverageAfterInvert MATCH",
+   "tests": "m27.unrm.Average; m55.unrm.AverageAfterInvert"
   },
   {
    "entry": "Modify > Component > Set User Normals > Vertex",
@@ -2306,8 +2306,8 @@
    "afterimage": "live / says: Vertex: user normals set on 2 point(s) of cube (drawn as cyan lines)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Vertex DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Vertex MATCH",
-   "tests": "m27.unrm.Vertex"
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Vertex DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Vertex MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:unrm.Vertex MATCH, m55:unrm.VertexAfterInvert MATCH",
+   "tests": "m27.unrm.Vertex; m55.unrm.VertexAfterInvert"
   },
   {
    "entry": "Modify > Component > Set User Normals > Polygon",
@@ -2315,8 +2315,8 @@
    "afterimage": "live / says: Polygon: user normals set on 2 point(s) of cube (drawn as cyan lines)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Polygon DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Polygon MATCH",
-   "tests": "m27.unrm.Polygon"
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Polygon DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Polygon MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:unrm.Polygon MATCH, m55:unrm.AutoThenPolygon MATCH",
+   "tests": "m27.unrm.Polygon; m55.unrm.AutoThenPolygon"
   },
   {
    "entry": "Modify > Component > Set User Normals > Invert",
@@ -2378,8 +2378,8 @@
    "afterimage": "live / says: User: user normals set on 2 point(s) of cube (drawn as cyan lines)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.User DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.User MATCH",
-   "tests": "m27.unrm.User"
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.User DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.User MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:unrm.User MATCH, m55:unrm.CreateOnPoints MATCH, m55:unrm.sphere.User MATCH",
+   "tests": "m27.unrm.User; m55.unrm.CreateOnPoints, m55.unrm.sphere.User"
   },
   {
    "entry": "Modify > Component > Set User Normals > Auto",
@@ -2387,8 +2387,8 @@
    "afterimage": "live / says: User normals removed from cube; normals are automatic again",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Auto DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Auto MATCH",
-   "tests": "m27.unrm.Auto"
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Auto DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Auto MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:unrm.Auto MATCH, m55:unrm.AutoThenPolygon MATCH",
+   "tests": "m27.unrm.Auto; m55.unrm.AutoThenPolygon"
   },
   {
    "entry": "Modify > Component > Set User Normals > Settings...",
@@ -2504,8 +2504,8 @@
    "afterimage": "live; starts tool draw / says: Add-Point Tool by CVs: click in a view to place points; Enter, Esc or right-click ends",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByCVs DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.AddPointByCVs MATCH",
-   "tests": "m27.crvmod.AddPointByCVs"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByCVs DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.AddPointByCVs MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:crvmod.AddPointByCVs MATCH, m55:addpt.arc.start MATCH, m55:addpt.arc.twice MATCH, m55:addpt.deg1 MATCH, m55:addpt.deg2 MATCH",
+   "tests": "m27.crvmod.AddPointByCVs; m55.addpt.arc.start, m55.addpt.arc.twice, m55.addpt.deg1, m55.addpt.deg2"
   },
   {
    "entry": "Modify > Curve > Add-Point Tool by Bezier-Knot Points",
@@ -2531,8 +2531,8 @@
    "afterimage": "live; starts tool draw / says: Delete Point Tool: click points of the selected curve to delete them; Enter, Esc or right-click ends",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.DeletePoint DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.DeletePoint MATCH",
-   "tests": "m27.crvmod.DeletePoint"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.DeletePoint DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.DeletePoint MATCH | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:crvmod.DeletePoint MATCH, m55:delpt.arc.0 MATCH, m55:delpt.arc.1 MATCH, m55:delpt.arc.17 MATCH, m55:delpt.arc.18 MATCH, m55:delpt.deg1.2 MATCH, m55:delpt.deg2.2 MATCH",
+   "tests": "m27.crvmod.DeletePoint; m55.delpt.arc.0, m55.delpt.arc.1, m55.delpt.arc.17, m55.delpt.arc.18, m55.delpt.deg1.2, m55.delpt.deg2.2"
   },
   {
    "entry": "Modify > Curve > Remove Knots",
@@ -2655,10 +2655,10 @@
    "entry": "Modify > Curve > Clean",
    "softimage": "Curve Clean (ApplyTopoOp)",
    "afterimage": "live / says: Cleaned arc: 17 points",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Clean DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.Clean DIFF",
-   "tests": "m27.crvmod.Clean"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Clean DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.Clean DIFF | round 57 (a57, engine57.js; softimage-results23 via cmp57/compare57.py, compare27 re-run): m27:crvmod.Clean MATCH, m55:crvclean.arc.tol0_005 MATCH, m55:crvclean.arc.tol0_01 MATCH, m55:crvclean.arc.tol0_02 MATCH, m55:crvclean.arc.tol0_03 MATCH, m55:crvclean.arc.tol0_04 MATCH, m55:crvclean.arc.tol0_045 MATCH, m55:crvclean.arc.tol0_055 MATCH, m55:crvclean.arc.tol0_06 MATCH, m55:crvclean.arc.tol0_07 MATCH, m55:crvclean.wave.tol0_01 MATCH, m55:crvclean.wave.tol0_05 MATCH, m55:crvclean.wave.tol0_2 MATCH",
+   "tests": "m27.crvmod.Clean; m55.crvclean.arc.tol0_005, m55.crvclean.arc.tol0_01, m55.crvclean.arc.tol0_02, m55.crvclean.arc.tol0_03, m55.crvclean.arc.tol0_04, m55.crvclean.arc.tol0_045, m55.crvclean.arc.tol0_055, m55.crvclean.arc.tol0_06, m55.crvclean.arc.tol0_07, m55.crvclean.wave.tol0_01, m55.crvclean.wave.tol0_05, m55.crvclean.wave.tol0_2"
   },
   {
    "entry": "Modify > Curve > Raise Degree",
@@ -3666,6 +3666,13 @@
  "totals_round53": {
   "MATCHED": 245,
   "DIFFERENT": 83,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ },
+ "totals_round56": {
+  "MATCHED": 260,
+  "DIFFERENT": 68,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
