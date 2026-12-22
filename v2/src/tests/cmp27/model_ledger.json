@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 268,
-  "DIFFERENT": 60,
+  "MATCHED": 270,
+  "DIFFERENT": 58,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
@@ -1655,11 +1655,11 @@
   {
    "entry": "Create > Curve > Fillet Intersection",
    "softimage": "Curve Fillet (ApplyGenOp \"CrvFillet\")",
-   "afterimage": "live; new crvlist fillet (9pts/1f); selection circle,arc->fillet / says: Fillet fillet rounds from the end of circle into the start of arc",
-   "category": "DIFFERENT",
+   "afterimage": "live; ApplyGenOp \"CrvFillet\" and the menu make the measured fillet (4 CVs, cubic) from the first two selected curves, Rad 1; no fillet -> the measured stand-in curve; a fillet on the first curve's start with the tangent along the chord -> NaN curve",
+   "category": "MATCHED",
    "category_before": "DIFFERENT",
-   "evidence": "cmp22/compare_gen5 gen5.CrvFillet.* 0/8 NOTBUILT; compare11 gen.CrvFillet.* NOTBUILT; results4 gen4.CrvFillet / opall.ApplyGenOp.CrvFillet and results6 gen6.CrvFillet measured, not matched",
-   "tests": ""
+   "evidence": "cmp22/compare_gen5 gen5.CrvFillet.* 0/8 NOTBUILT; compare11 gen.CrvFillet.* NOTBUILT; results4 gen4.CrvFillet / opall.ApplyGenOp.CrvFillet and results6 gen6.CrvFillet measured, not matched | round 62 (a62, engine62.js): Curve Fillet rebuilt from the gen6/fil7 sweeps - the circle tangent to both curves, on a degree-1 curve each end point slid back by Rad along the curve, then the Blend rule between the two points (handles 2|C|/(3(1+cos)), reversed tangent at the first curve's start: the measured NaN and -96 handle cases), lines extended to find the circle, skew lines across their gap, touching curves -> the stand-in. cmp62/compare_gen7_62.py: gen6.CrvFillet 90/90, fil7 14/14 (NaN-aware copy of compare_gen7); cmp22/compare_gen7.py as is: gen6.CrvFillet 88/90, fil7 13/14 (the 3 rest are measured NaN, which that script counts DIFF by construction; ours is NaN too); cmp22/compare_gen5.py: gen5.CrvFillet 8/8, gen6.CrvFillet.case* 13/15 (the 2 rest: measured stand-in at Rad 3, the script compares TOPO22.fillet without the stand-in; filletObj gives the stand-in); cmp62/compare62.py 14/14 (gen.CrvFillet x2, opall.ApplyGenOp.CrvFillet, gen4.CrvFillet x3, gen4.CrvFillet.lines x3 via ApplyGenOp \"CrvFillet\", and 5 gen6 scenes through the menu entry, which now uses this fillet instead of engine7's parabola). compare11 gen.CrvFillet.* stays NOTBUILT (that script does not rebuild it; compare62 rebuilds the same lines: MATCH)",
+   "tests": "gen6.CrvFillet.*, fil7.*, gen5.CrvFillet.*, gen4.CrvFillet.*, gen.CrvFillet.*, opall.ApplyGenOp.CrvFillet"
   },
   {
    "entry": "Create > Curve > Intersect Surfaces",
@@ -1667,8 +1667,8 @@
    "afterimage": "live / says: sphere and cube do not cross",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF | compare41 round 41 (a41): intersect.sphere.gridy1 DIFF, intersect.sphere.gridvertical DIFF, intersect.sphere.grid45 DIFF, intersect.cylinder.grid DIFF, intersect.sphere.sphere DIFF, intersect.torus.grid DIFF, intersect.grid.sphere.order DIFF",
-   "tests": "m27.crv.IntersectSurfaces(.sphere)"
+   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF | compare41 round 41 (a41): intersect.sphere.gridy1 DIFF, intersect.sphere.gridvertical DIFF, intersect.sphere.grid45 DIFF, intersect.cylinder.grid DIFF, intersect.sphere.sphere DIFF, intersect.torus.grid DIFF, intersect.grid.sphere.order DIFF | round 62 (a62): unchanged; the fitted curves look like a cubic interpolation (chord-length knots) through the crossings of the FIRST surface's knot lines (sphere: 8 points 45 degrees apart, CV radius r/0.9024), but the exact data points / end conditions are not reproduced; new tests m62.intersect.* (sphere / cylinder with 4 and 12 U spans, rotated sphere)",
+   "tests": "m27.crv.IntersectSurfaces(.sphere); next: m62.intersect.*"
   },
   {
    "entry": "Create > Curve > Merge",
@@ -1685,8 +1685,8 @@
    "afterimage": "live; new surfmsh birail (1089pts/1024f); selection arc,arc1,circle->birail / says: Birail: arc swept along arc1 and circle into birail",
    "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.NurbsSurface MATCH (5/5) but compare11 gen.Birail.NurbsSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.NurbsSurface / gen4.Birail.square.NurbsSurface not compared",
-   "tests": ""
+   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.NurbsSurface MATCH (5/5) but compare11 gen.Birail.NurbsSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.NurbsSurface / gen4.Birail.square.NurbsSurface not compared | round 62 (a62): unchanged; cmp22/compare_gen7 gen6.Birail 30/43 (bent, climb, mixed NURBS, straight.circle, snap=0 differ: the end row of a climbing / turning pair of rails is not a linear image of the profile - fitted residual 0.13 - so the rule is not the per-row similarity AfterImage uses); new tests m62.birail.* (straight, polyline and cubic profiles on climbing / turning rails)",
+   "tests": "next: m62.birail.*"
   },
   {
    "entry": "Create > Surf. Mesh > Curve Net",
@@ -1694,8 +1694,8 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Nurbs.groups DIFF, gen.CurveNet.Nurbs.curved DIFF",
-   "tests": "m27.gen.CurveNet.Nurbs"
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Nurbs.groups DIFF, gen.CurveNet.Nurbs.curved DIFF | round 62 (a62): unchanged; the two measured nets disagree with any one rule found (4 lines -> bilinear patch; three curved u lines -> the MIDDLE line's shape at both ends, v knots 0,0.7808); new tests m62.crvnet.* isolate it",
+   "tests": "m27.gen.CurveNet.Nurbs; next: m62.crvnet.*"
   },
   {
    "entry": "Create > Surf. Mesh > Extrusion Along Axis",
@@ -1721,8 +1721,8 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Nurbs.forms DIFF",
-   "tests": "m27.gen.Extrusion2Profiles.Nurbs"
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Nurbs.forms DIFF | round 62 (a62): unchanged; one measured case (19 x 19 CVs) does not settle the roles of the inputs; new tests m62.e2p.* (straight and single-arc inputs, both orders)",
+   "tests": "m27.gen.Extrusion2Profiles.Nurbs; next: m62.e2p.*"
   },
   {
    "entry": "Create > Surf. Mesh > Four-Sided",
@@ -1784,8 +1784,8 @@
    "afterimage": "live; new surfmsh fillet (85pts/64f); selection grid,grid1->fillet / says: Fillet Intersection: fillet joins the edge of grid to the edge of grid1",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: 60 CVs, measured, not compared yet | never measured | compare27 round 34 (a27b): gen.SurfaceFillet DIFF",
-   "tests": "m27.gen.SurfaceFillet"
+   "evidence": "results7b: 60 CVs, measured, not compared yet | never measured | compare27 round 34 (a27b): gen.SurfaceFillet DIFF | round 62 (a62): unchanged; the one measurement (Rad 0.1) is a rational quarter-circle section (3 CVs: tangent point, corner, tangent point) on 20 rows whose spacing (0.56 inside, uneven ends) comes from a tolerance fit not found; new tests m62.srffillet.* (Rad 0.1 / 0.5 / 1, 2 x 2 grids)",
+   "tests": "m27.gen.SurfaceFillet; next: m62.srffillet.*"
   },
   {
    "entry": "Create > Surf. Mesh > Merge",
@@ -1829,8 +1829,8 @@
    "afterimage": "live; new polymsh birail (289pts/256f); selection arc,arc1,circle->birail / says: Birail: arc swept along arc1 and circle into birail",
    "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.MeshSurface MATCH (5/5) but compare11 gen.Birail.MeshSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.MeshSurface / gen4.Birail.square.MeshSurface not compared",
-   "tests": ""
+   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.MeshSurface MATCH (5/5) but compare11 gen.Birail.MeshSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.MeshSurface / gen4.Birail.square.MeshSurface not compared | round 62 (a62): unchanged; cmp22/compare_gen7 gen6.Birail 30/43 (bent, climb, mixed NURBS, straight.circle, snap=0 differ: the end row of a climbing / turning pair of rails is not a linear image of the profile - fitted residual 0.13 - so the rule is not the per-row similarity AfterImage uses); new tests m62.birail.* (straight, polyline and cubic profiles on climbing / turning rails)",
+   "tests": "next: m62.birail.*"
   },
   {
    "entry": "Create > Poly. Mesh > Curve Net",
@@ -1838,8 +1838,8 @@
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Mesh.groups DIFF, gen.CurveNet.Mesh.curved DIFF",
-   "tests": "m27.gen.CurveNet.Mesh"
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Mesh.groups DIFF, gen.CurveNet.Mesh.curved DIFF | round 62 (a62): unchanged; the two measured nets disagree with any one rule found (4 lines -> bilinear patch; three curved u lines -> the MIDDLE line's shape at both ends, v knots 0,0.7808); new tests m62.crvnet.* isolate it",
+   "tests": "m27.gen.CurveNet.Mesh; next: m62.crvnet.*"
   },
   {
    "entry": "Create > Poly. Mesh > Extrusion Along Axis",
@@ -1865,8 +1865,8 @@
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Mesh.forms DIFF",
-   "tests": "m27.gen.Extrusion2Profiles.Mesh"
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Mesh.forms DIFF | round 62 (a62): unchanged; one measured case (19 x 19 CVs) does not settle the roles of the inputs; new tests m62.e2p.* (straight and single-arc inputs, both orders)",
+   "tests": "m27.gen.Extrusion2Profiles.Mesh; next: m62.e2p.*"
   },
   {
    "entry": "Create > Poly. Mesh > Four-Sided",
@@ -2738,8 +2738,8 @@
    "afterimage": "live; geometry grid 289/256->289/256 / says: Shift UV on grid: 17 by 17 points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV NOCHANGE",
-   "tests": "m27.srfmod.ShiftUV"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV NOCHANGE | round 62 (a62): unchanged (measured only as no change); new tests m62.shiftuv.* print knots after whole- and half-span shifts",
+   "tests": "m27.srfmod.ShiftUV; next: m62.shiftuv.*"
   },
   {
    "entry": "Modify > Surf. Mesh > Swap UV",
@@ -2774,8 +2774,8 @@
    "afterimage": "live; geometry grid 289/256->306/272 / says: Extend to Curve on grid: 18 by 17 points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE | compare41 round 41 (a41): srfmod.ExtendToCurve.bndry DIFF, srfmod.ExtendToCurve.object UNMEASURABLE, zsrf.ExtendToCurve.knotcrvu UNMEASURABLE",
-   "tests": "m27.srfmod.ExtendToCurve"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE | compare41 round 41 (a41): srfmod.ExtendToCurve.bndry DIFF, srfmod.ExtendToCurve.object UNMEASURABLE, zsrf.ExtendToCurve.knotcrvu UNMEASURABLE | round 62 (a62): unchanged; one measurement; new tests m62.extend.* (other boundaries, straight target, cont=0)",
+   "tests": "m27.srfmod.ExtendToCurve; next: m62.extend.*"
   },
   {
    "entry": "Modify > Surf. Mesh > Stitch",
@@ -2798,11 +2798,11 @@
   {
    "entry": "Modify > Surf. Mesh > Trim by Projection",
    "softimage": "Trim by Projection (ApplyTopoOp)",
-   "afterimage": "live / says: The curve, seen from above, does not cover any part of grid",
-   "category": "DIFFERENT",
+   "afterimage": "live / says: The curve, projected along the normal of its own plane, does not cover any part of grid",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.TrimByProjection NOCHANGE | compare41 round 41 (a41): srfmod.TrimByProjection.rotated.above MATCH, srfmod.TrimByProjection.flat.above MATCH, srfmod.TrimByProjection.flat.on DIFF",
-   "tests": "m27.srfmod.TrimByProjection"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.TrimByProjection NOCHANGE | compare41 round 41 (a41): srfmod.TrimByProjection.rotated.above MATCH, srfmod.TrimByProjection.flat.above MATCH, srfmod.TrimByProjection.flat.on DIFF | round 62 (a62, engine62.js): projection along the normal of the curve's average plane (Softimage documentation: parallel projection following that normal, both directions) instead of straight down: compare41 TrimByProjection.rotated.above MATCH, .flat.above MATCH, .flat.on MATCH (was DIFF); compare27 TrimByProjection / DeleteTrim NOCHANGE (agree). Only whether a trim curve is made is compared (the measurements print no trimmed geometry); the trim itself stays whole faces",
+   "tests": "m27.srfmod.TrimByProjection; m10.srfmod.TrimByProjection.*"
   },
   {
    "entry": "Modify > Surf. Mesh > Delete Trim",
