@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 261,
-  "DIFFERENT": 67,
+  "MATCHED": 268,
+  "DIFFERENT": 60,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
@@ -567,36 +567,36 @@
    "entry": "Get > Primitive > Camera > Perspective",
    "softimage": "Camera Perspective (GetPrimCamera)",
    "afterimage": "live; new camera Perspective (16pts/4f); selection ->Perspective / says: Created Perspective",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Perspective MATCH",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Perspective MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Perspective MATCH",
    "tests": "m27.prim.Camera.Perspective"
   },
   {
    "entry": "Get > Primitive > Camera > Telephoto",
    "softimage": "Camera Telephoto (GetPrimCamera)",
    "afterimage": "live; new camera Telephoto (16pts/4f); selection ->Telephoto / says: Created Telephoto",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Telephoto MATCH",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Telephoto MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Telephoto MATCH",
    "tests": "m27.prim.Camera.Telephoto"
   },
   {
    "entry": "Get > Primitive > Camera > Wide Angle",
    "softimage": "Camera Wide Angle (GetPrimCamera)",
    "afterimage": "live; new camera Wide_Angle (16pts/4f); selection ->Wide_Angle / says: Created Wide_Angle",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.WideAngle MATCH",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.WideAngle MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.WideAngle MATCH",
    "tests": "m27.prim.Camera.WideAngle"
   },
   {
    "entry": "Get > Primitive > Camera > Orthographic",
    "softimage": "Camera Orthographic (GetPrimCamera)",
    "afterimage": "live; new camera Orthographic (16pts/4f); selection ->Orthographic / says: Created Orthographic",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Orthographic MATCH",
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Orthographic MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Orthographic MATCH",
    "tests": "m27.prim.Camera.Orthographic"
   },
   {
@@ -614,16 +614,16 @@
    "afterimage": "live; new light Infinite (14pts/7f); selection ->Infinite / says: Created Infinite",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Infinite MATCH",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Infinite MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Infinite MATCH",
    "tests": "m27.prim.Light.Infinite"
   },
   {
    "entry": "Get > Primitive > Light > Light Box",
    "softimage": "Light Box (GetPrimLight)",
    "afterimage": "live; new light Light_Box (14pts/7f); selection ->Light_Box / says: Created Light_Box",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.LightBox MATCH",
+   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.LightBox MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.LightBox MATCH",
    "tests": "m27.prim.Light.LightBox"
   },
   {
@@ -632,7 +632,7 @@
    "afterimage": "live; new light Neon (14pts/7f); selection ->Neon / says: Created Neon",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Neon MATCH",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Neon MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Neon MATCH",
    "tests": "m27.prim.Light.Neon"
   },
   {
@@ -641,16 +641,16 @@
    "afterimage": "live; new light Point (14pts/7f); selection ->Point / says: Created Point",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Point MATCH",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Point MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Point MATCH",
    "tests": "m27.prim.Light.Point"
   },
   {
    "entry": "Get > Primitive > Light > Spot",
    "softimage": "Light Spot (GetPrimLight)",
    "afterimage": "live; new light Spot (14pts/7f); selection ->Spot / says: Created Spot",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.Spot MATCH",
+   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.Spot MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Spot MATCH",
    "tests": "m27.prim.Light.Spot"
   },
   {
@@ -659,7 +659,7 @@
    "afterimage": "live; new light Flat (14pts/7f); selection ->Flat / says: Created Flat",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Flat MATCH",
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Flat MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Flat MATCH",
    "tests": "m27.prim.Light.Flat"
   },
   {
@@ -1916,28 +1916,28 @@
   {
    "entry": "Create > Poly. Mesh > Boolean > Difference",
    "softimage": "Boolean Difference (ApplyTopoOp)",
-   "afterimage": "live; new polymsh boolean (244pts/273f); selection cube,sphere->boolean / says: Boolean difference of cube and sphere made boolean (273 polygons; the originals are kept)",
+   "afterimage": "live; new polymsh polymsh (44pts/38f); selection cube,sphere->polymsh / says: Boolean difference of cube and sphere made polymsh (44 points, 38 polygons; the originals are kept)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Difference DIFF",
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Difference DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 44/38",
    "tests": "m27.gen.Boolean.Difference"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Intersect",
    "softimage": "Boolean Intersection (ApplyTopoOp)",
-   "afterimage": "live; new polymsh boolean (58pts/112f); selection cube,sphere->boolean / says: Boolean intersect of cube and sphere made boolean (112 polygons; the originals are kept)",
+   "afterimage": "live; new polymsh polymsh (38pts/35f); selection cube,sphere->polymsh / says: Boolean intersect of cube and sphere made polymsh (38 points, 35 polygons; the originals are kept)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Intersect DIFF",
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Intersect DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 38/35",
    "tests": "m27.gen.Boolean.Intersect"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Union",
    "softimage": "Boolean Union (ApplyTopoOp)",
-   "afterimage": "live; new polymsh boolean (192pts/161f); selection cube,sphere->boolean / says: Boolean union of cube and sphere made boolean (161 polygons; the originals are kept)",
+   "afterimage": "live; new polymsh polymsh (57pts/52f); selection cube,sphere->polymsh / says: Boolean union of cube and sphere made polymsh (57 points, 52 polygons; the originals are kept)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Union DIFF",
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Union DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 57/52",
    "tests": "m27.gen.Boolean.Union"
   },
   {
@@ -2916,9 +2916,9 @@
    "entry": "Modify > Poly. Mesh > Disconnect Components",
    "softimage": "Disconnect Component (operator DisconnectComponent)",
    "afterimage": "live; geometry cube 8/6->12/6; components polygon[0]->polygon[] / says: Disconnected 1 polygon(s) on cube: 12 points, 6 polygons",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly MATCH, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): disconnect.cube.pnt5 MATCH, disconnect.cube.pnt07 MATCH, disconnect.sphere.pnt20 DIFF, disconnect.cube.poly3 MATCH, disconnect.sphere.poly30 MATCH, disconnect.grid.poly40 MATCH",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.DisconnectComponent.poly MATCH, poly.DisconnectComponent.edge NOCHANGE, poly.DisconnectComponent.pnt MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): disconnect.cube.pnt5 MATCH, disconnect.cube.pnt07 MATCH, disconnect.sphere.pnt20 DIFF, disconnect.cube.poly3 MATCH, disconnect.sphere.poly30 MATCH, disconnect.grid.poly40 MATCH | round 58 (a58, engine58.js; compare27 whole-rig check, cmp42/compare42.py): points: polygons round the point by number, the first takes a copy and is replaced by the last, the one left keeps the point (engine58). m27:poly.DisconnectComponent.poly MATCH, m27:poly.DisconnectComponent.edge NOCHANGE, m27:poly.DisconnectComponent.pnt MATCH, m39:disconnect.cube.pnt07 MATCH, m39:disconnect.cube.pnt5 MATCH, m39:disconnect.cube.poly3 MATCH, m39:disconnect.grid.poly40 MATCH, m39:disconnect.sphere.pnt20 MATCH, m39:disconnect.sphere.poly30 MATCH",
    "tests": "m27.poly.DisconnectComponent.poly/.edge/.pnt; m39.disconnect.cube.pnt5, m39.disconnect.cube.pnt07, m39.disconnect.sphere.pnt20, m39.disconnect.cube.poly3, m39.disconnect.sphere.poly30, m39.disconnect.grid.poly40"
   },
   {
@@ -3122,28 +3122,28 @@
   {
    "entry": "Modify > Poly. Mesh > Boolean > Difference",
    "softimage": "Boolean Difference (ApplyTopoOp)",
-   "afterimage": "live; geometry cube 8/6->244/273; selection cube,sphere->cube / says: Boolean difference applied to cube (sphere is hidden): 273 polygons",
+   "afterimage": "live; geometry cube 8/6->44/38; selection cube,sphere->cube / says: Boolean difference applied to cube (sphere is hidden): 44 points, 38 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Difference DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Difference DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 44/38; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS",
    "tests": "m27.poly.Boolean.Difference"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Intersect",
    "softimage": "Boolean Intersection (ApplyTopoOp)",
-   "afterimage": "live; geometry cube 8/6->58/112; selection cube,sphere->cube / says: Boolean intersect applied to cube (sphere is hidden): 112 polygons",
+   "afterimage": "live; geometry cube 8/6->38/35; selection cube,sphere->cube / says: Boolean intersect applied to cube (sphere is hidden): 38 points, 35 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Intersect DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Intersect DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 38/35; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS",
    "tests": "m27.poly.Boolean.Intersect"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Union",
    "softimage": "Boolean Union (ApplyTopoOp)",
-   "afterimage": "live; geometry cube 8/6->192/161; selection cube,sphere->cube / says: Boolean union applied to cube (sphere is hidden): 161 polygons",
+   "afterimage": "live; geometry cube 8/6->57/52; selection cube,sphere->cube / says: Boolean union applied to cube (sphere is hidden): 57 points, 52 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Union DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Union DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 57/52; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS",
    "tests": "m27.poly.Boolean.Union"
   },
   {
@@ -3673,6 +3673,13 @@
  "totals_round56": {
   "MATCHED": 260,
   "DIFFERENT": 68,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ },
+ "totals_round57": {
+  "MATCHED": 268,
+  "DIFFERENT": 60,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7

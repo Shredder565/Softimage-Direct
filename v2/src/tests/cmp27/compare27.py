@@ -73,7 +73,8 @@ for p in ['Cone', 'Cube', 'Cylinder', 'Disc', 'Grid', 'Sphere', 'Torus', 'Empty'
     OLD.append(('m27.prim.PointCloud.' + p, R7, 'm27.prim.PointCloud.' + p, menu('Get > Primitive > Point Cloud', p)))
 for p, l in [('Empty', 'Empty'), ('Rhombicosidodecahedron', 'Rhombicosidodecahedron'), ('SoccerBall', 'Soccer Ball')]:
     OLD.append(('m27.prim.Mesh.' + p, R7, 'm27.prim.Mesh.' + p, menu('Get > Primitive > Polygon Mesh', l)))
-XFJS = "()=>{objs=[];setSel([]);act('Get > Primitive > %s','%s');return [sel.pos,sel.rot]}"
+# round 58: the whole rig is compared (every new object of the measured scene listing: name, type, parent, global transform; local where listed)
+XFJS = "()=>{objs=[];setSel([]);act('Get > Primitive > %s','%s');return objs.map(o=>({n:o.name,t:o.si58||o.kind,p:o.parent||'Scene_Root',g:xf20(o).g,l:xf20(o).l}))}"
 XFC = []
 for t, m, l in [('Camera.Perspective','Camera','Perspective'),('Camera.Telephoto','Camera','Telephoto'),('Camera.WideAngle','Camera','Wide Angle'),('Camera.Orthographic','Camera','Orthographic'),
                 ('Light.Infinite','Light','Infinite'),('Light.LightBox','Light','Light Box'),('Light.Neon','Light','Neon'),('Light.Point','Light','Point'),('Light.Spot','Light','Spot'),('Light.Flat','Light','Flat')]:
@@ -105,9 +106,22 @@ async def main():
         for name, js in XFC:
             if not re.search(PAT, name): continue
             line = L7[name]
-            mm = re.findall(r';(\w+):(camera|light):[^#]*#-?\d+ \1@([-\d.,]+)', line); mm = [x for x in mm if x[0] not in ('Camera', 'light')][-1]; vals = [float(x) for x in mm[2].strip(',').split(',')]
-            r = await ev(js); got = r[0] + r[1]; d = max(abs(a - c) for a, c in zip(vals[:6], got))
-            res.setdefault(name, []).append((d <= 1e-3, 'global pos+rot: measured %s ours %s' % (vals[:6], [round(x, 4) for x in got])))
+            scene = line.split('scene[', 1)[1].split(']', 1)[0]
+            meas = [(a, t, pa, [float(x) for x in v.strip(',').split(',')]) for a, t, pa, v in re.findall(r'(\w+):(\w+):(\w+)#-?\d+ \w+@([-\d.,]+)', scene) if a not in ('Camera_Root', 'Camera', 'Camera_Interest', 'light')]
+            loc = {a: [float(x) for x in v.strip(',').split(',')] for a, v in re.findall(r'(\w+):\w+ \1@[-\d.,]+ local@([-\d.,]+)', line.split(']', 1)[1])}
+            r = await ev(js); bad = []
+            if not isinstance(r, list): res.setdefault(name, []).append((False, 'ours: %s' % r)); continue
+            ours = {o['n']: o for o in r}
+            for a, t, pa, g in meas:
+                o = ours.get(a)
+                if not o: bad.append('%s missing (ours: %s)' % (a, sorted(ours))); continue
+                if o['t'] != t: bad.append('%s type %s, measured %s' % (a, o['t'], t))
+                if o['p'] != pa: bad.append('%s parent %s, measured %s' % (a, o['p'], pa))
+                if max(abs(x - y) for x, y in zip(g, o['g'])) > 1e-3: bad.append('%s global %s, measured %s' % (a, [round(x, 4) for x in o['g']], g))
+                if a in loc and max(abs(x - y) for x, y in zip(loc[a], o['l'])) > 1e-3: bad.append('%s local %s, measured %s' % (a, [round(x, 4) for x in o['l']], loc[a]))
+            extra = [n for n in ours if n not in [m[0] for m in meas] and n != 'sphere']
+            if extra: bad.append('ours also makes %s' % extra)
+            res.setdefault(name, []).append((not bad, '; '.join(bad) or 'rig %s: names, types, parents, global transforms%s' % (','.join(m[0] for m in meas), ' and locals of ' + ','.join(sorted(loc)) if loc else '')))
         for name, js, marker, idx in cases27.GEO:
             base = name.split('#')[0]
             if not re.search(PAT, name): continue
