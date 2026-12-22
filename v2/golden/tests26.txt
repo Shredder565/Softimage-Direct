@@ -1,0 +1,681 @@
+'=== m63.spine.objmove
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  Set ops = ApplyDeformBySpine("sphere;arc")
+  s = s & ERRS("apply")
+  Translate "arc", 1, 0, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & PAR46(o) & " arc:" & PTS51(o2)
+  T = s & ERRS("end")
+End Function
+'=== m63.spine.pntmove
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  Set ops = ApplyDeformBySpine("sphere;arc")
+  s = s & ERRS("apply")
+  Translate "arc.pnt[18]", 0, 2, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & PAR46(o) & " arc:" & PTS51(o2)
+  T = s & ERRS("end")
+End Function
+'=== m63.spine.pntmove.r4
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  Set ops = ApplyDeformBySpine("sphere;arc")
+  s = s & ERRS("apply")
+  SetValue ops(0).FullName & ".radius", 4
+  Translate "arc.pnt[18]", 0, 2, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & PAR46(o) & " arc:" & PTS51(o2)
+  T = s & ERRS("end")
+End Function
+'=== m63.spine.rotate
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Arc", "NurbsCurve")
+  Set ops = ApplyDeformBySpine("sphere;arc")
+  s = s & ERRS("apply")
+  Rotate "arc", 0, 0, 30, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & PAR46(o) & " arc:" & PTS51(o2)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.objmove
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Translate "cube", 2, 0, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & " cage:" & PTS51(o2) & PAR46(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.allpnt
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Translate "cube.pnt[*]", 2, 0, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & " cage:" & PTS51(o2) & PAR46(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.pnt7.x
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Translate "cube.pnt[7]", 3, 0, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & " cage:" & PTS51(o2) & PAR46(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.pnt7.y
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & " cage:" & PTS51(o2) & PAR46(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.pnt0.xyz
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Translate "cube.pnt[0]", -2, -2, -2, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & " cage:" & PTS51(o2) & PAR46(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.scalex.global
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Scale "cube.pnt[*]", 2, 1, 1, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " sphere:" & GEO(o) & " cage:" & PTS51(o2) & PAR46(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.m10moved
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Translate "cube.pnt[7]", 3, 3, 3, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("move") & " cage:" & PTS51(o2) & " sphere:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.m10scaled
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.5, 1.5, 1.5, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("sphere;cube")
+  s = s & ERRS("apply")
+  Scale "cube.pnt[*]", 2, 1, 1, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("move") & " cage:" & PTS51(o2) & " sphere:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.grid.falloff.default
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.subdivu", 4
+  SetValue "grid.polymsh.geom.subdivv", 4
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.25, 1.25, 1.25, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("grid;cube")
+  s = s & ERRS("apply")
+  Translate "cube.pnt[7]", 0, 2, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & PAR46(o) & " cage:" & PTS51(o2) & " grid:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.grid.strength2
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.subdivu", 4
+  SetValue "grid.polymsh.geom.subdivv", 4
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.25, 1.25, 1.25, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("grid;cube")
+  s = s & ERRS("apply")
+  SetValue OP46(o).FullName & ".strength", 2
+  Translate "cube.pnt[7]", 0, 2, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & PAR46(o) & " cage:" & PTS51(o2) & " grid:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.cage.grid.falloff3
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.subdivu", 4
+  SetValue "grid.polymsh.geom.subdivv", 4
+  Set o2 = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 1.25, 1.25, 1.25, siRelative, siLocal, siObj, siXYZ
+  Set ops = ApplyDeformByCage("grid;cube")
+  s = s & ERRS("apply")
+  SetValue OP46(o).FullName & ".falloff", 3
+  Translate "cube.pnt[7]", 0, 2, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & PAR46(o) & " cage:" & PTS51(o2) & " grid:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.wave.st5
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".Startoffset", 0.1667
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 5
+  s = s & " frame5:" & PTS51(o)
+  SetValue "PlayControl.Current", 6
+  s = s & " frame6:" & PTS51(o)
+  SetValue "PlayControl.Current", 7
+  s = s & " frame7:" & PTS51(o)
+  SetValue "PlayControl.Current", 9
+  s = s & " frame9:" & PTS51(o)
+  SetValue "PlayControl.Current", 12
+  s = s & " frame12:" & PTS51(o)
+  SetValue "PlayControl.Current", 15
+  s = s & " frame15:" & PTS51(o)
+  SetValue "PlayControl.Current", 20
+  s = s & " frame20:" & PTS51(o)
+  SetValue "PlayControl.Current", 40
+  s = s & " frame40:" & PTS51(o)
+  SetValue "PlayControl.Current", 80
+  s = s & " frame80:" & PTS51(o)
+  SetValue "PlayControl.Current", 100
+  s = s & " frame100:" & PTS51(o)
+  SetValue "PlayControl.Current", 101
+  s = s & " frame101:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.wave.st20
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".Startoffset", 0.6667
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 20
+  s = s & " frame20:" & PTS51(o)
+  SetValue "PlayControl.Current", 21
+  s = s & " frame21:" & PTS51(o)
+  SetValue "PlayControl.Current", 23
+  s = s & " frame23:" & PTS51(o)
+  SetValue "PlayControl.Current", 26
+  s = s & " frame26:" & PTS51(o)
+  SetValue "PlayControl.Current", 30
+  s = s & " frame30:" & PTS51(o)
+  SetValue "PlayControl.Current", 35
+  s = s & " frame35:" & PTS51(o)
+  SetValue "PlayControl.Current", 50
+  s = s & " frame50:" & PTS51(o)
+  SetValue "PlayControl.Current", 80
+  s = s & " frame80:" & PTS51(o)
+  SetValue "PlayControl.Current", 100
+  s = s & " frame100:" & PTS51(o)
+  SetValue "PlayControl.Current", 101
+  s = s & " frame101:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.wave.st10.end50
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".Startoffset", 0.3333
+  SetValue op.FullName & ".End", 1.6667
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 10
+  s = s & " frame10:" & PTS51(o)
+  SetValue "PlayControl.Current", 11
+  s = s & " frame11:" & PTS51(o)
+  SetValue "PlayControl.Current", 13
+  s = s & " frame13:" & PTS51(o)
+  SetValue "PlayControl.Current", 15
+  s = s & " frame15:" & PTS51(o)
+  SetValue "PlayControl.Current", 20
+  s = s & " frame20:" & PTS51(o)
+  SetValue "PlayControl.Current", 30
+  s = s & " frame30:" & PTS51(o)
+  SetValue "PlayControl.Current", 45
+  s = s & " frame45:" & PTS51(o)
+  SetValue "PlayControl.Current", 50
+  s = s & " frame50:" & PTS51(o)
+  SetValue "PlayControl.Current", 51
+  s = s & " frame51:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.wave.st10.end5
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".Startoffset", 0.3333
+  SetValue op.FullName & ".End", 5
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 10
+  s = s & " frame10:" & PTS51(o)
+  SetValue "PlayControl.Current", 11
+  s = s & " frame11:" & PTS51(o)
+  SetValue "PlayControl.Current", 15
+  s = s & " frame15:" & PTS51(o)
+  SetValue "PlayControl.Current", 20
+  s = s & " frame20:" & PTS51(o)
+  SetValue "PlayControl.Current", 30
+  s = s & " frame30:" & PTS51(o)
+  SetValue "PlayControl.Current", 60
+  s = s & " frame60:" & PTS51(o)
+  SetValue "PlayControl.Current", 100
+  s = s & " frame100:" & PTS51(o)
+  SetValue "PlayControl.Current", 140
+  s = s & " frame140:" & PTS51(o)
+  SetValue "PlayControl.Current", 151
+  s = s & " frame151:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.q4
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 4
+  SetValue "grid.polymsh.geom.vlength", 4
+  SetValue "grid.polymsh.geom.subdivu", 1
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.q16
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 16
+  SetValue "grid.polymsh.geom.vlength", 16
+  SetValue "grid.polymsh.geom.subdivu", 1
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.r8x4
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 8
+  SetValue "grid.polymsh.geom.vlength", 4
+  SetValue "grid.polymsh.geom.subdivu", 1
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.r4x8
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 4
+  SetValue "grid.polymsh.geom.vlength", 8
+  SetValue "grid.polymsh.geom.subdivu", 1
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.s3x1
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 8
+  SetValue "grid.polymsh.geom.vlength", 8
+  SetValue "grid.polymsh.geom.subdivu", 3
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.s1x2
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 8
+  SetValue "grid.polymsh.geom.vlength", 8
+  SetValue "grid.polymsh.geom.subdivu", 1
+  SetValue "grid.polymsh.geom.subdivv", 2
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.g2x2
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 8
+  SetValue "grid.polymsh.geom.vlength", 8
+  SetValue "grid.polymsh.geom.subdivu", 2
+  SetValue "grid.polymsh.geom.subdivv", 2
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.g3x3
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 8
+  SetValue "grid.polymsh.geom.vlength", 8
+  SetValue "grid.polymsh.geom.subdivu", 3
+  SetValue "grid.polymsh.geom.subdivv", 3
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.grid.g4x1
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.ulength", 8
+  SetValue "grid.polymsh.geom.vlength", 2
+  SetValue "grid.polymsh.geom.subdivu", 4
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.cube4
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SetValue "cube.polymsh.geom.length", 4
+  CreateProjection o.Name, siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.cube.scaled
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Scale "cube", 2, 1, 1, siRelative, siLocal, siObj, siXYZ
+  CreateProjection o.Name, siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  CreateProjection o.Name, siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.uuv.sphere
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  CreateProjection o.Name, siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & " " & GEO(o) & POLYS63(o) & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.srfdef.moved.frozen
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Grid", "NurbsSurface")
+  Translate "grid.pnt[40]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  FreezeObj "grid"
+  Set ops = ApplyOp("SrfDeform", "sphere;grid", 3, siPersistentOperation)
+  s = s & ERRS("apply") & " sphere:" & GEO(o) & " grid:" & PTS51(o2)
+  T = s & ERRS("end")
+End Function
+'=== m63.srfdef.moved.after
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set o2 = CreatePrim("Grid", "NurbsSurface")
+  Set ops = ApplyOp("SrfDeform", "sphere;grid", 3, siPersistentOperation)
+  Translate "grid.pnt[40]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("apply") & " sphere:" & GEO(o) & " grid:" & PTS51(o2)
+  T = s & ERRS("end")
+End Function
+'=== m63.prefaxis.first
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 3, 4, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 6, 4, 0
+  AppendBone rt.Effector, 8, 6, 0
+  GetPrim "Null"
+  Translate "null", 2, 3, 4, siAbsolute, siView, siObj, siXYZ
+  Set ops = ApplyOp("SkeletonPrefAxis", "bone;null", 3, siPersistentOperation)
+  s = s & ERRS("SkeletonPrefAxis") & KIDS27(rt) & JOINT("bone") & JOINT("bone1") & JOINT("bone2")
+  T = s & ERRS("end")
+End Function
+'=== m63.prefaxis.bone1.moveeff
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 3, 4, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 6, 4, 0
+  AppendBone rt.Effector, 8, 6, 0
+  GetPrim "Null"
+  Translate "null", 2, 3, 4, siAbsolute, siView, siObj, siXYZ
+  Set ops = ApplyOp("SkeletonPrefAxis", "bone1;null", 3, siPersistentOperation)
+  s = s & ERRS("SkeletonPrefAxis") & " before:" & KIDS27(rt)
+  Translate "eff", 7, 4, 1, siAbsolute, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " after:" & KIDS27(rt)
+  T = s & ERRS("end")
+End Function
+'=== m63.prefaxis.bone1.movenull
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 3, 4, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 6, 4, 0
+  AppendBone rt.Effector, 8, 6, 0
+  GetPrim "Null"
+  Translate "null", 2, 3, 4, siAbsolute, siView, siObj, siXYZ
+  Set ops = ApplyOp("SkeletonPrefAxis", "bone1;null", 3, siPersistentOperation)
+  Translate "null", 2, -3, 4, siAbsolute, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & KIDS27(rt)
+  T = s & ERRS("end")
+End Function
+'=== m63.chaincrv.spiral4
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Spiral", "NurbsCurve")
+  CreateChainfromCurve o.Name, 4, False
+  s = s & ERRS("CreateChainfromCurve") & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m63.chaincrv.arc3cns.crv
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  CreateChainfromCurve "arc", 3, True
+  s = s & ERRS("CreateChainfromCurve")
+  Set o2 = Dictionary.GetObject("arc_crv")
+  s = s & " arc_crv:" & PTS51(o2) & " hist:" & HIST27(o2)
+  Translate "arc.pnt[18]", 0, 2, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move") & " moved:" & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m63.chaincrv.arc1
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  CreateChainfromCurve "arc", 1, False
+  s = s & ERRS("CreateChainfromCurve") & SCN27()
+  T = s & ERRS("end")
+End Function
+'=== m63.tmapuv.nurbs.sphere
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "NurbsSurface")
+  Create2DMapWithProjection o.Name, siTxtUV
+  s = s & ERRS("projection") & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function
+'=== m63.tmapuv.nurbs.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, x, s, c, rt, nl
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "NurbsSurface")
+  Create2DMapWithProjection o.Name, siTxtUV
+  s = s & ERRS("projection") & CLS10(o) & UVALL63(o)
+  T = s & ERRS("end")
+End Function

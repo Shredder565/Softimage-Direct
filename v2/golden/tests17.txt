@@ -1,0 +1,402 @@
+'=== k47.rotscl.z
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.psclx", 2
+  SetValue "cube.kine.local.pposx", 4
+  s = s & ERRS("SetValue") & " set" & POS(obj)
+  Rotate obj, 0, 0, 30, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " turned" & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.rotscl.z.pos
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.psclx", 2
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", 2
+  Rotate obj, 0, 0, 30, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.rotscl.y
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.proty", 45
+  SetValue "cube.kine.local.psclx", 2
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposz", 1
+  Rotate obj, 0, 30, 0, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.rotscl.scaled
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Scale obj, 2, 1, 1, siAbsolute, siLocal, siObj, siXYZ
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.pscly", 3
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 0, 30, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.comp.pscl
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.psclx", 2
+  s = s & ERRS("SetValue") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.comp.prot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.protz", 45
+  s = s & ERRS("SetValue") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.comp.prot.scaled
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Scale obj, 2, 1, 1, siAbsolute, siLocal, siObj, siXYZ
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  SetValue "cube.kine.local.protz", 45
+  s = s & ERRS("SetValue") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.tp.scaled
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Translate obj, 1, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Scale obj, 2, 1, 1, siAbsolute, siParent, siObj, siXYZ
+  Rotate obj, 0, 0, 90, siAbsolute, siParent, siObj, siXYZ
+  TranslatePivot "cube", 3, 2, 1
+  s = s & ERRS("TranslatePivot") & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.tp.uniform
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Translate obj, 1, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Scale obj, 2, 2, 2, siAbsolute, siParent, siObj, siXYZ
+  TranslatePivot "cube", 3, 2, 1
+  s = s & ERRS("TranslatePivot") & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.tp.parentscaled
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Set obj2 = GetPrim("Null")
+  Scale obj2, 2, 3, 1, siAbsolute, siParent, siObj, siXYZ
+  ParentObj obj2, obj
+  Translate obj, 1, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  TranslatePivot "cube", 3, 2, 1
+  s = s & ERRS("TranslatePivot") & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.rot.par
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 30, 0, siRelative, siParent, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.rot.par.turnedparent
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Set obj2 = GetPrim("Null")
+  Rotate obj2, 0, 0, 90, siAbsolute, siParent, siObj, siXYZ
+  ParentObj obj2, obj
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 30, 0, siRelative, siParent, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.rot.global
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 30, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.rot.abslocal
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 30, 0, siAbsolute, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj) & GPT47(obj, 4, 4, 4)
+  T = s & ERRS("end")
+End Function
+'=== k47.np.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("setpivot") & " before" & POS(obj)
+
+  SetNeutralPose "cube"
+  s = s & ERRS("SetNeutralPose") & " after" & POS(obj) & LPOS(obj) & PIV45(obj) & NEUT47(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.np.set.rotate
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("setpivot") & " before" & POS(obj)
+
+  SetNeutralPose "cube"
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " turned" & POS(obj) & LPOS(obj) & PIV45(obj) & NEUT47(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.np.pivotafter
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Translate obj, 3, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Rotate obj, 0, 0, 30, siAbsolute, siParent, siObj, siXYZ
+  SetNeutralPose "cube"
+  SetValue "cube.kine.local.pposx", 4
+  s = s & ERRS("SetValue") & " pivot" & POS(obj) & PIV45(obj)
+  Rotate obj, 0, 0, 30, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " turned" & POS(obj) & LPOS(obj) & PIV45(obj) & NEUT47(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.cns.pos
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("setpivot") & " before" & POS(obj)
+
+  Set obj2 = GetPrim("Null")
+  Translate obj2, 5, 1, 0, siAbsolute, siParent, siObj, siXYZ
+
+  ApplyCns "Position", "cube", obj2.Name, False
+  s = s & ERRS("ApplyCns") & " cns" & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.cns.pos.unturned
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+
+  Set obj2 = GetPrim("Null")
+  Translate obj2, 5, 1, 0, siAbsolute, siParent, siObj, siXYZ
+
+  ApplyCns "Position", "cube", obj2.Name, False
+  s = s & ERRS("ApplyCns") & " cns" & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.cns.ori
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+
+  Set obj2 = GetPrim("Null")
+  Translate obj2, 5, 1, 0, siAbsolute, siParent, siObj, siXYZ
+
+  Rotate obj2, 0, 0, 90, siAbsolute, siParent, siObj, siXYZ
+  ApplyCns "Orientation", "cube", obj2.Name, False
+  s = s & ERRS("ApplyCns") & " cns" & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.cns.pose
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+
+  Set obj2 = GetPrim("Null")
+  Translate obj2, 5, 1, 0, siAbsolute, siParent, siObj, siXYZ
+
+  Rotate obj2, 0, 0, 90, siAbsolute, siParent, siObj, siXYZ
+  ApplyCns "Pose", "cube", obj2.Name, False
+  s = s & ERRS("ApplyCns") & " cns" & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k47.ik.bonepivot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 8, 0, 0
+  s = s & ERRS("chain")
+
+  SetValue rt.Bones(0).FullName & ".kine.local.pposx", 2
+  s = s & ERRS("SetValue") & " set" & PIV45(rt.Bones(0))
+  Translate rt.Effector, 4, 4, 0, siAbsolute, siGlobal, siObj, siXYZ
+  s = s & ERRS("Translate") & " moved" & POS(rt) & " " & POS(rt.Bones(0)) & LPOS(rt.Bones(0)) & " " & POS(rt.Bones(1)) & " " & POS(rt.Effector)
+  T = s & ERRS("end")
+End Function
+'=== k47.ik.rootpivot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 8, 0, 0
+  s = s & ERRS("chain")
+
+  SetValue rt.FullName & ".kine.local.pposx", 2
+  Rotate rt, 0, 0, 90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " turned" & POS(rt) & " " & POS(rt.Bones(0)) & LPOS(rt.Bones(0)) & " " & POS(rt.Bones(1)) & " " & POS(rt.Effector)
+  T = s & ERRS("end")
+End Function
+'=== k47.ik.effpivot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, rt, s, x
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 8, 0, 0
+  s = s & ERRS("chain")
+
+  SetValue rt.Effector.FullName & ".kine.local.pposx", 1
+  Translate rt.Effector, 4, 4, 0, siAbsolute, siGlobal, siObj, siXYZ
+  s = s & ERRS("Translate") & " moved" & POS(rt) & " " & POS(rt.Bones(0)) & LPOS(rt.Bones(0)) & " " & POS(rt.Bones(1)) & " " & POS(rt.Effector) & PIV45(rt.Effector)
+  T = s & ERRS("end")
+End Function

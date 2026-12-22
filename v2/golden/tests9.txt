@@ -1,0 +1,964 @@
+'=== cap36.footprints
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Dim icet, icen
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  ApplyICEOp "Footprints", obj
+  s = s & ERRS("ApplyICEOp")
+  For Each icet In obj.ActivePrimitive.ICETrees
+    s = s & " TREE " & icet.Name & PARAMS36(icet)
+    For Each icen In icet.Nodes
+      s = s & " NODE " & icen.Name & PARAMS36(icen) & PORTS36(icen)
+      Err.Clear
+    Next
+  Next
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Up.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Up.BRANCH.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.Down.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "cube"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.Down.BRANCH.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "cube"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Down.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Left.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.disc.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "disc"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "cube"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cone.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "cone"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.First.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.First.BRANCH.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.Last.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "cube"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Right.BRANCH.add
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigRight, "BRANCH", True
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere.Left.NODE.add
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLeft, "NODE", True
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere+cylinder.Up.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere,cylinder"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.sphere+cone.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  Set obj4 = CreatePrim("Disc", "MeshSurface")
+  Set obj5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy")
+
+  SelectObj "sphere,cone"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt3.Up
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt3.Down
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt3.First
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt3.Last
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt7.Up
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt7.Down
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt7.First
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt7.Last
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt0.Up
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt0.Down
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt0.First
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.pnt0.Last
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.edge11.Up
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[11]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.edge11.Down
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[11]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.edge11.First
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[11]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.edge11.Last
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[11]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.poly5.Up
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.poly5.Down
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.poly5.First
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nbr.cube.poly5.Last
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  Set col = CreateObject("XSI.Collection")
+  For Each x In Selection
+    col.Add x
+  Next
+  SelectNeighborObj col, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Grid.poly.32
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  SetSelFilter "Polygon"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "grid.poly[18,19,20,26,27,28,34,35,36]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Grid.poly.13
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  SetSelFilter "Polygon"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "grid.poly[0,1,8,9]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Grid.pnt.6
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  SetSelFilter "Point"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "grid.pnt[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Grid.edge.7
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  SetSelFilter "Edge"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "grid.edge[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Grid.poly.7
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  SetSelFilter "Polygon"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "grid.poly[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Cube.pnt.18
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SetSelFilter "Point"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "cube.pnt[1,2,3,4,5,6,7]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Cube.poly.15
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SetSelFilter "Polygon"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "cube.poly[0,1,2,3,4]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.shrink.Cube.pnt.6
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SetSelFilter "Point"
+  s = s & ERRS("SetSelFilter")
+  SelectObj "cube.pnt[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nudge.Left
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  s = s & " before:" & CAM36()
+  ViewNudgeLeft
+  s = s & ERRS("ViewNudgeLeft") & " after:" & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nudge.Right
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  s = s & " before:" & CAM36()
+  ViewNudgeRight
+  s = s & ERRS("ViewNudgeRight") & " after:" & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nudge.Up
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  s = s & " before:" & CAM36()
+  ViewNudgeUp
+  s = s & ERRS("ViewNudgeUp") & " after:" & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.nudge.Down
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  s = s & " before:" & CAM36()
+  ViewNudgeDown
+  s = s & ERRS("ViewNudgeDown") & " after:" & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.frame.cube.len4
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SetValue "cube.cube.length", 4
+  SelectObj "cube"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.frame.cube.len16
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SetValue "cube.cube.length", 16
+  SelectObj "cube"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.frame.sphere.r4
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Sphere", "MeshSurface")
+  
+  SelectObj "sphere"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.frame.grid
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Grid", "MeshSurface")
+  
+  SelectObj "grid"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.frame.pnt2
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  
+  SelectObj "cube.pnt[2]"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM36()
+  T = s & ERRS("end")
+End Function
+'=== k36.frame.pnt0+6
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, obj4, obj5, s, col, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  
+  SelectObj "cube.pnt[0,6]"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM36()
+  T = s & ERRS("end")
+End Function

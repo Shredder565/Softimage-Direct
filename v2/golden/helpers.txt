@@ -1,0 +1,79 @@
+Function R(x)
+  R = CStr(Round(x, 4))
+End Function
+Function GEO(o)
+  Dim g, a, n, i, s, lo(2), hi(2), k, vv, pp, cap
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  n = UBound(a, 2) + 1
+  For k = 0 To 2
+    lo(k) = 1E+30 : hi(k) = -1E+30
+  Next
+  For i = 0 To n - 1
+    For k = 0 To 2
+      If a(k, i) < lo(k) Then lo(k) = a(k, i)
+      If a(k, i) > hi(k) Then hi(k) = a(k, i)
+    Next
+  Next
+  s = o.Type & " pts=" & n
+  If o.Type = "polymsh" Then s = s & " polys=" & g.Polygons.Count
+  s = s & " box=" & R(lo(0)) & "," & R(lo(1)) & "," & R(lo(2)) & ":" & R(hi(0)) & "," & R(hi(1)) & "," & R(hi(2)) & " P="
+  cap = n - 1
+  If cap > 99 Then cap = 99
+  For i = 0 To cap
+    s = s & R(a(0, i)) & "," & R(a(1, i)) & "," & R(a(2, i)) & ";"
+  Next
+  GEO = s
+  If o.Type = "polymsh" Then
+    If g.Polygons.Count <= 150 Then
+      On Error Resume Next
+      g.Get vv, pp
+      If Err.Number = 0 Then
+        s = s & " F="
+        For i = 0 To UBound(pp)
+          s = s & pp(i) & ","
+        Next
+        GEO = s
+      End If
+    End If
+  End If
+End Function
+Function PARAMS(x)
+  Dim p, s, v
+  s = " {" & x.Name & ": "
+  On Error Resume Next
+  For Each p In x.Parameters
+    v = "?"
+    v = p.Value
+    If IsNumeric(v) And Not IsEmpty(v) Then
+      If VarType(v) = 5 Or VarType(v) = 4 Then v = Round(v, 4)
+    End If
+    s = s & p.ScriptName & "=" & CStr(v) & " "
+    Err.Clear
+  Next
+  PARAMS = s & "}"
+End Function
+Function POS(o)
+  Dim k, s, n
+  Set k = o.Kinematics.Global
+  s = o.Name & "@"
+  For Each n In Array("posx", "posy", "posz", "rotx", "roty", "rotz", "sclx", "scly", "sclz")
+    s = s & R(k.Parameters(n).Value) & ","
+  Next
+  POS = s
+End Function
+Function LASTOBJ()
+  Dim c, o
+  For Each c In ActiveSceneRoot.Children
+    Set o = c
+  Next
+  Set LASTOBJ = o
+End Function
+Function TREE(o)
+  Dim c, s
+  s = POS(o) & " "
+  For Each c In o.Children
+    s = s & TREE(c)
+  Next
+  TREE = s
+End Function

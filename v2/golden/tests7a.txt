@@ -1,0 +1,2710 @@
+'=== gen6.CrvFillet.corner90
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 0), Array(0, 4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.corner90.swap
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 0), Array(0, 4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "b;a", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.corner90rev
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(0, 0, 0), Array(-4, 0, 0) : LINE3 "b", Array(0, 4, 0), Array(0, 0, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.corner90gap
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(-1, 0, 0) : LINE3 "b", Array(0, 1, 0), Array(0, 4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.corner60
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 0), Array(2, 3.4641, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.corner120
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 0), Array(-2, 3.4641, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.long
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-8, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 0), Array(0, 8, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.short
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-2, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 0), Array(0, 2, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.cross
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(-1, -3, 0), Array(1, 3, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.cross.swap
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(-1, -3, 0), Array(1, 3, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "b;a", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.parallel
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 2, 0), Array(-4, 2, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.arcs
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CreatePrim "Arc", "NurbsCurve" : CreatePrim "Arc", "NurbsCurve" : Rotate "arc1", 0, 0, 90 : Translate "arc1", 4, 0, 0
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "arc;arc1", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.deg3
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "a", Array(-4, 0, 0), Array(-3, 1, 0), Array(-1, 1, 0), Array(0, 0, 0) : CURVE3 "b", Array(0, 0, 0), Array(1, 1, 0), Array(1, 3, 0), Array(0, 4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.CrvFillet.space
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "a", Array(-4, 0, 0), Array(0, 0, 0) : LINE3 "b", Array(0, 0, 1), Array(0, 4, 1)
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.5
+  T = T & " <<rad=0.5>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 2
+  T = T & " <<rad=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("rad").Value = 0.1
+  T = T & " <<rad=0.1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 0
+  T = T & " <<inputreadregion=0>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 1
+  T = T & " <<inputreadregion=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("inputreadregion").Value = 2
+  T = T & " <<inputreadregion=2>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arc.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arc.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arcmid.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, 0
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arcmid.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, 0
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arcoff.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arcoff.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arcrev.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, -90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.arcrev.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, -90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.circle.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Circle", "NurbsCurve" : Rotate "circle", 90, 0, 0 : Scale "circle", 0.5, 0.5, 0.5 : Translate "circle", 0, 2, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "circle;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.straight.circle.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Circle", "NurbsCurve" : Rotate "circle", 90, 0, 0 : Scale "circle", 0.5, 0.5, 0.5 : Translate "circle", 0, 2, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "circle;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arcoff.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arcoff.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.bent.arc.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 0), Array(-2, 0, 2), Array(-6, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(2, 0, 0), Array(2, 0, 2), Array(-2, 0, 6) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.bent.arc.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 0), Array(-2, 0, 2), Array(-6, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(2, 0, 0), Array(2, 0, 2), Array(-2, 0, 6) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.bent.arcoff.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 0), Array(-2, 0, 2), Array(-6, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(2, 0, 0), Array(2, 0, 2), Array(-2, 0, 6) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.bent.arcoff.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 0), Array(-2, 0, 2), Array(-6, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(2, 0, 0), Array(2, 0, 2), Array(-2, 0, 6) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.mixed.arc.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 1, -1), Array(3, -1, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.mixed.arc.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 1, -1), Array(3, -1, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.mixed.arcoff.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 1, -1), Array(3, -1, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.mixed.arcoff.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 1, -1), Array(3, -1, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.widen.arc.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-4, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(4, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.widen.arc.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-4, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(4, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.widen.arcoff.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-4, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(4, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.widen.arcoff.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-4, 0, 4) : LINE3 "rail2", Array(2, 0, -4), Array(4, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.climb.arc.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 2, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.climb.arc.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 2, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.climb.arcoff.MeshSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 2, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.climb.arcoff.NurbsSurface
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE3 "rail1", Array(-2, 0, -4), Array(-2, 2, 4) : LINE3 "rail2", Array(2, 0, -4), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.25, 0.25, 0.25 : Translate "arc", 0, 3, -6
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "NurbsSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.subdiv1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("subdivtype").Value = 1
+  T = T & " <<subdivtype=1>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("subdivu").Value = 4
+  T = T & " <<subdivu=4>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("subdivv").Value = 3
+  T = T & " <<subdivv=3>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.perspan
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("subdivuperspan").Value = 2
+  T = T & " <<subdivuperspan=2>> " & GEO(o) & PARAMS(ops(0))
+  ops(0).Parameters("subdivvperspan").Value = 3
+  T = T & " <<subdivvperspan=3>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.align0
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("align").Value = 0
+  T = T & " <<align=0>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.align1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("align").Value = 1
+  T = T & " <<align=1>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== gen6.Birail.curved.arc.snap0
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CURVE3 "rail1", Array(-2, 0, -4), Array(-3, 0, -1), Array(-3, 0, 1), Array(-2, 0, 4) : CURVE3 "rail2", Array(2, 0, -4), Array(3, 0, -1), Array(3, 0, 1), Array(2, 0, 4) : CreatePrim "Arc", "NurbsCurve" : Rotate "arc", 0, 0, 90 : Scale "arc", 0.5, 0.5, 0.5 : Translate "arc", 0, 0, -4
+  T = "setup:" & Err.Description
+  Err.Clear
+  n = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Birail", "MeshSurface", "arc;rail1;rail2", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description & " new=" & (ActiveSceneRoot.Children.Count - n)
+  Err.Clear
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PORTS(ops(0)) & PARAMS(ops(0))
+  ops(0).Parameters("snap").Value = 0
+  T = T & " <<snap=0>> " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.octa.n2.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n2.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.octa.n2.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n2.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n2.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "center", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n2.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n3.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.octa.n3.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n3.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.octa.n3.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n3.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n3.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "center", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n3.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 3)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n4.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.octa.n4.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n4.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.octa.n4.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "octahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n4.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n4.center0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "center", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n4.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 4)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.jn.grid3.cell4.n2.param1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 3
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "grid.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  s = s & OPSET7(ops(0), "junctionparaterization", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4poly.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4poly.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4poly.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4poly.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4poly.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4poly.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4edge.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4edge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4edge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4edge.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4edge.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph4edge.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph8edge3.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph8edge3.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph8edge3.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph8edge3.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph8edge3.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.sph8edge3.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4cap.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4cap.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4cap.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4cap.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4cap.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4cap.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4edge3.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4edge3.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4edge3.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4edge3.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4edge3.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.cyl4edge3.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.edge[3]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.torusedge.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "torus.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.torusedge.n1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "torus.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.torusedge.n2
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "torus.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 2)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.torusedge.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "torus.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.torusedge.n1.notess
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "torus.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatejunctions", False)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.curv.torusedge.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "torus.edge[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4cap.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4cap.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4cap.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4cap.off
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4cap.dtype0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "distancetype", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl8cap.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl8cap.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl8cap.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl8cap.off
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl8cap.dtype0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "distancetype", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4side.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 2
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4side.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 2
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4side.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 2
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4side.off
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 2
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cyl4side.dtype0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 2
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[4]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "distancetype", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6pole.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6pole.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6pole.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6pole.off
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6pole.dtype0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "distancetype", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6quad.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[8]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6quad.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[8]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6quad.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[8]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6quad.off
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[8]")
+  s = ""
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.sph6quad.dtype0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 6
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[8]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "distancetype", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cone4.r0.1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cone.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cone4.r0.5
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cone.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cone4.r1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cone.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "ratio", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cone4.off
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cone.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "ratio", 0.5)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.miter.cone4.dtype0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  PSET7 o, "subdivu", 4
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cone.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "miter", True)
+  s = s & OPSET7(ops(0), "distancetype", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.ico.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "icosahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.ico.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "icosahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.ico.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "icosahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.ico.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "icosahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl3cap.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl3cap.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl3cap.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl3cap.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl5cap.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 5
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl5cap.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 5
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl5cap.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 5
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl5cap.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 5
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl8cap.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl8cap.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl8cap.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.cyl8cap.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 1
+  PSET7 o, "subdivbase", 1
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "cylinder.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph3pole.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph3pole.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph3pole.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph3pole.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 3
+  PSET7 o, "subdivv", 4
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph8quad.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[10]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph8quad.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[10]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph8quad.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[10]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.sph8quad.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  PSET7 o, "subdivu", 8
+  PSET7 o, "subdivv", 8
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "sphere.poly[10]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.dodeca.n1.sharp0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Dodecahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "dodecahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.dodeca.n1.sharp1
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Dodecahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "dodecahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "tesselatesharpness", 1)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.dodeca.n1.r0.25
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Dodecahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "dodecahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 1)
+  s = s & OPSET7(ops(0), "ratio", 0.25)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== bevel7.outer.dodeca.n0
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Dodecahedron", "MeshSurface")
+  T = "base:" & GEO(o)
+  Set ops = ApplyTopoOp("BevelComponent", "dodecahedron.poly[0]")
+  s = ""
+  s = s & OPSET7(ops(0), "nbsubdivs", 0)
+  T = T & " result:" & s & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.deg3line.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  POLY7 "a", 3, Array(Array(-4,0,0), Array(-8/3,0,0), Array(-4/3,0,0), Array(0,0,0)) : POLY7 "b", 3, Array(Array(0,0,0), Array(0,4/3,0), Array(0,8/3,0), Array(0,4,0))
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.deg3line.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  POLY7 "a", 3, Array(Array(-4,0,0), Array(-8/3,0,0), Array(-4/3,0,0), Array(0,0,0)) : POLY7 "b", 3, Array(Array(0,0,0), Array(0,4/3,0), Array(0,8/3,0), Array(0,4,0))
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.deg1poly.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  POLY7 "a", 1, Array(Array(-4,0,0), Array(-2,0,0), Array(0,0,0)) : POLY7 "b", 1, Array(Array(0,0,0), Array(0,2,0), Array(0,4,0))
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.deg1poly.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  POLY7 "a", 1, Array(Array(-4,0,0), Array(-2,0,0), Array(0,0,0)) : POLY7 "b", 1, Array(Array(0,0,0), Array(0,2,0), Array(0,4,0))
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.asym.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-2, 0, 0), Array(0, 0, 0) : LINE7 "b", Array(0, 0, 0), Array(0, 6, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.asym.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-2, 0, 0), Array(0, 0, 0) : LINE7 "b", Array(0, 0, 0), Array(0, 6, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.midcross.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-4, 0, 0), Array(4, 0, 0) : LINE7 "b", Array(0, -4, 0), Array(0, 4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.midcross.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-4, 0, 0), Array(4, 0, 0) : LINE7 "b", Array(0, -4, 0), Array(0, 4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.tilted.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-4, -4, 0), Array(0, 0, 0) : LINE7 "b", Array(0, 0, 0), Array(4, -4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.tilted.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-4, -4, 0), Array(0, 0, 0) : LINE7 "b", Array(0, 0, 0), Array(4, -4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.lineArc.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-4, 4, 0), Array(0, 4, 0) : CreatePrim "Arc", "NurbsCurve"
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.lineArc.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  LINE7 "a", Array(-4, 4, 0), Array(0, 4, 0) : CreatePrim "Arc", "NurbsCurve"
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "a;arc", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.arcLine.rad0.25
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CreatePrim "Arc", "NurbsCurve" : LINE7 "b", Array(4, 0, 0), Array(4, -4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "arc;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 0.25
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function
+'=== fil7.arcLine.rad1
+Function T()
+  NewScene , False
+  Dim ops, o, n
+  On Error Resume Next
+  CreatePrim "Arc", "NurbsCurve" : LINE7 "b", Array(4, 0, 0), Array(4, -4, 0)
+  T = "setup:" & Err.Description
+  Err.Clear
+  Set ops = ApplyGenOp("CrvFillet", "NurbsCurve", "arc;b", 3, siPersistentOperation, siKeepGenOpInputs)
+  T = T & " apply:" & Err.Description
+  Err.Clear
+  ops(0).Parameters("rad").Value = 1
+  Set o = LASTOBJ()
+  T = T & " " & o.Name & " " & GEO(o) & PARAMS(ops(0))
+End Function

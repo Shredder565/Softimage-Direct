@@ -1,0 +1,559 @@
+Function R(x)
+  R = CStr(Round(x, 4))
+End Function
+Function GEO(o)
+  Dim g, a, n, i, s, lo(2), hi(2), k, vv, pp, cap
+  Set g = o.ActivePrimitive.Geometry
+  a = g.Points.PositionArray
+  n = UBound(a, 2) + 1
+  For k = 0 To 2
+    lo(k) = 1E+30 : hi(k) = -1E+30
+  Next
+  For i = 0 To n - 1
+    For k = 0 To 2
+      If a(k, i) < lo(k) Then lo(k) = a(k, i)
+      If a(k, i) > hi(k) Then hi(k) = a(k, i)
+    Next
+  Next
+  s = o.Type & " pts=" & n
+  If o.Type = "polymsh" Then s = s & " polys=" & g.Polygons.Count
+  s = s & " box=" & R(lo(0)) & "," & R(lo(1)) & "," & R(lo(2)) & ":" & R(hi(0)) & "," & R(hi(1)) & "," & R(hi(2)) & " P="
+  cap = n - 1
+  If cap > 99 Then cap = 99
+  For i = 0 To cap
+    s = s & R(a(0, i)) & "," & R(a(1, i)) & "," & R(a(2, i)) & ";"
+  Next
+  GEO = s
+  If o.Type = "polymsh" Then
+    If g.Polygons.Count <= 150 Then
+      On Error Resume Next
+      g.Get vv, pp
+      If Err.Number = 0 Then
+        s = s & " F="
+        For i = 0 To UBound(pp)
+          s = s & pp(i) & ","
+        Next
+        GEO = s
+      End If
+    End If
+  End If
+End Function
+Function PARAMS(x)
+  Dim p, s, v
+  s = " {" & x.Name & ": "
+  On Error Resume Next
+  For Each p In x.Parameters
+    v = "?"
+    v = p.Value
+    If IsNumeric(v) And Not IsEmpty(v) Then
+      If VarType(v) = 5 Or VarType(v) = 4 Then v = Round(v, 4)
+    End If
+    s = s & p.ScriptName & "=" & CStr(v) & " "
+    Err.Clear
+  Next
+  PARAMS = s & "}"
+End Function
+Function POS(o)
+  Dim k, s, n
+  Set k = o.Kinematics.Global
+  s = o.Name & "@"
+  For Each n In Array("posx", "posy", "posz", "rotx", "roty", "rotz", "sclx", "scly", "sclz")
+    s = s & R(k.Parameters(n).Value) & ","
+  Next
+  POS = s
+End Function
+Function LASTOBJ()
+  Dim c, o
+  For Each c In ActiveSceneRoot.Children
+    Set o = c
+  Next
+  Set LASTOBJ = o
+End Function
+Function TREE(o)
+  Dim c, s
+  s = POS(o) & " "
+  For Each c In o.Children
+    s = s & TREE(c)
+  Next
+  TREE = s
+End Function
+
+Function SWEEP(o, x)
+  Dim p, v, nv, s, t
+  s = ""
+  On Error Resume Next
+  For Each p In x.Parameters
+    Err.Clear
+    v = p.Value
+    If Err.Number = 0 Then
+      t = VarType(v)
+      nv = Empty
+      If t = 11 Then nv = Not v
+      If t = 2 Or t = 3 Then nv = v + 1
+      If t = 4 Or t = 5 Then
+        If v = 0 Then nv = 0.5 Else nv = v * 1.5
+      End If
+      If Not IsEmpty(nv) Then
+        p.Value = nv
+        If Err.Number = 0 Then s = s & " <<" & p.ScriptName & "=" & CStr(nv) & ">> " & GEO(o)
+        Err.Clear
+        p.Value = v
+      End If
+    End If
+    Err.Clear
+  Next
+  SWEEP = s
+End Function
+Function LPOS(o)
+  Dim k, s, n
+  Set k = o.Kinematics.Local
+  s = " local@"
+  For Each n In Array("posx", "posy", "posz", "rotx", "roty", "rotz", "sclx", "scly", "sclz")
+    s = s & R(k.Parameters(n).Value) & ","
+  Next
+  LPOS = s
+End Function
+
+Function STEP(label)
+  STEP = ""
+  If Err.Number <> 0 Then STEP = " [" & label & " failed: " & Err.Description & "]"
+  Err.Clear
+End Function
+Function BONES(root)
+  Dim q, t
+  t = ""
+  On Error Resume Next
+  For Each q In root.Bones
+    t = t & " " & q.Name & ".length=" & R(q.Length.Value)
+    t = t & " " & q.Name & ".localrot=" & R(q.Kinematics.Local.Parameters("rotx").Value) & "," & R(q.Kinematics.Local.Parameters("roty").Value) & "," & R(q.Kinematics.Local.Parameters("rotz").Value)
+    Err.Clear
+  Next
+  BONES = t
+End Function
+Sub MOVEEFF(root, x, y, z)
+  Dim g
+  Set g = root.Effector.Kinematics.Global
+  g.Parameters("posx").Value = x : g.Parameters("posy").Value = y : g.Parameters("posz").Value = z
+End Sub
+
+Function PROP(o, nm)
+  Dim x
+  Set PROP = Nothing
+  For Each x In o.Properties
+    If x.Name = nm Then Set PROP = x
+  Next
+End Function
+Function JOINT(nm)
+  Dim j
+  JOINT = ""
+  On Error Resume Next
+  Set j = PROP(Dictionary.GetObject(nm), "Kinematic Joint")
+  JOINT = " " & nm & ".pref=" & R(j.Parameters("prefx").Value) & "," & R(j.Parameters("prefy").Value) & "," & R(j.Parameters("prefz").Value) & _
+          " prefrot=" & R(j.Parameters("prefrotx").Value) & "," & R(j.Parameters("prefroty").Value) & "," & R(j.Parameters("prefrotz").Value) & _
+          " up=" & R(j.Parameters("upx").Value) & "," & R(j.Parameters("upy").Value) & "," & R(j.Parameters("upz").Value) & _
+          " resplane=" & j.Parameters("resplane").Value & " roll=" & R(j.Parameters("roll").Value) & " chntype=" & j.Parameters("chntype").Value
+  Err.Clear
+End Function
+Function LOCALS(names)
+  Dim n, k, t
+  t = ""
+  On Error Resume Next
+  For Each n In names
+    Set k = Dictionary.GetObject(n).Kinematics.Local
+    t = t & " " & n & ".local=" & R(k.Parameters("posx").Value) & "," & R(k.Parameters("posy").Value) & "," & R(k.Parameters("posz").Value) & "," & R(k.Parameters("rotx").Value) & "," & R(k.Parameters("roty").Value) & "," & R(k.Parameters("rotz").Value)
+    Err.Clear
+  Next
+  LOCALS = t
+End Function
+
+Function ERRS(label)
+  ERRS = ""
+  If Err.Number <> 0 Then ERRS = " [" & label & " failed: " & Err.Description & "]"
+  Err.Clear
+End Function
+Function BOTHPOS(o)
+  BOTHPOS = POS(o) & LPOS(o)
+End Function
+
+Function PSET(o, nm, v)
+  Dim n
+  On Error Resume Next
+  For Each n In o.Primitives
+    n.Parameters(nm).Value = v
+    Err.Clear
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    n.Parameters(nm).Value = v
+    Err.Clear
+  Next
+End Function
+Function OPSET(op, nm, v)
+  On Error Resume Next
+  op.Parameters(nm).Value = v
+  If Err.Number <> 0 Then OPSET = " [set " & nm & " failed]" Else OPSET = ""
+  Err.Clear
+End Function
+
+Function CHAINP(nm)
+  Dim j
+  CHAINP = ""
+  On Error Resume Next
+  Set j = PROP(Dictionary.GetObject(nm), "Kinematic Chain")
+  CHAINP = " chain.solver=" & j.Parameters("solver").Value & " solverangles=" & j.Parameters("solverangles").Value & _
+           " defaultthreshold=" & j.Parameters("defaultthreshold").Value & " userthreshold=" & R(j.Parameters("userthreshold").Value) & _
+           " forceik=" & j.Parameters("forceik").Value & " blendik=" & R(j.Parameters("blendik").Value)
+  Err.Clear
+End Function
+Function EFFP()
+  Dim k
+  On Error Resume Next
+  Set k = Dictionary.GetObject("eff").Kinematics.Global
+  EFFP = " effpos=" & R(k.Parameters("posx").Value) & "," & R(k.Parameters("posy").Value) & "," & R(k.Parameters("posz").Value)
+  Err.Clear
+End Function
+
+
+Function FULLP(o)
+  Dim a, n, i, k, s, x
+  a = o.ActivePrimitive.Geometry.Points.PositionArray
+  n = UBound(a, 2) + 1
+  s = " FULL="
+  For i = 0 To n - 1
+    For k = 0 To 2
+      x = a(k, i)
+      s = s & CStr(x) & "~" & CStr(x - CDbl(CStr(x))) & ","
+    Next
+    s = s & ";"
+  Next
+  FULLP = s
+End Function
+Function STEPS(o, ops, n, kmin)
+  Dim s, k
+  s = ""
+  For k = n - 1 To kmin Step -1
+    ops(0).Parameters("ratio").Value = 100 * (1 - (k - 0.5) / n)
+    s = s & " <<keep" & k & ">> " & GEO(o)
+  Next
+  STEPS = s
+End Function
+Function RATIOS(o, ops)
+  Dim s, r
+  s = ""
+  For Each r In Array(25, 50, 75)
+    ops(0).Parameters("ratio").Value = r
+    s = s & " <<ratio" & r & ">> " & GEO(o)
+  Next
+  RATIOS = s
+End Function
+
+Function PORTS(op)
+  Dim p, s
+  s = " ports["
+  On Error Resume Next
+  For Each p In op.InputPorts
+    s = s & p.Name & "=" & p.Target2.FullName & ";"
+    Err.Clear
+  Next
+  PORTS = s & "]"
+End Function
+Function LINE3(nm, a, b)
+  SICreateCurve nm, 1, 0
+  SIAddPointOnCurveAtEnd nm, a(0), a(1), a(2), False
+  SIAddPointOnCurveAtEnd nm, b(0), b(1), b(2), False
+  Set LINE3 = Dictionary.GetObject(nm)
+End Function
+
+
+Function EFFL()
+  Dim k
+  On Error Resume Next
+  Set k = Dictionary.GetObject("eff").Kinematics.Local
+  EFFL = " efflocal=" & R(k.Parameters("posx").Value) & "," & R(k.Parameters("posy").Value) & "," & R(k.Parameters("posz").Value)
+  Err.Clear
+End Function
+
+Function EDG(o)
+  Dim e, s
+  s = " EDGES="
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Vertices(0).Index & "-" & e.Vertices(1).Index & ","
+  Next
+  EDG = s
+End Function
+
+
+Function CURVE3(nm, a, b, c, d)
+  SICreateCurve nm, 3, 0
+  SIAddPointOnCurveAtEnd nm, a(0), a(1), a(2), False
+  SIAddPointOnCurveAtEnd nm, b(0), b(1), b(2), False
+  SIAddPointOnCurveAtEnd nm, c(0), c(1), c(2), False
+  SIAddPointOnCurveAtEnd nm, d(0), d(1), d(2), False
+  Set CURVE3 = Dictionary.GetObject(nm)
+End Function
+
+
+Function PSET7(o, nm, v)
+  Dim n
+  On Error Resume Next
+  For Each n In o.Primitives
+    n.Parameters(nm).Value = v
+    Err.Clear
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    n.Parameters(nm).Value = v
+    Err.Clear
+  Next
+End Function
+Function OPSET7(op, nm, v)
+  On Error Resume Next
+  op.Parameters(nm).Value = v
+  If Err.Number <> 0 Then OPSET7 = " [set " & nm & " failed]" Else OPSET7 = ""
+  Err.Clear
+End Function
+Function LINE7(nm, a, b)
+  SICreateCurve nm, 1, 0
+  SIAddPointOnCurveAtEnd nm, a(0), a(1), a(2), False
+  SIAddPointOnCurveAtEnd nm, b(0), b(1), b(2), False
+  Set LINE7 = Dictionary.GetObject(nm)
+End Function
+Function POLY7(nm, deg, pts)
+  Dim i
+  SICreateCurve nm, deg, 0
+  For i = 0 To UBound(pts)
+    SIAddPointOnCurveAtEnd nm, pts(i)(0), pts(i)(1), pts(i)(2), False
+  Next
+  Set POLY7 = Dictionary.GetObject(nm)
+End Function
+
+Function NEWGEO27(n0)
+  Dim c, i, s
+  s = ""
+  i = 0
+  On Error Resume Next
+  For Each c In ActiveSceneRoot.Children
+    i = i + 1
+    If i > n0 Then
+      s = s & " NEW " & c.Name & ":" & c.Type & " "
+      s = s & POS(c) & " "
+      s = s & GEO(c)
+      Err.Clear
+    End If
+  Next
+  NEWGEO27 = s
+End Function
+Function SCN27()
+  Dim c, s, n
+  s = " scene["
+  On Error Resume Next
+  For Each c In ActiveSceneRoot.FindChildren()
+    n = -1
+    n = c.ActivePrimitive.Geometry.Points.Count
+    Err.Clear
+    s = s & c.Name & ":" & c.Type & ":" & c.Parent.Name & "#" & n & " " & POS(c) & ";"
+    Err.Clear
+  Next
+  SCN27 = s & "]"
+End Function
+Function SELN27()
+  Dim x, s
+  s = " sel["
+  On Error Resume Next
+  For Each x In Selection
+    s = s & x.FullName & ";"
+  Next
+  SELN27 = s & "]"
+End Function
+Function TOPOP27(o)
+  Dim x
+  Set TOPOP27 = Nothing
+  On Error Resume Next
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    Set TOPOP27 = x
+    Exit Function
+  Next
+End Function
+Function HIST27(o)
+  Dim x, s
+  s = " hist["
+  On Error Resume Next
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & x.Type & ";"
+  Next
+  HIST27 = s & "]"
+End Function
+Function OPSW27(o)
+  Dim x
+  OPSW27 = ""
+  On Error Resume Next
+  Set x = TOPOP27(o)
+  If Not x Is Nothing Then OPSW27 = PARAMS(x) & SWEEP(o, x)
+End Function
+Function CRV27(o)
+  Dim c, s, k, a
+  s = ""
+  On Error Resume Next
+  For Each c In o.ActivePrimitive.Geometry.Curves
+    s = s & " crv(deg=" & c.Degree & " closed=" & c.Closed & " ncv=" & c.ControlPoints.Count & " knots="
+    a = c.Knots.Array
+    For k = 0 To UBound(a)
+      s = s & R(a(k)) & ","
+    Next
+    s = s & ")"
+    Err.Clear
+  Next
+  CRV27 = s
+End Function
+Function SRF27(o)
+  Dim c, s
+  s = ""
+  On Error Resume Next
+  For Each c In o.ActivePrimitive.Geometry.Surfaces
+    s = s & " srf(ncv=" & c.ControlPoints.Count & " udeg=" & c.UDegree & " vdeg=" & c.VDegree & " uclosed=" & c.UClosed & " vclosed=" & c.VClosed & ")"
+    Err.Clear
+  Next
+  SRF27 = s
+End Function
+Function UNRM27(o)
+  Dim c, p, s, a, i
+  s = " unrm["
+  On Error Resume Next
+  For Each c In o.ActivePrimitive.Geometry.Clusters
+    For Each p In c.Properties
+      If InStr(LCase(p.Type & p.Name), "normal") > 0 Then
+        a = p.Elements.Array
+        s = s & c.Type & "/" & p.Name & "="
+        For i = 0 To UBound(a, 2)
+          s = s & R(a(0, i)) & "," & R(a(1, i)) & "," & R(a(2, i)) & ";"
+          If i > 47 Then Exit For
+        Next
+        Err.Clear
+      End If
+    Next
+  Next
+  UNRM27 = s & "]"
+End Function
+Function HARD27(o)
+  Dim e, s
+  s = " hard["
+  On Error Resume Next
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    If e.IsHard Then s = s & e.Index & ","
+    Err.Clear
+  Next
+  s = s & "] crease["
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    If e.Crease > 0 Then s = s & e.Index & "=" & R(e.Crease) & ","
+    Err.Clear
+  Next
+  HARD27 = s & "]"
+End Function
+Function KIDS27(o)
+  Dim c, s
+  s = ""
+  On Error Resume Next
+  For Each c In o.FindChildren()
+    s = s & " " & c.Name & ":" & c.Type & " " & POS(c) & LPOS(c)
+    Err.Clear
+  Next
+  KIDS27 = s
+End Function
+Function RUN27(nm)
+  RUN27 = ""
+  On Error Resume Next
+  Application.Commands(nm).Execute
+  RUN27 = ERRS("command " & nm)
+End Function
+
+
+Function PIV45(o)
+  Dim k, s, n, v
+  Set k = o.Kinematics.Local
+  s = " piv{"
+  On Error Resume Next
+  For Each n In Array("pivotactive", "pivotcompactive", "pposx", "pposy", "pposz", "protx", "proty", "protz", "psclx", "pscly", "psclz", "pcposx", "pcposy", "pcposz", "pcrotx", "pcroty", "pcrotz", "pcsclx", "pcscly", "pcsclz")
+    v = "?" : v = k.Parameters(n).Value
+    If VarType(v) = vbBoolean Then
+      s = s & n & "=" & CStr(v) & ";"
+    Else
+      s = s & n & "=" & R(v) & ";"
+    End If
+    Err.Clear
+  Next
+  PIV45 = s & "}"
+End Function
+Function MAT45(o)
+  Dim m, i, j, s
+  On Error Resume Next
+  Set m = o.Kinematics.Global.Transform.Matrix4
+  s = " gmat{"
+  For i = 0 To 3
+    For j = 0 To 3
+      s = s & R(m.Value(i, j)) & ","
+    Next
+    s = s & ";"
+  Next
+  If Err.Number <> 0 Then s = s & "[" & Err.Description & "]"
+  Err.Clear
+  MAT45 = s & "}"
+End Function
+Function ANIM45(o)
+  Dim p, s
+  s = " anim{"
+  On Error Resume Next
+  For Each p In o.Kinematics.Local.Parameters
+    If p.IsAnimated() Then s = s & p.ScriptName & ";"
+    Err.Clear
+  Next
+  ANIM45 = s & "}"
+End Function
+Function FCI45(o, n)
+  Dim p, fc, s, i
+  On Error Resume Next
+  s = " fc." & n & "{"
+  Set p = o.Kinematics.Local.Parameters(n)
+  Set fc = p.Source
+  s = s & "interp=" & CStr(fc.Interpolation) & " keys=" & CStr(fc.Keys.Count) & ":"
+  For i = 0 To fc.Keys.Count - 1
+    s = s & R(fc.Keys(i).Time) & "=" & R(fc.Keys(i).Value) & ";"
+  Next
+  If Err.Number <> 0 Then s = s & "[" & Err.Description & "]"
+  Err.Clear
+  FCI45 = s & "}"
+End Function
+Function MARK45()
+  Dim a, i, s
+  s = " marked{"
+  On Error Resume Next
+  a = GetMarking()
+  If IsArray(a) Then
+    For i = LBound(a) To UBound(a)
+      s = s & a(i) & ";"
+    Next
+  Else
+    s = s & "notarray:" & TypeName(a)
+  End If
+  If Err.Number <> 0 Then s = s & "[" & Err.Description & "]"
+  Err.Clear
+  MARK45 = s & "}"
+End Function
+Function MSET45(o)
+  Dim p, q, s
+  s = " props{"
+  On Error Resume Next
+  For Each p In o.Properties
+    If InStr(1, p.Name, "Mark", 1) > 0 Then
+      s = s & p.Name & "<" & p.Type & ">["
+      For Each q In p.Parameters
+        s = s & q.ScriptName & ";"
+        Err.Clear
+      Next
+      s = s & "]"
+    End If
+    Err.Clear
+  Next
+  MSET45 = s & "}"
+End Function
+Function GO45(f)
+  SetValue "PlayControl.Current", f
+  GO45 = ""
+End Function

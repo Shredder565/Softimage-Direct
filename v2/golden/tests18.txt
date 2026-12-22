@@ -1,0 +1,215 @@
+'=== m48.loft.lines.len
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "b", Array(0, 0, 3), Array(2, 0, 3)
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.loft.lines.len.shift
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "b", Array(1, 0, 3), Array(3, 0, 3)
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.loft.lines.len.rev
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+  LINE3 "a", Array(0, 0, 0), Array(4, 0, 0)
+  LINE3 "b", Array(2, 0, 3), Array(0, 0, 3)
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.loft.circle.half
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  SetValue "circle.circle.radius", 1
+  SetValue "circle1.circle.radius", 0.5
+  Translate "circle1", 0, 0, 3, siRelative, siView, siObj, siXYZ
+  
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle,circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.loft.circle.quarter
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  SetValue "circle.circle.radius", 1
+  SetValue "circle1.circle.radius", 0.25
+  Translate "circle1", 0, 0, 3, siRelative, siView, siObj, siXYZ
+  
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle,circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.loft.circle.double
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  SetValue "circle.circle.radius", 1
+  SetValue "circle1.circle.radius", 2
+  Translate "circle1", 0, 0, 3, siRelative, siView, siObj, siXYZ
+  
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle,circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.loft.circle.ten
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  SetValue "circle.circle.radius", 1
+  SetValue "circle1.circle.radius", 10
+  Translate "circle1", 0, 0, 3, siRelative, siView, siObj, siXYZ
+  
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle,circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m48.meshmerge.px
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Grid", "MeshSurface"
+  CreatePrim "Grid", "MeshSurface"
+  SetValue "grid.polymsh.geom.subdivu", 2
+  SetValue "grid.polymsh.geom.subdivv", 2
+  SetValue "grid1.polymsh.geom.subdivu", 2
+  SetValue "grid1.polymsh.geom.subdivv", 2
+  Translate "grid1", 8, 0, 0, siRelative, siView, siObj, siXYZ
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshMerge", "MeshSurface", "grid,grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply") & " grid:" & GEO(Dictionary.GetObject("grid")) & " grid1:" & GEO(Dictionary.GetObject("grid1")) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m48.meshmerge.px.swapped
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Grid", "MeshSurface"
+  CreatePrim "Grid", "MeshSurface"
+  SetValue "grid.polymsh.geom.subdivu", 2
+  SetValue "grid.polymsh.geom.subdivv", 2
+  SetValue "grid1.polymsh.geom.subdivu", 2
+  SetValue "grid1.polymsh.geom.subdivv", 2
+  Translate "grid1", 8, 0, 0, siRelative, siView, siObj, siXYZ
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshMerge", "MeshSurface", "grid1,grid", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply") & " grid:" & GEO(Dictionary.GetObject("grid")) & " grid1:" & GEO(Dictionary.GetObject("grid1")) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m48.meshmerge.mz
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Grid", "MeshSurface"
+  CreatePrim "Grid", "MeshSurface"
+  SetValue "grid.polymsh.geom.subdivu", 2
+  SetValue "grid.polymsh.geom.subdivv", 2
+  SetValue "grid1.polymsh.geom.subdivu", 2
+  SetValue "grid1.polymsh.geom.subdivv", 2
+  Translate "grid1", 0, 0, -8, siRelative, siView, siObj, siXYZ
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshMerge", "MeshSurface", "grid,grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply") & " grid:" & GEO(Dictionary.GetObject("grid")) & " grid1:" & GEO(Dictionary.GetObject("grid1")) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
+'=== m48.meshmerge.pz
+Function T()
+  NewScene , False
+  Dim o, o2, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Grid", "MeshSurface"
+  CreatePrim "Grid", "MeshSurface"
+  SetValue "grid.polymsh.geom.subdivu", 2
+  SetValue "grid.polymsh.geom.subdivv", 2
+  SetValue "grid1.polymsh.geom.subdivu", 2
+  SetValue "grid1.polymsh.geom.subdivv", 2
+  Translate "grid1", 0, 0, 8, siRelative, siView, siObj, siXYZ
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshMerge", "MeshSurface", "grid,grid1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply") & " grid:" & GEO(Dictionary.GetObject("grid")) & " grid1:" & GEO(Dictionary.GetObject("grid1")) & NEWGEO27(n0)
+  T = s & ERRS("end")
+End Function
