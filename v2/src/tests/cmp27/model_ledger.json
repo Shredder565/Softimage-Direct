@@ -1172,8 +1172,8 @@
    "afterimage": "live; props cube: Unique UVs (polymesh) / says: Added property \"Unique UVs (polymesh)\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF",
-   "tests": "m16.prop.proj.UniqueUV, m16.prop.proj.UniqueUV.sphere"
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF",
+   "tests": "m16.prop.proj.UniqueUV, m16.prop.proj.UniqueUV.sphere; m51.prop.uniqueuv.quad, m51.prop.uniqueuv.strip2"
   },
   {
    "entry": "Get > Property > Texture Projection > Contour Stretch UVs",
@@ -2162,8 +2162,8 @@
    "afterimage": "live / says: Select a chain or curve first",
    "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.storepose.modes MATCH (not deciding), m16:cmd.storeaction N.A.",
-   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.skel.storepose.modes, m16.cmd.storeaction"
+   "evidence": "never measured | compare41 round 41 (a41): zskel.StoreApplySkeletonPose UNMEASURABLE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:skel.storepose.modes MATCH (not deciding), m16:cmd.storeaction N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:skel.storepose.modes MATCH, m51:skel.storepose4.root UNMEASURABLE, m51:skel.storepose4.eff UNMEASURABLE, m51:skel.storepose4.bones UNMEASURABLE",
+   "tests": "(removed: ran a UI menu command by name, could open a pick or dialog; needs a scripted form); m16.skel.storepose.modes, m16.cmd.storeaction; m51.skel.storepose4.root, m51.skel.storepose4.eff, m51.skel.storepose4.bones"
   },
   {
    "entry": "Create > Skeleton > Apply Skeleton Pose",
@@ -2450,8 +2450,8 @@
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: Attach/Detach Volume Deform: cube now acts on sphere; move it (scale it to change its reach)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m16:cmd.deform N.A.",
-   "tests": "m27.comp.AttachVolumeDeform; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled; m16.vol.sigetprim, m16.vol.init, m16.vol.profile.ramp, m16.cmd.deform"
+   "evidence": "never measured (opname.VolumeDeform ERROR) | compare27 round 34 (a27b): comp.AttachVolumeDeform UNMEASURABLE | compare41 round 41 (a41): comp.AttachVolumeDeform.propvolume.points DIFF, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 44 (a44, engine44.js): comp.AttachVolumeDeform.propvolume.points DIFF->NOCHANGE; still: comp.AttachVolumeDeform UNMEASURABLE, comp.AttachVolumeDeform.volumedeform.reversed UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m51:vol.reach MATCH, m51:vol.reach.scaled3 MATCH",
+   "tests": "m27.comp.AttachVolumeDeform; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled; m16.vol.sigetprim, m16.vol.init, m16.vol.profile.ramp, m16.cmd.deform; m51.vol.reach, m51.vol.reach.scaled3"
   },
   {
    "entry": "Modify > Component > Inspect Volume Deform...",
@@ -2675,8 +2675,8 @@
    "afterimage": "live / says: Reparameterized arc: 17 points",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE | compare41 round 41 (a41): crvmod.Reparameterize.uneven NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:crv.reparam.knots MATCH, m16:crv.reparam.arc UNMEASURABLE",
-   "tests": "m27.crvmod.Reparameterize; m16.crv.reparam.knots, m16.crv.reparam.arc"
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Reparameterize NOCHANGE | compare41 round 41 (a41): crvmod.Reparameterize.uneven NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:crv.reparam.knots MATCH, m16:crv.reparam.arc UNMEASURABLE | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:crv.reparam.knots MATCH, m16:crv.reparam.arc MATCH, m51:crv.reparam.arc.points MATCH",
+   "tests": "m27.crvmod.Reparameterize; m16.crv.reparam.knots, m16.crv.reparam.arc; m51.crv.reparam.arc.points"
   },
   {
    "entry": "Modify > Curve > Set Knots Multiplicity",
@@ -2729,8 +2729,8 @@
    "afterimage": "live; geometry grid 289/256->289/272 / says: Open/Close on grid: 17 by 17 points, closed across",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE | compare41 round 41 (a41): srfmod.OpenClose.grid NOCHANGE, srfmod.OpenClose.cylinder NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.openclose.grid MATCH, m16:srf.openclose.cylinder MATCH",
-   "tests": "m27.srfmod.OpenClose; m16.srf.openclose.grid, m16.srf.openclose.cylinder"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.OpenClose NOCHANGE | compare41 round 41 (a41): srfmod.OpenClose.grid NOCHANGE, srfmod.OpenClose.cylinder NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:srf.openclose.grid MATCH, m16:srf.openclose.cylinder MATCH | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:srf.openclose.grid MATCH, m16:srf.openclose.cylinder MATCH, m51:srf.openclose.default.grid NOCHANGE, m51:srf.openclose.default.cylinder NOCHANGE",
+   "tests": "m27.srfmod.OpenClose; m16.srf.openclose.grid, m16.srf.openclose.cylinder; m51.srf.openclose.default.grid, m51.srf.openclose.default.cylinder"
   },
   {
    "entry": "Modify > Surf. Mesh > Shift UV",
@@ -3278,8 +3278,8 @@
    "afterimage": "live; stack sphere: byvol; selection sphere,cube->cube / says: by Volume: cube now acts on sphere; move it (scale it to change its reach)",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m16:cmd.deform N.A.",
-   "tests": "m27.deform2.byVolume; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled; m16.vol.sigetprim, m16.vol.init, m16.vol.profile.ramp, m16.cmd.deform"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byVolume DIFF | round 44 (a44, engine44.js): deform2.byVolume DIFF->NOCHANGE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:volume.moveafter NOCHANGE | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:volume.inside NOCHANGE, m46:volume.scaled NOCHANGE | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:vol.sigetprim MATCH, m16:vol.init NOCHANGE, m16:vol.profile.ramp MATCH, m51:vol.reach MATCH, m51:vol.reach.scaled3 MATCH",
+   "tests": "m27.deform2.byVolume; m44.volume.moveafter; m46.volume.inside, m46.volume.scaled; m16.vol.sigetprim, m16.vol.init, m16.vol.profile.ramp, m16.cmd.deform; m51.vol.reach, m51.vol.reach.scaled3"
   },
   {
    "entry": "Modify > Deform > Bend",
@@ -3395,8 +3395,8 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: wave / says: Wave on sphere: ampl=0.5, wavelength=4, phase=0, axis=0",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A.",
-   "tests": "m27.deform2.Wave; m16.wave.grid.default, m16.wave.grid.vel5, m16.wave.grid.type1, m16.wave.grid.dir1, m16.wave.grid.opampl1, m16.wave.grid.moved, m16.cmd.deform"
+   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 DIFF, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH",
+   "tests": "m27.deform2.Wave; m16.wave.grid.default, m16.wave.grid.vel5, m16.wave.grid.type1, m16.wave.grid.dir1, m16.wave.grid.opampl1, m16.wave.grid.moved, m16.cmd.deform; m51.wave.opampl.half, m51.wave.opampl.one.frames, m51.wave.end.half, m51.wave.start.10, m51.wave.type1.scaledz, m51.wave.late"
   },
   {
    "entry": "Modify > Deform > Randomize",
@@ -3655,5 +3655,12 @@
   "UNMEASURED-BUILT": 62,
   "RECORDED-ONLY": 36
  },
- "totals_round50_carried": "entry 217 Mesh Merge kept MATCHED from round 50 (engine50)"
+ "totals_round50_carried": "entry 217 Mesh Merge kept MATCHED from round 50 (engine50)",
+ "totals_round52": {
+  "MATCHED": 245,
+  "DIFFERENT": 83,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ }
 }

@@ -54,8 +54,10 @@ def chk_reparam(line, r):
     return not bad, '; '.join(bad) or 'knots for reparam 0..3 (control points kept)'
 REP = ("const out={};for(const m of [0,1,2,3]){H27.reset();const o=%s;" + need('reparamCrv') + "E51.reparamCrv(o,m);const g=H41.G(o);out[m]=g.k;out['p'+m]=g.v}return out")
 C('m16.crv.reparam.knots', REP % "H27.crv('crv',3,[[0,0,0],[0.2,1,0],[0.5,1.5,0],[4,2,0],[9,0,0],[9.5,-1,0]])", chk_reparam)
-UNM['m16.crv.reparam.arc'] = ('input not printed: the test moved arc.pnt[3,4,5] by 0,2,0 in the points\' own local frames and printed only knots, so the curve cannot be rebuilt '
-                             '(the chord-length rule that matches m16.crv.reparam.knots exactly comes within 0.003 of these knots if the three points are moved 2 along one direction at 73 degrees)')
+# the arc's moved control points were printed by the follow-up test m51.crv.reparam.arc.points (softimage-results21): rebuilt from them
+_l21 = [l for l in open(os.path.join(os.path.dirname(G16), 'softimage-results21.txt')) if l.startswith('m51.crv.reparam.arc.points\t')][0]
+ARCP = [nums(p) for p in re.search(r' P=([^ ]*)', _l21).group(1).split(';') if p.count(',') == 2]
+C('m16.crv.reparam.arc', REP % ("(()=>{const a=H27.P('Arc','crvlist'),c=cpOf11(a);E41.setCurve(a,{...c,p:%s});return a})()" % json.dumps(ARCP)), chk_reparam)
 
 # ===================================================================== m16.srf.*: Open/Close, Reparameterize, Insert Knot Curve, Snip, Delete Trim
 def knots_after(seg):
