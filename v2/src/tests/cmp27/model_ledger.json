@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 245,
-  "DIFFERENT": 83,
+  "MATCHED": 260,
+  "DIFFERENT": 68,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
@@ -2295,45 +2295,45 @@
    "entry": "Modify > Component > Set User Normals > Average",
    "softimage": "Average User Normals (AverageUserNormals)",
    "afterimage": "live / says: Average: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Average DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Average DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Average MATCH",
    "tests": "m27.unrm.Average"
   },
   {
    "entry": "Modify > Component > Set User Normals > Vertex",
    "softimage": "Set Vertex User Normals (SetVertexUserNormals)",
    "afterimage": "live / says: Vertex: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Vertex DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Vertex DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Vertex MATCH",
    "tests": "m27.unrm.Vertex"
   },
   {
    "entry": "Modify > Component > Set User Normals > Polygon",
    "softimage": "Set Polygon User Normals (SetPolygonUserNormals)",
    "afterimage": "live / says: Polygon: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Polygon DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Polygon DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Polygon MATCH",
    "tests": "m27.unrm.Polygon"
   },
   {
    "entry": "Modify > Component > Set User Normals > Invert",
    "softimage": "Invert User Normals (InvertUserNormals)",
    "afterimage": "live / says: Invert: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Invert DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Invert DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Invert MATCH",
    "tests": "m27.unrm.Invert"
   },
   {
    "entry": "Modify > Component > Set User Normals > Normalize",
    "softimage": "Normalize User Normals (NormalizeUserNormals)",
    "afterimage": "live / says: Normalize: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Normalize DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Normalize DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Normalize MATCH",
    "tests": "m27.unrm.Normalize"
   },
   {
@@ -2349,45 +2349,45 @@
    "entry": "Modify > Component > Set User Normals > Copy",
    "softimage": "Copy User Normals (CopyUserNormals)",
    "afterimage": "live / says: Copied the normal of point 0",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.CopyPaste DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.CopyPaste DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.CopyPaste MATCH",
    "tests": "m27.unrm.CopyPaste"
   },
   {
    "entry": "Modify > Component > Set User Normals > Paste",
    "softimage": "Paste User Normals (PasteUserNormals)",
    "afterimage": "live / says: Copy a normal first",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.CopyPaste DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.CopyPaste DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.CopyPaste MATCH",
    "tests": "m27.unrm.CopyPaste"
   },
   {
    "entry": "Modify > Component > Set User Normals > Reset",
    "softimage": "Reset User Normals (ResetUserNormals)",
    "afterimage": "live / says: User normals removed from cube; normals are automatic again",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Reset DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Reset DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Reset MATCH",
    "tests": "m27.unrm.Reset"
   },
   {
    "entry": "Modify > Component > Set User Normals > User",
    "softimage": "Create User Normals (CreateUserNormals)",
    "afterimage": "live / says: User: user normals set on 2 point(s) of cube (drawn as cyan lines)",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.User DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.User DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.User MATCH",
    "tests": "m27.unrm.User"
   },
   {
    "entry": "Modify > Component > Set User Normals > Auto",
    "softimage": "Remove User Normals (RemoveUserNormals)",
    "afterimage": "live / says: User normals removed from cube; normals are automatic again",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Auto DIFF",
+   "evidence": "never measured (AfterImage draws user normals as cyan lines) | compare27 round 34 (a27b): unrm.Auto DIFF | round 55 (a55, engine55.js; compare27 re-run): unrm.Auto MATCH",
    "tests": "m27.unrm.Auto"
   },
   {
@@ -2502,9 +2502,9 @@
    "entry": "Modify > Curve > Add-Point Tool by CVs",
    "softimage": "Add Point on Curve Tool by CVs (AddPointOnCurveToolByCVs)",
    "afterimage": "live; starts tool draw / says: Add-Point Tool by CVs: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByCVs DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByCVs DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.AddPointByCVs MATCH",
    "tests": "m27.crvmod.AddPointByCVs"
   },
   {
@@ -2513,34 +2513,34 @@
    "afterimage": "live; starts tool draw / says: Add-Point Tool by Bezier-Knot Points: click in a view to place points; Enter, Esc or right-click ends",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByKnotPoints DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByKnotPoints DIFF | round 55: no Bezier-knot measurement exists; the knot-points test (m27.crvmod.AddPointByKnotPoints) matches, but it does not cover this entry.",
    "tests": "m27.crvmod.AddPointByKnotPoints"
   },
   {
    "entry": "Modify > Curve > Add-Point Tool by Knot Points",
    "softimage": "Add Point on Curve Tool by Knot Points (AddPointOnCurveToolByKnotPoints)",
    "afterimage": "live; starts tool draw / says: Add-Point Tool by Knot Points: click in a view to place points; Enter, Esc or right-click ends",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByKnotPoints DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.AddPointByKnotPoints DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.AddPointByKnotPoints MATCH",
    "tests": "m27.crvmod.AddPointByKnotPoints"
   },
   {
    "entry": "Modify > Curve > Delete Point Tool",
    "softimage": "Delete Point on Curve Tool (DelPointOnCurveTool)",
    "afterimage": "live; starts tool draw / says: Delete Point Tool: click points of the selected curve to delete them; Enter, Esc or right-click ends",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.DeletePoint DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.DeletePoint DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.DeletePoint MATCH",
    "tests": "m27.crvmod.DeletePoint"
   },
   {
    "entry": "Modify > Curve > Remove Knots",
    "softimage": "Curve Remove Knot (ApplyTopoOp)",
    "afterimage": "live; geometry arc 17/1->15/1; components point[3,8]->point[] / says: Removed the selected knots of arc: 15 points",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.RemoveKnots DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.RemoveKnots DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.RemoveKnots MATCH",
    "tests": "m27.crvmod.RemoveKnots"
   },
   {
@@ -2657,7 +2657,7 @@
    "afterimage": "live / says: Cleaned arc: 17 points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Clean DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): crvmod.Clean DIFF | round 55 (a55, engine55.js; compare27 re-run): crvmod.Clean DIFF",
    "tests": "m27.crvmod.Clean"
   },
   {
@@ -2754,9 +2754,9 @@
    "entry": "Modify > Surf. Mesh > Clean",
    "softimage": "Surface Clean (ApplyTopoOp)",
    "afterimage": "live / says: Cleaned on grid: 289 points, 256 polygons",
-   "category": "DIFFERENT",
+   "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Clean DIFF",
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.Clean DIFF | round 55 (a55, engine55.js; compare27 re-run): srfmod.Clean MATCH",
    "tests": "m27.srfmod.Clean"
   },
   {
@@ -3657,6 +3657,13 @@
  },
  "totals_round50_carried": "entry 217 Mesh Merge kept MATCHED from round 50 (engine50)",
  "totals_round52": {
+  "MATCHED": 245,
+  "DIFFERENT": 83,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ },
+ "totals_round53": {
   "MATCHED": 245,
   "DIFFERENT": 83,
   "NOT-APPLICABLE": 21,
