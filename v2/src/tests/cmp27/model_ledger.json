@@ -569,8 +569,8 @@
    "afterimage": "live; new camera Perspective (16pts/4f); selection ->Perspective / says: Created Perspective",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Perspective MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Perspective MATCH",
-   "tests": "m27.prim.Camera.Perspective"
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Perspective MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Perspective MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: aim after moving the interest, root or camera, roll and rotation overridden, a turned root, two cameras, and the preset lens values (engine60 records them on the camera). m58 m58:cam.preset.Camera MATCH, m58:cam.move.camera MATCH, m58:cam.move.camera.above MATCH, m58:cam.move.interest MATCH, m58:cam.move.interest.up MATCH, m58:cam.move.roll MATCH, m58:cam.move.root MATCH, m58:cam.move.rootturn MATCH, m58:cam.move.rotate MATCH, m58:cam.two MATCH",
+   "tests": "m27.prim.Camera.Perspective; m58.cam.preset.Camera, m58.cam.move.camera, m58.cam.move.camera.above, m58.cam.move.interest, m58.cam.move.interest.up, m58.cam.move.roll, m58.cam.move.root, m58.cam.move.rootturn, m58.cam.move.rotate, m58.cam.two"
   },
   {
    "entry": "Get > Primitive > Camera > Telephoto",
@@ -578,8 +578,8 @@
    "afterimage": "live; new camera Telephoto (16pts/4f); selection ->Telephoto / says: Created Telephoto",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Telephoto MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Telephoto MATCH",
-   "tests": "m27.prim.Camera.Telephoto"
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Telephoto MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Telephoto MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: aim after moving the interest, root or camera, roll and rotation overridden, a turned root, two cameras, and the preset lens values (engine60 records them on the camera). m58 m58:cam.preset.Telephoto MATCH",
+   "tests": "m27.prim.Camera.Telephoto; m58.cam.preset.Telephoto"
   },
   {
    "entry": "Get > Primitive > Camera > Wide Angle",
@@ -587,8 +587,8 @@
    "afterimage": "live; new camera Wide_Angle (16pts/4f); selection ->Wide_Angle / says: Created Wide_Angle",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.WideAngle MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.WideAngle MATCH",
-   "tests": "m27.prim.Camera.WideAngle"
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.WideAngle MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.WideAngle MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: aim after moving the interest, root or camera, roll and rotation overridden, a turned root, two cameras, and the preset lens values (engine60 records them on the camera). m58 m58:cam.preset.Wide_Angle MATCH",
+   "tests": "m27.prim.Camera.WideAngle; m58.cam.preset.Wide_Angle"
   },
   {
    "entry": "Get > Primitive > Camera > Orthographic",
@@ -596,8 +596,8 @@
    "afterimage": "live; new camera Orthographic (16pts/4f); selection ->Orthographic / says: Created Orthographic",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Orthographic MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Orthographic MATCH",
-   "tests": "m27.prim.Camera.Orthographic"
+   "evidence": "compare27.py: global position and rotation MATCH (0,2,20 / -5.7106,0,0; fixed this session, was 8,5,12) but the original makes Camera_Root + camera + Camera_Interest, AfterImage one icon object | before: never measured | compare27 round 34 (a27b): prim.Camera.Orthographic MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): rig built (engine58): Camera_Root1 (CameraRoot) with Camera1 (camera) and Camera_Interest1 (CameraInterest) under it, names, types, parents, global transforms and the listed locals as measured; root selected (primitives.vbs); the camera keeps -Z on its interest (Y up, no roll: not measured after a move); the preset lens values are not built (not measured). m27:prim.Camera.Orthographic MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: aim after moving the interest, root or camera, roll and rotation overridden, a turned root, two cameras, and the preset lens values (engine60 records them on the camera). m58 m58:cam.preset.Orthographic MATCH",
+   "tests": "m27.prim.Camera.Orthographic; m58.cam.preset.Orthographic"
   },
   {
    "entry": "Get > Primitive > Camera > More...",
@@ -614,8 +614,8 @@
    "afterimage": "live; new light Infinite (14pts/7f); selection ->Infinite / says: Created Infinite",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Infinite MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Infinite MATCH",
-   "tests": "m27.prim.Light.Infinite"
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Infinite MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Infinite MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: selection, rig, aim after moves and the preset light values (engine60 records them on the light); Flat could not be measured (GetPrimLight \"Flat\" was refused). m58 m58:light.preset.Infinite MATCH",
+   "tests": "m27.prim.Light.Infinite; m58.light.preset.Infinite"
   },
   {
    "entry": "Get > Primitive > Light > Light Box",
@@ -623,8 +623,8 @@
    "afterimage": "live; new light Light_Box (14pts/7f); selection ->Light_Box / says: Created Light_Box",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.LightBox MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.LightBox MATCH",
-   "tests": "m27.prim.Light.LightBox"
+   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.LightBox MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.LightBox MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: selection, rig, aim after moves and the preset light values (engine60 records them on the light); Flat could not be measured (GetPrimLight \"Flat\" was refused). m58 m58:light.preset.Light_Box MATCH",
+   "tests": "m27.prim.Light.LightBox; m58.light.preset.Light_Box"
   },
   {
    "entry": "Get > Primitive > Light > Neon",
@@ -632,8 +632,8 @@
    "afterimage": "live; new light Neon (14pts/7f); selection ->Neon / says: Created Neon",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Neon MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Neon MATCH",
-   "tests": "m27.prim.Light.Neon"
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Neon MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Neon MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: selection, rig, aim after moves and the preset light values (engine60 records them on the light); Flat could not be measured (GetPrimLight \"Flat\" was refused). m58 m58:light.preset.Neon MATCH",
+   "tests": "m27.prim.Light.Neon; m58.light.preset.Neon"
   },
   {
    "entry": "Get > Primitive > Light > Point",
@@ -641,8 +641,8 @@
    "afterimage": "live; new light Point (14pts/7f); selection ->Point / says: Created Point",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Point MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Point MATCH",
-   "tests": "m27.prim.Light.Point"
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Point MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Point MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: selection, rig, aim after moves and the preset light values (engine60 records them on the light); Flat could not be measured (GetPrimLight \"Flat\" was refused). m58 m58:light.preset.Point MATCH",
+   "tests": "m27.prim.Light.Point; m58.light.preset.Point"
   },
   {
    "entry": "Get > Primitive > Light > Spot",
@@ -650,8 +650,8 @@
    "afterimage": "live; new light Spot (14pts/7f); selection ->Spot / says: Created Spot",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.Spot MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Spot MATCH",
-   "tests": "m27.prim.Light.Spot"
+   "evidence": "compare27.py: global position and rotation MATCH (3,3,3 / -35.2644,45,0; fixed this session, was 0,7,0) but the original also makes a root and an interest, AfterImage one icon | before: never measured | compare27 round 34 (a27b): prim.Light.Spot MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Spot MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: selection, rig, aim after moves and the preset light values (engine60 records them on the light); Flat could not be measured (GetPrimLight \"Flat\" was refused). m58 m58:light.preset.Spot MATCH, m58:spot.move.interest MATCH, m58:spot.move.light MATCH, m58:spot.move.root MATCH",
+   "tests": "m27.prim.Light.Spot; m58.light.preset.Spot, m58.spot.move.interest, m58.spot.move.light, m58.spot.move.root"
   },
   {
    "entry": "Get > Primitive > Light > Flat",
@@ -659,8 +659,8 @@
    "afterimage": "live; new light Flat (14pts/7f); selection ->Flat / says: Created Flat",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Flat MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Flat MATCH",
-   "tests": "m27.prim.Light.Flat"
+   "evidence": "compare27.py: results7b one light at the origin, not turned: ours MATCH (fixed this session, was 0,7,0). Light settings and icon not compared; the name differs (light1 vs ours named after the type) | before: never measured | compare27 round 34 (a27b): prim.Light.Flat MATCH | round 58 (a58, engine58.js; compare27 whole-rig check): light named light1 as measured; Spot and Light Box build _Root (SpotRoot) with light1 and _Interest (SpotInterest) under it, aimed like the camera; preset light values not built (not measured). m27:prim.Light.Flat MATCH | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): m58: selection, rig, aim after moves and the preset light values (engine60 records them on the light); Flat could not be measured (GetPrimLight \"Flat\" was refused). m58 m58:light.preset.Flat UNMEASURABLE",
+   "tests": "m27.prim.Light.Flat; m58.light.preset.Flat"
   },
   {
    "entry": "Get > Primitive > Light > More...",
@@ -2945,8 +2945,8 @@
    "afterimage": "live; geometry cube 8/6->12/7; components polygon[0]->polygon[6] / says: Duplicated 1 polygon(s) on cube as 1 piece. Drag with the Translate tool to move them",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): duplicate.cube.poly3 MATCH, duplicate.cube.poly25 MATCH, duplicate.sphere.poly30 MATCH, duplicate.grid.poly40 DIFF",
-   "tests": "m27.poly.DuplicatePolygons; m39.duplicate.cube.poly3, m39.duplicate.cube.poly25, m39.duplicate.sphere.poly30, m39.duplicate.grid.poly40"
+   "evidence": "topo.DuplicateMeshComponent.* ERROR (it is a command, not an operator preset) | compare27 round 34 (a27b): poly.DuplicatePolygons MATCH | round 42 (a42, softimage-results11 via cmp42/compare42.py): duplicate.cube.poly3 MATCH, duplicate.cube.poly25 MATCH, duplicate.sphere.poly30 MATCH, duplicate.grid.poly40 DIFF | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): not changed: grid polygons on the border number their copies in an order not found (interior ones match). m58 m58:dup.grid.p0 DIFF, m58:dup.grid.p27 MATCH, m58:dup.grid.p27_35 MATCH, m58:dup.grid.p40_41 DIFF, m58:dup.grid.p41 MATCH, m58:dup.grid.p63 DIFF, m58:dup.grid.p7 DIFF",
+   "tests": "m27.poly.DuplicatePolygons; m39.duplicate.cube.poly3, m39.duplicate.cube.poly25, m39.duplicate.sphere.poly30, m39.duplicate.grid.poly40; m58.dup.grid.p0, m58.dup.grid.p27, m58.dup.grid.p27_35, m58.dup.grid.p40_41, m58.dup.grid.p41, m58.dup.grid.p63, m58.dup.grid.p7"
   },
   {
    "entry": "Modify > Poly. Mesh > Duplicate Polygons Along Curve",
@@ -3017,8 +3017,8 @@
    "afterimage": "live / says: The two points are already joined by an edge",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplySliceBetweenTwoVertices DIFF",
-   "tests": "m27.poly.ApplySliceBetweenTwoVertices"
+   "evidence": "never measured | compare27 round 34 (a27b): poly.ApplySliceBetweenTwoVertices DIFF | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): engine60: plane through both points and the object Y axis, crossed edges cut only on the up-vector null side, pieces as Dice; the null Slice_Up_Vector is made (moving it does not re-slice). Different: the sphere case numbers the 6 new points otherwise (same places, same polygons by position). m58 m58:slice2v.cube.p05 MATCH, m58:slice2v.cube.p07 MATCH, m58:slice2v.cube.p25 MATCH, m58:slice2v.grid.p0_80 MATCH, m58:slice2v.grid.p4_76 MATCH, m58:slice2v.grid.p9_17 MATCH, m58:slice2v.sphere.p20_40 DIFF",
+   "tests": "m27.poly.ApplySliceBetweenTwoVertices; m58.slice2v.cube.p05, m58.slice2v.cube.p07, m58.slice2v.cube.p25, m58.slice2v.grid.p0_80, m58.slice2v.grid.p4_76, m58.slice2v.grid.p9_17, m58.slice2v.sphere.p20_40"
   },
   {
    "entry": "Modify > Poly. Mesh > Cap Hole",
@@ -3071,8 +3071,8 @@
    "afterimage": "live; geometry cube 8/6->13/9; components polygon[0]->polygon[] / says: Dice Polygons on cube: 13 points, 9 polygons",
    "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "cmp12 7/7 and cmp22 dice22 38/39 but cmp16 toposweep 30/36: gridsize=1.5 and disconnectedges=True differ (Cube obj/poly0, Grid obj)",
-   "tests": ""
+   "evidence": "cmp12 7/7 and cmp22 dice22 38/39 but cmp16 toposweep 30/36: gridsize=1.5 and disconnectedges=True differ (Cube obj/poly0, Grid obj) | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): engine60: Grid-like writes the odd slice count 2*floor(size/(2*grid size))+1; pieces and new points numbered as measured (first piece stays, second appended; polygons walked from the highest number); cmp16 toposweep now replays the carried slice counts: 36/36 (was 30/36). Still different: cmp22 dice22.cubeobj.gridlike.g1.5.disconnect (one polygon beyond the 100 listed points) and the by-number check dice.strict 15/34 (cube Grid-like cuts and sphere polygon 0 numbered otherwise; by position they match). m58 m58:dice.replay.gridpoly0 MATCH, m58:dice.replay.gridpoly01 MATCH, m58:dice.replay.gridpoly0189 MATCH; dice.strict by number 15/34",
+   "tests": "m58.dice.replay.gridpoly0, m58.dice.replay.gridpoly01, m58.dice.replay.gridpoly0189"
   },
   {
    "entry": "Modify > Poly. Mesh > Invert Polygons",
@@ -3188,8 +3188,8 @@
    "afterimage": "live; components polygon[0]->polygon[] / says: Quadrangulate on cube: nothing to change",
    "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "cmp12 6/7 (Sphere.obj: measured 57 polygons, ours 56: one pair of pole triangles is left unjoined), cmp16 32/32",
-   "tests": ""
+   "evidence": "cmp12 6/7 (Sphere.obj: measured 57 polygons, ours 56: one pair of pole triangles is left unjoined), cmp16 32/32 | round 60 (a60, engine60.js; softimage-results24 via cmp60/compare60.py): engine60: Max Corner Right Angle Deviation, Test Corner Angle and the polygon angle act (m58: 44 joins none, 45.1 and up all); still different: cmp12 topo.Quadrangulate.Sphere.obj at exactly 45 (Softimage joins 7 of 8 pairs by rounding, ours 8). m58 m58:quad.sphere.dev44 MATCH, m58:quad.sphere.dev44_9 MATCH, m58:quad.sphere.dev45_1 MATCH, m58:quad.sphere.dev46 MATCH, m58:quad.sphere.dev60 MATCH, m58:quad.sphere.nocorner MATCH",
+   "tests": "m58.quad.sphere.dev44, m58.quad.sphere.dev44_9, m58.quad.sphere.dev45_1, m58.quad.sphere.dev46, m58.quad.sphere.dev60, m58.quad.sphere.nocorner"
   },
   {
    "entry": "Modify > Poly. Mesh > Triangulate",
@@ -3690,5 +3690,6 @@
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
   "RECORDED-ONLY": 7
- }
+ },
+ "totals_round60_note": "round 60 rows applied on top of round 61"
 }

@@ -51,13 +51,21 @@ async def main():
                     cases.append(('keep'+m.group(1),dict(P0,ratio=float(m.group(2)),ratio_exact=100*(1-(int(m.group(1))-0.5)/{'Cube':8,'Octahedron':6,'Icosahedron':12,'Sphere':58,'Grid':81,'Torus':64}[base])),gold.parse(m.group(3).strip()),'keep'+m.group(1)))
             if not cases: continue
             pr=gold.parse(g1['prim.MeshSurface.'+base]); tt,tids=TG[tg]
+            # round 60: the sweep was measured on ONE live operator, each setting put back before the next (only that setting). Values the
+            # operator writes back itself (Dice Polygons: Grid-like writes its slice counts; measured dice22.*.sweepreplay, m58.dice.replay.*)
+            # therefore stay for the later steps; AfterImage's own write-back (TOPO22.diceWrite) is carried the same way.
+            carried={}
             for s,params,g,label in cases:
+                if carried: params=dict(params,**{k:v for k,v in carried.items() if k!=s})
                 if params.get('ratio_exact') is not None: params['ratio']=params.pop('ratio_exact')
                 if g is None: continue
                 same=bg is not None and g['pts']==bg['pts'] and g['polys']==bg['polys'] and g['F']==bg['F'] and all(max(abs(a[k]-c[k]) for k in range(3))<1e-3 for a,c in zip(g['P'],bg['P']))
                 if g['pts']==0:
                     print('EMPTY      %s <<%s>> measured an empty mesh (0 points): not reproduced, see report'%(n,label)); tot.setdefault(key,[0,0,[]]); tot[key][1]+=1; tot[key][2].append(s+'(empty)'); continue
                 r=await pg.evaluate(JS,[op,base,tt,tids,params,pr['P'],pr['F'],E.get(base,[]),useGold])
+                if op=='DicePolygons' and n.startswith('toposweep.'):
+                    w=await pg.evaluate("()=>typeof TOPO22!=='undefined'&&TOPO22.diceWrite?Object.assign({},TOPO22.diceWrite):null")
+                    if w: carried.update(w)
                 if r.get('err'): st,why='DIFF',[r['err']]
                 elif r['ok'] is False: st,why='DIFF',['AfterImage refuses this selection']
                 else: st,why=compare(g,r)
