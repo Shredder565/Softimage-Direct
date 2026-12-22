@@ -1919,8 +1919,8 @@
    "afterimage": "live; new polymsh polymsh (44pts/38f); selection cube,sphere->polymsh / says: Boolean difference of cube and sphere made polymsh (44 points, 38 polygons; the originals are kept)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Difference DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 44/38",
-   "tests": "m27.gen.Boolean.Difference"
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Difference DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 44/38 | round 61 (a61, engine61.js; m59 tests of softimage-results24 via cmp61/compare61.py): compare27 DIFF; m59 Difference tests: m59:gen.cubes.Difference POLYS, m59:gen.xf.Difference POLYS (POLYS = same points and polygons, other numbering; CORNERS = also same start corners; ORDER = same numbering); new object polymsh at the origin in world space, both inputs stay visible (measured)",
+   "tests": "m27.gen.Boolean.Difference; m59.gen.cubes.Difference, m59.gen.xf.Difference"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Intersect",
@@ -1928,8 +1928,8 @@
    "afterimage": "live; new polymsh polymsh (38pts/35f); selection cube,sphere->polymsh / says: Boolean intersect of cube and sphere made polymsh (38 points, 35 polygons; the originals are kept)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Intersect DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 38/35",
-   "tests": "m27.gen.Boolean.Intersect"
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Intersect DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 38/35 | round 61 (a61, engine61.js; m59 tests of softimage-results24 via cmp61/compare61.py): compare27 DIFF; m59 Intersect tests: m59:gen.cubes.Intersect POLYS (POLYS = same points and polygons, other numbering; CORNERS = also same start corners; ORDER = same numbering); new object polymsh at the origin in world space, both inputs stay visible (measured)",
+   "tests": "m27.gen.Boolean.Intersect; m59.gen.cubes.Intersect"
   },
   {
    "entry": "Create > Poly. Mesh > Boolean > Union",
@@ -1937,8 +1937,8 @@
    "afterimage": "live; new polymsh polymsh (57pts/52f); selection cube,sphere->polymsh / says: Boolean union of cube and sphere made polymsh (57 points, 52 polygons; the originals are kept)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Union DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 57/52",
-   "tests": "m27.gen.Boolean.Union"
+   "evidence": "never measured (opall.ApplyGenOp.BooleanGen* ERROR) | compare27 round 34 (a27b): gen.Boolean.Union DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 57/52 | round 61 (a61, engine61.js; m59 tests of softimage-results24 via cmp61/compare61.py): compare27 DIFF; m59 Union tests: m59:gen.cubes.Union POLYS (POLYS = same points and polygons, other numbering; CORNERS = also same start corners; ORDER = same numbering); new object polymsh at the origin in world space, both inputs stay visible (measured)",
+   "tests": "m27.gen.Boolean.Union; m59.gen.cubes.Union"
   },
   {
    "entry": "Create > Poly. Mesh > Extract Polygons (delete)",
@@ -3122,29 +3122,29 @@
   {
    "entry": "Modify > Poly. Mesh > Boolean > Difference",
    "softimage": "Boolean Difference (ApplyTopoOp)",
-   "afterimage": "live; geometry cube 8/6->44/38; selection cube,sphere->cube / says: Boolean difference applied to cube (sphere is hidden): 44 points, 38 polygons",
+   "afterimage": "live; geometry cube 8/6->44/38; selection cube,sphere->cube / says: Boolean difference applied to cube (sphere is kept): 44 points, 38 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Difference DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 44/38; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS",
-   "tests": "m27.poly.Boolean.Difference"
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Difference DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 44/38; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS | round 61 (a61, engine61.js; m59 tests of softimage-results24 via cmp61/compare61.py): compare27 DIFF; m59 Difference tests: m59:cubegrid.Difference POLYS, m59:cubes.Difference POLYS, m59:cubes.cop.Difference POLYS, m59:cubes.hole.Difference POLYS, m59:cubes.swap.Difference POLYS, m59:cubes.tunnel.Difference POLYS, m59:cubesph.Difference POLYS, m59:disjoint.Difference CORNERS, m59:gridcube.Difference POLYS, m59:nested.Difference POLYS, m59:xf.Difference POLYS (POLYS = same points and polygons, other numbering; CORNERS = also same start corners; ORDER = same numbering); second object stays visible (measured), as now in AfterImage; result in the first object's local space, its transform kept (m59.xf)",
+   "tests": "m27.poly.Boolean.Difference; m59.cubegrid.Difference, m59.cubes.Difference, m59.cubes.cop.Difference, m59.cubes.hole.Difference, m59.cubes.swap.Difference, m59.cubes.tunnel.Difference, m59.cubesph.Difference, m59.disjoint.Difference, m59.gridcube.Difference, m59.nested.Difference, m59.xf.Difference"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Intersect",
    "softimage": "Boolean Intersection (ApplyTopoOp)",
-   "afterimage": "live; geometry cube 8/6->38/35; selection cube,sphere->cube / says: Boolean intersect applied to cube (sphere is hidden): 38 points, 35 polygons",
+   "afterimage": "live; geometry cube 8/6->38/35; selection cube,sphere->cube / says: Boolean intersect applied to cube (sphere is kept): 38 points, 35 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Intersect DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 38/35; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS",
-   "tests": "m27.poly.Boolean.Intersect"
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Intersect DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 38/35; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS | round 61 (a61, engine61.js; m59 tests of softimage-results24 via cmp61/compare61.py): compare27 DIFF; m59 Intersect tests: m59:cubegrid.Intersect POLYS, m59:cubes.Intersect POLYS, m59:cubes.cop.Intersect POLYS, m59:cubes.hole.Intersect POLYS, m59:cubesph.Intersect POLYS, m59:disjoint.Intersect ORDER, m59:gridcube.Intersect POLYS, m59:nested.Intersect CORNERS (POLYS = same points and polygons, other numbering; CORNERS = also same start corners; ORDER = same numbering); second object stays visible (measured), as now in AfterImage; result in the first object's local space, its transform kept (m59.xf)",
+   "tests": "m27.poly.Boolean.Intersect; m59.cubegrid.Intersect, m59.cubes.Intersect, m59.cubes.cop.Intersect, m59.cubes.hole.Intersect, m59.cubesph.Intersect, m59.disjoint.Intersect, m59.gridcube.Intersect, m59.nested.Intersect"
   },
   {
    "entry": "Modify > Poly. Mesh > Boolean > Union",
    "softimage": "Boolean Union (ApplyTopoOp)",
-   "afterimage": "live; geometry cube 8/6->57/52; selection cube,sphere->cube / says: Boolean union applied to cube (sphere is hidden): 57 points, 52 polygons",
+   "afterimage": "live; geometry cube 8/6->57/52; selection cube,sphere->cube / says: Boolean union applied to cube (sphere is kept): 57 points, 52 polygons",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Union DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 57/52; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS",
-   "tests": "m27.poly.Boolean.Union"
+   "evidence": "never measured | compare27 round 34 (a27b): poly.Boolean.Union DIFF | round 59 (a59, engine59.js: polygons cut along the other mesh, one polygon per region, kept by inside/outside): compare27 DIFF (numbering only: same point count, polygon count, point positions and polygons, other order); compare59 POLYS 57/52; old si_boolean_mesh_golden (sphere at x 1.5, holed face) POLYS | round 61 (a61, engine61.js; m59 tests of softimage-results24 via cmp61/compare61.py): compare27 DIFF; m59 Union tests: m59:cubes.Union POLYS, m59:cubes.cop.Union POLYS, m59:cubes.hole.Union POLYS, m59:cubes.swap.Union POLYS, m59:cubesph.Union POLYS, m59:disjoint.Union CORNERS, m59:gridcube.Union POLYS, m59:nested.Union CORNERS, m59:spheres.Union POLYS (POLYS = same points and polygons, other numbering; CORNERS = also same start corners; ORDER = same numbering); second object stays visible (measured), as now in AfterImage; result in the first object's local space, its transform kept (m59.xf)",
+   "tests": "m27.poly.Boolean.Union; m59.cubes.Union, m59.cubes.cop.Union, m59.cubes.hole.Union, m59.cubes.swap.Union, m59.cubesph.Union, m59.disjoint.Union, m59.gridcube.Union, m59.nested.Union, m59.spheres.Union"
   },
   {
    "entry": "Modify > Poly. Mesh > Filter Edges",
@@ -3678,6 +3678,13 @@
   "RECORDED-ONLY": 7
  },
  "totals_round57": {
+  "MATCHED": 268,
+  "DIFFERENT": 60,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ },
+ "totals_round59": {
   "MATCHED": 268,
   "DIFFERENT": 60,
   "NOT-APPLICABLE": 21,
