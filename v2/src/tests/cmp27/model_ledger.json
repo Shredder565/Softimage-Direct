@@ -1,7 +1,7 @@
 {
  "totals": {
-  "MATCHED": 274,
-  "DIFFERENT": 53,
+  "MATCHED": 272,
+  "DIFFERENT": 55,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 44,
   "RECORDED-ONLY": 7
@@ -1172,8 +1172,8 @@
    "afterimage": "live; props cube: Unique UVs (polymesh) / says: Added property \"Unique UVs (polymesh)\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "DIFFERENT",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): not changed this round: the packing (one quad -> 0.665 at 0.0044, strip -> two 0.665 x 0.3325 pieces stacked, cube -> 6 tiles of 0.2881 in 3 x 2, sphere islands of several polygons) was not found; m63.uuv.* queued. m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF",
-   "tests": "m16.prop.proj.UniqueUV, m16.prop.proj.UniqueUV.sphere; m51.prop.uniqueuv.quad, m51.prop.uniqueuv.strip2"
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): not changed this round: the packing (one quad -> 0.665 at 0.0044, strip -> two 0.665 x 0.3325 pieces stacked, cube -> 6 tiles of 0.2881 in 3 x 2, sphere islands of several polygons) was not found; m63.uuv.* queued. m16:prop.proj.UniqueUV DIFF, m16:prop.proj.UniqueUV.sphere DIFF, m51:prop.uniqueuv.quad DIFF, m51:prop.uniqueuv.strip2 DIFF | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): m63.uuv: a connected flat grid is ONE island scaled 0.665 / 8 per unit at 0.0044 (SetValue ulength/vlength did not change the grid: all 8 x 8); its turn differs between grids (3-subdivision grids u = -x, v = z; the others u = -z, v = -x) and no rule for it was found; cube faces are separate 0.2881 tiles. Packing NOT built. (cmp53's m51 strip2 case uses the wrong polygon numbering; the measured strip is one connected island.). m63:uuv.cube.scaled DIFF, m63:uuv.cube4 DIFF, m63:uuv.cylinder DIFF, m63:uuv.grid.g2x2 DIFF, m63:uuv.grid.g3x3 DIFF, m63:uuv.grid.g4x1 DIFF, m63:uuv.grid.q16 DIFF, m63:uuv.grid.q4 DIFF, m63:uuv.grid.r4x8 DIFF, m63:uuv.grid.r8x4 DIFF, m63:uuv.grid.s1x2 DIFF, m63:uuv.grid.s3x1 DIFF, m63:uuv.sphere DIFF",
+   "tests": "m16.prop.proj.UniqueUV, m16.prop.proj.UniqueUV.sphere; m51.prop.uniqueuv.quad, m51.prop.uniqueuv.strip2; m63.uuv.cube.scaled, m63.uuv.cube4, m63.uuv.cylinder, m63.uuv.grid.g2x2, m63.uuv.grid.g3x3, m63.uuv.grid.g4x1, m63.uuv.grid.q16, m63.uuv.grid.q4, m63.uuv.grid.r4x8, m63.uuv.grid.r8x4, m63.uuv.grid.s1x2, m63.uuv.grid.s3x1, m63.uuv.sphere"
   },
   {
    "entry": "Get > Property > Texture Projection > Contour Stretch UVs",
@@ -1226,8 +1226,8 @@
    "afterimage": "live; props cube: UV / says: Added property \"UV\" to cube (listed in the explorer; its effect is not drawn in the preview)",
    "category": "MATCHED",
    "category_before": "RECORDED-ONLY",
-   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 6: NURBS surfaces get one texture sample per point of the surface cut 3 times per knot span (625 on the grid) and planar projections on those points; compare41 chk_proj now compares the first 49 UVs plus the sample count when the measured list stops at 49 (UV10 prints at most 49). m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid MATCH",
-   "tests": "m16.prop.tmap.UV, m16.prop.tmap.UV.nurbsgrid"
+   "evidence": "never measured; AfterImage only lists a property of this name on the object (no geometry, selection or transform change, so no test) | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 6: NURBS surfaces get one texture sample per point of the surface cut 3 times per knot span (625 on the grid) and planar projections on those points; compare41 chk_proj now compares the first 49 UVs plus the sample count when the measured list stops at 49 (UV10 prints at most 49). m16:prop.tmap.UV MATCH, m16:prop.tmap.UV.nurbsgrid MATCH | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): engine65 part 2: closed directions also get spans x 3 + 1 samples (NURBS sphere 625, cylinder 475: MATCH, every UV). m63:tmapuv.nurbs.cylinder MATCH, m63:tmapuv.nurbs.sphere MATCH",
+   "tests": "m16.prop.tmap.UV, m16.prop.tmap.UV.nurbsgrid; m63.tmapuv.nurbs.cylinder, m63.tmapuv.nurbs.sphere"
   },
   {
    "entry": "Get > Property > Texture Map > XY",
@@ -1667,8 +1667,8 @@
    "afterimage": "live / says: sphere and cube do not cross",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF | compare41 round 41 (a41): intersect.sphere.gridy1 DIFF, intersect.sphere.gridvertical DIFF, intersect.sphere.grid45 DIFF, intersect.cylinder.grid DIFF, intersect.sphere.sphere DIFF, intersect.torus.grid DIFF, intersect.grid.sphere.order DIFF | round 62 (a62): unchanged; the fitted curves look like a cubic interpolation (chord-length knots) through the crossings of the FIRST surface's knot lines (sphere: 8 points 45 degrees apart, CV radius r/0.9024), but the exact data points / end conditions are not reproduced; new tests m62.intersect.* (sphere / cylinder with 4 and 12 U spans, rotated sphere)",
-   "tests": "m27.crv.IntersectSurfaces(.sphere); next: m62.intersect.*"
+   "evidence": "compare27.py: results7b grid x rotated grid gives a 4-CV straight curve (-4..4 on X), sphere x grid a 23-point curve; AfterImage finds no crossing between NURBS surfaces | before: never measured | compare27 round 34 (a27b): crv.IntersectSurfaces MATCH, crv.IntersectSurfaces.sphere DIFF | compare41 round 41 (a41): intersect.sphere.gridy1 DIFF, intersect.sphere.gridvertical DIFF, intersect.sphere.grid45 DIFF, intersect.cylinder.grid DIFF, intersect.sphere.sphere DIFF, intersect.torus.grid DIFF, intersect.grid.sphere.order DIFF | round 62 (a62): unchanged; the fitted curves look like a cubic interpolation (chord-length knots) through the crossings of the FIRST surface's knot lines (sphere: 8 points 45 degrees apart, CV radius r/0.9024), but the exact data points / end conditions are not reproduced; new tests m62.intersect.* (sphere / cylinder with 4 and 12 U spans, rotated sphere) | round 64 (a64): no change; m62:intersect.sphere4.grid NOT-LISTED, m62:intersect.sphere12.grid NOT-LISTED, m62:intersect.sphere.gridy0 DIFF, m62:intersect.grid2.sphere NOT-LISTED, m62:intersect.cylinder4.grid NOT-LISTED, m62:intersect.sphere.rot.grid DIFF. Data points follow the first surface's knot lines (12 U spans -> 12 curve spans, rotated sphere -> start rotated with it) but the 4-span sphere gives 15 uneven spans, so the marching / fitting tolerance decides; not reproduced",
+   "tests": "m27.crv.IntersectSurfaces(.sphere); next: m62.intersect.*; m62.intersect.*"
   },
   {
    "entry": "Create > Curve > Merge",
@@ -1685,17 +1685,17 @@
    "afterimage": "live; new surfmsh birail (1089pts/1024f); selection arc,arc1,circle->birail / says: Birail: arc swept along arc1 and circle into birail",
    "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.NurbsSurface MATCH (5/5) but compare11 gen.Birail.NurbsSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.NurbsSurface / gen4.Birail.square.NurbsSurface not compared | round 62 (a62): unchanged; cmp22/compare_gen7 gen6.Birail 30/43 (bent, climb, mixed NURBS, straight.circle, snap=0 differ: the end row of a climbing / turning pair of rails is not a linear image of the profile - fitted residual 0.13 - so the rule is not the per-row similarity AfterImage uses); new tests m62.birail.* (straight, polyline and cubic profiles on climbing / turning rails)",
-   "tests": "next: m62.birail.*"
+   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.NurbsSurface MATCH (5/5) but compare11 gen.Birail.NurbsSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.NurbsSurface / gen4.Birail.square.NurbsSurface not compared | round 62 (a62): unchanged; cmp22/compare_gen7 gen6.Birail 30/43 (bent, climb, mixed NURBS, straight.circle, snap=0 differ: the end row of a climbing / turning pair of rails is not a linear image of the profile - fitted residual 0.13 - so the rule is not the per-row similarity AfterImage uses); new tests m62.birail.* (straight, polyline and cubic profiles on climbing / turning rails) | round 64 (a64): no change in AfterImage; m62:birail.line.climb.Nurbs MATCH, m62:birail.poly.climb.Nurbs DIFF, m62:birail.cubic.climb.Nurbs DIFF, m62:birail.cubic.climb4.Nurbs DIFF, m62:birail.cubic.sideways.Nurbs MATCH. The polyline profile on a climbing rail keeps its foot on the chord and its height along world Y scaled by the chord ratio (exact), but a cubic profile on the same rails deviates from that affine map (0.004-0.015 along, 0.02-0.05 up, growing with the chord turn), so the end row is not an affine image of the profile; rule not found",
+   "tests": "next: m62.birail.*; m62.birail.*"
   },
   {
    "entry": "Create > Surf. Mesh > Curve Net",
    "softimage": "NURBS Curve Net (ApplyGenOp)",
-   "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
+   "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview) / round 64: ApplyGenOp \"CrvNet\" and the menu build the measured nets (straight nets, two curved curves)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Nurbs.groups DIFF, gen.CurveNet.Nurbs.curved DIFF | round 62 (a62): unchanged; the two measured nets disagree with any one rule found (4 lines -> bilinear patch; three curved u lines -> the MIDDLE line's shape at both ends, v knots 0,0.7808); new tests m62.crvnet.* isolate it",
-   "tests": "m27.gen.CurveNet.Nurbs; next: m62.crvnet.*"
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Nurbs UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Nurbs.groups DIFF, gen.CurveNet.Nurbs.curved DIFF | round 62 (a62): unchanged; the two measured nets disagree with any one rule found (4 lines -> bilinear patch; three curved u lines -> the MIDDLE line's shape at both ends, v knots 0,0.7808); new tests m62.crvnet.* isolate it | round 64 (a64, engine64.js; m62 tests of softimage-results25 via cmp64/compare64.py): built where the measurements settle it - all-straight nets -> the bilinear patch on the outer corners; two curved curves crossed by two lines -> the ruled surface between them, across-knots 0..E with E = mean paired control-point distance / mean control-polygon length; fast index along the family with more curves (a tie: the second group); mesh = the surface read once per span. m62:crvnet.lines3.Nurbs MATCH, m62:crvnet.lines3.Mesh MATCH, m62:crvnet.curved2.Nurbs MATCH, m62:crvnet.curved2.Mesh MATCH, m62:crvnet.curved2b.Nurbs MATCH, m62:crvnet.curved2b.Mesh MATCH, m62:crvnet.curved3mid1.Nurbs DIFF, m62:crvnet.curved3first.Nurbs DIFF, m62:crvnet.curved3.vfirst.Nurbs DIFF, m62:crvnet.square3x3.Nurbs MATCH; compare41 m10.gen.CurveNet.*.groups MATCH, .curved DIFF. Still DIFFERENT: three curved curves in one family (curved3*) give a ruled surface whose ends do not follow the outer curves; rule not found (AfterImage keeps its loft there and says so)",
+   "tests": "m27.gen.CurveNet.Nurbs; next: m62.crvnet.*; m62.crvnet.*"
   },
   {
    "entry": "Create > Surf. Mesh > Extrusion Along Axis",
@@ -1721,8 +1721,8 @@
    "afterimage": "live; new surfmsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Nurbs.forms DIFF | round 62 (a62): unchanged; one measured case (19 x 19 CVs) does not settle the roles of the inputs; new tests m62.e2p.* (straight and single-arc inputs, both orders)",
-   "tests": "m27.gen.Extrusion2Profiles.Nurbs; next: m62.e2p.*"
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Nurbs DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Nurbs.forms DIFF | round 62 (a62): unchanged; one measured case (19 x 19 CVs) does not settle the roles of the inputs; new tests m62.e2p.* (straight and single-arc inputs, both orders) | round 64 (a64): no change; m62:e2p.lines.Nurbs DIFF, m62:e2p.lines.Mesh DIFF, m62:e2p.lines.xfirst.Nurbs DIFF, m62:e2p.arcprofile.Nurbs DIFF. The straight-input results are degenerate (repeated control points, a 3-point mesh) and depend on input order in a way not yet understood",
+   "tests": "m27.gen.Extrusion2Profiles.Nurbs; next: m62.e2p.*; m62.e2p.*"
   },
   {
    "entry": "Create > Surf. Mesh > Four-Sided",
@@ -1784,8 +1784,8 @@
    "afterimage": "live; new surfmsh fillet (85pts/64f); selection grid,grid1->fillet / says: Fillet Intersection: fillet joins the edge of grid to the edge of grid1",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: 60 CVs, measured, not compared yet | never measured | compare27 round 34 (a27b): gen.SurfaceFillet DIFF | round 62 (a62): unchanged; the one measurement (Rad 0.1) is a rational quarter-circle section (3 CVs: tangent point, corner, tangent point) on 20 rows whose spacing (0.56 inside, uneven ends) comes from a tolerance fit not found; new tests m62.srffillet.* (Rad 0.1 / 0.5 / 1, 2 x 2 grids)",
-   "tests": "m27.gen.SurfaceFillet; next: m62.srffillet.*"
+   "evidence": "results7b: 60 CVs, measured, not compared yet | never measured | compare27 round 34 (a27b): gen.SurfaceFillet DIFF | round 62 (a62): unchanged; the one measurement (Rad 0.1) is a rational quarter-circle section (3 CVs: tangent point, corner, tangent point) on 20 rows whose spacing (0.56 inside, uneven ends) comes from a tolerance fit not found; new tests m62.srffillet.* (Rad 0.1 / 0.5 / 1, 2 x 2 grids) | round 64 (a64): no change; m62:srffillet.grids.rad0p1 DIFF, m62:srffillet.grids.rad0p5 DIFF, m62:srffillet.grids.rad1 DIFF, m62:srffillet.grids.small NOT-LISTED. Cross-section: rational quadratic, 3 control points (tangent point, corner, tangent point), knots 0,0,2r,2r; along the cut 20 / 18 / 15 rows for Rad 0.1 / 0.5 / 1 with interior knot spacing 0.56 / 0.667 / 0.8 and uneven end knots - the fitting rule is not found",
+   "tests": "m27.gen.SurfaceFillet; next: m62.srffillet.*; m62.srffillet.*"
   },
   {
    "entry": "Create > Surf. Mesh > Merge",
@@ -1829,17 +1829,17 @@
    "afterimage": "live; new polymsh birail (289pts/256f); selection arc,arc1,circle->birail / says: Birail: arc swept along arc1 and circle into birail",
    "category": "DIFFERENT",
    "category_before": "DIFFERENT",
-   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.MeshSurface MATCH (5/5) but compare11 gen.Birail.MeshSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.MeshSurface / gen4.Birail.square.MeshSurface not compared | round 62 (a62): unchanged; cmp22/compare_gen7 gen6.Birail 30/43 (bent, climb, mixed NURBS, straight.circle, snap=0 differ: the end row of a climbing / turning pair of rails is not a linear image of the profile - fitted residual 0.13 - so the rule is not the per-row similarity AfterImage uses); new tests m62.birail.* (straight, polyline and cubic profiles on climbing / turning rails)",
-   "tests": "next: m62.birail.*"
+   "evidence": "cmp22/compare_gen5 gen5.Birail.order0-4.MeshSurface MATCH (5/5) but compare11 gen.Birail.MeshSurface NOTBUILT (circle;arc;square inputs) and results4 gen4.Birail.MeshSurface / gen4.Birail.square.MeshSurface not compared | round 62 (a62): unchanged; cmp22/compare_gen7 gen6.Birail 30/43 (bent, climb, mixed NURBS, straight.circle, snap=0 differ: the end row of a climbing / turning pair of rails is not a linear image of the profile - fitted residual 0.13 - so the rule is not the per-row similarity AfterImage uses); new tests m62.birail.* (straight, polyline and cubic profiles on climbing / turning rails) | round 64 (a64): no change in AfterImage; m62:birail.line.climb.Nurbs MATCH, m62:birail.poly.climb.Nurbs DIFF, m62:birail.cubic.climb.Nurbs DIFF, m62:birail.cubic.climb4.Nurbs DIFF, m62:birail.cubic.sideways.Nurbs MATCH. The polyline profile on a climbing rail keeps its foot on the chord and its height along world Y scaled by the chord ratio (exact), but a cubic profile on the same rails deviates from that affine map (0.004-0.015 along, 0.02-0.05 up, growing with the chord turn), so the end row is not an affine image of the profile; rule not found",
+   "tests": "next: m62.birail.*; m62.birail.*"
   },
   {
    "entry": "Create > Poly. Mesh > Curve Net",
    "softimage": "Mesh Curve Net (ApplyGenOp)",
-   "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview)",
+   "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Curve Net: lofted through 2 curves in the order selected (cross curves are not used in the preview) / round 64: ApplyGenOp \"CrvNet\" and the menu build the measured nets (straight nets, two curved curves)",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Mesh.groups DIFF, gen.CurveNet.Mesh.curved DIFF | round 62 (a62): unchanged; the two measured nets disagree with any one rule found (4 lines -> bilinear patch; three curved u lines -> the MIDDLE line's shape at both ends, v knots 0,0.7808); new tests m62.crvnet.* isolate it",
-   "tests": "m27.gen.CurveNet.Mesh; next: m62.crvnet.*"
+   "evidence": "results7b: refused | never measured (AfterImage lofts through the curves) | compare27 round 34 (a27b): gen.CurveNet.Mesh UNMEASURABLE | compare41 round 41 (a41): gen.CurveNet.Mesh.groups DIFF, gen.CurveNet.Mesh.curved DIFF | round 62 (a62): unchanged; the two measured nets disagree with any one rule found (4 lines -> bilinear patch; three curved u lines -> the MIDDLE line's shape at both ends, v knots 0,0.7808); new tests m62.crvnet.* isolate it | round 64 (a64, engine64.js; m62 tests of softimage-results25 via cmp64/compare64.py): built where the measurements settle it - all-straight nets -> the bilinear patch on the outer corners; two curved curves crossed by two lines -> the ruled surface between them, across-knots 0..E with E = mean paired control-point distance / mean control-polygon length; fast index along the family with more curves (a tie: the second group); mesh = the surface read once per span. m62:crvnet.lines3.Nurbs MATCH, m62:crvnet.lines3.Mesh MATCH, m62:crvnet.curved2.Nurbs MATCH, m62:crvnet.curved2.Mesh MATCH, m62:crvnet.curved2b.Nurbs MATCH, m62:crvnet.curved2b.Mesh MATCH, m62:crvnet.curved3mid1.Nurbs DIFF, m62:crvnet.curved3first.Nurbs DIFF, m62:crvnet.curved3.vfirst.Nurbs DIFF, m62:crvnet.square3x3.Nurbs MATCH; compare41 m10.gen.CurveNet.*.groups MATCH, .curved DIFF. Still DIFFERENT: three curved curves in one family (curved3*) give a ruled surface whose ends do not follow the outer curves; rule not found (AfterImage keeps its loft there and says so)",
+   "tests": "m27.gen.CurveNet.Mesh; next: m62.crvnet.*; m62.crvnet.*"
   },
   {
    "entry": "Create > Poly. Mesh > Extrusion Along Axis",
@@ -1865,8 +1865,8 @@
    "afterimage": "live; new polymsh loft (32pts/15f); selection circle,arc->loft / says: Lofted 2 curves into loft",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Mesh.forms DIFF | round 62 (a62): unchanged; one measured case (19 x 19 CVs) does not settle the roles of the inputs; new tests m62.e2p.* (straight and single-arc inputs, both orders)",
-   "tests": "m27.gen.Extrusion2Profiles.Mesh; next: m62.e2p.*"
+   "evidence": "results7b: inputs not accepted, the op made its default stand-in shape | never measured (AfterImage lofts) | compare27 round 34 (a27b): gen.Extrusion2Profiles.Mesh DIFF | compare41 round 41 (a41): gen.Extrusion2Profiles.Mesh.forms DIFF | round 62 (a62): unchanged; one measured case (19 x 19 CVs) does not settle the roles of the inputs; new tests m62.e2p.* (straight and single-arc inputs, both orders) | round 64 (a64): no change; m62:e2p.lines.Nurbs DIFF, m62:e2p.lines.Mesh DIFF, m62:e2p.lines.xfirst.Nurbs DIFF, m62:e2p.arcprofile.Nurbs DIFF. The straight-input results are degenerate (repeated control points, a 3-point mesh) and depend on input order in a way not yet understood",
+   "tests": "m27.gen.Extrusion2Profiles.Mesh; next: m62.e2p.*; m62.e2p.*"
   },
   {
    "entry": "Create > Poly. Mesh > Four-Sided",
@@ -2034,10 +2034,10 @@
    "entry": "Create > Skeleton > Chain Preferred Axis",
    "softimage": "Chain Preferred Axis (ApplyOp)",
    "afterimage": "live / says: Draw a chain first (Create > Skeleton > Draw 2D Chain)",
-   "category": "MATCHED",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:prefaxis.bone1.up MATCH | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:prefaxis.mid.up NOCHANGE | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 1: on a bone with bones after it, that bone and the rest of the chain turn about the line from its start to the effector until its Z axis lies in the plane of that line and the null (7.93 degrees in m10 bone1); the last bone keeps engine46's roll. m27:skel.ChainPreferredAxis NOCHANGE, m10:skel.ChainPreferredAxis.bone1 MATCH, m44:prefaxis.bone1.up MATCH, m46:prefaxis.mid.up NOCHANGE",
-   "tests": "m27.skel.ChainPreferredAxis; m44.prefaxis.bone1.up; m46.prefaxis.mid.up; m10.skel.ChainPreferredAxis.bone1"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.ChainPreferredAxis NOCHANGE | compare41 round 41 (a41): skel.ChainPreferredAxis.bone1 DIFF, skel.ChainPreferredAxis.root UNMEASURABLE | round 46 (a46, engine46.js; softimage-results13 via cmp46/compare46.py): m44:prefaxis.bone1.up MATCH | round 48 (a48, engine48.js; softimage-results15 via cmp48/compare48.py): m46:prefaxis.mid.up NOCHANGE | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 1: on a bone with bones after it, that bone and the rest of the chain turn about the line from its start to the effector until its Z axis lies in the plane of that line and the null (7.93 degrees in m10 bone1); the last bone keeps engine46's roll. m27:skel.ChainPreferredAxis NOCHANGE, m10:skel.ChainPreferredAxis.bone1 MATCH, m44:prefaxis.bone1.up MATCH, m46:prefaxis.mid.up NOCHANGE | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): m63.prefaxis: on the first bone and after the null moves the engine63 swivel rule MATCHES; after the effector moves (7,4,1) Softimage keeps the first bone where it was and re-solves bone1 / bone2 only - AfterImage's 3-bone solve moves all three (DIFF). m63:prefaxis.bone1.moveeff DIFF, m63:prefaxis.bone1.movenull MATCH, m63:prefaxis.first MATCH",
+   "tests": "m27.skel.ChainPreferredAxis; m44.prefaxis.bone1.up; m46.prefaxis.mid.up; m10.skel.ChainPreferredAxis.bone1; m63.prefaxis.bone1.moveeff, m63.prefaxis.bone1.movenull, m63.prefaxis.first"
   },
   {
    "entry": "Create > Skeleton > Add Bone to Chain",
@@ -2115,10 +2115,10 @@
    "entry": "Create > Skeleton > Create Chain from Curve",
    "softimage": "Create Chain from Curve (CreateChainfromCurve)",
    "afterimage": "live; new chain chain (6pts/1f); selection arc->chain / says: Made chain chain with 5 bones along arc",
-   "category": "MATCHED",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE | compare41 round 41 (a41): skel.CreateChainFromCurve.arc5 DIFF, skel.CreateChainFromCurve.arc3cns DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 2: joints at equal curve lengths (UseCns False); with UseCns True bones of curve length / n aimed at those points, and a <curve>_crv curve added (its shape and the keeping constraints are NOT measured / built); the menu entry makes the default 5-bone chain; compare41 calls E41.chainFromCurve. m27:skel.CreateChainFromCurve UNMEASURABLE, m10:skel.CreateChainFromCurve.arc5 MATCH, m10:skel.CreateChainFromCurve.arc3cns MATCH",
-   "tests": "m27.skel.CreateChainFromCurve; m10.skel.CreateChainFromCurve.arc5, m10.skel.CreateChainFromCurve.arc3cns"
+   "evidence": "never measured | compare27 round 34 (a27b): skel.CreateChainFromCurve UNMEASURABLE | compare41 round 41 (a41): skel.CreateChainFromCurve.arc5 DIFF, skel.CreateChainFromCurve.arc3cns DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 2: joints at equal curve lengths (UseCns False); with UseCns True bones of curve length / n aimed at those points, and a <curve>_crv curve added (its shape and the keeping constraints are NOT measured / built); the menu entry makes the default 5-bone chain; compare41 calls E41.chainFromCurve. m27:skel.CreateChainFromCurve UNMEASURABLE, m10:skel.CreateChainFromCurve.arc5 MATCH, m10:skel.CreateChainFromCurve.arc3cns MATCH | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): engine65 parts 3-4: bones after the first are aimed with local rz kept within -90..90 (the spiral's 2nd and 4th bones are turned over: MATCH), one bone (MATCH), <curve>_crv = the equal-length points (MATCH); moving the curve's point afterwards moves the constrained chain (Deform by Curve on _crv, path constraints): not built (DIFF). m63:chaincrv.arc1 MATCH, m63:chaincrv.arc3cns.crv DIFF, m63:chaincrv.spiral4 MATCH",
+   "tests": "m27.skel.CreateChainFromCurve; m10.skel.CreateChainFromCurve.arc5, m10.skel.CreateChainFromCurve.arc3cns; m63.chaincrv.arc1, m63.chaincrv.arc3cns.crv, m63.chaincrv.spiral4"
   },
   {
    "entry": "Create > Skeleton > Create Spine",
@@ -2736,10 +2736,10 @@
    "entry": "Modify > Surf. Mesh > Shift UV",
    "softimage": "Surface Shift (ApplyTopoOp)",
    "afterimage": "live; geometry grid 289/256->289/256 / says: Shift UV on grid: 17 by 17 points",
-   "category": "DIFFERENT",
+   "category": "UNMEASURED-BUILT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV NOCHANGE | round 62 (a62): unchanged (measured only as no change); new tests m62.shiftuv.* print knots after whole- and half-span shifts",
-   "tests": "m27.srfmod.ShiftUV; next: m62.shiftuv.*"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ShiftUV NOCHANGE | round 62 (a62): unchanged (measured only as no change); new tests m62.shiftuv.* print knots after whole- and half-span shifts | round 64 (a64): m62 tests via cmp64/compare64.py: m62:shiftuv.cylinder.u1.v0 NOCHANGE, m62:shiftuv.cylinder.u0.v1 NOCHANGE, m62:shiftuv.cylinder.u2.v0 NOCHANGE, m62:shiftuv.cylinder.u0p5.v0 NOCHANGE, m62:shiftuv.grid.u1.v0 NOCHANGE, m62:shiftuv.grid.u0p5.v0p5 NOCHANGE, m62:shiftuv.sphere.u1.v0 NOCHANGE - in Softimage the control points and knots stay as they were for shiftu/shiftv 0, 0.5 and 1 on the cylinder, grid and sphere; setting 2 is refused (set failed). AfterImage leaves them too. Every comparison is NOCHANGE (agrees, proves nothing), so the entry moves to UNMEASURED-BUILT like Modify > Surf. Mesh > Reparameterize",
+   "tests": "m27.srfmod.ShiftUV; next: m62.shiftuv.*; m62.shiftuv.*"
   },
   {
    "entry": "Modify > Surf. Mesh > Swap UV",
@@ -2771,11 +2771,11 @@
   {
    "entry": "Modify > Surf. Mesh > Extend to Curve",
    "softimage": "Surface Extend to Curve (ApplyTopoOp)",
-   "afterimage": "live; geometry grid 289/256->306/272 / says: Extend to Curve on grid: 18 by 17 points",
+   "afterimage": "live; geometry grid 289/256->306/272 / says: Extend to Curve on grid: 18 by 17 points / round 64: ApplyTopoOp \"ExtendSrfToCrv\" \"surface.bndry[N];curve\" builds the measured extension",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE | compare41 round 41 (a41): srfmod.ExtendToCurve.bndry DIFF, srfmod.ExtendToCurve.object UNMEASURABLE, zsrf.ExtendToCurve.knotcrvu UNMEASURABLE | round 62 (a62): unchanged; one measurement; new tests m62.extend.* (other boundaries, straight target, cont=0)",
-   "tests": "m27.srfmod.ExtendToCurve; next: m62.extend.*"
+   "evidence": "never measured | compare27 round 34 (a27b): srfmod.ExtendToCurve UNMEASURABLE | compare41 round 41 (a41): srfmod.ExtendToCurve.bndry DIFF, srfmod.ExtendToCurve.object UNMEASURABLE, zsrf.ExtendToCurve.knotcrvu UNMEASURABLE | round 62 (a62): unchanged; one measurement; new tests m62.extend.* (other boundaries, straight target, cont=0) | round 64 (a64, engine64.js): rebuilt from the m62 sweep - edge and target on one knot vector (union of both, line raised to a cubic), one cubic extension span of length E (original domain normalised to 1), continuity 0: L, thirds, B, original row (triple knot); continuity 2: L, L+(B-L)/3, Q2 so the surface still passes through B, original row without its first two points. E = mean |L_j-B_j| / mean control-row length: exact for 0.25, 1.25, 0.2862, 0.8224, 1.2046. m62:extend.arc.bndry1 MATCH, m62:extend.arc.bndry2 MATCH, m62:extend.arc.bndry3 MATCH, m62:extend.line.bndry0 DIFF, m62:extend.line.bndry1 MATCH, m62:extend.line.bndry2 DIFF, m62:extend.line.bndry3 MATCH, m62:extend.line.cont0 DIFF; compare41 m10.srfmod.ExtendToCurve.bndry DIFF. Still DIFFERENT: the four cases whose mean ratio is near 1 (0.9112, 0.9193, 1.0223 twice) were measured with E exactly 1; with E = 1 given by hand they match to 5e-5 (every point), so only that choice is unexplained; no rule found, no threshold fitted",
+   "tests": "m27.srfmod.ExtendToCurve; next: m62.extend.*; m62.extend.*"
   },
   {
    "entry": "Modify > Surf. Mesh > Stitch",
@@ -3242,8 +3242,8 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycage; selection sphere,cube->cube / says: by Cage: sphere now follows cube; drag the cage's points",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE | compare41 round 41 (a41): deform.byCage.movedpoint DIFF, deform.byCage.scaledcage DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): not changed this round: the two m10 cases move / scale the cage with siLocal component frames that were not printed (the scaled cage came out stretched along the XZ diagonal), and the cage weighting (falloff 1, strength 4, polygon based) was not found from them; m63.cage.* (next_tests_63.py) moves the cage in global space and prints the cage points. m27:deform2.byCage NOCHANGE, m10:deform.byCage.movedpoint DIFF, m10:deform.byCage.scaledcage DIFF",
-   "tests": "m27.deform2.byCage; m10.deform.byCage.movedpoint, m10.deform.byCage.scaledcage"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.byCage NOCHANGE | compare41 round 41 (a41): deform.byCage.movedpoint DIFF, deform.byCage.scaledcage DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): not changed this round: the two m10 cases move / scale the cage with siLocal component frames that were not printed (the scaled cage came out stretched along the XZ diagonal), and the cage weighting (falloff 1, strength 4, polygon based) was not found from them; m63.cage.* (next_tests_63.py) moves the cage in global space and prints the cage points. m27:deform2.byCage NOCHANGE, m10:deform.byCage.movedpoint DIFF, m10:deform.byCage.scaledcage DIFF | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): m63.cage: moving the cage object or every cage point by the same amount moves the deformed object with it (MATCH: the weights sum to 1); single-point moves and a global X scale give a non-affine result (scale x2: 4,0,0 -> 9.7352) that neither engine4's inverse-distance-cubed point weights nor inverse-distance face weights (tried, exponents 2..8, error 0.3 median) reproduce; a corner moved only in Y also moves grid points in X / Z. Rule NOT found; setting strength / falloff by OP46 changed nothing (they sit on the Automatic Cage Assignment property, not on the operator). m63:cage.allpnt MATCH, m63:cage.grid.falloff.default DIFF, m63:cage.grid.falloff3 DIFF, m63:cage.grid.strength2 DIFF, m63:cage.m10moved DIFF, m63:cage.m10scaled DIFF, m63:cage.objmove MATCH, m63:cage.pnt0.xyz DIFF, m63:cage.pnt7.x DIFF, m63:cage.pnt7.y DIFF, m63:cage.scalex.global DIFF",
+   "tests": "m27.deform2.byCage; m10.deform.byCage.movedpoint, m10.deform.byCage.scaledcage; m63.cage.allpnt, m63.cage.grid.falloff.default, m63.cage.grid.falloff3, m63.cage.grid.strength2, m63.cage.m10moved, m63.cage.m10scaled, m63.cage.objmove, m63.cage.pnt0.xyz, m63.cage.pnt7.x, m63.cage.pnt7.y, m63.cage.scalex.global"
   },
   {
    "entry": "Modify > Deform > by Lattice",
@@ -3258,10 +3258,10 @@
    "entry": "Modify > Deform > by Spine",
    "softimage": "Deform by Spine (ApplyDeformBySpine)",
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: bycurve; selection sphere,arc->sphere / says: by Spine: sphere now follows arc (position along the curve only, no twisting)",
-   "category": "UNMEASURED-BUILT",
+   "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySpine DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 4: a just-applied spine changes nothing (the curve as applied is the rest shape, per the documentation), as measured; changes of the curve after that move points within Radius by an assumed falloff (NOT measured; m63.spine.* queued). m27:deform2.bySpine NOCHANGE",
-   "tests": "m27.deform2.bySpine"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySpine DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 4: a just-applied spine changes nothing (the curve as applied is the rest shape, per the documentation), as measured; changes of the curve after that move points within Radius by an assumed falloff (NOT measured; m63.spine.* queued). m27:deform2.bySpine NOCHANGE | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): engine65 part 1: rest = the spine when applied; moving / turning the curve object or one of its points moves each point within Radius by w x (the move of its nearest rest-curve point), offset not turned, w = 1 - smoothstep(d / Radius) (3 of 4 m63 cases match; pntmove.r4: 2 points out of the curve plane next to the moved end get 0.2615 instead of ours 0.2749 - the nearest-point / distance rule there is not found). m63:spine.objmove MATCH, m63:spine.pntmove MATCH, m63:spine.pntmove.r4 DIFF, m63:spine.rotate MATCH",
+   "tests": "m27.deform2.bySpine; m63.spine.objmove, m63.spine.pntmove, m63.spine.pntmove.r4, m63.spine.rotate"
   },
   {
    "entry": "Modify > Deform > by Surface",
@@ -3269,8 +3269,8 @@
    "afterimage": "live; stack sphere: bysurf; selection sphere,grid->grid / says: by Surface: grid now acts on sphere; move it",
    "category": "MATCHED",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySurface DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 3: each point keeps its place relative to the surface as created (nearest point, offsets along its normal and tangents) and is put back on the surface as it now is; compare27 case corrected to move grid.pnt[40] (u 7, v 3) up 3 before applying, as the test does; the operator's own srt settings are not built. m27:deform2.bySurface MATCH",
-   "tests": "m27.deform2.bySurface"
+   "evidence": "never measured (opname.* tests with one input were refused) | compare27 round 34 (a27b): deform2.bySurface DIFF | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 3: each point keeps its place relative to the surface as created (nearest point, offsets along its normal and tangents) and is put back on the surface as it now is; compare27 case corrected to move grid.pnt[40] (u 7, v 3) up 3 before applying, as the test does; the operator's own srt settings are not built. m27:deform2.bySurface MATCH | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): m63.srfdef: the point moved after applying, or moved and frozen before applying, give the same result as moved before applying (MATCH with engine63): the rest is not the top of the surface's stack. m63:srfdef.moved.after MATCH, m63:srfdef.moved.frozen MATCH",
+   "tests": "m27.deform2.bySurface; m63.srfdef.moved.after, m63.srfdef.moved.frozen"
   },
   {
    "entry": "Modify > Deform > by Volume",
@@ -3395,8 +3395,8 @@
    "afterimage": "live; geometry sphere 58/64->58/64; stack sphere: wave / says: Wave on sphere: ampl=0.5, wavelength=4, phase=0, axis=0",
    "category": "DIFFERENT",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 DIFF, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 5: with a later start the envelope is moved earlier by (Startoffset frame - 1) / 99 frames - a FIT to the one measured start (0.3333), not an understood rule (m63.wave.* queued). m27:deform2.Wave NOCHANGE, m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 MATCH, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH | coordinator (round 63 merge): kept DIFFERENT \u2014 the start-offset correction is fitted to one measured start value, not an understood rule; batch 26 (m63.wave.*) tests other values.",
-   "tests": "m27.deform2.Wave; m16.wave.grid.default, m16.wave.grid.vel5, m16.wave.grid.type1, m16.wave.grid.dir1, m16.wave.grid.opampl1, m16.wave.grid.moved, m16.cmd.deform; m51.wave.opampl.half, m51.wave.opampl.one.frames, m51.wave.end.half, m51.wave.start.10, m51.wave.type1.scaledz, m51.wave.late"
+   "evidence": "deform.Wave.* ERROR (needs a wave control object) | compare27 round 34 (a27b): deform2.Wave NOCHANGE | compare41 round 41 (a41): deform.Wave.frames N.A., deform.Wave.moved N.A. | round 51 (a51, engine51.js; softimage-results16 via cmp51/compare51.py): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 DIFF, m16:wave.grid.moved MATCH, m16:cmd.deform N.A. | round 53 (a53, engine53.js; softimage-results21 via cmp53/compare53.py, m16 re-run): m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 DIFF, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH | round 63 (a63, engine63.js; compare27/41/46/48/51/53 re-run): engine63 part 5: with a later start the envelope is moved earlier by (Startoffset frame - 1) / 99 frames - a FIT to the one measured start (0.3333), not an understood rule (m63.wave.* queued). m27:deform2.Wave NOCHANGE, m16:wave.grid.default MATCH, m16:wave.grid.vel5 MATCH, m16:wave.grid.type1 MATCH, m16:wave.grid.dir1 MATCH, m16:wave.grid.opampl1 MATCH, m16:wave.grid.moved MATCH, m51:wave.opampl.half MATCH, m51:wave.opampl.one.frames MATCH, m51:wave.end.half MATCH, m51:wave.start.10 MATCH, m51:wave.type1.scaledz MATCH, m51:wave.late MATCH | coordinator (round 63 merge): kept DIFFERENT \u2014 the start-offset correction is fitted to one measured start value, not an understood rule; batch 26 (m63.wave.*) tests other values. | round 65 (a65, engine65.js; m63 via cmp65/compare65.py): m63.wave (start 5 / 20, start 10 with End 1.6667 / 5): the envelope span is exactly End x 30 + 1 - Startoffset x 30 frames and the rise exactly its first tenth (fits to 3e-5), but the whole curve comes earlier by a shift of 0.0391 / 0.1891 frames (start 5 / 20, End 3.3333) and 0.0414 / 0.0909 / 0.1405 (start 10, End 1.6667 / 3.3333 / 5) = span x k(start), k = 0.000407 / 0.0010 / 0.002335 for start frame 5 / 10 / 20; no rule found for k. engine63's (a - 1) / 99 fit is kept (it matches start 5 and 10 with End 3.3333, not the others). m63:wave.st10.end5 DIFF, m63:wave.st10.end50 DIFF, m63:wave.st20 DIFF, m63:wave.st5 MATCH",
+   "tests": "m27.deform2.Wave; m16.wave.grid.default, m16.wave.grid.vel5, m16.wave.grid.type1, m16.wave.grid.dir1, m16.wave.grid.opampl1, m16.wave.grid.moved, m16.cmd.deform; m51.wave.opampl.half, m51.wave.opampl.one.frames, m51.wave.end.half, m51.wave.start.10, m51.wave.type1.scaledz, m51.wave.late; m63.wave.st10.end5, m63.wave.st10.end50, m63.wave.st20, m63.wave.st5"
   },
   {
    "entry": "Modify > Deform > Randomize",
@@ -3697,6 +3697,13 @@
   "DIFFERENT": 58,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 43,
+  "RECORDED-ONLY": 7
+ },
+ "totals_round64": {
+  "MATCHED": 274,
+  "DIFFERENT": 53,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 44,
   "RECORDED-ONLY": 7
  }
 }
