@@ -2,7 +2,7 @@ import asyncio,re,json,sys
 from playwright.async_api import async_playwright
 RES='/home/claude/preview-src/golden/softimage-results3.txt'
 TESTS='/home/claude/probe/tests3.txt'
-HTML='file:///home/claude/work/a20/afterimage.html'
+HTML='file:///home/claude/afterimage.html'
 lines=[l.rstrip('\n') for l in open(RES) if l.startswith(('xform.','xformcomp.'))]
 blocks={b.split('\n',1)[0].strip():b for b in open(TESTS,newline='').read().replace('\r','').split("'=== ")[1:]}
 def script(name):

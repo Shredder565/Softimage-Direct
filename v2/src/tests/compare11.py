@@ -8,7 +8,7 @@ polygon index lists are compared too and reported as F=same / F=same-set (same p
 import asyncio, sys, re, json
 from playwright.async_api import async_playwright
 RES = '/home/claude/preview-src/golden/softimage-results.txt'
-URL = 'file:///home/claude/work/a11/afterimage.html'
+URL = 'file:///home/claude/afterimage.html'
 TOL = 0.001
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 VERB = '-v' in sys.argv

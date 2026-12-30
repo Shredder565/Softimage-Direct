@@ -2,10 +2,10 @@
 # Every setting of every measured page is read back through run('GetValue "<path>"') and printed as MATCH or with the difference.
 # Each setting also reports its kind: used (AfterImage acts on it), derived (worked out by rule from other settings), stored (recorded only).
 import asyncio,re,sys,json
-sys.path.insert(0,'/home/claude/work/a15')
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from parse15 import lines,blocks
 from playwright.async_api import async_playwright
-URL='file:///home/claude/work/a15/afterimage.html'
+URL='file:///home/claude/afterimage.html'
 VERBOSE='-q' not in sys.argv
 PAGES={ # measured line -> accessor prefix
  'defaults.Passes.Default_Pass':'Passes.Default_Pass','defaults.Passes.Default_Pass.Main':'Passes.Default_Pass.Main','defaults.Passes.mentalray':'Passes.mentalray',

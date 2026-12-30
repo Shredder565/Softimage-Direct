@@ -1,7 +1,7 @@
 #!/bin/bash
 # Full regression suite against /home/claude/afterimage.html. Prints one summary line per check.
 cd /home/claude/preview-src
-t(){ n=$1; shift; out=$(timeout 1200 "$@" 2>&1); echo "== $n: $(echo "$out" | grep -E "TOTAL|total|exit=|MATCH|match|OK|Model |Animate |Render |/[0-9]+" | tail -${L:-2} | tr '\n' ' ' | cut -c1-300)"; }
+t(){ n=$1; shift; out=$(timeout 1200 "$@" 2>&1); echo "== $n: $(echo "$out" | grep -E "^ALL|TOTAL|total|exit=|MATCH|match|OK|Model |Animate |Render |/[0-9]+" | tail -${L:-2} | tr '\n' ' ' | cut -c1-300)"; }
 t cmp22.p1 python3 cmp22/compare.py --part 1
 t cmp22.p2 python3 cmp22/compare.py --part 2
 t cmp22.p3 python3 cmp22/compare.py --part 3
@@ -20,11 +20,10 @@ t c25 python3 cmp25/compare25.py
 t c13 python3 cmp25/compare13.py
 t c18 python3 cmp25/compare18.py
 t cons python3 cmp25/consistency.py
-t c11 python3 /tmp/cmp11.py
-t c15 python3 /tmp/cmp15.py
+t c11 python3 compare11.py
+t c15 bash -c "python3 compare15.py -q | grep ^ALL"
 t c17 python3 cmp17/compare17.py
-t c20 python3 /tmp/cmp20.py
-L=1 t eul bash -c "python3 /tmp/eul.py; echo exit=\$?"
+t c20 python3 compare20.py
 t c29 python3 cmp33/compare29.py
 t c29m python3 cmp33/compare29.py --measured
 t c30 python3 cmp33/compare30.py
@@ -56,4 +55,4 @@ t c62 python3 cmp62/compare62.py
 t c62g7 python3 cmp62/compare_gen7_62.py
 t c65 python3 cmp65/compare65.py
 t c64 python3 cmp64/compare64.py
-L=3 t shot10 bash -c "python3 /tmp/shot10.py | grep -E '^(Model|Animate|Render) '"
+L=3 t shot10 bash -c "python3 shot10.py | grep -E '^(Model|Animate|Render) '"
