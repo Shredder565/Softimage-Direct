@@ -370,6 +370,8 @@ E68.ball=function(){const D=Math.PI/180,sm=(a,k)=>a.map(x=>x*k),ad=(...v)=>v.red
   face(id,ad(...T.map(q=>A[q])),9.42,S,N)}));
  // every polygon facing out
  f.forEach((l,i)=>{const n=cross(sub(v[l[1]],v[l[0]]),sub(v[l[2]],v[l[0]]));if(dot(n,v[l[0]])<0)f[i]=l.slice().reverse()});return{v,f}};
+// engine67's own stand-in ball (same counts, another pose) gives way to this one, which was fitted to the listed points
+if(typeof E67!=='undefined'&&E67.soccer)E67.soccer=()=>{const b=E68.ball();return[b.v,b.f]};
 (()=>{const base=prim;prim=function(n,k){const before=new Set(objs),r=base.apply(this,arguments),o=sel;if(/^soccer ?ball$/i.test(String(n))&&o&&!before.has(o)&&o.kind==='polymsh'){const b=E68.ball();o.v=b.v;o.f=b.f;if(o.rest)o.rest=b.v.map(p=>p.slice());dirty(o);changed()}return r}})();
 // ---------------------------------------------------------------- 14. Create Chain from Curve with constraints: the chain follows the curve (best guess)
 // Measured once (m63.chaincrv.arc3cns.crv: Arc, 3 bones, the arc's last control point then moved up 2): the first bone stays, bone1 turns to -45.4172

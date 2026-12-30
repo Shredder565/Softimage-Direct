@@ -1,0 +1,55 @@
+== cmp22.p1: MATCH      toposweep.DicePolygons.Grid.poly0 <<disconnectedges=True>> part 1 (Bevel, Dice, one setting at a time): 120/120 
+== cmp22.p2: MATCH      toposweep.PolygonReduction.Grid.obj <<useexistingvertexposition=True>> part 2 (Polygon Reduction, replayed in order): 74/74   page errors: [] 
+== cmp22.p3: reduce22.Sphere              20/21 uselod.cachetype2 part 3 (results4: fresh operators): 373/393   page errors: [] 
+== cmp22.r6: reduce23.Octahedron          20/20  part 3 (results4: fresh operators): 134/188   page errors: [] 
+== cmp22.r7: part 2 (Polygon Reduction, replayed in order): 74/74   page errors: [] part 3 (results4: fresh operators): 35/116   page errors: [] 
+== cmp22.r7b: bev7b.grid                   13/14 uneven.edge3 part r7b (results7b bev7b, fresh operators): 55/56   page errors: [] 
+== gen7: gen6.CrvFillet           88/90 TOTAL 142/147  page errors: [] 
+== gen5: MATCH      gen6.CrvFillet.case2 rad=3.0  TOTAL 31/33   page errors: [] 
+== cmp16: TOTAL 965/1001 toposweep settings whose measured result differs from the starting result: 311 of 312 matched 
+== cmp12: AddEdge                  4/4  TOTAL 201/203 
+== cmp24: ik3.onebone: MATCH (8 stages) TOTAL lines=94 match=94 different=0   stages=324 matched stages=324 
+== ik24: ik24.joint3: MATCH (3 stages) TOTAL lines=57 match=57 different=0   stages=139 matched stages=139 
+== ik25: ik25.3d.joint1: MATCH (4 stages) TOTAL lines=35 match=30 different=5   stages=79 matched stages=72 
+== c14: ik.params: MATCH (compared: the four element kinds, both bone lengths, preferred axis, effori; the other listed settings are display/visibility settings AfterImage does not have) TOTAL lines=12 match=12 different=0 skipped(ERROR lines)=9 
+== c25: GROUP cns4.Pose: lines 3/5, readings 3/5 TOTAL lines 133 / 142  readings 1384 / 1400 
+== c13: fcurve.interp3.extrap4: MATCH TOTAL match=49 different=0 skipped(ERROR lines)=6 
+== c18: cns2.ParentPose.what: MATCH (2 stage(s)) TOTAL lines match=67 different=0; stages match=193/193 
+== cons: TOTAL consistent: obj 103/103, drv 103/103, both 103/103 
+== c11: gen.RevolutionAroundAxis.NurbsSurface    MATCH           compared on control points (o.cp), not on the drawn points (o.v) TOTAL MATCH=84 NOTBUILT=4 SKIP=56 | page errors: [] 
+== c15: ALL: 895 of 895 measured values MATCH across 19 lines. 
+== c17: GROUP primsweep.NurbsCurve MATCH=14 TOTAL MATCH=205 MOVING-ONLY=172 NO-EFFECT=134 | page errors: [] 
+== c20: MATCH xformcomp.poly.scale.global TOTAL 30/30 match 
+== c29: drive checks: 22 OK, 0 FAIL TOTAL pages 71: MATCH 71, DIFF 0, could not open 0 
+== c29m: MATCH    cap33.topo.DeleteComponent     1 set(s); every measured parameter drawn CAP33 TOTAL tests 35: MATCH 31, DIFF 0, no data 4, not measured 0 
+== c30:   ALL controls: MATCH 145, MISSING 0, EXTRA 1, DIFFERENT 0; live 131, recorded-only 12, DEAD 0   ALL menu items: MATCH 1293, MISSING 0, EXTRA 2, DIFFERENT 0; matched leaves live 586, recorded-only 406, unmarked 0 
+== c31: MATCH     Alt+Enter Inspect All Node Properties: 4 typed in posx moves the cube | [4, 0, 0] MATCH     Alt+. Sequence Play Forwards: only the shots' frames 1-3 and 50-52 are shown, in both shots, until Alt+, | [2, 3, 50, 51, 52, 1, 2, 3, 50, 51, 52, 1, 2, 3, 50, 51, 52, 1, 2, 3, 50, 51] MATCH     Alt
+== c31m: MATCH     k31.saveKey.scl                    animated ours ['sclx', 'scly', 'sclz'] (keys at ['7']), measured ['sclx', 'scly', 'sclz'] K31 TOTAL 111 measured lines: ARTIFACT 68, DIFF 4, MATCH 38, PARTIAL 1 | page errors: [] 
+== c32m: MATCH      toposweep.MeshLocalSubdivision.Grid.poly0 (by index: 102 points, 79 polygons) MEASURED-CASES 28/28 
+== c32: MATCH      m32.quad.hardedge.preserveTrue TOTAL MATCH=43 DIFF=9 UNMEASURED=0 REFUSED=0 | page errors: [] 
+== c27: m27 tests (unique names) 211: {'MATCH': 133, 'DIFF': 12, 'UNMEASURABLE': 38, 'N.A.': 2, 'NOCHANGE': 26} TOTAL 134/146  (MATCH / compared; results4 CurveListToMesh MATCH)  page errors: [] 
+== c23: TOTAL 1241/1324   page errors: [] by group: reduce.steps 78/78 | topo.PolygonReduction 3/3 | topo.reduce 3/3 | toposweep.PolygonReduction 2/2 | red23.mesh 90/90 | red23.nosym 52/52 | red23.set 332/356 | red5.pv 160/160 | red5.fql 116/116 | red5.metric1 30/41 | red5.metric2 30/41 | red5.sharp0 42/42 
+== c23r7b: TOTAL 336/390   page errors: [] by group: red7.metric1 65/97 | red7.metric2 13/23 | red7.fql 76/76 | red7.nbpts 126/138 | red7.geomorph 56/56 
+== c36: MATCH    k36.frame.pnt0+6                   ours eye [-4, 2.1208, 21.2078] I [-4, 0, 0], measured eye [-4.0, 2.1208, 21.2078] I [-4.0, 0.0, 0.0] K36 TOTAL 56 measured lines: DIFF 6, MATCH 47, NOPAGE 1, PARTIAL 2 | page errors: [] 
+== c41: m10 tests 265: {'UNMEASURABLE': 38, 'N.A.': 18, 'DIFF': 22, 'MATCH': 171, 'NOCHANGE': 16} TOTAL 171/193  (MATCH / compared)  page errors: [] 
+== c42: MATCH  m39.symm.bone  names, parents, global transforms of root,bone,bone1,eff TOTAL 18/18  page errors: [] 
+== c43: MATCH     k40.xfo.two              group transfogroup parent Scene_Root global [0, 0, 0] (measured transfogroup parent Scene_Root global [0.0, 0.0, 0.0]); cube global [2, 0, 0] (measured [2.0, 0.0, 0.0]); cube local [2, 0, 0] (measured [2.0, 0.0, 0.0]); sphere global [-2, 1, 4] (measured [-2.0, 1.0,
+== c46: m44 tests 36: {'MATCH': 23, 'DIFF': 1, 'UNMEASURABLE': 11, 'NOCHANGE': 1} TOTAL 23/24  (MATCH / compared)  page errors: [] 
+== c47: MATCH     k45.xfo.pivot.rotatedparent  ours transfogroup@0,0,5,0,0,0,1,1,1, local@0,0,0,0,-90,0,1,1,1, piv{pivotactive=True;pivotcompactive=True;pposx=0;pposy=0;pposz=-3;protx=0;proty=0;protz=0;psclx=1;pscly=1;psclz=1;pcposx=3;pcposy=0;pcposz=3;pcrotx=0;pcroty=0;pcrotz=0;pcsclx=1;pcscly=1;pcsclz=1;}
+== c48: m46 tests 25: {'MATCH': 22, 'NOCHANGE': 3} TOTAL 22/22  (MATCH / compared)  page errors: [] 
+== c49: MATCH     k47.tp.uniform               ours cube@1,0,0,0,0,0,2,2,2, local@1,0,0,0,0,0,2,2,2, piv{pivotactive=True;pivotcompactive=True;pposx=1;pposy=1;pposz=0.5;protx=0;proty=0;protz=0;psclx=1;pscly=1;psclz=1;pcposx=1;pcposy=1;pcposz=0.5;pcrotx=0;pcroty=0;pcrotz=0;pcsclx=1;pcscly=1;pcsclz=1;} K45+K4
+== c50: m48 tests 11: {'MATCH': 11} TOTAL 11/11  (MATCH / compared)  page errors: [] 
+== c51: m16 tests 125: {'N.A.': 14, 'MATCH': 72, 'NOCHANGE': 6, 'UNMEASURABLE': 32, 'DIFF': 1} TOTAL 72/73  (MATCH / compared)  page errors: [] 
+== c52: m50/m52 tests 13: {'MATCH': 13} TOTAL 13/13  (MATCH / compared)  page errors: [] 
+== c53: m51 tests 16: {'MATCH': 10, 'NOCHANGE': 2, 'UNMEASURABLE': 3, 'DIFF': 1} TOTAL 10/11  (MATCH / compared)  page errors: [] 
+== c56: MATCH     k54.mat.rename           ours before: lib=DefaultLib[Scene_Material:0,Material:2,] after: lib=DefaultLib[Scene_Material:0,Shiny:2,] mat=cube:Shiny usedby=2 shader=Phong mat=sphere:Shiny usedby=2 shader=Phong K54 TOTAL 2/2 (MATCH / compared), N.A. 3  page errors: [] 
+== c57: m55 tests 27: {'MATCH': 27} TOTAL 27/27  (MATCH / compared)  page errors: [] 
+== c59: POLYS   old.si_boolean_mesh_golden.poly.Boolean.Union ours 37/27 measured 37/27 TOTAL {'POLYS': 9} page errors: [] 
+== c61: SIDE MATCH m59.xf.Difference                        first object transform: measured [1.0, 0.0, 0.0, 0.0, 30.0, 0.0] ours [1, 0, 0, 0, 30, 0] TOTAL {'POLYS': 36, 'UNMEASURABLE': 1, 'CORNERS': 4, 'ORDER': 1} side checks 4/4 page errors: [] 
+== c60: MATCH        dice.strict.dice22.gridobj.gridsize1.5.only points and polygons dice.strict (by number) 31/34; m58 tests 45: {'MATCH': 43, 'UNMEASURABLE': 1, 'DIFF': 1} TOTAL 43/44  (MATCH / compared)  page errors: [] 
+== c62: MATCH  gen6.CrvFillet.space [menu]           TOTAL 14/14  page errors: [] 
+== c62g7: gen6.CrvFillet           90/90 TOTAL 145/147  page errors: [] 
+== c65: m63 tests 42: {'MATCH': 36, 'DIFF': 6} TOTAL 36/42  (MATCH / compared)  page errors: [] 
+== c64: m62 tests 39: {'MATCH': 27, 'DIFF': 5, 'NOCHANGE': 7} TOTAL 27/32  (MATCH / compared)  page errors: [] 
+== c67: TOTAL 22/22 stand-ins agree with what was measured (structure only, NOT geometry) {'STRUCTURE-MATCH': 9, 'NAMES+BOXES-MATCH': 10, 'NAMES+COUNT-MATCH': 2, 'COUNTS-MATCH': 1}  page errors: [] 
+== shot10: Model 390 390 [] Animate 344 342 [] Render 247 247 [] 
