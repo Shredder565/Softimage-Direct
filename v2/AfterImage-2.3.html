@@ -9647,6 +9647,889 @@ E63.srfSamples=function(o){const c=o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cp.u&
    if(e){e.pos=sub(Q[1],Q[0]);e.rot=r.slice();e.ge=r.slice();if(root.chain.st){Object.assign(root.chain.st,{T:e.pos.slice(),tip:e.pos.slice(),effRot:e.rot.slice(),own:e.ge.slice(),shown:e.ge.slice(),dirty:false})}}}}
  if(cns){const k=objs.find(o=>o.name===c.name+'_crv');if(k){k.v=Q.map(p=>p.slice());k.f=[k.v.map((_,i)=>i)];dirty(k)}}changed();return root};
  if(typeof E41!=='undefined')E41.chainFromCurve=(c,n,cns)=>E63.chainFromCurve(c,n,cns)})();
+// engine66: the editors behind the last missing keys of Softimage's default key map, built by hand from Softimage's public user guide
+// (download.autodesk.com/global/docs/softimage2014/en_us/files/*: rendertree501, rendertree_ConnectingShaderNodes, rendertree_WheretoStart,
+// animmixer1, animmixer_MixingandWeightingClips, actions_AboutActionSourcesandClips, expressions_WritingExpressions,
+// expressions_ValidatingandApplyingExpressions, texlayered1, texlayered8, tex_tle_WorkingwithTextureLayers, compositor1, compositor2,
+// compositing_intro_TheFxOperators, compositing_proc_PreviewingEffects, weighted1, property8518, objectview1, objectview2,
+// views_The_Scene_Search, refplanes_CreatingReferencePlanes, interface_SynopticViews, ui_intro, transforms_TransformationBasics,
+// subdivs_AboutSubdivisionSurfaces, curves_DrawingandManipulatingCurves, 3dexplorer510; softimage2012: transforms_TransformingwiththeBoundingBoxManipulator,
+// scel_properties_ApplyingandEditingGeometryApproximation; the SDK pages Expression, ObjectViewAttributes, WeightEditorAttributes,
+// SetTransientReferencePlane, CreateReferencePlane, OpenAttachments, TogglePropVolume; xsisupport.com on PageUp / PageDown).
+// No Autodesk code or images. Every editor works on AfterImage's own data (materials of engine41/54/56, actions of engine5, keys, o.expr,
+// envelopes, weight maps, clusters, the explorer of engine40). Where the documentation leaves a behaviour open, the choice made is listed in UNV66.
+// ICE, Hair, Simulate and Face Robot keys stay out (excluded).
+const UNV66={};const unv66=(k,why)=>{UNV66[k]=why};
+const E66={over:null,simp:false,mx:0,my:0};
+const K66=(kl,name,fn)=>{const b=KM28.B.find(x=>x.kl===kl&&x.name===name);if(!b)throw new Error('engine66: no key-map binding '+kl+' | '+name);b.run=fn;KM28.X[kl+'|'+name]=fn;return b};
+// a window's own keylist (Object View, Scene Search, Curve Direct Manip Tool) answers only while it is live; it is then met ahead of the XSI keylist
+// (as engine40 does for the Walk / Drive tools: the key map lists these keylists before XSI)
+const ctx66=(kl,active)=>KM28.B.filter(b=>b.kl===kl).forEach(b=>{Object.defineProperty(b,'kl',{get:()=>active()?'XSI':kl,configurable:true})});
+document.addEventListener('mousemove',e=>{E66.mx=e.clientX;E66.my=e.clientY;const t=e.target;E66.over=t&&t.closest?(t.closest('#ov66')?'ov':t.closest('#ssr66')?'ss':null):null},true);
+{const st=el('style');st.textContent='.g66{position:relative;flex:1;overflow:auto;background:#262626;min-height:0}.g66 svg{position:absolute;left:0;top:0;pointer-events:none}'
+ +'.n66{position:absolute;background:#3a3a3a;border:1px solid #555;border-radius:3px;min-width:136px;font-size:11px;box-shadow:0 2px 6px #0007;user-select:none;color:#ddd}.n66.s66{border-color:var(--accent)}'
+ +'.n66 h5{margin:0;background:var(--header);color:var(--onh);padding:2px 6px;cursor:move;font-weight:normal;font-size:11px;display:flex;gap:4px;align-items:center}.n66 h5 span{flex:1}.n66 h5 button{font-size:10px;padding:0 4px}'
+ +'.pt66{display:flex;align-items:center;gap:4px;padding:1px 4px;min-height:16px}.pt66.o66{justify-content:flex-end}.pt66 select{font:inherit;max-width:90px}'
+ +'.d66{width:9px;height:9px;border-radius:50%;flex:none;cursor:crosshair;border:1px solid #111;display:inline-block}.d66.color{background:#d8b44a}.d66.scalar{background:#7fb0e0}.d66.image{background:#c784d8}'
+ +'.pt66 input[type=number]{width:52px;font:inherit}.pt66 input[type=text]{width:80px;font:inherit}.pt66 input[type=color]{width:30px;height:14px;padding:0;border:0}'
+ +'.p54 .list66{overflow:auto}.p54 .list66 div{padding:1px 6px;cursor:pointer;white-space:nowrap;font-size:11px}.p54 .list66 div.s66{background:var(--accent);color:#000}'
+ +'.p54 .lnk66{color:var(--accent);cursor:pointer;text-decoration:underline}.p54 .msg66{font-size:11px;padding:3px 6px;border-top:1px solid #444;min-height:16px}.p54 textarea{font:12px monospace;background:#222;color:#ddd;border:1px solid #555}'
+ +'#ssr66{position:absolute;z-index:40;background:var(--base);border:1px solid var(--accent);border-radius:3px;max-height:260px;overflow:auto;min-width:220px;font-size:12px;box-shadow:0 4px 14px #0009;display:none}'
+ +'#ssr66 div{padding:2px 8px;cursor:pointer;display:flex;gap:8px}#ssr66 div.s66{background:var(--accent);color:#000}#ssr66 small{opacity:.7;margin-left:auto}'
+ +'.trk66{position:relative;height:24px;border-bottom:1px solid #444;background:#2f3a2f}.trk66.s66{background:#3a4a3a}.clip66{background:#4e7a4e;border:1px solid #9c9;position:absolute;top:2px;bottom:2px;border-radius:2px;font-size:10px;padding:0 3px;overflow:hidden;white-space:nowrap;cursor:ew-resize;color:#fff}'
+ +'.lk66::after{content:"Lock"}.lk66.on66::after{content:"Locked"}.tl66 td input[type=number]{width:46px}.p54 .tl66 td{text-align:center}';document.head.append(st)}
+const f466=x=>+(+x).toFixed(4);
+const hex66=c=>'#'+(c||[0,0,0]).map(x=>Math.max(0,Math.min(255,Math.round(x*255))).toString(16).padStart(2,'0')).join('');
+const unhex66=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)/255);
+// a ticked box gives the keyboard back to the views at once
+const win66=(id,title,css)=>{const b=panel54(id,title,css);b.style.flexDirection='column';b.addEventListener('change',e=>{if(e.target.type==='checkbox')e.target.blur()});return b};
+const open66=b=>{b.style.display='flex';b.style.zIndex=30};
+const mshown66=b=>!!b&&b.style.display!=='none'&&b.style.display!=='';
+// run fn after every redraw while its window is open and the user is not typing in it
+const live66=(box,fn)=>{const _d=draw;draw=function(){const r=_d.apply(this,arguments),b=box();if(mshown66(b)&&!(document.activeElement&&b.contains(document.activeElement)))fn();return r}};
+
+// ================================================================ display subdivision: Num+ / Num- (Change Subdivision Up / Down), Ctrl+Num+ hulls, Alt+Num+ simplified wireframe
+// + and - change the OpenGL subdivision level of the selected polygon meshes (gapproxmosl of their Geometry Approximation, made local first when the
+// object has none). The views then draw the mesh smoothed by that many Catmull-Clark steps; the geometry itself, selection and picking keep the hull.
+// PolyMesh Hulls draws the low-resolution hull over a smoothed mesh; Simplified Wireframe draws only the lines that come from the hull's edges.
+unv66('subdivision display','levels 0 to 4, Catmull-Clark without creases; a selected mesh is drawn unsmoothed while its components are being edited; Simplified Wireframe is one switch for all views, PolyMesh Hulls is per view (on at first)');
+E66.subLevel=o=>{const p=(o.pp51||[]).find(q=>q.key==='geomapprox');return p?Math.min(4,+p.params.gapproxmosl||0):0};
+const ek66=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+E66.cc=function(v,f,iso){const E=new Map(),V=v.length,avg=L=>[0,1,2].map(k=>L.reduce((s,p)=>s+p[k],0)/L.length);f.forEach((l,fi)=>l.forEach((a,i)=>{const b=l[(i+1)%l.length],k=ek66(a,b);let e=E.get(k);if(!e)E.set(k,e={a,b,f:[]});e.f.push(fi)}));
+ const fp=f.map(l=>avg(l.map(i=>v[i]))),ve=v.map(()=>[]);let n=V+f.length;E.forEach(e=>{e.i=n++;ve[e.a].push(e);ve[e.b].push(e)});const out=v.map((p,i)=>{const es=ve[i],bd=es.filter(e=>e.f.length!==2);if(!es.length)return p.slice();
+  if(bd.length){if(bd.length!==2)return p.slice();const o=bd.map(e=>v[e.a===i?e.b:e.a]);return p.map((x,k)=>(6*x+o[0][k]+o[1][k])/8)}const m=es.length,F=avg([...new Set(es.flatMap(e=>e.f))].map(j=>fp[j])),R=avg(es.map(e=>avg([v[e.a],v[e.b]])));return p.map((x,k)=>(F[k]+2*R[k]+(m-3)*x)/m)}).concat(fp);
+ const ni=new Set();E.forEach((e,k)=>{out[e.i]=avg(e.f.length===2?[v[e.a],v[e.b],fp[e.f[0]],fp[e.f[1]]]:[v[e.a],v[e.b]]);if(iso.has(k)){ni.add(ek66(e.a,e.i));ni.add(ek66(e.i,e.b))}});
+ return{v:out,f:f.flatMap((l,fi)=>l.map((a,i)=>[a,E.get(ek66(a,l[(i+1)%l.length])).i,V+fi,E.get(ek66(l[(i+l.length-1)%l.length],a)).i])),iso:ni}};
+const SUB66=new WeakMap();
+E66.subMesh=function(o){const L=E66.subLevel(o);if(!L)return null;const P=ev(o),hid=new Set(o.hp||[]),f=o.f.filter((l,i)=>l.length>2&&!hid.has(i)),k=L+'|'+JSON.stringify([P,f]),c=SUB66.get(o);if(c&&c.k===k)return c.r;let r={v:P,f,iso:new Set(f.flatMap(l=>l.map((a,i)=>ek66(a,l[(i+1)%l.length]))))};for(let i=0;i<L;i++)r=E66.cc(r.v,r.f,r.iso);SUB66.set(o,{k,r});return r};
+// the swap lasts for the base drawing only; it is installed before the editors below, so they always see the real geometry
+{const _d=draw;draw=function(){const L=objs.filter(o=>o.kind==='polymsh'&&isMesh(o)&&!o.hidden&&E66.subLevel(o)&&!(o===sel&&comp!=='object'));E66.drawnSub=L.map(o=>o.name);if(!L.length)return _d.apply(this,arguments);
+ const _e=edges,KEY=['v','f','stack','hp','shapes','env','un'],sw=L.map(o=>({o,S:E66.subMesh(o),keep:KEY.map(k=>o[k])}));let r;
+ try{sw.forEach(({o,S})=>{KEY.forEach(k=>delete o[k]);o.v=S.v;o.f=S.f;o.stack=[];dirty(o)});if(E66.simp){const M=new Map(sw.map(({o,S})=>[o,[...S.iso].map(k=>k.split('_').map(Number))]));edges=o=>M.get(o)||_e(o)}r=_d.apply(this,arguments)}
+ finally{edges=_e;sw.forEach(({o,keep})=>{KEY.forEach((k,i)=>{if(keep[i]===undefined)delete o[k];else o[k]=keep[i]});dirty(o)})}
+ V.forEach(v=>{const w=v.c.clientWidth,h=v.c.clientHeight;if(v.hull66===false||!w||!h)return;const g=v.c.getContext('2d'),{P}=proj(v,w,h);g.save();g.setLineDash([3,3]);g.strokeStyle='#9aa4ad';g.beginPath();L.forEach(o=>{const W=world(o),p=ev(o).map(q=>P(W(q)));edges(o).forEach(([a,b])=>{if(p[a]&&p[b]){g.moveTo(p[a][0],p[a][1]);g.lineTo(p[b][0],p[b][1])}})});g.stroke();g.restore()});return r}}
+function subStep66(d){const L=sels.filter(o=>o.kind==='polymsh'&&isMesh(o));if(!L.length)return say('Change Subdivision: select polygon meshes');snap();L.forEach(o=>{const p=E51.addProp(o,'geomapprox');p.params.gapproxmosl=Math.max(0,Math.min(4,(+p.params.gapproxmosl||0)+d))});changed();say('Subdivision level '+L.map(o=>o.name+' '+E66.subLevel(o)).join(', ')+' (display only; the geometry is unchanged)')}
+
+// ================================================================ a node graph (render tree and Fx tree share it)
+// Nodes {id,type,name,x,y,p:{param:value}}; links {from,out,to,port}. Drag a node's title bar to move it; drag from an output port onto an input port
+// (or the other way) to connect; the port colours give the data type (gold colour, blue scalar, purple image) and only equal types connect
+// (rendertree_ConnectingShaderNodes); right-click an input port to disconnect it; a connected input shows an arrow instead of its value.
+function graph66(host,api){host.innerHTML='';const M=api.model(),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),dots={};host.append(svg);
+ const inp=(n,p,type,val,conv)=>{const c=el('input');c.type=type;if(type==='number')c.step='0.1';c.value=val;c.onchange=()=>{const v=conv(c.value);if(typeof v!=='number'||isFinite(v))api.set(n,p,v)};return c};
+ M.nodes.forEach(n=>{const T=api.types(n.type),d=el('div','n66'+(api.sel()===n.id?' s66':''));d.dataset.n66=n.id;d.style.left=n.x+'px';d.style.top=n.y+'px';
+  const h=el('h5');h.append(el('span','',n.name));if(api.extraBtn)api.extraBtn(n,h);d.append(h);
+  const dot=(p,k,io)=>{const q=el('span','d66 '+k);q.dataset.p66=n.id+':'+p+':'+io;dots[q.dataset.p66]=q;return q};
+  T.outs.forEach(([p,k])=>{const r=el('div','pt66 o66');r.append(el('span','',p),dot(p,k,'out'));d.append(r)});
+  T.ins.forEach(([p,k])=>{const r=el('div','pt66');r.append(dot(p,k,'in'),el('span','',p));let c=null;
+   if(M.links.some(l=>l.to===n.id&&l.port===p))r.append(el('small','','\u2190'));
+   else if(n.p[p]!==undefined)c=k==='color'?inp(n,p,'color',hex66(n.p[p]),unhex66):inp(n,p,'number',f466(n.p[p]),parseFloat);
+   if(c){c.dataset.v66=n.id+':'+p;r.append(c)}d.append(r)});
+  (T.extra||[]).forEach(([p,k])=>{const r=el('div','pt66');let c;
+   if(k==='clip'){c=el('select');c.append(el('option','','(none)'));E66.clips().forEach(q=>c.append(el('option','',q.name)));c.value=n.p[p]||'(none)';c.onchange=()=>api.set(n,p,c.value==='(none)'?'':c.value)}
+   else c=k==='text'?inp(n,p,'text',n.p[p]||'',String):inp(n,p,'number',f466(n.p[p]),parseFloat);
+   c.dataset.v66=n.id+':'+p;r.append(el('span','',p),c);d.append(r)});
+  h.onmousedown=e=>{if(e.target.tagName==='BUTTON')return;e.preventDefault();e.stopPropagation();api.pick(n.id);host.querySelectorAll('.n66').forEach(q=>q.classList.toggle('s66',q===d));
+   const x0=e.clientX,y0=e.clientY,nx=n.x,ny=n.y;drag66(ev=>{n.x=Math.max(0,Math.round(nx+ev.clientX-x0));n.y=Math.max(0,Math.round(ny+ev.clientY-y0));d.style.left=n.x+'px';d.style.top=n.y+'px';links()})};
+  host.append(d)});
+ let tmp=null;const at=(x,y)=>{const H=host.getBoundingClientRect();return[x-H.left+host.scrollLeft,y-H.top+host.scrollTop]},ctr=q=>{const r=q.getBoundingClientRect();return at(r.left+r.width/2,r.top+r.height/2)};
+ function links(){svg.innerHTML='';svg.setAttribute('width',host.scrollWidth);svg.setAttribute('height',host.scrollHeight);
+  const path=(a,b,col)=>{const p=document.createElementNS(NS,'path'),dx=Math.max(30,Math.abs(b[0]-a[0])/2);p.setAttribute('d','M'+a+' C'+(a[0]+dx)+','+a[1]+' '+(b[0]-dx)+','+b[1]+' '+b);p.setAttribute('stroke',col);p.setAttribute('fill','none');p.setAttribute('stroke-width','2');svg.append(p)};
+  M.links.forEach(l=>{const a=dots[l.from+':'+l.out+':out'],b=dots[l.to+':'+l.port+':in'];if(a&&b)path(ctr(a),ctr(b),'#c9b25a')});if(tmp)path(tmp[0],tmp[1],'#fff')}
+ host.onmousedown=e=>{const q=e.target.closest('.d66');if(!q){if(e.target===host){api.pick(null);host.querySelectorAll('.n66').forEach(x=>x.classList.remove('s66'))}return}
+  e.preventDefault();e.stopPropagation();const [id,p,io]=q.dataset.p66.split(':');if(e.button===2){if(io==='in')api.disconnect(id,p);return}
+  const a=ctr(q);drag66(ev=>{const b=at(ev.clientX,ev.clientY);tmp=io==='out'?[a,b]:[b,a];links()},ev=>{tmp=null;const t=document.elementFromPoint(ev.clientX,ev.clientY),z=t&&t.closest('.d66');if(z&&z!==q)api.connect(q.dataset.p66,z.dataset.p66);else links()})};
+ host.oncontextmenu=e=>e.preventDefault();links()}
+// follow the mouse until the button is let go
+function drag66(move,up){const mu=ev=>{removeEventListener('mousemove',move);removeEventListener('mouseup',mu);if(up)up(ev)};addEventListener('mousemove',move);addEventListener('mouseup',mu)}
+// connect two "id:port:in|out" ports of model M; returns why not (a type mismatch, a loop, a node to itself), or null; one link per input
+E66.link=function(M,types,a,b){let A=a.split(':'),B=b.split(':');if(A[2]===B[2])return'two '+A[2]+'puts cannot be connected';if(A[2]==='in')[A,B]=[B,A];
+ if(A[0]===B[0])return'a node cannot feed itself';const na=M.nodes.find(n=>n.id===A[0]),nb=M.nodes.find(n=>n.id===B[0]);if(!na||!nb)return'no such node';
+ const ka=(types(na.type).outs.find(q=>q[0]===A[1])||[])[1],kb=(types(nb.type).ins.find(q=>q[0]===B[1])||[])[1];if(!ka||!kb)return'no such port';if(ka!==kb)return'the port types differ ('+ka+' to '+kb+')';
+ const down=new Set([nb.id]);for(let g=1;g;){g=0;M.links.forEach(l=>{if(down.has(l.from)&&!down.has(l.to)){down.add(l.to);g=1}})}if(down.has(na.id))return'that connection would make a loop';
+ M.links=M.links.filter(l=>!(l.to===nb.id&&l.port===B[1]));M.links.push({from:na.id,out:A[1],to:nb.id,port:B[1]});return null};
+E66.nid=M=>{let i=1;while(M.nodes.some(n=>n.id==='n'+i))i++;return'n'+i};
+E66.free=(base,taken)=>{let n=base,i=0;while(taken(n))n=base+(++i);return n};
+
+// ================================================================ image clips (Image Clip Viewer, Fx Tree, render tree Image nodes, Paint Texture Tool)
+// A clip holds its pixels (RGBA) and the settings its users read: Flip X / Flip Y, Gain and Brightness. Clips are kept with the scene's sources
+// (SC.clips66), not in the undo history (as the mixer).
+unv66('Image node colour','AfterImage draws flat colours, so an Image (or Checkerboard) texture gives its object the mean colour of the texture; the clip itself is shown in the Image Clip Viewer');
+E66.clips=()=>SC.clips66||(SC.clips66=[]);
+E66.clip=n=>E66.clips().find(c=>c.name===n)||null;
+E66.newClip=(name,w,h,fill)=>{const c={name:E66.free(name,n=>E66.clip(n)),w,h,px:new Uint8ClampedArray(w*h*4),flipx:false,flipy:false,gain:1,bright:0,ver:1},f=(fill||[0,0,0]).map(x=>Math.round(x*255)).concat(255);for(let i=0;i<w*h;i++)c.px.set(f,i*4);E66.clips().push(c);return c};
+E66.clipFromCanvas=(cv,name)=>{const c=E66.newClip(name,cv.width,cv.height);c.px.set(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data);return c};
+E66.clipFromRender=()=>{const cv=el('canvas');cv.width=160;cv.height=120;renderTo(cv.getContext('2d'),160,120,pass());return E66.clipFromCanvas(cv,'Render_Clip')};
+// the pixels as the clip's users see them (flips, gain, brightness applied)
+const PIX66=new WeakMap();
+E66.pix=c=>{const k=[c.ver,c.flipx,c.flipy,c.gain,c.bright].join('|'),m=PIX66.get(c);if(m&&m.k===k)return m.o;const {w,h}=c,o=new Uint8ClampedArray(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const s=((c.flipy?h-1-y:y)*w+(c.flipx?w-1-x:x))*4,d=(y*w+x)*4;for(let k=0;k<3;k++)o[d+k]=c.px[s+k]*c.gain+c.bright*255;o[d+3]=c.px[s+3]}PIX66.set(c,{k,o});return o};
+E66.clipMean=c=>{const p=E66.pix(c),n=c.w*c.h,s=[0,0,0];for(let i=0;i<n;i++)for(let k=0;k<3;k++)s[k]+=p[i*4+k];return s.map(x=>x/n/255)};
+// paint an image {w,h,px} on a canvas, all channels or one
+E66.show=(cv,I,ch)=>{cv.width=I.w;cv.height=I.h;const g=cv.getContext('2d'),d=g.createImageData(I.w,I.h);for(let j=0;j<d.data.length;j+=4){for(let k=0;k<3;k++)d.data[j+k]=I.px[j+(ch==='RGB'?k:'RGBA'.indexOf(ch))];d.data[j+3]=255}g.putImageData(d,0,0)};
+E66.pixelAt=(cv,I,e)=>{const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*I.w),y=Math.floor((e.clientY-r.top)/r.height*I.h);return x>=0&&y>=0&&x<I.w&&y<I.h?[x,y]:null};
+E66.readout=(I,q)=>{const i=(q[1]*I.w+q[0])*4;return'x '+q[0]+'  y '+q[1]+'   R '+I.px[i]+'  G '+I.px[i+1]+'  B '+I.px[i+2]+'  A '+I.px[i+3]};
+
+// ================================================================ the material's render tree (key 7)
+// A material is a Material node whose ports (Surface, Volume, Environment, ...) take shaders; a new tree is the material's surface shader (its shader
+// name from engine41) plugged into Surface, Shadow and Photon. Shader nodes list their parameters as ports. AfterImage draws each object with one flat
+// colour: the colour reaching the Material's Surface port (the surface shader's Diffuse, or Color for Constant, after its texture layers) becomes
+// the drawn colour of every object using the material, and the shader plugged into Surface names the material's shader (E41.matInfo).
+unv66('drawn and recorded ports','only the colour reaching Surface through a shader\'s Diffuse (Color for Constant) is drawn; ambient, specular, shininess, reflectivity, transparency and the Material\'s other ports are kept and shown but change nothing in the views or renders');
+unv66('render tree','a new tree has the surface shader on Surface, Shadow and Photon; new shader nodes start at ambient 0.3, diffuse 0.7, specular 1, shininess 50, reflectivity and transparency 0; ports of Blinn, Cook-Torrance, Strauss, Anisotropic and the phenomena follow Phong\'s; editing Scene_Material is not part of the undo history (it lives outside the scene objects), editing an object\'s own material is');
+const SURF66={};Object.entries(E41.SHADERS).forEach(([k,v])=>{SURF66[v[0]]=k});
+const LPORTS66=['ambient','diffuse','specular','transparency','reflectivity'];
+const RTT66={Material:{ins:[['surface','color'],['volume','color'],['environment','color'],['contour','color'],['displacement','scalar'],['shadow','color'],['photon','color'],['photon_volume','color'],['realtime','color']],outs:[]},
+ Image:{ins:[],outs:[['out','color']],extra:[['clip','clip']]},Checkerboard:{ins:[['color1','color'],['color2','color']],outs:[['out','color']]},
+ Mix_2colors:{ins:[['base_color','color'],['color1','color'],['weight1','scalar']],outs:[['out','color']]},Color_Share:{ins:[['input','color']],outs:[['out','color']]},Scalar_Share:{ins:[['input','scalar']],outs:[['out','scalar']]}};
+Object.keys(SURF66).forEach(t=>{RTT66[t]={surf:1,outs:[['out','color']],ins:(t==='Constant'?['color','transparency']:t==='Lambert'?['ambient','diffuse','reflectivity','transparency']:['ambient','diffuse','specular','shiny','reflectivity','transparency']).map(p=>[p,p==='shiny'?'scalar':'color'])}});
+const rtt66=t=>RTT66[t]||RTT66.Phong;
+const RTDEF66={ambient:[.3,.3,.3],diffuse:[.7,.7,.7],specular:[1,1,1],shiny:50,reflectivity:[0,0,0],transparency:[0,0,0],color:[.7,.7,.7],color1:[1,1,1],color2:[0,0,0],base_color:[.5,.5,.5],weight1:.5};
+E66.rtNode=(M,type,x,y)=>{const T=rtt66(type),p={};if(type!=='Material')T.ins.forEach(([q,k])=>{const d=RTDEF66[q];p[q]=d===undefined?(k==='color'?[.5,.5,.5]:.5):Array.isArray(d)?d.slice():d});(T.extra||[]).forEach(([q])=>p[q]='');
+ const n={id:E66.nid(M),type,name:E66.free(type,s=>M.nodes.some(q=>q.name===s)),x,y,p};if(T.surf)n.layers=[];M.nodes.push(n);return n};
+E66.copies=m=>objs.flatMap(o=>(o.mat41?[o.mat41]:[]).concat(o.kept56||[])).filter(k=>k.name===m.name);
+E66.setTree=(m,T)=>{if(m.lib)E41.SCENEMAT.rt66=T;else E66.copies(m).forEach(k=>{k.rt66=T})};
+E66.treeOf=function(m,make){if(!m)return null;let T=m.lib?E41.SCENEMAT.rt66:(E66.copies(m).find(k=>k.rt66)||{}).rt66;if(T||!make)return T||null;T={nodes:[],links:[]};
+ const mat=E66.rtNode(T,'Material',360,20);mat.name=m.name;const st=SURF66[m.shader]?m.shader:'Phong',s=E66.rtNode(T,st,40,20),u=E54.users(m).find(o=>o.color);if(u)s.p[st==='Constant'?'color':'diffuse']=u.color.map(x=>x/255);
+ ['surface','shadow','photon'].forEach(p=>T.links.push({from:s.id,out:'out',to:mat.id,port:p}));E66.setTree(m,T);return T};
+E66.src=(T,n,port)=>{const L=n&&T.links.find(l=>l.to===n.id&&l.port===port);return L?T.nodes.find(q=>q.id===L.from)||null:null};
+E66.rtIn=(T,n,port)=>{const s=E66.src(T,n,port);return s?E66.rtOut(T,s):n.p[port]};
+E66.rtOut=(T,n)=>{const v=p=>E66.rtIn(T,n,p),t=n.type,mix=(a,b,w)=>a.map((x,k)=>x+(b[k]-x)*w);
+ if(t==='Image'){const c=E66.clip(n.p.clip);return c?E66.clipMean(c):[.5,.5,.5]}if(t==='Checkerboard')return mix(v('color1'),v('color2'),.5);if(t==='Mix_2colors')return mix(v('base_color'),v('color1'),+v('weight1'));
+ if(t==='Color_Share'||t==='Scalar_Share')return v('input');const p=t==='Constant'?'color':'diffuse';return E66.layered(n,p,v(p))};
+// texture layers (texlayered8): each layer, in order, blends its colour into the ports it lists, at its weight, by its mixing mode
+unv66('texture layers','Mix: b+(c-b)w; Plus: b+cw (not clipped); Bounded Plus: min(1, b+cw); Multiply: b(1-w+cw); Lighter / Darker: towards max / min(b,c) by w (the guide names the modes and says Plus is not clipped and Bounded Plus is; the rest are best guesses); a blank layer is white, Mix at weight 1, on Ambient and Diffuse; for a Constant shader Diffuse means its Color');
+E66.MODES={Mix:(b,c,w)=>b+(c-b)*w,Plus:(b,c,w)=>b+c*w,'Bounded Plus':(b,c,w)=>Math.min(1,b+c*w),Multiply:(b,c,w)=>b*(1-w+c*w),Lighter:(b,c,w)=>b+(Math.max(b,c)-b)*w,Darker:(b,c,w)=>b+(Math.min(b,c)-b)*w};
+E66.layered=(n,port,base)=>(n.layers||[]).reduce((b,L)=>L.ports[port==='color'?'diffuse':port]?b.map((x,k)=>E66.MODES[L.mode](x,L.color[k],+L.weight)):b,base.slice());
+// after an edit: the users' drawn colour and the material's shader follow the tree
+E66.applyMat=function(m){const T=E66.treeOf(m);if(!T)return;const s=E66.src(T,T.nodes.find(n=>n.type==='Material'),'surface');if(!s)return;const col=E66.rtOut(T,s).map(x=>Math.max(0,Math.min(255,Math.round(x*255))));
+ E54.users(m).forEach(o=>{o.color=col.slice()});const S=E41.SHADERS[SURF66[s.type]];if(S)(m.lib?[E41.SCENEMAT]:E66.copies(m)).forEach(k=>{k.shader=S[0];k.progid=S[1]})};
+E66.applyAll=()=>E54.lib().forEach(m=>E66.applyMat(m));
+// the materials whose tree uses a clip follow it
+E66.clipChanged=c=>{E54.lib().forEach(m=>{const T=E66.treeOf(m);if(T&&T.nodes.some(n=>n.type==='Image'&&n.p.clip===c.name))E66.applyMat(m)})};
+const RT66=(()=>{let b=null,host=null,lab=null,lc=null,lock=null,pick=null,last='',msg=null;
+function build(){if(b)return;b=win66('rt66','Render Tree','left:16%;top:9%;width:700px;height:460px;');const bar=el('div','bar54');lab=el('span','');lab.style.flex='1';
+ const add_=el('select');add_.title='Nodes: the shader node to add';Object.keys(RTT66).filter(t=>t!=='Material').forEach(t=>add_.append(el('option','',t)));const btn=(t,ti,f)=>{const q=el('button','',t);q.title=ti;q.onclick=f;return q};
+ const lk=el('label');lc=el('input');lc.type='checkbox';lc.title='Lock onto this material';lc.onchange=()=>{lock=lc.checked?cur().name:null;render(1)};lk.append(lc,' Lock');
+ bar.append(lab,add_,btn('Add','Add the chosen node to the render tree',()=>add(add_.value)),btn('Delete','Delete the selected node (the Material node stays)',()=>delNode(pick)),btn('Update','Show the render tree of the selected object\'s material',()=>{lock=null;lc.checked=false;render(1)}),lk);
+ host=el('div','g66');msg=el('div','msg66','Drawn here: the colour reaching Surface (a shader\'s diffuse). The other ports are kept, not drawn.');b.append(bar,host,msg)}
+const cur=()=>(lock&&E54.lib().find(m=>m.name===lock))||(sel?E41.matOf(sel):E41.SCENEMAT),tree=()=>E66.treeOf(cur(),1);
+function edit(fn,what){const m=cur();snap();const T=E66.treeOf(m,1),e=fn(T);if(e){undoS.pop();msg.textContent=e;return say('Render Tree: '+e)}E66.setTree(m,T);E66.applyMat(m);changed();render(1);msg.textContent=what;say('Render Tree: '+what)}
+function add(type){edit(T=>{pick=E66.rtNode(T,type,40+((T.nodes.length-2+400)%4)*160,220+Math.floor(Math.max(0,T.nodes.length-2)/4)*120).id},'added '+type)}
+function delNode(id){const n=tree().nodes.find(q=>q.id===id);if(!n)return say('Render Tree: select a node first');if(n.type==='Material')return say('Render Tree: the Material node cannot be deleted');
+ edit(T=>{T.nodes=T.nodes.filter(q=>q.id!==id);T.links=T.links.filter(l=>l.from!==id&&l.to!==id);pick=null},'deleted '+n.name)}
+const api={model:tree,types:rtt66,sel:()=>pick,pick:id=>{pick=id},set:(n,p,v)=>edit(T=>{T.nodes.find(x=>x.id===n.id).p[p]=v},n.name+'.'+p+' = '+(Array.isArray(v)?v.map(f466).join(', '):v)),
+ connect:(a,c)=>edit(T=>E66.link(T,rtt66,a,c),'connected'),disconnect:(id,p)=>edit(T=>{const n=T.links.length;T.links=T.links.filter(l=>!(l.to===id&&l.port===p));return n===T.links.length?'nothing is connected there':null},'disconnected '+p)};
+function render(force){if(!mshown66(b))return;const m=cur(),T=tree(),k=m.name+'|'+JSON.stringify([T.links,T.nodes.map(n=>[n.id,n.p])]);if(!force&&k===last)return;last=k;lab.textContent=(sel&&!lock?sel.name+' : ':'')+m.name+' ('+m.shader+')'+(lock?'  [locked]':'');graph66(host,api)}
+function open(){build();open66(b);render(1);say('Render Tree: '+cur().name+', '+tree().nodes.length+' nodes; drag from an output port to an input port to connect, right-click an input to disconnect')}
+live66(()=>b,()=>render());
+return{open,render,add,cur,tree,get shown(){return mshown66(b)},reset(){lock=null;pick=null;last='';if(lc)lc.checked=false}}})();
+
+// ================================================================ Texture Layer Editor (Shift+7)
+// A grid for one shader of the material (texlayered1): rows are the shader's texture layers (blended in order, top to bottom), columns the ports a
+// layer can drive (Ambient, Diffuse, Specular, Transparency, Reflectivity); each layer has a colour, a mixing mode and a weight. The first row is the base.
+const TL66=(()=>{let b=null,shSel=null,grid=null,msg=null,cur=null;
+function build(){if(b)return;b=win66('tl66','Texture Layer Editor','left:24%;top:14%;width:620px;height:300px;');const bar=el('div','bar54');shSel=el('select');shSel.title='Shader list: the material\'s surface shaders';shSel.onchange=()=>{cur=shSel.value;render()};
+ const ab=el('button','','Add Blank Layer');ab.onclick=()=>addLayer();const rb=el('button','','Remove');rb.title='Remove the last layer';rb.onclick=()=>{const s=shader();if(s&&s.layers.length)edit(n=>{n.layers.pop()},'removed a layer')};
+ bar.append(el('span','','Shader'),shSel,ab,rb);grid=el('div','tl66');grid.style.cssText='flex:1;overflow:auto';msg=el('div','msg66','Drawn here: the Diffuse column. The other ports are kept, not drawn.');b.append(bar,grid,msg)}
+const mat=()=>sel?E41.matOf(sel):E41.SCENEMAT,shaders=()=>E66.treeOf(mat(),1).nodes.filter(n=>rtt66(n.type).surf),shader=()=>{const L=shaders();return L.find(n=>n.id===cur)||L[0]||null};
+function edit(fn,what){const s=shader();if(!s)return say('Texture Layer Editor: the material has no surface shader');const m=mat();snap();const T=E66.treeOf(m,1),n=T.nodes.find(q=>q.id===s.id);n.layers=n.layers||[];fn(n);E66.setTree(m,T);E66.applyMat(m);changed();render();msg.textContent=what;say('Texture Layer Editor: '+what)}
+function addLayer(){edit(n=>{n.layers.push({name:'Layer'+(n.layers.length+1),color:[1,1,1],mode:'Mix',weight:1,ports:{ambient:true,diffuse:true,specular:false,transparency:false,reflectivity:false}})},'added a blank layer')}
+function render(){if(!mshown66(b))return;const s=shader();shSel.innerHTML='';shaders().forEach(n=>{const o=el('option','',n.name);o.value=n.id;shSel.append(o)});if(s)shSel.value=s.id;grid.innerHTML='';if(!s){grid.append(el('div','row54','(the material has no surface shader)'));return}
+ const t=el('table'),row=(tag,L)=>{const r=el('tr');L.forEach(x=>{const d=el(tag);d.append(x);r.append(d)});t.append(r)},has=p=>s.p[p]!==undefined||(p==='diffuse'&&s.p.color!==undefined);
+ row('th',['Layer','Mode','Weight','Color'].concat(LPORTS66.map(p=>p[0].toUpperCase()+p.slice(1))));row('td',['(base) '+s.name,'','',''].concat(LPORTS66.map(p=>{const v=s.p[p]||(p==='diffuse'&&s.p.color);return v?v.map(f466).join(' '):''})));
+ (s.layers||[]).forEach((L,i)=>{const fld=(tag,type,k,val,fn)=>{const c=el(tag);if(type)c.type=type;if(k==='mode')Object.keys(E66.MODES).forEach(x=>c.append(el('option','',x)));c.dataset.tl66=i+':'+k;if(type==='checkbox')c.checked=val;else c.value=val;c.onchange=()=>fn(c);return c};
+  const w=fld('input','number','weight',f466(L.weight),c=>{const x=parseFloat(c.value);if(isFinite(x))edit(n=>{n.layers[i].weight=x},L.name+' weight '+x)});w.step='0.1';
+  row('td',[L.name,fld('select','','mode',L.mode,c=>edit(n=>{n.layers[i].mode=c.value},L.name+' mode '+c.value)),w,fld('input','color','color',hex66(L.color),c=>edit(n=>{n.layers[i].color=unhex66(c.value)},L.name+' colour '+c.value))]
+   .concat(LPORTS66.map(p=>{const k=fld('input','checkbox',p,!!L.ports[p],c=>edit(n=>{n.layers[i].ports[p]=c.checked},L.name+(c.checked?' drives ':' leaves ')+p));k.disabled=!has(p);return k})))});grid.append(t)}
+function open(){build();open66(b);cur=null;render();const s=shader();say('Texture Layer Editor: '+(s?s.name+', '+(s.layers||[]).length+' layer(s)':'no shader'))}
+live66(()=>b,render);
+return{open,addLayer,shader,get shown(){return mshown66(b)}}})();
+
+// ================================================================ Image Clip Viewer (Alt+6), Paint Texture Tool (Alt+Shift+W)
+// Shows one clip fitted in the window, its RGB, R, G, B or A channel, and the RGBA of the pixel under the pointer. Clips come from a render of the
+// current pass (From Render) or an image file (Import). The clip settings change what every user of the clip sees.
+unv66('Paint Texture Tool','not documented; the key opens the Image Clip Viewer in paint mode on the texture of the selected object\'s material (an Image node on its surface shader\'s Diffuse; one is made, with a new 128x128 clip of the current diffuse colour, when there is none); a drag in the image paints a round brush into the clip');
+unv66('Image Clip Viewer','the clip settings are Flip X, Flip Y, Gain and Brightness only');
+const IC66=(()=>{let b=null,cv=null,csel=null,ch=null,rd=null,fx=null,fy=null,gn=null,br=null,pm=null,pc=null,pr=null,cur=null;
+function build(){if(b)return;b=win66('icv66','Image Clip Viewer','left:30%;top:12%;width:460px;height:420px;');const bar=el('div','bar54'),bar2=el('div','bar54'),bar3=el('div','bar54');csel=el('select');csel.title='Image clip';csel.onchange=()=>{cur=csel.value;render()};
+ const fr=el('button','','From Render');fr.title='Make a clip from a render of the current pass';fr.onclick=()=>{const c=E66.clipFromRender();cur=c.name;render();say('Image clip '+c.name+' ('+c.w+'x'+c.h+') from the current pass')};
+ const im=el('button','','Import...');im.onclick=()=>{const i=el('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const g=new Image();g.onload=()=>{const q=el('canvas');q.width=g.width;q.height=g.height;q.getContext('2d').drawImage(g,0,0);cur=E66.clipFromCanvas(q,f.name.replace(/\.\w+$/,'').replace(/\W/g,'_')||'Clip').name;render()};g.src=URL.createObjectURL(f)};i.click()};
+ ch=el('select');['RGB','R','G','B','A'].forEach(x=>ch.append(el('option','',x)));ch.title='Channel';ch.onchange=render;bar.append(csel,fr,im,ch);
+ const chk=(bar,t,f)=>{const l=el('label'),k=el('input');k.type='checkbox';k.onchange=()=>f(k.checked);l.append(k,' '+t);bar.append(l);return k},num=(t,k)=>{const i=el('input');i.type='number';i.step='0.1';i.title=t;i.onchange=()=>{const x=parseFloat(i.value);if(isFinite(x))set(k,x)};bar2.append(el('span','',t),i);return i};
+ fx=chk(bar2,'Flip X',v=>set('flipx',v));fy=chk(bar2,'Flip Y',v=>set('flipy',v));gn=num('Gain','gain');br=num('Brightness','bright');
+ pm=chk(bar3,'Paint',render);pc=el('input');pc.type='color';pc.value='#ff0000';pr=el('input');pr.type='number';pr.value='6';pr.title='Brush radius (pixels of the clip)';bar3.append(pc,el('span','','Radius'),pr);
+ const wrap=el('div');wrap.style.cssText='flex:1;display:flex;align-items:center;justify-content:center;background:#1c1c1c;min-height:0';cv=el('canvas');cv.style.cssText='image-rendering:pixelated;max-width:100%;max-height:100%';wrap.append(cv);rd=el('div','msg66');b.append(bar,bar2,bar3,wrap,rd);
+ cv.onmousemove=e=>{const I=img(),q=I&&E66.pixelAt(cv,I,e);if(q)rd.textContent=E66.readout(I,q)};
+ cv.onmousedown=e=>{const c=clip();if(!pm.checked||!c)return;e.preventDefault();e.stopPropagation();let last=null;const dab=ev=>{const q=E66.pixelAt(cv,c,ev);if(!q){last=null;return}const n=last?Math.max(1,Math.ceil(Math.hypot(q[0]-last[0],q[1]-last[1])/2)):1;for(let i=1;i<=n;i++)stamp(c,last?last.map((x,k)=>Math.round(x+(q[k]-x)*i/n)):q);last=q;c.ver++;render()};dab(e);drag66(dab,()=>{E66.clipChanged(c);changed();render()})}}
+const clip=()=>E66.clip(cur),img=()=>{const c=clip();return c?{w:c.w,h:c.h,px:E66.pix(c)}:null};
+// the stroke lands in the clip's own pixels under the pointer (the viewer may show it flipped)
+function stamp(c,q){const R=Math.max(1,+pr.value||6),col=unhex66(pc.value).map(x=>Math.round(x*255)).concat(255);for(let y=q[1]-R;y<=q[1]+R;y++)for(let x=q[0]-R;x<=q[0]+R;x++){if(x<0||y<0||x>=c.w||y>=c.h||Math.hypot(x-q[0],y-q[1])>R)continue;c.px.set(col,((c.flipy?c.h-1-y:y)*c.w+(c.flipx?c.w-1-x:x))*4)}}
+function set(k,v){const c=clip();if(!c)return;c[k]=v;E66.clipChanged(c);changed();render();say('Image clip '+c.name+': '+k+' = '+v)}
+function render(){if(!mshown66(b))return;const L=E66.clips();if(!clip())cur=L.length?L[L.length-1].name:null;csel.innerHTML='';L.forEach(c=>csel.append(el('option','',c.name)));const c=clip();b.querySelector('h4 span').textContent='Image Clip Viewer'+(c?': '+c.name+' ('+c.w+'x'+c.h+')':'')+(pm.checked?'  [paint]':'');
+ if(!c){cv.width=cv.height=1;rd.textContent='No image clip yet: From Render makes one from the current pass, Import reads an image file';return}csel.value=cur;fx.checked=c.flipx;fy.checked=c.flipy;if(document.activeElement!==gn)gn.value=c.gain;if(document.activeElement!==br)br.value=c.bright;E66.show(cv,img(),ch.value)}
+function open(name,paint){build();open66(b);if(name)cur=name;pm.checked=!!paint;render();say('Image Clip Viewer: '+(cur||'no clip yet (From Render or Import)')+(paint?', paint mode: drag in the image':''))}
+function paintTool(){const o=sel;if(!o)return say('Paint Texture Tool: select an object first');const m=E41.matOf(o);snap();const T=E66.treeOf(m,1),s=E66.src(T,T.nodes.find(n=>n.type==='Material'),'surface');if(!s||!rtt66(s.type).surf){undoS.pop();return say('Paint Texture Tool: the material has no surface shader')}
+ const port=s.type==='Constant'?'color':'diffuse';let g=E66.src(T,s,port);if(!g||g.type!=='Image'||!E66.clip(g.p.clip)){const c=E66.newClip('Texture_Paint',128,128,E66.rtIn(T,s,port));g=E66.rtNode(T,'Image',40,260);g.p.clip=c.name;E66.link(T,rtt66,g.id+':out:out',s.id+':'+port+':in')}
+ E66.setTree(m,T);E66.applyMat(m);changed();open(g.p.clip,true)}
+live66(()=>b,render);
+return{open,paintTool,get shown(){return mshown66(b)},get cur(){return cur},get paint(){return !!pm&&pm.checked},reset(){cur=null;if(pm){pm.checked=false;ch.value='RGB'}}}})();
+
+// ================================================================ Fx Tree (Alt+1) and Fx Viewer (Alt+2)
+// Operators linked into a network (compositor1): File Input (an image clip), Invert, Blur, Color Correct, Composite, File Output; View on a node
+// shows its result in the Fx Viewer (compositing_proc_PreviewingEffects); File Output's Render writes the result as an image clip.
+unv66('Fx operators','six operators of the original\'s 130; Composite mixes FG over BG by its Mix weight (alpha not used), Blur is a box blur of the given radius, Color Correct is gain, brightness and saturation, File Output writes an image clip instead of a file');
+const FXT66={'File Input':{ins:[],outs:[['out','image']],extra:[['clip','clip']]},Invert:{ins:[['in','image']],outs:[['out','image']]},Blur:{ins:[['in','image']],outs:[['out','image']],extra:[['radius','number']]},
+ 'Color Correct':{ins:[['in','image']],outs:[['out','image']],extra:[['gain','number'],['brightness','number'],['saturation','number']]},Composite:{ins:[['fg','image'],['bg','image']],outs:[['out','image']],extra:[['mix','number']]},'File Output':{ins:[['in','image']],outs:[],extra:[['name','text']]}};
+const FXD66={radius:2,gain:1,brightness:0,saturation:1,mix:.5,name:'Fx_Output',clip:''};
+E66.fx=()=>SC.fx66||(SC.fx66={nodes:[],links:[],view:null});
+E66.fxNode=(type,x,y)=>{const M=E66.fx(),p={};(FXT66[type].extra||[]).forEach(([q])=>p[q]=FXD66[q]);const n={id:E66.nid(M),type,name:E66.free(type.replace(/ /g,'_'),s=>M.nodes.some(q=>q.name===s)),x:x||20,y:y||20,p};M.nodes.push(n);return n};
+E66.fxImg=n=>{const M=E66.fx(),inp=port=>{const s=E66.src(M,n,port);return s?E66.fxImg(s):null},t=n.type;if(t==='File Input'){const c=E66.clip(n.p.clip);return c?{w:c.w,h:c.h,px:E66.pix(c).slice()}:null}
+ if(t==='Composite'){const F=inp('fg'),B=inp('bg');if(!B||!F)return B||F;const m=+n.p.mix;for(let y=0;y<B.h;y++)for(let x=0;x<B.w;x++){const i=(y*B.w+x)*4,j=(Math.floor(y*F.h/B.h)*F.w+Math.floor(x*F.w/B.w))*4;for(let k=0;k<3;k++)B.px[i+k]=B.px[i+k]*(1-m)+F.px[j+k]*m}return B}
+ const I=inp('in');if(!I||t==='File Output')return I;const o={w:I.w,h:I.h,px:I.px.slice()},N=I.px.length;
+ if(t==='Invert')for(let j=0;j<N;j+=4)for(let k=0;k<3;k++)o.px[j+k]=255-I.px[j+k];
+ if(t==='Color Correct'){const g=+n.p.gain,b=+n.p.brightness*255,s=+n.p.saturation;for(let j=0;j<N;j+=4){const l=(I.px[j]+I.px[j+1]+I.px[j+2])/3;for(let k=0;k<3;k++)o.px[j+k]=(l+(I.px[j+k]-l)*s)*g+b}}
+ if(t==='Blur'){const R=Math.max(0,Math.min(20,Math.round(+n.p.radius)));for(let y=0;y<I.h;y++)for(let x=0;x<I.w;x++){const s=[0,0,0];let c=0;for(let v=Math.max(0,y-R);v<=Math.min(I.h-1,y+R);v++)for(let u=Math.max(0,x-R);u<=Math.min(I.w-1,x+R);u++){const j=(v*I.w+u)*4;s[0]+=I.px[j];s[1]+=I.px[j+1];s[2]+=I.px[j+2];c++}for(let k=0;k<3;k++)o.px[(y*I.w+x)*4+k]=s[k]/c}}return o};
+const FX66=(()=>{let b=null,host=null,pick=null,msg=null;
+function build(){if(b)return;b=win66('fx66','Fx Tree','left:12%;top:20%;width:640px;height:380px;');const bar=el('div','bar54'),ops=el('select');Object.keys(FXT66).forEach(t=>ops.append(el('option','',t)));ops.title='Ops: the operator to add';
+ const ab=el('button','','Add');ab.onclick=()=>add(ops.value);const db=el('button','','Delete');db.title='Delete the selected operator';db.onclick=()=>{const M=E66.fx();if(!pick)return say('Fx Tree: select an operator first');M.nodes=M.nodes.filter(n=>n.id!==pick);M.links=M.links.filter(l=>l.from!==pick&&l.to!==pick);if(M.view===pick)M.view=null;pick=null;upd('deleted')};
+ bar.append(ops,ab,db);host=el('div','g66');msg=el('div','msg66','Add File Input to bring in an image clip, link operators, View shows one in the Fx Viewer');b.append(bar,host,msg)}
+const upd=t=>{msg.textContent=t;render();FXV66.render()};
+function add(type){const k=E66.fx().nodes.length,n=E66.fxNode(type,20+(k%4)*150,20+Math.floor(k/4)*120);pick=n.id;upd('added '+n.name)}
+const api={model:()=>E66.fx(),types:t=>FXT66[t],sel:()=>pick,pick:id=>{pick=id},set:(n,p,v)=>{n.p[p]=v;upd(n.name+'.'+p+' = '+v)},connect:(a,c)=>upd(E66.link(E66.fx(),t=>FXT66[t],a,c)||'connected'),disconnect:(id,p)=>{const M=E66.fx();M.links=M.links.filter(l=>!(l.to===id&&l.port===p));upd('disconnected')},
+ extraBtn:(n,h)=>{const out=n.type==='File Output',v=el('button','',out?'Render':'View');v.title=out?'Render the result into an image clip':'Show this operator in the Fx Viewer';v.dataset.fxb66=n.id;v.onclick=e=>{e.stopPropagation();if(out)renderOut(n);else{E66.fx().view=n.id;FXV66.open()}};h.append(v)}};
+function renderOut(n){const I=E66.fxImg(n);if(!I)return say('File Output: nothing connected to its input');const c=E66.clip(n.p.name)||E66.newClip(n.p.name||'Fx_Output',I.w,I.h);c.w=I.w;c.h=I.h;c.px=I.px;c.ver++;E66.clipChanged(c);changed();say('File Output: rendered into image clip '+c.name+' ('+c.w+'x'+c.h+')')}
+function render(){if(mshown66(b))graph66(host,api)}
+function open(){build();open66(b);render();say('Fx Tree: '+E66.fx().nodes.length+' operator(s)')}
+return{open,get shown(){return mshown66(b)},reset(){pick=null}}})();
+const FXV66=(()=>{let b=null,cv=null,rd=null,ch=null;const node=()=>{const M=E66.fx();return M.nodes.find(n=>n.id===M.view)||null},img=()=>{const n=node();return n?E66.fxImg(n):null};
+function build(){if(b)return;b=win66('fxv66','Fx Viewer','left:56%;top:20%;width:380px;height:340px;');const bar=el('div','bar54');ch=el('select');ch.title='Channel';['RGB','R','G','B','A'].forEach(x=>ch.append(el('option','',x)));ch.onchange=()=>render();
+ const cl=el('button','','Clear');cl.title='Clear Viewer';cl.onclick=()=>{E66.fx().view=null;render()};bar.append(ch,cl);const wrap=el('div');wrap.style.cssText='flex:1;display:flex;align-items:center;justify-content:center;background:#1c1c1c;min-height:0';
+ cv=el('canvas');cv.style.cssText='image-rendering:pixelated;max-width:100%;max-height:100%';wrap.append(cv);rd=el('div','msg66');b.append(bar,wrap,rd);cv.onmousemove=e=>{const I=img(),q=I&&E66.pixelAt(cv,I,e);if(q)rd.textContent=E66.readout(I,q)}}
+function render(){if(!mshown66(b))return;const n=node(),I=img();b.querySelector('h4 span').textContent='Fx Viewer'+(n?': '+n.name:'');if(!I){cv.width=cv.height=1;rd.textContent=n?n.name+' has no image (connect its input or choose a clip)':'Nothing viewed: press View on an operator of the Fx Tree';return}E66.show(cv,I,ch.value)}
+function open(){build();open66(b);render();const n=node();say('Fx Viewer: '+(n?n.name:'nothing viewed yet'))}
+return{open,render,img,canvas:()=>cv,get shown(){return mshown66(b)}}})();
+
+// ================================================================ Browser (5): presets and sources AfterImage has
+// A folder list and the items of the chosen folder: material presets (double-click: Get > Material on the selection), primitive presets (Get >
+// Primitive > Polygon Mesh), image clips (open in the Image Clip Viewer), actions (apply the stored action) and scenes saved in this browser.
+unv66('Browser','AfterImage cannot list the disk, so the Scenes folder holds scenes saved into this browser\'s own storage (Save Here); the other folders list presets and sources of the scene');
+const BR66=(()=>{let b=null,left=null,right=null,folder='Materials',hi=null;const KEY='afterimage.browser66',scenes=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},lab=k=>k.replace(/(^|[ -])\w/g,c=>c.toUpperCase());
+const FOLDERS={Materials:()=>Object.keys(E41.SHADERS).map(lab),Primitives:()=>['Cone','Cube','Cylinder','Disc','Grid','Sphere','Torus','Dodecahedron','Icosahedron','Octahedron','Tetrahedron'],'Image Clips':()=>E66.clips().map(c=>c.name),Actions:()=>(SC.actions||[]).map(a=>a.name),Scenes:()=>Object.keys(scenes())};
+const USE={Materials:it=>sels.length?act('Get > Material',it):say('Browser: select objects to receive the '+it+' material'),Primitives:it=>act('Get > Primitive > Polygon Mesh',it),'Image Clips':it=>IC66.open(it),Scenes:it=>{const t=scenes()[it];if(t)openScene(t,it)},
+ Actions:it=>{const a=(SC.actions||[]).find(x=>x.name===it);if(!a)return;snap();a.items.forEach(q=>{const o=byName(q.n);if(!o)return;if(q.keys)o.keys=cp(q.keys);else if(q.vals)['pos','rot','scl'].forEach(g=>o[g]=q.vals[g].slice())});applyAnim();changed();say('Browser: applied action '+it)}};
+function saveHere(n){const S=scenes();S[n]=sceneData();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){return say('Browser: this window cannot store scenes')}folder='Scenes';render();say('Browser: saved scene '+n)}
+function build(){if(b)return;b=win66('br66','Browser','left:20%;top:16%;width:520px;height:340px;');const bar=el('div','bar54'),sv=el('button','','Save Here');sv.title='Save the current scene into the browser (Scenes folder)';sv.onclick=()=>ask('Save scene in the browser',[['Name','Scene'+(Object.keys(scenes()).length+1)]],([n])=>saveHere(n||'Scene'));
+ bar.append(sv);const mid=el('div');mid.style.cssText='flex:1;display:flex;min-height:0';left=el('div','list66');left.style.cssText='width:30%;border-right:1px solid #444';right=el('div','list66');right.style.flex='1';mid.append(left,right);b.append(bar,mid)}
+function render(){if(!mshown66(b))return;left.innerHTML=right.innerHTML='';Object.keys(FOLDERS).forEach(f=>{const d=el('div',f===folder?'s66':'',f);d.dataset.bf66=f;d.onclick=()=>{folder=f;hi=null;render()};left.append(d)});const L=FOLDERS[folder]();if(!L.length)right.append(el('div','','(empty)'));
+ L.forEach(it=>{const d=el('div',it===hi?'s66':'',it);d.dataset.bi66=it;d.onclick=()=>{hi=it;right.querySelectorAll('div').forEach(q=>q.classList.toggle('s66',q===d))};d.ondblclick=()=>{USE[folder](it);render()};right.append(d)})}
+function open(){build();open66(b);render();say('Browser: '+folder+' ('+FOLDERS[folder]().length+' items); double-click an item to use it')}
+return{open,saveHere,get shown(){return mshown66(b)},get folder(){return folder},items:()=>FOLDERS[folder](),reset(){folder='Materials';hi=null}}})();
+
+// ================================================================ Netview (Alt+5): AfterImage's start / help page
+unv66('Netview','AfterImage\'s own pages (Home, Views, Keys) stand in for Softimage\'s web pages; links run AfterImage commands and open its views');
+const NV66=(()=>{let b=null,addr=null,page=null,body=null,hist=[];const L=(t,fn)=>{const a=el('span','lnk66',t);a.dataset.nv66=t;a.onclick=()=>fn();return a};
+const VIEWS={'Render Tree':()=>RT66.open(),'Animation Mixer':()=>MX66.open(),'Expression Editor':()=>XE66.open(),'Texture Layer Editor':()=>TL66.open(),'Image Clip Viewer':()=>IC66.open(),Browser:()=>BR66.open(),'Fx Tree':()=>FX66.open(),'Fx Viewer':()=>FXV66.open(),'SDK Explorer':()=>SDK66.open(),'Weight Editor':()=>WE66.open(),'Object View':()=>OV66.open(),Explorer:()=>explorer('Scene'),'Material Manager':()=>MM54.open()};
+const PAGES={home:d=>{d.append(el('h3','','AfterImage Netview'),el('p','','Getting started: get a primitive, then edit it with the views.'));const g=el('p');['Cube','Sphere','Cylinder','Torus'].forEach(t=>g.append(L(t,()=>act('Get > Primitive > Polygon Mesh',t)),'   '));const v=el('p');v.append(L('Views',()=>go('views')),'   ',L('Keys',()=>go('keys')));d.append(g,v)},
+ views:d=>{d.append(el('h3','','Views'));Object.keys(VIEWS).forEach(t=>{const r=el('div');r.append(L(t,VIEWS[t]));d.append(r)})},
+ keys:d=>{const K=KM28.B.filter(x=>x.run);d.append(el('h3','','Keys that work ('+K.length+' of '+KM28.B.length+')'));K.forEach(x=>d.append(el('div','',(x.mods.replace(/DSCMD_(MOD_)?/g,'').replace(/\|/g,'+')+(x.mods?'+':'')+x.key.replace(/^VK_(OEM_)?/,''))+'  '+x.name+(x.kl&&x.kl!=='XSI'?'  ('+x.kl+')':''))))}};
+function build(){if(b)return;b=win66('nv66','Netview','left:26%;top:8%;width:460px;height:420px;');const bar=el('div','bar54'),bk=el('button','','\u2190');bk.title='Back';bk.onclick=()=>{if(hist.length>1){hist.pop();show(hist[hist.length-1])}};
+ addr=el('input');addr.type='text';addr.title='Address';addr.addEventListener('keydown',e=>{if(e.key==='Enter')go(addr.value.replace(/^afterimage:\/\//,''))});bar.append(bk,addr);addr.style.cssText='flex:1;width:auto';body=el('div');body.style.cssText='flex:1;overflow:auto;padding:6px 10px;font-size:12px';b.append(bar,body)}
+function show(p){page=PAGES[p]?p:'home';addr.value='afterimage://'+page;body.innerHTML='';PAGES[page](body)}
+function go(p){show(p);hist.push(page)}
+function open(){build();open66(b);go('home');say('Netview: home')}
+return{open,get shown(){return mshown66(b)},get page(){return page},reset(){hist=[]}}})();
+
+// ================================================================ SDK Explorer (Ctrl+Shift+4): the object model of the selection
+// Lists what scripting sees on the selected object. It follows the selection unless Lock is on; read-only.
+unv66('SDK Explorer','lists class, type, names, parent, children, local transform, visibility, counts, properties, clusters, operators with settings, material and expressions, as AfterImage keeps them');
+const SDK66=(()=>{let b=null,body=null,lc=null,lock=null,rows=[];const target=()=>lock?byName(lock)||null:sel;
+function build(){if(b)return;b=win66('sdk66','SDK Explorer','left:60%;top:10%;width:360px;height:460px;');const bar=el('div','bar54'),l=el('label');lc=el('input');lc.type='checkbox';lc.onchange=()=>{lock=lc.checked&&sel?sel.name:null;render()};l.append(lc,' Lock');const rf=el('button','','Refresh');rf.onclick=render;bar.append(l,rf);body=el('div');body.style.cssText='flex:1;overflow:auto;font:11px monospace;padding:4px 6px';b.append(bar,body)}
+function collect(o){const R=[],add=(k,v)=>R.push([k,v===''?'(none)':String(v)]);add('Class',{camera:'Camera',light:'Light',group:'Group',null:'Null'}[o.kind]||'X3DObject');add('Type',o.kind);add('Name',o.name);add('FullName',o.name);add('Parent',o.parent||'Scene_Root');add('Children',objs.filter(q=>q.parent===o.name).map(q=>q.name).join(', '));
+ CH.forEach(c=>add('kine.local.'+c,f466(chGet(o,c))));add('visibility.viewvis',!o.hidden);add('Geometry.Points.Count',(o.v||[]).length);add('Geometry.Facets.Count',isMesh(o)?o.f.length:0);add('Properties',E51.propList(o).join(', '));add('Clusters',(o.clusters||[]).map(c=>c.name+' ('+c.comp+', '+c.ids.length+')').join(', '));
+ (o.stack||[]).forEach((op,i)=>add('Operator['+i+'] '+op.k,Object.entries(op.p||{}).map(([k,v])=>k+'='+(typeof v==='object'?JSON.stringify(v):v)).join(' ')));const m=E41.matOf(o);add('Material',m.name+' ('+m.shader+', '+m.progid+')');Object.entries(o.expr||{}).forEach(([c,x])=>add('Expression kine.local.'+c,x));return R}
+function render(){if(!mshown66(b))return;const o=target();rows=o?collect(o):[];body.innerHTML='';b.querySelector('h4 span').textContent='SDK Explorer: '+(o?o.name:'(nothing selected)')+(lock?' [locked]':'');rows.forEach(([k,v])=>{const r=el('div');r.dataset.sdk66=k;const a=el('span','',k);a.style.cssText='display:inline-block;min-width:150px;color:var(--accent)';r.append(a,el('span','',v));body.append(r)})}
+function open(){build();open66(b);render();const o=target();say('SDK Explorer: '+(o?o.name+', '+rows.length+' entries':'nothing selected'))}
+live66(()=>b,render);
+return{open,get shown(){return mshown66(b)},get rows(){return rows},get target(){const o=target();return o?o.name:null},reset(){lock=null;if(lc)lc.checked=false}}})();
+
+// ================================================================ Animation Mixer (Alt+0) and the camera sequencer's sequence time
+// Tracks hold clips; a clip is an instance of an action source (Animate > Actions > Store) placed at a frame. While the frame is inside a clip, the
+// clip drives its objects with the source's animation at the matching source frame; the mixer takes priority over the objects' own fcurves;
+// expressions and constraints still act after it. Each track has a weight and a mute switch. Overlapping clips are mixed by weight.
+unv66('mixer weights','with Normalize on, clips whose weights add up to 1 or more give their weighted mean, and a total weight w below 1 blends the result with the object\'s own animation (or the pose it had before the mixer drove it) by w; with Normalize off the weighted sum is used as it is; tracks, clips, image clips, Fx operators, shots and reference planes are not part of the undo history');
+unv66('pose clip length','a clip of a pose (an action with no keys) lasts 20 frames; a clip of keyed animation lasts from its first to its last key');
+E66.mixer=()=>SC.mixer66||(SC.mixer66={tracks:[{name:'Mixer_Anim_Track',mute:false,weight:1,clips:[]}],normalize:true});
+E66.action=n=>(SC.actions||[]).find(a=>a.name===n)||null;
+E66.srcRange=A=>{const fs=(A.items||[]).flatMap(it=>Object.keys(it.keys||{}).map(Number));return fs.length?[Math.min(...fs),Math.max(...fs)]:null};
+E66.clipLen=A=>{const r=A&&E66.srcRange(A);return r?r[1]-r[0]+1:20};
+E66.itemAt=(it,t)=>{const fs=Object.keys(it.keys||{}).map(Number).sort((a,b)=>a-b),o={};if(!fs.length&&!it.vals)return null;['pos','rot','scl'].forEach(g=>o[g]=fs.length?[0,1,2].map(k=>fcEval(fs,fs.map(f=>it.keys[f][g][k]),t)):it.vals[g].slice());return o};
+{const base=new Map(),G3=['pos','rot','scl'],put=(o,s)=>G3.forEach(g=>o[g]=s[g].slice());
+E66.mixReset=()=>base.clear();
+E66.mixEval=function(){const M=SC.mixer66,acc=new Map();if(M)M.tracks.forEach(tr=>{if(!tr.mute)tr.clips.forEach(c=>{const A=E66.action(c.src);if(!A||frame<c.start||frame>=c.start+E66.clipLen(A))return;const r=E66.srcRange(A),w=+tr.weight;
+  (A.items||[]).forEach(it=>{const o=byName(it.n),v=o&&E66.itemAt(it,(r?r[0]:1)+frame-c.start);if(!v)return;let a=acc.get(o);if(!a)acc.set(o,a={w:0,pos:[0,0,0],rot:[0,0,0],scl:[0,0,0]});a.w+=w;G3.forEach(g=>v[g].forEach((x,k)=>a[g][k]+=w*x))})})});
+ // an object with no keys of its own is blended with, and afterwards given back, the pose it had before the mixer first drove it
+ [...base.keys()].forEach(n=>{const o=byName(n);if(o&&acc.has(o))return;if(o&&!Object.keys(o.keys||{}).length)put(o,base.get(n));base.delete(n)});
+ acc.forEach((a,o)=>{if(!Object.keys(o.keys||{}).length){if(!base.has(o.name)){const s={};G3.forEach(g=>s[g]=o[g].slice());base.set(o.name,s)}put(o,base.get(o.name))}G3.forEach(g=>{o[g]=o[g].map((x,k)=>!M.normalize?a[g][k]:a.w>=1?a[g][k]/a.w:x*(1-a.w)+a[g][k])})});return acc.size}}
+// the camera sequencer's shots (the Sequence ... keys): sequence time runs through the shots one after another and each sequence frame shows a scene
+// frame (Sources and Clips [SDK]: ShotClips map sequence time to scene time). With no shots the sequence is the scene range.
+unv66('camera sequencer','a shot is a scene frame range, played back to back from sequence frame 1; shots are listed and edited at the bottom of the Animation Mixer window (AfterImage has no separate Camera Sequencer view, and shots do not switch cameras)');
+const SQ66=(()=>{let timer=null;const S=()=>SC.seq66||(SC.seq66={t:1,shots:[]}),shots=()=>S().shots.length?S().shots:[{name:'(scene range)',a:range()[0],b:range()[1]}],len=q=>Math.max(1,q.b-q.a+1),total=()=>shots().reduce((s,q)=>s+len(q),0);
+const map=t=>{let s=1;for(const q of shots()){if(t<s+len(q))return{shot:q.name,frame:q.a+t-s};s+=len(q)}const q=shots().slice(-1)[0];return{shot:q.name,frame:q.b}};
+function setT(t){S().t=Math.max(1,Math.min(total(),Math.round(t)));const m=map(S().t);setFrame(m.frame);say('Sequence frame '+S().t+' of '+total()+': '+m.shot+', scene frame '+m.frame)}
+function play_(rt){stop(1);play(false);const t0=performance.now(),s0=S().t;timer=setInterval(()=>{const T=total();setT(rt?(s0-1+Math.floor((performance.now()-t0)*.03))%T+1:S().t%T+1)},33);say('Sequence playing'+(rt?' in real time':''))}
+function stop(q){clearInterval(timer);timer=null;if(!q)say('Sequence stopped at sequence frame '+S().t)}
+return{setT,play:play_,stop,map,total,shots,addShot(a,b){S().shots.push({name:E66.free('Shot',n=>S().shots.some(q=>q.name===n)),a:Math.round(a),b:Math.round(b)})},get own(){return S().shots},get t(){return S().t},get playing(){return !!timer},reset(){stop(1);SC.seq66=null}}})();
+const MX66=(()=>{let b=null,lanes=null,srcSel=null,nz=null,seqBox=null,selT=0,selC=null;const W=420,redo_=()=>{applyAnim();changed();render()};
+function build(){if(b)return;b=win66('mx66','Animation Mixer','left:14%;top:50%;width:640px;height:300px;');const bar=el('div','bar54'),btn=(t,ti,f)=>{const q=el('button','',t);q.title=ti;q.onclick=f;return q};srcSel=el('select');srcSel.title='Action source';
+ const nl=el('label');nz=el('input');nz.type='checkbox';nz.onchange=()=>{E66.mixer().normalize=nz.checked;redo_()};nl.append(nz,' Normalize');
+ bar.append(btn('Add Track','Track > Add Animation Track',()=>{const T=E66.mixer().tracks;T.push({name:E66.free('Mixer_Anim_Track',n=>T.some(q=>q.name===n)),mute:false,weight:1,clips:[]});selT=T.length-1;render()}),srcSel,btn('Insert Source','Put the chosen action source on the selected track at the current frame',()=>insert(srcSel.value)),
+  btn('Delete Clip','Delete the selected clip',()=>{if(!selC)return say('Animation Mixer: click a clip first');E66.mixer().tracks.forEach(t=>t.clips=t.clips.filter(c=>c.name!==selC));selC=null;redo_()}),nl);
+ lanes=el('div');lanes.style.cssText='flex:1;overflow:auto';seqBox=el('div');seqBox.style.cssText='border-top:1px solid #555;padding:3px 6px;font-size:11px;max-height:80px;overflow:auto';b.append(bar,lanes,seqBox)}
+function insert(src){const M=E66.mixer(),A=E66.action(src);if(!A)return say('Animation Mixer: store an action first (Animate > Actions > Store), then insert it');const tr=M.tracks[selT]||M.tracks[0],all=M.tracks.flatMap(t=>t.clips),c={name:E66.free(A.name+'_Clip',n=>all.some(q=>q.name===n)),src:A.name,start:frame};
+ tr.clips.push(c);selC=c.name;redo_();say('Animation Mixer: clip '+c.name+' on '+tr.name+' from frame '+c.start+' ('+E66.clipLen(A)+' frames)')}
+function render(){if(!mshown66(b))return;const M=E66.mixer(),[r0,r1]=range(),ppf=W/(r1-r0+1),keep=srcSel.value;nz.checked=M.normalize;srcSel.innerHTML='';(SC.actions||[]).forEach(a=>srcSel.append(el('option','',a.name)));if(E66.action(keep))srcSel.value=keep;
+ lanes.innerHTML='';M.tracks.forEach((tr,ti)=>{const row=el('div');row.style.cssText='display:flex;align-items:center;gap:4px;font-size:11px';const nm=el('span','',tr.name);nm.style.cssText='width:120px;overflow:hidden;white-space:nowrap';
+  const mu=el('input');mu.type='checkbox';mu.checked=!!tr.mute;mu.title='Mute';mu.dataset.mx66=ti+':mute';mu.onchange=()=>{tr.mute=mu.checked;redo_()};const lane=el('div','trk66'+(ti===selT?' s66':''));lane.style.cssText='width:'+W+'px;flex:none;overflow:hidden';lane.dataset.mx66=ti+':lane';lane.onmousedown=e=>{if(e.target===lane){selT=ti;selC=null;render()}};
+  tr.clips.forEach(c=>{const len=E66.clipLen(E66.action(c.src)),d=el('div','clip66',c.name);d.style.left=(c.start-r0)*ppf+'px';d.style.width=Math.max(4,len*ppf)+'px';if(c.name===selC)d.style.borderColor='var(--accent)';d.dataset.clip66=c.name;d.title=c.name+': frames '+c.start+' to '+(c.start+len-1)+' (drag to move)';
+   d.onmousedown=e=>{e.preventDefault();e.stopPropagation();selT=ti;selC=c.name;const x0=e.clientX,s0=c.start;drag66(ev=>{c.start=s0+Math.round((ev.clientX-x0)/ppf);d.style.left=(c.start-r0)*ppf+'px'},()=>{redo_();say('Clip '+c.name+' starts at frame '+c.start)})};lane.append(d)});
+  const cur=el('div');cur.style.cssText='position:absolute;top:0;bottom:0;width:1px;background:var(--accent);pointer-events:none;left:'+(frame-r0)*ppf+'px';lane.append(cur);
+  const w=el('input');w.type='number';w.step='0.1';w.value=f466(tr.weight);w.style.width='48px';w.title='Weight';w.dataset.mx66=ti+':weight';w.onchange=()=>{const x=parseFloat(w.value);if(x>=0){tr.weight=x;redo_()}};row.append(nm,mu,lane,w);lanes.append(row)});
+ seqBox.innerHTML='';const h=el('div','','Camera Sequencer: sequence frame '+SQ66.t+' of '+SQ66.total()+'  '),ad=el('button','','Add Shot');ad.title='A shot of a scene frame range';ad.onclick=()=>{SQ66.addShot(...range());render()};h.append(ad);seqBox.append(h);
+ SQ66.own.forEach((s,i)=>{const r=el('div','',s.name+': scene frames ');['a','b'].forEach(k=>{const q=el('input');q.type='number';q.style.width='50px';q.value=s[k];q.dataset.sq66=i+':'+k;q.onchange=()=>{const x=Math.round(+q.value);if(isFinite(x)){s[k]=x;render()}};r.append(q,' ')});const x=el('button','','Delete');x.onclick=()=>{SQ66.own.splice(i,1);render()};r.append(x);seqBox.append(r)})}
+function open(){build();open66(b);render();say('Animation Mixer: '+E66.mixer().tracks.length+' track(s), '+(SC.actions||[]).length+' action source(s); Insert Source puts the chosen action on the selected track')}
+live66(()=>b,render);
+return{open,get shown(){return mshown66(b)},reset(){selT=0;selC=null}}})();
+{const _a=applyAnim;applyAnim=function(){const r=_a.apply(this,arguments),mixed=E66.mixEval();if(objs.some(o=>o.expr))E66.exprAll();if((mixed||objs.some(o=>o.expr))&&objs.some(o=>o.cns&&o.cns.length))applyCns();return r}}
+
+// ================================================================ expressions (Ctrl+9 Expression Editor)
+// An expression drives a parameter by a formula, evaluated every frame (engine5's o.expr, now also with parameter references). Validate checks the text
+// without applying it; Apply attaches it; closing the editor applies it (expressions_ValidatingandApplyingExpressions).
+unv66('expressions','trigonometric functions take and give degrees, T = frame / 30 (as engine5 already did); functions: sin cos tan asin acos atan abs sqrt pow min max floor ceil round rand ln log exp cond(c,a,b); a reference is written object.kine.local.posx, object.kine.global.posx or object.posx, and this is the object itself');
+const XF66={Fc:0,T:0,PI:Math.PI,E:Math.E,sin:a=>Math.sin(a*Math.PI/180),cos:a=>Math.cos(a*Math.PI/180),tan:a=>Math.tan(a*Math.PI/180),asin:a=>Math.asin(a)*180/Math.PI,acos:a=>Math.acos(a)*180/Math.PI,atan:a=>Math.atan(a)*180/Math.PI,abs:Math.abs,sqrt:Math.sqrt,pow:Math.pow,min:Math.min,max:Math.max,
+ floor:Math.floor,ceil:Math.ceil,round:Math.round,rand:Math.random,ln:Math.log,log:Math.log10,exp:Math.exp,cond:(c,a,b)=>c?a:b};
+E66.compile=function(src){let s=String(src||'').trim();if(!s)return{err:'the expression is empty'};const refs=[];s=s.replace(/\b([A-Za-z_]\w*)\.(?:kine\.(local|global)\.)?(pos|rot|scl)([xyz])\b/g,(m,n,sp,g,a)=>'__r('+(refs.push([n,sp||'local',g+a])-1)+')');
+ const bad=(s.match(/[A-Za-z_]\w*/g)||[]).find(x=>!Object.hasOwn(XF66,x)&&x!=='__r');if(bad)return{err:'unknown name "'+bad+'"'};if(/[;{}`'"\[\]\\]|(^|[^=<>!])=([^=]|$)/.test(s))return{err:'not an expression'};
+ const gone=refs.find(([n])=>n!=='this'&&!byName(n));if(gone)return{err:'no object named "'+gone[0]+'"'};try{return{refs,fn:new Function(...Object.keys(XF66),'__r','return ('+s+');')}}catch(e){return{err:'syntax error: '+e.message}}};
+E66.exprVal=(c,self)=>{const ref=i=>{const [n,sp,ch]=c.refs[i],o=n==='this'?self:byName(n);if(sp==='local')return chGet(o,ch);const G=gx20(o),k='xyz'.indexOf(ch[3]);return ch.startsWith('pos')?G.pos[k]:ch.startsWith('scl')?G.scl[k]:eul20(G.M,o.rot)[k]};return +c.fn(...Object.values({...XF66,Fc:frame,T:frame/30}),ref)};
+E66.exprAll=()=>objs.forEach(o=>{for(const ch in o.expr||{}){const c=E66.compile(o.expr[ch]);if(c.err)continue;try{const x=E66.exprVal(c,o);if(isFinite(x))chSet(o,ch,x)}catch(e){}}});
+const XE66=(()=>{let b=null,tsel=null,ta=null,msg=null,applied='',who=null;
+function build(){if(b)return;b=win66('xe66','Expression Editor','left:28%;top:22%;width:520px;height:300px;');const bar=el('div','bar54'),fsel=el('select'),btn=(t,f)=>{const q=el('button','',t);q.onclick=f;return q};tsel=el('select');tsel.title='Target parameter';tsel.onchange=load;fsel.title='Function: insert at the cursor';
+ ['Function...','Fc','T','PI','sin()','cos()','abs()','sqrt()','pow(,)','min(,)','max(,)','floor()','rand()','cond(,,)','ln()','exp()'].forEach(x=>fsel.append(el('option','',x)));
+ fsel.onchange=()=>{if(fsel.selectedIndex>0){const t=fsel.value,a=ta.selectionStart;ta.setRangeText(t,a,ta.selectionEnd,'end');ta.focus();if(t.includes('('))ta.selectionStart=ta.selectionEnd=a+t.indexOf('(')+1}fsel.selectedIndex=0};
+ bar.append(tsel,fsel,btn('Validate',validate),btn('Apply',apply),btn('Remove',remove));ta=el('textarea');ta.style.cssText='flex:1;margin:4px;resize:none';ta.spellcheck=false;msg=el('div','msg66');b.append(bar,ta,msg);
+ b.querySelector('h4 button').onclick=()=>{if(ta.value.trim()&&ta.value!==applied&&who&&byName(who)&&!E66.compile(ta.value).err)apply();b.style.display='none'}}
+const ch=()=>tsel.value.split('.').pop(),obj=()=>who&&byName(who)||null;
+function load(){const o=obj(),x=o&&o.expr&&o.expr[ch()];ta.value=applied=x||'';msg.textContent=o?(x?'Expression on ':'No expression on ')+tsel.value:'Select an object'}
+function validate(){const o=obj();if(!o){msg.textContent='Select an object';return false}const c=E66.compile(ta.value);let v=0;if(!c.err)try{v=E66.exprVal(c,o)}catch(e){c.err=e.message}if(!c.err&&!isFinite(v))c.err='the value is not a number';msg.textContent=c.err?'Invalid: '+c.err:'Valid expression (value at frame '+frame+': '+f466(v)+')';return !c.err}
+function apply(){if(!validate())return say('Expression Editor: '+msg.textContent);const o=obj();snap();(o.expr=o.expr||{})[ch()]=applied=ta.value=ta.value.trim();applyAnim();changed();msg.textContent='Applied to '+tsel.value;say('Expression on '+tsel.value+': '+applied)}
+function remove(){const o=obj();if(!o||!o.expr||!o.expr[ch()])return say('Expression Editor: no expression on '+tsel.value);snap();delete o.expr[ch()];if(!Object.keys(o.expr).length)delete o.expr;changed();load();say('Removed the expression on '+tsel.value)}
+function render(){const n=sel?sel.name:null;if(n===who)return;who=n;const c=tsel.value?ch():'posx';tsel.innerHTML='';if(n){CH.forEach(x=>tsel.append(el('option','',n+'.kine.local.'+x)));tsel.value=n+'.kine.local.'+c}load()}
+function open(){build();open66(b);who=undefined;render();say('Expression Editor: '+(tsel.value||'select an object')+'; type the expression, Validate, Apply')}
+live66(()=>b,render);
+return{open,get shown(){return mshown66(b)},get target(){return b?tsel.value:null},get msg(){return msg?msg.textContent:''}}})();
+
+// ================================================================ Weight Editor (Ctrl+E) and the weight paint panel (Ctrl+3; Ctrl+1 brings the toolbar back)
+// A table of the selected object's points (rows) and deformers (columns, envelope weights 0-100 per point) or one weight map (0-1) (weighted1).
+// Clicking cells selects them (Ctrl adds, a heading takes its column); Set gives them a value (Abs) or adds it (Add). With Normalize on, a point's
+// other deformers share what is left so its envelope weights still total 100. Rows are the selected points, or all points.
+unv66('Weight Editor','setting one deformer\'s weight scales the point\'s other deformers proportionally to keep the total at 100 (a point with no other deformer keeps a lower total); a mesh used as a deformer (many envelope joints) gets the weight on its joints in proportion, or on its nearest joint when it had none; vertex colours are not listed');
+E66.joints=o=>{let s=0;return o.env.refs.map(n=>{const r=byName(n),k=r&&r.kind!=='null'&&r.v.length||1,q={n,j0:s,j1:s+k};s+=k;return q})};
+E66.envW=(o,i,D)=>100*(o.env.w[i]||[]).reduce((a,[j,x])=>a+(j>=D.j0&&j<D.j1?x:0),0);
+E66.setEnvW=function(o,i,c,W,norm){const D=E66.joints(o)[c],w=o.env.w[i]||[],mine=w.filter(([j])=>j>=D.j0&&j<D.j1),rest=w.filter(q=>!mine.includes(q)),sum=L=>L.reduce((a,[,x])=>a+x,0),old=sum(mine),ot=sum(rest),nw=Math.max(0,W)/100,cap=norm?Math.min(1,nw):nw;let my;
+ if(old>1e-12)my=mine.map(([j,x])=>[j,x/old*cap]);else{const q=world(o)(o.v[i]);let best=D.j0,bd=Infinity;for(let j=D.j0;j<D.j1;j++){const r=o.env.rest[j],d=r?Math.hypot(...sub(r,q)):Infinity;if(d<bd){bd=d;best=j}}my=[[best,cap]]}
+ o.env.w[i]=my.concat(norm&&ot>1e-12?rest.map(([j,x])=>[j,x/ot*(1-cap)]):rest).filter(([,x])=>x>1e-9);dirty(o)};
+const WE66=(()=>{let b=null,grid=null,src=null,val=null,mode=null,nz=null,H=new Set(),cols=[],rows=[],msg=null;
+function build(){if(b)return;b=win66('we66','Weight Editor','left:34%;top:30%;width:560px;height:320px;');const bar=el('div','bar54');src=el('select');src.title='Envelope or weight map';src.onchange=()=>{H.clear();render()};mode=el('select');['Abs','Add'].forEach(x=>mode.append(el('option','',x)));
+ val=el('input');val.type='number';val.step='any';val.value='50';val.title='Value';val.addEventListener('keydown',e=>{if(e.key==='Enter')put()});const sb=el('button','','Set');sb.title='Set the selected cells';sb.onclick=put;const nl=el('label');nz=el('input');nz.type='checkbox';nz.checked=true;nl.append(nz,' Normalize');
+ bar.append(src,mode,val,sb,nl);grid=el('div');grid.style.cssText='flex:1;overflow:auto';msg=el('div','msg66');b.append(bar,grid,msg)}
+const target=()=>sels.find(o=>sources(o).length)||null,sources=o=>(o.env?['Envelope']:[]).concat((o.clusters||[]).flatMap(c=>Object.keys(c.wmap32||{}).map(p=>c.name+'.'+p)));
+const wm=(o,s)=>{const [cn,p]=s.split('.'),c=o.clusters.find(q=>q.name===cn);return{ids:c.ids,a:c.wmap32[p],p}};
+const get=(o,s,i,c)=>{if(s==='Envelope')return E66.envW(o,i,E66.joints(o)[c]);const m=wm(o,s);return m.a[m.ids.indexOf(i)]};
+function put(){const o=target(),x=parseFloat(val.value),s=src.value;if(!o||!H.size)return say('Weight Editor: click cells to select them first');if(!isFinite(x))return;snap();
+ H.forEach(k=>{const [r,c]=k.split(',').map(Number),i=rows[r];if(i===undefined)return;const v=mode.value==='Add'?get(o,s,i,c)+x:x;if(s==='Envelope')E66.setEnvW(o,i,c,v,nz.checked);else{const m=wm(o,s);m.a[m.ids.indexOf(i)]=v}});changed();render();msg.textContent='Set '+H.size+' cell(s) '+(mode.value==='Add'?'+ ':'= ')+x;say('Weight Editor: '+msg.textContent)}
+function render(){if(!mshown66(b))return;const o=target(),S=o?sources(o):[],keep=src.value;src.innerHTML=grid.innerHTML='';cols=[];rows=[];S.forEach(x=>src.append(el('option','',x)));if(S.includes(keep))src.value=keep;b.querySelector('h4 span').textContent='Weight Editor'+(o?': '+o.name:'');
+ if(!o){grid.append(el('div','row54','Select an enveloped object or one with a weight map'));return}const s=src.value,env=s==='Envelope',all=env?o.v.map((_,i)=>i):wm(o,s).ids;cols=env?E66.joints(o).map(q=>q.n):[wm(o,s).p];rows=comp==='point'&&cs.size&&o===sel?all.filter(i=>cs.has(i)):all.slice();
+ const t=el('table'),hr=el('tr');hr.append(el('th','','point'));cols.forEach((c,ci)=>{const th=el('th','',c);th.dataset.wc66=ci;th.onclick=()=>{H.clear();rows.forEach((_,r)=>H.add(r+','+ci));render()};hr.append(th)});if(env)hr.append(el('th','','total'));t.append(hr);
+ rows.forEach((i,r)=>{const tr=el('tr');tr.append(el('th','rh54',o.name+'.pnt['+i+']'));let tot=0;cols.forEach((_,c)=>{const v=get(o,s,i,c),k=r+','+c,td=el('td',H.has(k)?'h54':'',String(f466(v)));tot+=v;td.dataset.we66=k;td.onclick=e=>{if(!e.ctrlKey)H.clear();H.has(k)?H.delete(k):H.add(k);render()};tr.append(td)});if(env)tr.append(el('td','x54',String(f466(tot))));t.append(tr)});grid.append(t)}
+function open(){build();open66(b);H.clear();render();const o=target();say('Weight Editor: '+(o?o.name+', '+rows.length+' point(s), '+cols.length+' column(s); click cells, type a value, Set':'select an enveloped object or one with a weight map'))}
+live66(()=>b,render);
+return{open,get shown(){return mshown66(b)},get cols(){return cols.slice()},get rows(){return rows.length},get obj(){const o=target();return o?o.name:null},reset(){H.clear();if(mode){mode.value='Abs';nz.checked=true}}}})();
+unv66('weight paint panel','shown in the main toolbar\'s place; the current deformer\'s weight is set numerically on the selected points, or on all (AfterImage\'s Paint tool does not paint envelopes); the list shows each deformer\'s mean weight over the points');
+const WP66=(()=>{let p=null,cur=null,which='toolbar';const env=()=>sels.find(o=>o.env)||null;
+function render(){if(which!=='weight'||p.contains(document.activeElement))return;const o=env(),btn=(t,f)=>{const q=el('button','mb',t);q.onclick=()=>{q.blur();f()};return q};p.innerHTML='';p.append(el('div','sec','Weight Paint'));if(!o){p.append(el('div','','Select an enveloped object'));return}
+ const J=E66.joints(o);if(!J.some(q=>q.n===cur))cur=J.length?J[0].n:null;p.append(el('div','',o.name));J.forEach(q=>{const d=btn((q.n===cur?'\u25b6 ':'')+q.n+'  '+f466(o.v.reduce((a,_,i)=>a+E66.envW(o,i,q),0)/o.v.length),()=>{cur=q.n;render()});d.dataset.wp66=q.n;p.append(d)});
+ const v=el('input');v.type='number';v.value='100';v.title='Weight';v.style.width='100%';p.append(v,btn('Set',()=>set(parseFloat(v.value))),btn('Smooth',()=>act('Deform > Envelope','Smooth Envelope Weights')),btn('Weight Editor',()=>WE66.open()))}
+function set(W){const o=env();if(!o||!cur||!isFinite(W))return;const c=o.env.refs.indexOf(cur),ids=comp==='point'&&cs.size&&o===sel?[...cs]:o.v.map((_,i)=>i);snap();ids.forEach(i=>E66.setEnvW(o,i,c,W,true));changed();say('Weight paint panel: '+ids.length+' point(s) of '+o.name+' at '+W+' on '+cur)}
+function show(w){if(!p){p=el('div');p.id='wpp66';p.style.cssText='flex-direction:column;gap:3px;padding:4px;font-size:11px;overflow:auto';$('#tools').after(p)}which=w;$('#tools').style.display=w==='weight'?'none':'';p.style.display=w==='weight'?'flex':'none';render();say(w==='weight'?'Weight paint panel (Ctrl+1 brings the toolbar back)':'Toolbar')}
+{const _d=draw;draw=function(){const r=_d.apply(this,arguments);if(p)render();return r}}
+return{show,get which(){return which},get cur(){return cur},reset(){cur=null;if(which!=='toolbar')show('toolbar')}}})();
+
+// ================================================================ Object View: a 3D view of the selection only (objectview1); F1 Help, F6 Update
+// Lock keeps the objects it shows when the selection changes; Update shows the current selection while it stays locked; All shows every visible object.
+unv66('Object View','draws in wireframe, framed, in the Camera view\'s direction; it has no key of its own in the key map (opened here from Netview > Views)');
+const OV66=(()=>{let b=null,cv=null,lc=null,ac=null,locked=null,list=[];
+function build(){if(b)return;b=win66('ov66','Object View','left:62%;top:46%;width:320px;height:300px;');const bar=el('div','bar54'),chk=(t,f)=>{const l=el('label'),k=el('input');k.type='checkbox';k.onchange=f;l.append(k,' '+t);bar.append(l);return k};lc=chk('Lock',()=>{locked=lc.checked?sels.map(o=>o.name):null;render()});
+ const up=el('button','','Update');up.title='Update (F6): show the current selection';up.onclick=update;bar.append(up);ac=chk('All',()=>render());cv=el('canvas');cv.style.cssText='flex:1;min-height:0;width:100%;background:#2b2b2b';b.append(bar,cv)}
+function update(){if(locked)locked=sels.map(o=>o.name);render();say('Object View updated: '+(list.join(', ')||'nothing selected'))}
+function render(){if(!mshown66(b))return;const L=ac.checked?objs.filter(o=>!o.hidden):locked?locked.map(byName).filter(Boolean):sels;list=L.map(o=>o.name);const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight,g=cv.getContext('2d'),q=proj(V.find(v=>v.n==='Camera')||V[1],w||1,h||1),R=p=>[0,1].map(i=>(i?q.up:q.right).reduce((s,x,k)=>s+x*p[k],0));
+ b.querySelector('h4 span').textContent='Object View'+(locked?' [locked]':'')+': '+(list.join(', ')||'(nothing selected)');const S=L.flatMap(o=>{const W=world(o),P=(o.v||[]).length?ev(o).map(p=>R(W(p))):[];return P.length&&o.f?edges(o).map(([a,c])=>[P[a],P[c]]).filter(s=>s[0]&&s[1]):[]});if(!S.length)return;
+ const lim=k=>{let a=Infinity,z=-Infinity;S.forEach(s=>s.forEach(p=>{a=Math.min(a,p[k]);z=Math.max(z,p[k])}));return[a,z]},[x0,x1]=lim(0),[y0,y1]=lim(1),k=.85*Math.min(w/(x1-x0||1),h/(y1-y0||1)),X=p=>[w/2+(p[0]-(x0+x1)/2)*k,h/2-(p[1]-(y0+y1)/2)*k];g.strokeStyle='#cfd6dc';g.beginPath();S.forEach(([a,c])=>{g.moveTo(...X(a));g.lineTo(...X(c))});g.stroke()}
+function open(){build();open66(b);render();say('Object View: '+(list.join(', ')||'nothing selected'))}
+live66(()=>b,render);
+return{open,update,get shown(){return mshown66(b)},get list(){return list.slice()},get locked(){return locked},lock(on){lc.checked=on;lc.onchange()},reset(){locked=null;if(b)lc.checked=ac.checked=false}}})();
+ctx66('Object View',()=>E66.over==='ov'&&OV66.shown);
+
+// ================================================================ Scene Search: the search box's result list (views_The_Scene_Search)
+// Typing in the search box lists the matching objects (name or type; * and ? as wildcards) under it. Clicking a result selects it. With the
+// pointer over the list: F1 help, F2 renames the highlighted result, Ctrl+A selects every result, F5 searches the scene again.
+// engine40's rename (children, groups, constraints, operators) plus envelopes and expressions that name the object
+E66.rename=function(o,v){const old=o.name;rename40(o,v);if(o.name===old)return;const re=new RegExp('\\b'+old+'(?=\\.(kine|pos|rot|scl))','g');objs.forEach(q=>{if(q.env)q.env.refs=q.env.refs.map(n=>n===old?o.name:n);for(const c in q.expr||{})q.expr[c]=q.expr[c].replace(re,o.name)});changed()};
+unv66('Scene Search','the results are a list under the search box (the original also has a floating window with scope and type filters); it takes the keyboard when the pointer enters it');
+const SS66=(()=>{let b=null,q='',res=[],hi=null,ren=null;const box=()=>$('#search');
+function build(){if(b)return;b=el('div');b.id='ssr66';document.body.append(b);b.addEventListener('mouseenter',()=>{if(document.activeElement===box())box().blur()})}
+const find=t=>{t=t.trim().toLowerCase();return !t?[]:/[*?]/.test(t)?byPattern(t):objs.filter(o=>o.name.toLowerCase().includes(t)||o.kind.includes(t))};
+function query(t){build();q=String(t||'');res=find(q).map(o=>o.name);if(!res.includes(hi))hi=res[0]||null;ren=null;const r=box().getBoundingClientRect();b.style.left=Math.min(r.left,innerWidth-230)+'px';if(r.bottom>innerHeight-270){b.style.top='auto';b.style.bottom=innerHeight-r.top+'px'}else{b.style.top=r.bottom+2+'px';b.style.bottom='auto'}b.style.display=q.trim()?'block':'none';render()}
+function render(){b.innerHTML='';if(!res.length)b.append(el('div','','No result for "'+q+'"'));res.forEach(n=>{const o=byName(n),d=el('div',n===hi?'s66':'');d.dataset.ss66=n;b.append(d);
+  if(ren===n){const i=el('input');i.value=n;i.style.cssText='font:inherit;width:140px';let done=0;const fin=ok=>{if(done)return;done=1;ren=null;const v=i.value.trim();if(ok&&o&&v&&v!==n){E66.rename(o,v);res=res.map(x=>x===n?o.name:x);hi=o.name;changed();say('Renamed '+n+' to '+o.name)}render()};i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')fin(1);else if(e.key==='Escape')fin(0)});i.onblur=()=>fin(1);d.append(i);i.focus();i.select();return}
+  d.append(el('span','',n),el('small','',o?o.kind:'(gone)'));d.onclick=()=>{hi=n;if(o){setSel([o]);changed()}render()}})}
+document.addEventListener('mousedown',e=>{if(b&&!e.target.closest('#ssr66')&&e.target!==box())b.style.display='none'},true);box().addEventListener('input',()=>query(box().value));
+return{query,selectAll(){const L=res.map(byName).filter(Boolean);if(!L.length)return say('Scene Search: no results to select');setSel(L);changed();say('Scene Search: selected '+L.map(o=>o.name).join(', '))},update(){query(q);say('Scene Search: '+res.length+' result(s) for "'+q+'"')},rename(){if(!hi)return say('Scene Search: no result to rename');ren=hi;render()},
+ get results(){return res.slice()},get hi(){return hi},get ren(){return ren},get shown(){return !!b&&b.style.display==='block'},reset(){if(b)b.style.display='none';q='';res=[];hi=ren=null}}})();
+ctx66('Scene Search',()=>E66.over==='ss'&&SS66.shown);
+
+// ================================================================ the explorer: Application scope (A), Refresh All (F5), Update (F6), Reset Layout (R), Lock
+// A locked Selection explorer keeps showing the objects it had; Update takes the current selection while staying locked. Refresh All reads the scene again.
+unv66('explorer keys','Refresh All re-reads the whole scene into the explorer (locked or not); Update also moves a locked Selection explorer to the current selection; Reset Layout puts the window back to its own place and size, scrolled to the top, every branch expanded; Application lists the preference pages AfterImage keeps, the views open now and the key map');
+const EXL66=(()=>{let lock=null;const box=()=>$('#exp'),again=()=>explorer(box().dataset.mode||'Scene'),_e=explorer;
+explorer=function(mode){const b=box(),want=mode||b.dataset.mode||'Scene';if(want==='Application'){b.dataset.mode=want;b.style.display='block';b.innerHTML='';const h=el('h4');h.append(el('span','','Explorer: Application'));const x=el('button','','×');x.onclick=()=>b.style.display='none';h.append(x);b.append(h);
+  const row=(t,d,k)=>{const r=el('div','o',' '.repeat(d*3)+t+'  ');r.append(el('small','',k));b.append(r)};row('Application',0,'application');row('Preferences',1,'preferences');Object.keys(S15.v).filter(k=>/^preferences\./i.test(k)).forEach(k=>row(k.replace(/^preferences\./i,''),2,'preference set'));
+  row('Views',1,'open views');FLOATS.filter(q=>$(q)&&getComputedStyle($(q)).display!=='none').forEach(q=>{const t=$(q).querySelector('h4 span');row(t?t.textContent:q.slice(1),2,'view')});row('Key Map',1,KM28.B.filter(x=>x.run).length+' of '+KM28.B.length+' keys');return}
+ const keep=sels;if(lock&&want==='Selection')sels=lock.map(byName).filter(Boolean);try{return _e.apply(this,arguments)}finally{sels=keep;const h=b.querySelector('h4');if(h&&!h.querySelector('.lk66')){const k=el('button','lk66'+(lock?' on66':''));k.title='Lock the explorer onto the selected objects (Selection scope)';k.onclick=()=>setLock(!lock);h.insertBefore(k,h.lastChild)}}};
+function setLock(on){lock=on?sels.map(o=>o.name):null;again();say('Explorer '+(on?'locked on '+(lock.join(', ')||'nothing'):'unlocked'))}
+return{setLock,refreshAll(){again();say('Explorer: refreshed')},update(){if(lock)lock=sels.map(o=>o.name);again();say('Explorer: updated'+(lock?' (locked on '+lock.join(', ')+')':''))},
+ resetLayout(){const b=box();['left','top','width','height','right','bottom'].forEach(k=>b.style[k]='');EX40.closed.clear();again();b.scrollTop=0;say('Explorer: layout reset')},get lock(){return lock},reset(){lock=null}}})();
+
+// ================================================================ reference planes: - (Set Transient Reference Plane), Ctrl+- (Create Reference Plane)
+// A reference plane is a frame taken from the selection (an object's global pose, or the average frame of selected components). Creating one makes it
+// the active reference: the transform tools in Ref and Plane modes then work in its axes (Plane moves in its XZ plane, its Y is the normal).
+// The transient plane is replaced by each new one; permanent planes are named ReferencePlane, ReferencePlane1, ... (refplanes_CreatingReferencePlanes).
+unv66('reference planes','the frame of several components is engine20\'s component frame (measured there for transforms, not for planes); planes are not drawn, and the menu entries that pick or edit them are not connected');
+const RP66=(()=>{const S=()=>SC.rp66||(SC.rp66={planes:[],transient:null,active:null});
+function frame_(){const o=sel;if(!o)return null;if(comp==='object'||!cs.size){const G=gx20(o);return{M:G.M,pos:G.pos,from:o.name}}const P=ev(o).map(world(o)),ids=[...cs],pts=[...cverts()];return{M:cframe20(o,P,{point:'pnt',edge:'edge',polygon:'poly'}[comp],ids),pos:[0,1,2].map(k=>pts.reduce((s,i)=>s+P[i][k],0)/pts.length),from:o.name+' '+comp+'s'}}
+function make(perm){const F=frame_();if(!F)return say((perm?'Create':'Set Transient')+' Reference Plane: select an object or components');const s=S();if(perm){F.name=E66.free('ReferencePlane',n=>s.planes.some(p=>p.name===n));s.planes.push(F)}else{F.name='Transient';s.transient=F}s.active=F.name;say('Reference plane '+F.name+' from '+F.from+' (active for the Ref and Plane modes)')}
+const cur=()=>{const s=S();return s.active==='Transient'?s.transient:s.planes.find(p=>p.name===s.active)||null};
+{const _ax=axes20;axes20=function(ref){const p=ref==='Plane'||ref==='Ref'?cur():null;return p?p.M.map(r=>r.slice()):_ax.apply(this,arguments)}}
+return{make,cur,state:()=>({planes:S().planes.map(p=>p.name),active:S().active}),reset(){SC.rp66=null}}})();
+
+// ================================================================ Inspect All Node Properties (Alt+Enter); Next / Previous Inspected Node (PageDown / PageUp)
+// One property editor with every property of the selected object: local transform, visibility, its properties, material, operators and expressions,
+// edited in place. PageUp goes back to the previously inspected node, PageDown forward; with no property editor open they open the most recent one.
+unv66('inspected nodes','Inspect Object (Enter), Inspect Local Transform, settings pages and Alt+Enter go into one history of up to 30 nodes; going back reopens the same kind of editor on that node');
+const IA66=(()=>{let b=null,body=null,who=null,only=null;
+function build(){if(b)return;b=win66('ia66','Property Editor','right:14px;top:70px;width:380px;max-height:80vh;');body=el('div');body.style.cssText='flex:1;overflow:auto;padding:2px 6px 8px;font-size:11px';b.append(body)}
+function render(){if(!mshown66(b))return;const o=byName(who);body.innerHTML='';b.querySelector('h4 span').textContent=who+' : '+(only||'all properties');if(!o){body.append(el('div','','(the inspected object is gone)'));return}
+ const sec=t=>{const h=el('div','',t);h.style.cssText='background:var(--header);color:var(--onh);padding:2px 6px;margin-top:4px';body.append(h)};
+ const field=(key,lab,v,set,rec)=>{const r=el('div'),l=el('label','',lab),n=typeof v==='number',i=el('input');r.style.cssText='display:flex;gap:6px;align-items:center;padding:1px 0';l.style.width='140px';if(rec){l.style.fontStyle='italic';l.title='recorded only (kept and read back, changes nothing here)'}if(typeof v==='boolean'){i.type='checkbox';i.checked=v}else{i.type=n?'number':'text';if(n)i.step='any';i.value=n?f466(v):v==null?'':v;i.style.width='150px'}
+  i.dataset.ia66=key;if(!set)i.disabled=true;else i.onchange=()=>{const x=i.type==='checkbox'?i.checked:n?parseFloat(i.value):i.value;if(n&&!isFinite(x))return render();snap();set(x);i.blur();changed();render()};r.append(l,i);body.append(r)};
+ if(!only){sec('Kinematics : Local Transform');CH.forEach(c=>field('kine.local.'+c,c,chGet(o,c),x=>chSet(o,c,x)));sec('Visibility');field('visibility.viewvis','View Visibility',!o.hidden,x=>{o.hidden=!x})}
+ (o.pp51||[]).forEach(p=>{if(only&&p.name!==only)return;sec(p.name+' ('+p.type+')');Object.entries(p.params).forEach(([k,v])=>{if(k!=='Name')field(p.name+'.'+k,k,v,x=>{p.params[k]=x},k!=='gapproxmosl')})});
+ if(only)return;const m=E41.matOf(o);sec('Material : '+m.name);field('material.shader','Shader',m.shader);const L=el('span','lnk66','Render Tree...');L.onclick=()=>RT66.open();body.append(L);
+ (o.stack||[]).forEach((op,i)=>{sec('Operator : '+op.k);Object.entries(op.p||{}).forEach(([k,v])=>{if(typeof v==='number'||typeof v==='boolean')field('op'+i+'.'+k,k,v,x=>{op.p[k]=x;dirty(o)})})});
+ if(o.expr){sec('Expressions');Object.entries(o.expr).forEach(([c,x])=>field('expr.'+c,c,x,y=>{if(y.trim())o.expr[c]=y;else delete o.expr[c];applyAnim()}))}}
+function open(o,part){if(!o)return say('Inspect: select an object first');build();who=o.name;only=part||null;open66(b);b.querySelector('div').scrollTop=0;render();H66.push(who,only?'part:'+only:'all');say('Property editor: '+who+' : '+(only||'all properties'))}
+live66(()=>b,render);
+return{open,get shown(){return mshown66(b)},get obj(){return who},get only(){return only},close(){if(b)b.style.display='none'}}})();
+const H66=(()=>{let L=[],i=-1,nav=0;const vis=q=>$(q)&&getComputedStyle($(q)).display!=='none',ppgTab=()=>vis('#alt')&&$('#alt').dataset.t==='PPG';
+function push(o,key){if(nav)return;const e=L[i];if(e&&e.o===o&&e.key===key)return;L=L.slice(Math.max(0,i-28),i+1);L.push({o,key});i=L.length-1}
+function go(){const e=L[i],o=byName(e.o);if(!o)return say('Inspected node '+e.o+' is gone');nav=1;try{IA66.close();if($('#ppg29'))$('#ppg29').style.display='none';if(e.key==='all')IA66.open(o);else if(e.key.startsWith('part:'))IA66.open(o,e.key.slice(5));else if(e.key==='ppg'){setSel([o]);changed();KM28.X['XSI|Inspect Object']()}else if(e.key==='kine.local')O31.inspectLocal(o);else open29(e.key,o)}finally{nav=0}say('Inspected node '+(i+1)+' of '+L.length+': '+e.o)}
+function step(d){if(!L.length)return say('No node has been inspected yet');if(vis('#ppg29')||IA66.shown||ppgTab()){if(i+d<0||i+d>=L.length)return say('No '+(d<0?'earlier':'later')+' inspected node');i+=d}go()}
+return{push,step,get list(){return L.map(e=>e.o+':'+e.key)},get i(){return i},reset(){L=[];i=-1}}})();
+{const _o=open29;open29=function(key,o){const r=_o.apply(this,arguments);if(o)H66.push(o.name,key);return r}}
+{const x=KM28.X['XSI|Inspect Object'];K66('XSI','Inspect Object',e=>{const r=x(e);if(r!==false&&sel)H66.push(sel.name,'ppg');return r})}
+
+// ================================================================ Manipulate Tool (B) and Show Next / Previous Manipulator (Tab / Shift+Tab)
+// The bounding-box manipulator: a box round the selection with two kinds of handles that Tab switches between. With a transform tool active, Tab /
+// Shift+Tab cycle Translate, Rotate, Scale (transforms_TransformationBasics). B is hold-to-use like the other tools.
+unv66('Manipulate Tool','mode 1 moves the selection in the view plane wherever the drag starts in the view; mode 2 scales it uniformly about its bounding-box centre by 1% per pixel of horizontal drag (the guide\'s separate sides, edges and corners, and its rotation, are not built)');
+const MP66=(()=>{let on=false,mode='t',code=null,H=null,POLL=null;
+function start(e){if(tool==='tool2'&&T2)endT2();setTool('select');on=true;mode='t';code=e&&e.code||null;H=null;if(!POLL)POLL=setInterval(()=>{const h=KM28.held;if(on&&code&&h&&h.code===code)H=h;else if(on&&H){const u=H.used;H=null;if(u)end()}if(!on){clearInterval(POLL);POLL=null}},8);draw();say('Manipulate Tool: drag in a view to move the selection (Tab: scale handles); Esc ends')}
+function end(){if(on){on=false;draw();say('Manipulate Tool ended')}}
+function toggle(){mode=mode==='t'?'s':'t';draw();say('Manipulate Tool: '+(mode==='t'?'translate':'scale')+' handles')}
+const bbox=()=>{const P=sels.flatMap(o=>{const W=world(o);return(o.v||[]).length?ev(o).map(W):[W([0,0,0])]});return[0,1,2].map(k=>P.reduce((m,p)=>[Math.min(m[0],p[k]),Math.max(m[1],p[k])],[Infinity,-Infinity]))};
+window.addEventListener('mousedown',e=>{const v=on&&!navKey&&!e.altKey&&e.button===0&&V.find(q=>q.c===e.target);if(!v||!sels.length)return;e.preventDefault();e.stopImmediatePropagation();V.forEach(q=>q.d.classList.toggle('act',q===v));
+ // a selected child of a selected parent follows its parent
+ const top=sels.filter(o=>{for(let p=o.parent&&byName(o.parent),n=0;p&&n<20;p=p.parent&&byName(p.parent),n++)if(sels.includes(p))return false;return true}),B=bbox(),c=B.map(([a,z])=>(a+z)/2),S=top.map(o=>({o,G:gx20(o),scl:o.scl.slice()})),x0=e.clientX,y0=e.clientY,pr=proj(v,v.c.clientWidth,v.c.clientHeight);let moved=0;
+ drag66(ev_=>{const dx=ev_.clientX-x0,dy=ev_.clientY-y0;if(!moved){if(!dx&&!dy)return;snap();moved=1}const f=Math.max(.05,1+dx*.01);S.forEach(({o,G,scl})=>{if(mode==='t')setG20(o,{pos:G.pos.map((x,k)=>x+(pr.right[k]*dx-pr.up[k]*dy)*pr.k)});else{o.scl=scl.map(x=>x*f);setG20(o,{pos:G.pos.map((x,k)=>c[k]+(x-c[k])*f)})}});changed()},
+  ()=>{if(moved)say('Manipulate Tool: '+(mode==='t'?'moved ':'scaled ')+top.map(o=>o.name).join(', '))})},true);
+{const _st=setTool;setTool=function(){on=false;return _st.apply(this,arguments)}}
+{const _d=draw;draw=function(){const r=_d.apply(this,arguments);if(on&&sels.length){const B=bbox();V.forEach(v=>{const w=v.c.clientWidth,h=v.c.clientHeight;if(!w||!h)return;const g=v.c.getContext('2d'),{P}=proj(v,w,h),C=[...Array(8).keys()].map(i=>P([B[0][i&1],B[1][i>>1&1],B[2][i>>2&1]]));g.save();g.strokeStyle=g.fillStyle=mode==='t'?'#e8a23a':'#6ad1e8';g.lineWidth=1.5;g.beginPath();
+  for(let i=0;i<8;i++)for(let k=0;k<3;k++){const j=i|1<<k;if(j!==i&&C[i]&&C[j]){g.moveTo(C[i][0],C[i][1]);g.lineTo(C[j][0],C[j][1])}}g.stroke();C.forEach(q=>{if(q)g.fillRect(q[0]-3,q[1]-3,6,6)});g.restore()})}return r}}
+return{start,end,toggle,get on(){return on},get mode(){return mode}}})();
+function cycleManip66(d){if(MP66.on)return MP66.toggle();const L=['t','r','s'],i=L.indexOf(tool);if(i<0)return say('Show '+(d>0?'Next':'Previous')+' Manipulator: activate Translate, Rotate or Scale (or the Manipulate tool) first');setTool(L[(i+d+3)%3]);say({t:'Translate',r:'Rotate',s:'Scale'}[tool]+' manipulator')}
+
+// ================================================================ Open Attachments (F3)
+// The first selected object's synoptic view, else its Annotation property, else a transient explorer of the selection; F3 again closes the attachment.
+unv66('Open Attachments','a Synoptic property opens on its settings (display name and file path); the synoptic HTML page itself is not shown');
+function openAttachments66(){const o=sels[0],P=o&&o.pp51||[],a=P.find(q=>q.key==='synoptic')||P.find(q=>q.key==='annotation');if(a){if(IA66.shown&&IA66.obj===o.name&&IA66.only===a.name){IA66.close();return say('Closed '+o.name+' : '+a.name)}return IA66.open(o,a.name)}explorer('Selection');say('Open Attachments: '+(o?o.name+' has no synoptic or annotation property':'nothing is selected')+' (explorer of the selection)')}
+
+// ================================================================ Show 3D Context Menu (the Menu key): the views' context menu for the selection
+unv66('3D context menu','the selection\'s name heads the menu (click: inspect); the entries are a best guess of the view\'s context menu for objects; it opens at the pointer when that is over a view, else in the middle of the active view');
+const CM66={any:{'Select All':()=>KM28.X['XSI|Select All Objects'](),'Frame All':()=>KM28.X['XSI|Frame All'](),Paste:()=>act('Edit','Paste')},
+ sel:{'Inspect All Properties':()=>IA66.open(sel),'Rename...':()=>ask('Rename',[['Name',sel.name]],([n])=>{if(n.trim())E66.rename(sel,n)}),Duplicate:()=>dup(),Delete:()=>del(),'Hide/Unhide':()=>KM28.X['XSI|Hide/Unhide Selection'](),'Frame Selection':()=>KM28.X['XSI|Frame Selection'](),'Render Tree...':()=>RT66.open(),'Open Attachments':openAttachments66}};
+{const _c=cmd;cmd=function(P,label){if(P!=='3D Context Menu')return _c.apply(this,arguments);const f=sels.length?CM66.sel[label]||CM66.sel['Inspect All Properties']:CM66.any[label];return f&&(()=>{closeAll();f()})}}
+function ctxMenu66(){let v=V.find(q=>document.elementFromPoint(E66.mx,E66.my)===q.c),x=E66.mx,y=E66.my;if(!v){v=V.find(q=>q.d.classList.contains('act'))||V[1];const r=v.c.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}closeAll();popup((sels.length?[sels.map(o=>o.name).join(', '),0,...Object.keys(CM66.sel)]:Object.keys(CM66.any)).map(t=>t&&[t,1]),x,y,0,'3D Context Menu')}
+
+// ================================================================ Toggle PropVolume (Shift+V): disconnects / reconnects a volume deform (TogglePropVolume)
+unv66('Toggle PropVolume','switches the Proportional Volume operators of the selected objects (or of objects driven by a selected volume) off or on; on reconnecting, the volume\'s present place becomes its rest place. The measured operator moves no points (engine46), so only the operator\'s recorded state changes, nothing in the views');
+function togglePropVolume66(){const O=objs.flatMap(o=>(o.stack||[]).filter(op=>op.k==='byvol'&&(sels.includes(o)||sels.some(s=>s.name===op.p.ref))).map(op=>[o,op]));if(!O.length)return say('Toggle PropVolume: the selection has no volume deform');snap();
+ O.forEach(([o,op])=>{const r=byName(op.p.ref);if((op.p.off66=!op.p.off66)===false&&r)op.p.rest44=world(r)([0,0,0]);dirty(o)});changed();say('Proportional volume '+O.map(([o,op])=>o.name+(op.p.off66?' disconnected':' reconnected')).join(', '))}
+
+// ================================================================ Curve Direct Manip Tool (the Tweak tool on a curve): Alt+Right / Alt+Left next / previous knot, B Toggle Knot Bezier
+// A Bezier knot is a knot of full multiplicity (the curve's degree) (curves_DrawingandManipulatingCurves). B raises the current knot to full
+// multiplicity by knot insertion (the shape does not change), or takes a Bezier knot back to multiplicity 1 by knot removal (exact when the curve was
+// not changed in between). The current knot is drawn as a marker on the curve.
+unv66('Toggle Knot Bezier','open cubic curves with one subcurve only (others say so); the Bezier handles of the original\'s Tweak Curve tool are not built, only the knots; when a removal is not exact the drawn points are taken again from the new curve');
+const KN66=(()=>{const cur=new Map(),near=(a,b)=>Math.abs(a-b)<1e-9;
+const full=cp=>{const K=cp.knots||NC11.knotsOpen(cp.p.length,cp.deg);return[K[0],...K,K[K.length-1]]},vals=cp=>full(cp).filter((x,i,a)=>!i||!near(x,a[i-1])),mult=(cp,u)=>full(cp).filter(x=>near(x,u)).length-(near(u,full(cp)[0])||near(u,full(cp).slice(-1)[0])?1:0);
+const curve=()=>{const o=sel;if(!o||o.kind!=='crvlist'||!o.f||o.f.length!==1)return null;const cp=cpOf11(o);return cp.closed||cp.deg<3||cp.loose?null:cp},idx=o=>Math.min(cur.get(o.name)||0,vals(curve()).length-1);
+const no=()=>say('Curve Direct Manip: '+(sel&&sel.kind==='crvlist'?sel.name+' is closed, linear or has several subcurves':'select a curve')+'; the knot keys work on open cubic curves');
+const tell=()=>{const cp=curve(),i=idx(sel),u=vals(cp)[i],m=mult(cp,u);say(sel.name+': knot '+i+' of '+(vals(cp).length-1)+' (u '+f466(u)+', multiplicity '+m+(m>=cp.deg?', Bezier':'')+'), '+cp.p.length+' control points')};
+function step(d){const cp=curve();if(!cp)return no();cur.set(sel.name,Math.max(0,Math.min(vals(cp).length-1,idx(sel)+d)));draw();tell()}
+// Boehm's knot insertion
+function insert(cp,u){const p=cp.deg,P=cp.p,U=full(cp);let k=p;while(k<P.length-1&&U[k+1]<=u+1e-9)k++;const Q=[];for(let i=0;i<=P.length;i++){if(i<=k-p)Q.push(P[i]);else if(i>k)Q.push(P[i-1]);else{const a=(u-U[i])/(U[i+p]-U[i]);Q.push(P[i].map((x,t)=>(1-a)*P[i-1][t]+a*x))}}U.splice(k+1,0,u);return{...cp,p:Q,knots:U.slice(1,-1)}}
+// take one occurrence of u out: the control points are worked back from both ends and meet in the middle (the inverse of insertion)
+function remove(cp,u){const p=cp.deg,P=cp.p,U=full(cp);let r=U.length-1;while(!near(U[r],u))r--;const N=U.slice();N.splice(r,1);const k=r-1,s=mult({...cp,knots:N.slice(1,-1)},u),lo=k-p+1,hi=k-s,A=[],B=[];
+ // in the curve without u: Q[i] = (1-a) A[i-1] + a A[i] for lo <= i <= hi; Q[i] = A[i] below, A[i-1] above
+ const al=i=>(u-N[i])/(N[i+p]-N[i]);A[lo-1]=P[lo-1];for(let i=lo;i<=hi;i++)A[i]=P[i].map((x,t)=>(x-(1-al(i))*A[i-1][t])/al(i));B[hi]=P[hi+1];for(let i=hi;i>=lo;i--)B[i-1]=P[i].map((x,t)=>(x-al(i)*B[i][t])/(1-al(i)));
+ const Q=[];for(let i=0;i<P.length-1;i++)Q.push(i<lo?P[i]:i>=hi?P[i+1]:i-lo<(hi-lo-1)/2?A[i]:hi-1-i<(hi-lo-1)/2?B[i]:A[i].map((x,t)=>(x+B[i][t])/2));return{...cp,p:Q,knots:N.slice(1,-1)}}
+function toggle(){const o=sel,c0=curve();if(!c0)return no();const i=idx(o),u=vals(c0)[i];if(!i||i===vals(c0).length-1)return say(o.name+': the end knots already have full multiplicity');snap();let cp=c0;const m=mult(cp,u);
+ if(m<cp.deg)for(let k=m;k<cp.deg;k++)cp=insert(cp,u);else{for(let k=1;k<m;k++)cp=remove(cp,u);const T=[...Array(41).keys()].map(q=>vals(cp).slice(-1)[0]*q/40);if(T.some(t=>Math.hypot(...sub(NC11.at(cp,t),NC11.at(c0,t)))>1e-6)){const n=o.v.length,E=vals(cp).slice(-1)[0];o.v=o.v.map((_,q)=>NC11.at(cp,E*q/(n-1)))}}
+ o.cp=cp;o.cpSig=sig11(o.v);dirty(o);changed();tell()}
+{const _d=draw;draw=function(){const r=_d.apply(this,arguments),cp=tool==='tweak'?curve():null;if(cp){const q=world(sel)(NC11.at(cp,vals(cp)[idx(sel)]));V.forEach(v=>{const w=v.c.clientWidth,h=v.c.clientHeight,s=w&&h&&proj(v,w,h).P(q);if(!s)return;const g=v.c.getContext('2d');g.save();g.strokeStyle='#ff5a5a';g.lineWidth=2;g.strokeRect(s[0]-5,s[1]-5,10,10);g.restore()})}return r}}
+return{step,toggle,set:(o,i)=>cur.set(o.name,i),info:()=>{const cp=curve();return cp?{i:idx(sel),mult:mult(cp,vals(cp)[idx(sel)]),ncp:cp.p.length}:null},reset:()=>cur.clear()}})();
+ctx66('Curve Direct Manip Tool',()=>tool==='tweak'&&!!sel&&sel.kind==='crvlist');
+
+// ================================================================ state for the comparison script, reset, and the key bindings
+E66.state=function(){const T=RT66.shown?RT66.tree():null,nm=id=>T.nodes.find(n=>n.id===id).name,M=SC.mixer66,fx=E66.fx();
+ return{rt:{shown:RT66.shown,mat:T?RT66.cur().name:null,nodes:T?T.nodes.map(n=>n.name):[],links:T?T.links.map(l=>nm(l.from)+'>'+nm(l.to)+'.'+l.port):[]},mx:{shown:MX66.shown,tracks:M?M.tracks.length:0,clips:M?M.tracks.flatMap((t,i)=>t.clips.map(c=>[i,c.name,c.src,c.start])):[]},
+  xe:{shown:XE66.shown,target:XE66.target},tl:{shown:TL66.shown,shader:TL66.shown&&TL66.shader()?TL66.shader().name:null,layers:TL66.shown&&TL66.shader()?(TL66.shader().layers||[]).length:0},ic:{shown:IC66.shown,clip:IC66.cur,paint:IC66.paint},br:{shown:BR66.shown,folder:BR66.folder,items:BR66.items()},
+  nv:{shown:NV66.shown,page:NV66.page},sdk:{shown:SDK66.shown,target:SDK66.target,rows:SDK66.rows},fx:{shown:FX66.shown,nodes:fx.nodes.map(n=>n.name)},fxv:{shown:FXV66.shown,size:FXV66.canvas()?[FXV66.canvas().width,FXV66.canvas().height]:null},we:{shown:WE66.shown,obj:WE66.obj,cols:WE66.cols,rows:WE66.rows},
+  ov:{shown:OV66.shown,list:OV66.list,locked:OV66.locked},ss:{shown:SS66.shown,results:SS66.results,hi:SS66.hi,ren:SS66.ren},exl:EXL66.lock,seq:{t:SQ66.t,playing:SQ66.playing},mp:{on:MP66.on,mode:MP66.mode},rp:RP66.state(),subd:Object.fromEntries(objs.map(o=>[o.name,E66.subLevel(o)])),
+  hulls:V.map(v=>v.hull66!==false),simp:E66.simp,knot:KN66.info(),hist:{list:H66.list,i:H66.i},ia:{shown:IA66.shown,obj:IA66.obj,only:IA66.only},panel:WP66.which,wcur:WP66.cur,tools:getComputedStyle($('#tools')).display!=='none',pv:(objs[0]&&objs[0].stack||[]).filter(q=>q.k==='byvol').map(q=>!!q.p.off66)}};
+E66.reset=function(){E66.mixReset();SC.mixer66=SC.fx66=null;SC.clips66=[];MP66.end();E66.simp=false;V.forEach(v=>{delete v.hull66});delete E41.SCENEMAT.rt66;[E41.SCENEMAT.shader,E41.SCENEMAT.progid]=E41.SHADERS.phong;
+ [SQ66,RP66,H66,KN66,EXL66,SS66,RT66,IC66,FX66,BR66,NV66,SDK66,MX66,WE66,OV66,WP66].forEach(m=>m.reset());FLOATS.filter(q=>/66$/.test(q)).forEach(q=>{$(q).style.display='none'})};
+// a new or opened scene starts with an empty mixer, no clips, Fx operators, shots or reference planes, and Scene_Material's default tree
+{const _c=cmd;cmd=function(P,label){const f=_c.apply(this,arguments);return f&&P==='File'&&label==='New Scene'?()=>{f();E66.reset();draw()}:f}}
+{const _o=openScene;openScene=function(){const old=objs,r=_o.apply(this,arguments);if(objs!==old){E66.reset();draw()}return r}}
+unv66('scene files','the mixer, image clips, Fx tree, shots and reference planes are kept only in the open session: a saved scene file does not hold them (render trees, texture layers, expressions and weights are saved: they live on the objects)');
+
+const act66=v=>V.find(q=>q.d.classList.contains('act'))||V[1];
+Object.entries({
+ 'View Shortcuts':{'Render Tree':RT66.open,'Animation Mixer':MX66.open,'Expression Editor':XE66.open,'Texture Layer Editor':TL66.open,'Image Clip Viewer':()=>IC66.open(),Browser:BR66.open,Netview:NV66.open,'SDK Explorer':SDK66.open,'Fx Tree':FX66.open,'Fx Viewer':FXV66.open,'Weight Editor':WE66.open},
+ 'Object View':{Help:()=>act('Help','Softimage Help'),Update:OV66.update},
+ 'Scene Search':{Help:()=>act('Help','Softimage Help'),Rename:SS66.rename,'Select All':SS66.selectAll,Update:SS66.update},
+ 'Scene Explorer':{Application:()=>{explorer('Application');say('Explorer scope: Application')},'Refresh All':EXL66.refreshAll,Update:EXL66.update,'Reset Layout':EXL66.resetLayout},
+ 'Curve Direct Manip Tool':{'Goto Next Knot':()=>KN66.step(1),'Goto Previous Knot':()=>KN66.step(-1),'Toggle Knot Bezier':KN66.toggle},
+ XSI:{'Switch to Panel Toolbar':()=>WP66.show('toolbar'),'Switch to Panel Weight':()=>WP66.show('weight'),'Change Subdivision Up':()=>subStep66(1),'Change Subdivision Down':()=>subStep66(-1),
+  'PolyMesh Hulls':()=>{const v=act66();v.hull66=v.hull66===false;draw();say('PolyMesh hulls '+(v.hull66?'shown':'hidden')+' in '+v.n)},'Simplified Wireframe Display':()=>{E66.simp=!E66.simp;draw();say('Simplified wireframe '+(E66.simp?'on':'off')+' for subdivided meshes')},
+  'Set Transient Reference Plane':()=>RP66.make(0),'Create Reference Plane':()=>RP66.make(1),'Inspect All Node Properties':()=>IA66.open(sel),'Next Inspected Node':()=>H66.step(1),'Previous Inspected Node':()=>H66.step(-1),
+  'Manipulate Tool':MP66.start,'Show Next Manipulator':()=>cycleManip66(1),'Show Previous Manipulator':()=>cycleManip66(-1),'Open Attachments':openAttachments66,'Paint Texture Tool':IC66.paintTool,'Show 3D Context Menu':ctxMenu66,
+  'Sequence First Frame':()=>SQ66.setT(1),'Sequence Last Frame':()=>SQ66.setT(SQ66.total()),'Sequence Next Frame':()=>SQ66.setT(SQ66.t+1),'Sequence Previous Frame':()=>SQ66.setT(SQ66.t-1),'Sequence Play Forwards':()=>SQ66.play(0),'Sequence Play in Real Time':()=>SQ66.play(1),'Sequence Stop':()=>SQ66.stop()}
+}).forEach(([kl,L])=>Object.entries(L).forEach(([n,f])=>K66(kl,n,e=>{f(e)})));
+{const x=KM28.X['XSI|Escape Pick Session'];K66('XSI','Escape Pick Session',e=>MP66.on?MP66.end():x(e))}
+
+// ================================================================ engine67.js: AfterImage's own stand-ins for Softimage's preset models (Get > Primitive >
+// Model > Skeleton / Biped / Quadruped / Body / Character / Face / Mesh) and for the Soccer Ball. Written by tools/gen67.py; hand-written shapes and figure.
+// NOT Softimage's models: every mesh is our own coarse box-modelled shape, every rig is our own figure. Taken from the measurements (results7b, results10):
+// object names, types, how many, the parent links as far as they can be worked out (letter f = the printed transforms fit one parent, m = several objects
+// share the place, o = guessed from the listing order), and overall boxes. No point, polygon or object position of the presets is used.
+// Differences on purpose: a chain's effector is always the child of its chain root here (where the original hangs it elsewhere: o.si67parent); constraints,
+// expressions, neutral poses and the small scalings of the originals (nulls .1, hands .5) are not rebuilt; names are unique in the whole scene
+// (Softimage lets a model and its mesh share one: Horse / Horse -> here Horse / Horse1, the original name in o.si67name).
+// ---------------------------------------------------------------- 1. a small box-modelling kit (all shapes below are drawn with it, by hand)
+// Build67: tubes of 8-point rings along a path, limbs pulled out of single polygons, groups of polygons pulled out or pressed in, Catmull-Clark
+// smoothing. Every operation keeps the mesh closed and made of quads.
+const E67={};
+const v67={add:(a,b)=>a.map((x,k)=>x+b[k]),sub:(a,b)=>a.map((x,k)=>x-b[k]),mul:(a,s)=>a.map(x=>x*s),dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+ un:a=>{const L=Math.hypot(...a)||1;return a.map(x=>x/L)}};
+E67.Build=class{
+ constructor(){this.v=[];this.f=[]}
+ pt(p){return this.v.push(p.slice())-1}
+ // section frame: n along the path, B = "up" laid square to n, A to the side; a, b are half sizes along A and B
+ frame(n,up){n=v67.un(n);const B=v67.un(v67.sub(up,v67.mul(n,v67.dot(up,n))));return[v67.cr(B,n),B,n]}
+ dirs(S,p0){return S.map((s,i)=>s.n||v67.sub((S[i+1]||s).c,(S[i-1]||(p0?{c:p0}:s)).c))}
+ // tube of 8-point rings. Section {c, w (half width), h (half height up), d (half height down, = h), t (width share of the top pair, .42), u (of the bottom pair), n}
+ // ring points: 0 side/up, 1 top, 2 top, 3 side/up, 4 side/down, 5 bottom, 6 bottom, 7 side/down; polygons k..k+1 of segment i: this.seg(i,k)
+ // (1 top, 5 bottom, 7 / 3 the sides, 0 / 2 the upper, 6 / 4 the lower slopes). Caps: three quads side by side.
+ tube(S,up){const D=this.dirs(S);this.r0=this.v.length;S.forEach((s,i)=>{const[A,B]=this.frame(D[i],up),h=s.h,d=s.d==null?h:s.d,t=s.t==null?.42:s.t,u=s.u==null?.42:s.u,q=s.q||.42;
+   [[1,q*h],[t,h],[-t,h],[-1,q*h],[-1,-q*d],[-u,-d],[u,-d],[1,-q*d]].forEach(([x,y])=>this.pt(s.c.map((c,k)=>c+A[k]*x*s.w+B[k]*y)))});
+  this.s0=this.f.length;const R=(i,k)=>this.r0+i*8+(k%8);for(let i=0;i<S.length-1;i++)for(let k=0;k<8;k++)this.f.push([R(i,k),R(i,k+1),R(i+1,k+1),R(i+1,k)]);
+  const C=[[6,7,0,1],[1,2,5,6],[2,3,4,5]];this.cap0=C.map(q=>this.f.push(q.map(k=>R(0,k)).reverse())-1);this.cap1=C.map(q=>this.f.push(q.map(k=>R(S.length-1,k)))-1);return this}
+ seg(i,k){return this.s0+i*8+k}
+ cen(l){return[0,1,2].map(k=>l.reduce((s,i)=>s+this.v[i][k],0)/l.length)}
+ // pull a limb out of quad fi: rectangular sections {c, a, b, n}. Returns {side:[section][4] polygon numbers, end}; side k lies between base corners k and k+1
+ limb(fi,S,up){let base=this.f[fi];const D=this.dirs(S,this.cen(base)),side=[];this.f[fi]=null;S.forEach((s,i)=>{const[A,B]=this.frame(D[i],s.up||up),c0=this.cen(base),
+   P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>s.c.map((c,k)=>c+A[k]*x*s.a+B[k]*y*s.b));let best=0,bd=1e30;
+   for(let r=0;r<4;r++){let e=0;for(let k=0;k<4;k++)e-=v67.dot(v67.un(v67.sub(this.v[base[k]],c0)),v67.un(v67.sub(P[(k+r)%4],s.c)));if(e<bd-1e-9){bd=e;best=r}}
+   const top=[0,1,2,3].map(k=>this.pt(P[(k+best)%4]));side.push(top.map((_,k)=>this.f.push([base[k],base[(k+1)%4],top[(k+1)%4],top[k]])-1));base=top});
+  return{side,end:this.f.push(base)-1}}
+ // the polygon of a list whose outward normal points most along d
+ facing(list,d){let b=-1,bd=-9;list.forEach(i=>{const l=this.f[i];if(!l)return;const n=v67.un(v67.cr(v67.sub(this.v[l[2]],this.v[l[0]]),v67.sub(this.v[l[3]],this.v[l[1]]))),q=v67.dot(n,d);if(q>bd){bd=q;b=i}});return b}
+ // move a connected group of polygons, with a wall of quads round it; fn(point, group centre, its mean normal) -> new point
+ region(ids,fn){const M=new Map(),E=new Map(),N=[0,0,0],all=new Set();ids.forEach(i=>{const l=this.f[i],n=v67.un(v67.cr(v67.sub(this.v[l[2]],this.v[l[0]]),v67.sub(this.v[l[3]],this.v[l[1]])));n.forEach((x,k)=>N[k]+=x);l.forEach((a,k)=>{all.add(a);E.set(a+'_'+l[(k+1)%4],[a,l[(k+1)%4]])})});
+  const n=v67.un(N),c=this.cen([...all]);all.forEach(a=>M.set(a,this.pt(fn(this.v[a],c,n))));ids.forEach(i=>this.f[i]=this.f[i].map(a=>M.get(a)));
+  E.forEach(([a,b])=>{if(!E.has(b+'_'+a))this.f.push([a,b,M.get(b),M.get(a)])});return ids}
+ done(){this.f=this.f.filter(Boolean);const used=new Map();this.f=this.f.map(l=>l.map(i=>{if(!used.has(i))used.set(i,used.size);return used.get(i)}));const v=[];used.forEach((n,o)=>v[n]=this.v[o]);this.v=v;return this}
+ smooth(n){this.done();for(let r=0;r<n;r++)[this.v,this.f]=E67.cc(this.v,this.f);return this}
+ // push points near c (radii r) along d: weight falls off as a bell
+ bump(c,r,d,both){const go=(c,d)=>{this.v=this.v.map(p=>{const e=((p[0]-c[0])/r[0])**2+((p[1]-c[1])/r[1])**2+((p[2]-c[2])/r[2])**2;if(e>9)return p;const w=Math.exp(-e);return p.map((x,k)=>x+d[k]*w)})};go(c,d);if(both)go([-c[0],c[1],c[2]],[-d[0],d[1],d[2]]);return this}
+ fit(lo,hi){const a=[1/0,1/0,1/0],b=a.map(x=>-x);this.v.forEach(p=>p.forEach((x,k)=>{a[k]=Math.min(a[k],x);b[k]=Math.max(b[k],x)}));const T=p=>p.map((x,k)=>Math.round((lo[k]+(x-a[k])/(b[k]-a[k])*(hi[k]-lo[k]))*1e5)/1e5);this.v=this.v.map(T);if(this.marks)Object.keys(this.marks).forEach(m=>this.marks[m]=T(this.marks[m]));return this}};
+// Catmull-Clark on a closed mesh
+E67.cc=(v,f)=>{const n=v.length,out=v.map(()=>[0,0,0]),val=v.map(()=>0),fp=f.map(l=>[0,1,2].map(k=>l.reduce((s,i)=>s+v[i][k],0)/l.length)),E=new Map();
+ f.forEach((l,i)=>l.forEach((a,k)=>{const b=l[(k+1)%l.length],key=a<b?a*1e6+b:b*1e6+a;if(!E.has(key))E.set(key,{a,b,F:[],id:0});E.get(key).F.push(i)}));
+ const nv=[...out],F=v.map(()=>[0,0,0]),R=v.map(()=>[0,0,0]);f.forEach((l,i)=>l.forEach(a=>{val[a]++;fp[i].forEach((x,k)=>F[a][k]+=x)}));
+ fp.forEach(p=>nv.push(p));E.forEach(e=>{const m=v[e.a].map((x,k)=>(x+v[e.b][k])/2);[e.a,e.b].forEach(a=>m.forEach((x,k)=>R[a][k]+=x));e.id=nv.push(m.map((x,k)=>(x*2+fp[e.F[0]][k]+fp[e.F[1]][k])/4))-1});
+ v.forEach((p,i)=>{const m=val[i];nv[i]=p.map((x,k)=>(F[i][k]/m+2*R[i][k]/m+(m-3)*x)/m)});
+ const nf=[];f.forEach((l,i)=>l.forEach((a,k)=>{const b=l[(k+1)%l.length],z=l[(k+l.length-1)%l.length],id=(p,q)=>E.get(p<q?p*1e6+q:q*1e6+p).id;nf.push([a,id(a,b),n+i,id(z,a)])}));return[nv,nf]};
+// closed shape of rows of points (each row nu points round an axis, nu even); both ends closed by quads that meet in one point
+E67.rows=(rows,lo,hi)=>{const B=new E67.Build(),nu=rows[0].length;rows.forEach(r=>r.forEach(p=>B.pt(p)));for(let j=0;j<rows.length-1;j++)for(let i=0;i<nu;i++)B.f.push([j*nu+i,j*nu+(i+1)%nu,(j+1)*nu+(i+1)%nu,(j+1)*nu+i]);
+ const a=B.pt(lo),b=B.pt(hi),t=(rows.length-1)*nu;for(let i=0;i<nu;i+=2){B.f.push([a,(i+2)%nu,i+1,i]);B.f.push([b,t+i,t+i+1,t+(i+2)%nu])}return B};
+E67.ball=(nu,nv,r)=>{const R=[];for(let j=1;j<nv;j++){const b=(j/nv-.5)*Math.PI;R.push(Array.from({length:nu},(_,i)=>{const a=i/nu*2*Math.PI;return[r*Math.cos(b)*Math.sin(a),r*Math.sin(b),r*Math.cos(b)*Math.cos(a)]}))}return E67.rows(R,[0,-r,0],[0,r,0])};
+const s67=(y,z,w,h,o)=>Object.assign({c:[0,y,z],w,h},o||{}),m67=(s,x)=>s*x;
+// ---------------------------------------------------------------- 2. people. Standing on y = 0, facing +Z
+// o: arms 'T' (straight out) or 'A' (hanging), woman, hair, level (smoothing)
+E67.person=function(o){const W=o.woman?1:0,B=new E67.Build(),Y=[0,1,0],Z=[0,0,1],sh=W?1.62:1.95,k=W?.88:1;
+ B.tube([{c:[0,9.35,-.05],w:1.62+.1*W,h:.72,d:.8,t:.2,u:.2},{c:[0,10.5,-.05],w:1.8+.14*W,h:.95,d:1.3},{c:[0,11.6,.0],w:1.62-.02*W,h:.95,d:.98},{c:[0,12.9,.05],w:1.42-.24*W,h:.9-.08*W,d:.78},{c:[0,14.2,.05],w:1.66-.24*W,h:1.12-.14*W,d:1},
+  {c:[0,15.5,0],w:sh,h:1.28-.15*W,d:1.12,q:.5},{c:[0,16.85,-.1],w:sh*.95,h:.85,d:.95,q:.5},{c:[0,17.35,-.12],w:1.08*k,h:.6,d:.68},{c:[0,17.75,-.05],w:.62*k,h:.6,d:.62},{c:[0,18.3,.05],w:.6*k,h:.62,d:.7},
+  {c:[0,18.42,.2],w:.72-.06*W,h:.92,d:.75,n:[0,1,.35]},{c:[0,18.95,.2],w:.86-.06*W,h:.92,d:1.05},{c:[0,19.55,.15],w:.9-.04*W,h:.88,d:1.15},{c:[0,20.15,.1],w:.84,h:.82,d:1.05},{c:[0,20.6,.02],w:.5,h:.5,d:.66}],Z);
+ const cap=B.cap0.slice(),capR=B.cen(B.f[cap[0]])[0]>0,sideR=B.cen(B.f[B.seg(5,7)])[0]>0;
+ for(const s of[1,-1]){const x=q=>s*q,leg=B.limb((s>0)===capR?cap[0]:cap[2],[{c:[x(.98),8.6,.02],a:.86+.03*W,b:1.02},{c:[x(1.02),7.1,.05],a:.76*k+.06*W,b:.88},{c:[x(1.02),5.55,.08],a:.52*k,b:.6},{c:[x(1.02),4.9,.02],a:.5*k,b:.56},
+    {c:[x(1.06),3.8,-.16],a:.54*k,b:.62},{c:[x(1.05),2.2,-.14],a:.38*k,b:.44},{c:[x(1.05),1.1,-.12],a:.34*k,b:.44},{c:[x(1.05),.55,-.12],a:.4*k,b:.56},{c:[x(1.05),0,-.12],a:.44*k,b:.62,n:[0,-1,0]}],Z);
+  // the foot comes out of the front of the last piece
+  B.limb(B.facing(leg.side[8],Z),[{c:[x(1.1),.36,.95],a:.5*k,b:.36},{c:[x(1.16),.26,1.75],a:.54*k,b:.26},{c:[x(1.14),.18,2.25],a:.4*k,b:.18}],Y);
+  const face=B.seg(5,(s>0)===sideR?7:3),q=W?.82:1,A=o.arms==='A'
+   ?[{c:[x(sh+.55),16.35,-.1],a:.72*q,b:.62*q,n:[s*.75,-.6,0]},{c:[x(sh+.95),15.4,-.1],a:.62*q,b:.6*q},{c:[x(sh+1.3),14,-.12],a:.54*q,b:.54*q},{c:[x(sh+1.62),12.85,-.12],a:.44*q,b:.44*q},{c:[x(sh+1.9),11.9,-.02],a:.48*q,b:.46*q},{c:[x(sh+2.4),10.2,.18],a:.32*q,b:.25*q},{c:[x(sh+2.52),9.75,.24],a:.4*q,b:.24*q},{c:[x(sh+2.68),9.1,.32],a:.46*q,b:.22*q},{c:[x(sh+2.8),8.5,.36],a:.42*q,b:.18*q},{c:[x(sh+2.84),7.95,.38],a:.3*q,b:.13*q}]
+   :[{c:[x(sh+.55),16.35,-.1],a:.78*q,b:.72*q},{c:[x(sh+1.35),16.4,-.1],a:.64*q,b:.64*q},{c:[x(sh+2.4),16.4,-.12],a:.56*q,b:.56*q},{c:[x(sh+3.4),16.38,-.14],a:.45*q,b:.45*q},{c:[x(sh+4.2),16.38,-.12],a:.5*q,b:.46*q},{c:[x(sh+5.7),16.38,-.06],a:.33*q,b:.25*q},{c:[x(sh+6.1),16.38,-.05],a:.42*q,b:.24*q},{c:[x(sh+6.75),16.36,-.04],a:.48*q,b:.22*q},{c:[x(sh+7.35),16.34,-.04],a:.44*q,b:.17*q},{c:[x(sh+7.95),16.3,-.04],a:.3*q,b:.12*q}],
+   arm=B.limb(face,A,A[1].c[1]<16?Z:Y),th=B.facing(arm.side[7],Z);
+  if(o.arms==='A')B.limb(th,[{c:[x(sh+2.5),9.35,.92],a:.17*q,b:.17*q,n:[0,-.6,1]},{c:[x(sh+2.5),8.85,1.12],a:.14*q,b:.14*q},{c:[x(sh+2.52),8.45,1.18],a:.1*q,b:.1*q}],[1,0,0]);
+  else B.limb(th,[{c:[x(sh+6.62),16.3,.6],a:.2*q,b:.17*q,n:[s*.6,-.05,1]},{c:[x(sh+6.98),16.26,.88],a:.16*q,b:.14*q},{c:[x(sh+7.3),16.22,1.02],a:.1*q,b:.1*q}],Y)}
+ if(o.hair){const H=[];for(let i=11;i<14;i++)for(let j=0;j<8;j++)if(i>=13||(j!==1&&j!==0&&j!==2))H.push(B.seg(i,j));B.cap1.forEach(i=>H.push(i));B.region(H,(p,c,n)=>{const d=v67.un(v67.sub(p,[0,19.4,-.05]));return v67.add(p,v67.mul(d,o.hair))})}
+ B.done().smooth(o.level||1);
+ // face and chest, pushed out of the smoothed shape
+ const g=B.v.reduce((s,p)=>Math.max(s,p[1]>18.2&&p[1]<20&&Math.abs(p[0])<.2?p[2]:-9),-9);
+ B.bump([0,19.12,g],[.16,.24,.45],[0,-.04,.3]).bump([0,18.98,g],[.2,.12,.4],[0,0,.14]).bump([.33,19.42,g-.12],[.2,.14,.35],[0,0,-.17],1).bump([0,19.72,g],[.6,.12,.5],[0,0,.07]).bump([0,18.72,g],[.26,.08,.4],[0,0,.09]).bump([0,18.45,g],[.26,.14,.4],[0,0,.12]);
+ B.bump([.86,19.2,0],[.2,.28,.16],[.13,0,-.05],1);
+ if(W)B.bump([.68,15.05,1.1],[.62,.6,.8],[0,-.02,.5],1).bump([.75,10.4,-1.2],[.7,.7,.8],[0,0,-.18],1);else B.bump([.75,15.6,1.1],[.7,.45,.6],[0,0,.14],1).bump([.7,10.4,-1.2],[.6,.6,.7],[0,0,-.12],1);
+ B.marks={eye:[.36,19.42,Math.max(...B.v.filter(p=>Math.abs(p[0]-.36)<.14&&Math.abs(p[1]-19.42)<.14).map(p=>p[2]))]};return B};
+// head for the Face models: rows round a vertical axis, ears (and hair) pulled out, smoothed, then the features pushed in and out
+E67.head=function(woman){const W=woman?1:0,K=[ // height, half width, front, back
+  [-4.6,1.8-.35*W,1.0,2.2],[-3.6,1.5-.25*W,1.0,2.0],[-2.8,1.62-.2*W,1.9,2.05],[-2.35,1.9-.3*W,2.98,2.15],[-1.5,2.22-.27*W,3.02,2.5],[-.5,2.42-.17*W,3.05,2.95],[.6,2.52-.1*W,3.08,3.35],[1.7,2.55-.07*W,3.0,3.45],[2.7,2.4,2.7,3.2],[3.5,1.95,2.05,2.6],[4.05,1.3,1.25,1.75],[4.3,.7,.6,.9]],
+  nu=28,nv=26,at=t=>{const x=t*(K.length-1),i=Math.min(K.length-2,Math.floor(x)),u=x-i,P=j=>K[Math.max(0,Math.min(K.length-1,j))];return K[0].map((_,q)=>{const[a,b,c,d]=[P(i-1)[q],P(i)[q],P(i+1)[q],P(i+2)[q]];return .5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u)})};
+ const rows=[];for(let j=0;j<=nv;j++){const[y,w,f,b]=at(j/nv);rows.push(Array.from({length:nu},(_,i)=>{const a0=i/nu*2*Math.PI,a=a0-.28*Math.sin(a0)*(1+Math.cos(a0))/2,c=Math.cos(a),s=Math.sin(a),e=.88,cs=Math.sign(c)*Math.abs(c)**e,sn=Math.sign(s)*Math.abs(s)**e;return[w*sn,y,(c>0?f:b)*cs]}))}
+ const B=E67.rows(rows,[0,-4.7,-.4],[0,4.4,-.15]),n=1-.2*W,cen=B.f.map(l=>B.cen(l));
+ for(const s of[1,-1]){const ids=[];cen.forEach((c,i)=>{if(c[0]*s>1.8&&c[2]>-.95&&c[2]<.1&&c[1]>-.7&&c[1]<.8)ids.push(i)});
+  const sh=(sy,sz,dx,dz)=>B.region(ids,(p,c)=>[p[0]+s*dx,c[1]+(p[1]-c[1])*sy,c[2]+(p[2]-c[2])*sz+dz]);sh(.95,.7,.16,-.05);sh(1.3,1.35,.3,-.28);sh(1,1,.12,-.05);sh(.62,.6,-.02,0);sh(.8,.8,-.2,.05)}
+ if(W){const ids=[];cen.forEach((c,i)=>{if(i<nu*nv){const j=Math.floor(i/nu),k=Math.min(i%nu,nu-1-i%nu);if(j>=(k<2?21:k<5?20:k<7?18:k<9?17:5))ids.push(i)}else if(c[1]>0)ids.push(i)});
+  B.region(ids,(p,c)=>{const d=v67.un([p[0],Math.max(0,p[1])*.7,p[2]]);return v67.add(p,v67.mul(d,.3))});B.region(ids,(p,c)=>{const d=v67.un([p[0],Math.max(0,p[1])*.7,p[2]]);return v67.add([p[0],p[1]-(p[1]<-1?.35:0),p[2]],v67.mul(d,.14))})}
+ B.smooth(1)
+  .bump([.98,.62,2.9],[.55,.36,.8],[0,0,-.6],1).bump([.98,1.18,2.85],[.7,.2,.8],[0,-.04,.2-.12*W],1).bump([0,1.2,3],[.45,.3,.8],[0,0,.12])          // sockets, brow
+  .bump([0,.55,3.1],[.2,.55,1.1],[0,0,.34*n]).bump([0,.0,3.2],[.23,.42,1.1],[0,0,.42*n]).bump([0,-.42,3.4],[.27,.24,1.1],[0,-.04,.58*n])               // nose
+  .bump([.34,-.5,3.1],[.17,.17,.8],[.05,0,.3*n],1).bump([0,-.84,3.1],[.5,.14,.8],[0,0,-.06])                                                      // nostril wings
+  .bump([0,-1.24,3],[.52+.04*W,.15,.8],[0,.02,.1+.06*W]).bump([0,-1.45,3],[.7,.08,.8],[0,0,-.16]).bump([0,-1.66,3],[.44+.05*W,.17,.8],[0,-.02,.09+.06*W])  // lips
+  .bump([0,-1.98,2.9],[.5,.13,.8],[0,0,-.1]).bump([0,-2.4,2.7],[.6-.1*W,.34,.8],[0,-.03,.34-.1*W]).bump([1.45,-.3,2.2],[.5,.4,.7],[.05,0,.16],1).bump([1.45,-1.3,2],[.45,.45,.7],[-.08,0,-.1],1);
+ B.marks={eye:[.95,.6,2.36]};return B};
+E67.car=function(){const B=new E67.Build(),S=[]; // half ring: floor, sill, door, shoulder, roof edge as [x,y]
+ const add=(z,a)=>S.push([z,a]),arch=(z0,dir)=>{};
+ const body=(z,fl,x,bl,ro,xr)=>add(z,[[x*.72,fl],[x*.97,fl+.12],[x,Math.max((fl+bl)/2,fl+.35)],[x*.94,bl],[xr,ro]]);
+ // z (rear to front), floor height, half width, shoulder height, top height, half width of the top
+ body(-21.4,3.6,7.4,7.2,7.9,5.8);body(-20.9,2.3,8.8,7.9,8.7,6.3);body(-19.2,2,9.4,8.2,9.05,6.6);body(-16.7,2,9.65,8.3,9.15,6.6);body(-15.6,5.4,9.65,8.35,9.2,6.6);body(-13.8,6.9,9.65,8.4,9.3,6.5);body(-11.9,6.9,9.65,8.4,9.8,6.3);body(-10.1,5.4,9.6,8.4,10.8,6.05);body(-9,1.6,9.55,8.4,11.35,6);
+ body(-5.5,1.4,9.5,8.35,12.15,5.95);body(-1.5,1.4,9.5,8.3,12.28,5.95);body(2.2,1.4,9.5,8.2,12,5.9);body(5.2,1.4,9.55,8.1,10.6,6.15);body(8.6,1.6,9.6,8,8.75,6.7);body(9.7,5.4,9.65,7.95,8.6,6.7);body(11.4,6.9,9.65,7.85,8.45,6.6);body(14.9,6.6,9.65,7.5,8.1,6.4);body(16.7,5.2,9.6,7.2,7.8,6.3);
+ body(17.7,2,9.45,6.95,7.5,6.1);body(20.6,2,9.1,6.2,6.8,5.7);body(23,2.1,8.2,5.5,6,5.1);body(24.1,3,6.9,4.8,5.2,4.4);
+ S.forEach(([z,h])=>{h.forEach(p=>B.pt([p[0],p[1],z]));h.slice().reverse().forEach(p=>B.pt([-p[0],p[1],z]))});
+ const R=(i,k)=>i*10+k%10,seg=(i,k)=>i*10+k;for(let i=0;i<S.length-1;i++)for(let k=0;k<10;k++)B.f.push([R(i,k),R(i,k+1),R(i+1,k+1),R(i+1,k)]);
+ const n=S.length-1;for(let k=0;k<4;k++){B.f.push([R(0,k),R(0,9-k),R(0,8-k),R(0,k+1)]);B.f.push([R(n,k),R(n,k+1),R(n,8-k),R(n,9-k)])}
+ // smoothed first; polygon i of the cage is then polygons 4i .. 4i+3, and the glass, lamps and grille are pressed in with sharp edges
+ const FR=[1,2].map(k=>B.f.length-8+k*2+1);B.smooth(1);const inset=(ids,s,d)=>B.region(ids.flatMap(i=>[0,1,2,3].map(q=>i*4+q)),(p,c,m)=>p.map((x,k)=>c[k]+(x-c[k])*s-m[k]*d));
+ for(const k of[3,5]){inset([seg(10,k),seg(11,k)],.93,.2);inset([seg(8,k),seg(9,k)],.9,.2)}
+ inset([seg(12,4)],.94,.16);inset([seg(6,4),seg(7,4)],.94,.16);
+ for(const k of[2,6]){inset([seg(20,k)],.72,.2);inset([seg(0,k)],.72,.15)}inset([FR[0]],.86,.35);
+ return B.done()};
+// wheel: a turned profile about the X axis, outer side at +X, with five spokes left between pressed-in windows
+E67.wheel=function(){const P=[[-1.5,.55],[-1.5,1.7],[-1.25,2.05],[-1.6,2.3],[-1.9,2.8],[-1.7,3.15],[-.9,3.28],[.9,3.28],[1.7,3.15],[1.95,2.8],[1.75,2.35],[1.35,2.15],[1.15,2],[1.2,.75],[1.45,.62],[1.5,.35]],nu=30,
+  rows=P.map(([x,r])=>Array.from({length:nu},(_,i)=>{const a=i/nu*2*Math.PI;return[x,r*Math.cos(a),r*Math.sin(a)]})),B=E67.rows(rows,[-1.5,0,0],[1.52,0,0]);
+ for(let s=0;s<5;s++)B.region([1,2,3,4].map(i=>12*nu+s*6+i),(p,c)=>[p[0]-.7,c[1]+(p[1]-c[1])*.86,c[2]+(p[2]-c[2])*.86]);return B.done()};
+// ---------------------------------------------------------------- 3. animals. Head towards +Z, standing on y = 0
+const Y67=[0,1,0],Z67=[0,0,1];
+E67.both=(B,i,pair,fn)=>{const a=B.seg(i,pair[0]),b=B.seg(i,pair[1]),r=B.cen(B.f[a])[0]>0;fn(1,r?a:b);fn(-1,r?b:a)};
+const LOW67=[6,4],SIDE67=[7,3],HIGH67=[0,2];
+E67.horse=function(){const B=new E67.Build();
+ B.tube([s67(15.6,-8.7,1.2,1.3),s67(15.7,-7.9,2.3,2.5,{d:2.6}),s67(15.6,-5.8,2.95,2.95,{d:3.2}),s67(15.2,-3.4,2.85,2.85,{d:3.1}),s67(14.8,-.6,2.75,2.7,{d:3.1}),s67(14.6,2,2.8,2.9,{d:3.6}),s67(14.7,4.5,2.6,3.5,{d:3.6,t:.3}),s67(15.4,6.6,2.2,3.1,{d:3.4,n:[0,.35,1],t:.3}),
+  s67(17.2,8.6,1.45,2.35,{d:2.6,n:[0,.9,.8],t:.3}),s67(19.6,10.2,1.1,2,{d:1.9,n:[0,1,.6],t:.35}),s67(21.6,11.3,.95,1.6,{d:1.6,n:[0,1,.6],t:.4}),s67(22.4,12.35,1.05,1.2,{d:1.95,n:[0,.2,1]}),
+  s67(21.6,13.3,1.25,1.2,{d:2.5,n:[0,-.8,1]}),s67(20.4,14.2,1.1,1,{d:2.1,n:[0,-1,.9]}),s67(18.9,15.2,.8,.85,{d:1.15,n:[0,-1,.75]}),s67(17.7,16,.95,1.05,{d:1.2,n:[0,-1,.7]}),s67(16.9,16.45,.95,.95,{d:1.15,n:[0,-1,.6]}),s67(16.5,16.6,.7,.6,{d:.75,n:[0,-1,.6]})],Y67);
+ E67.both(B,2,LOW67,(s,f)=>{const L=B.limb(f,[{c:[s*1.85,11.6,-4.4],a:1.05,b:1.75},{c:[s*1.85,9.9,-4.7],a:.8,b:1.25},{c:[s*1.8,8.2,-5.9],a:.58,b:.82},{c:[s*1.8,6.7,-7],a:.46,b:.66},{c:[s*1.8,5.9,-7.1],a:.4,b:.5},{c:[s*1.8,3.3,-6.7],a:.33,b:.38},{c:[s*1.8,2.1,-6.5],a:.4,b:.46},{c:[s*1.8,1.35,-6.1],a:.34,b:.38},{c:[s*1.8,.85,-5.9],a:.52,b:.6},{c:[s*1.8,0,-5.6],a:.64,b:.78,n:[0,-1,0]}],Z67)});
+ E67.both(B,5,LOW67,(s,f)=>{B.limb(f,[{c:[s*1.7,11.2,4.7],a:.9,b:1.2},{c:[s*1.65,9.6,4.8],a:.66,b:.86},{c:[s*1.6,7.4,5.1],a:.46,b:.54},{c:[s*1.6,6.4,5.15],a:.48,b:.54},{c:[s*1.6,5.6,5.05],a:.38,b:.42},{c:[s*1.6,3.3,4.95],a:.33,b:.37},{c:[s*1.6,2.1,4.95],a:.4,b:.46},{c:[s*1.6,1.35,5.3],a:.34,b:.38},{c:[s*1.6,.85,5.5],a:.52,b:.6},{c:[s*1.6,0,5.75],a:.64,b:.78,n:[0,-1,0]}],Z67)});
+ B.limb(B.cap0[1],[{c:[0,16.6,-9.4],a:.42,b:.42,n:[0,.1,-1]},{c:[0,15.7,-10.15],a:.5,b:.45,n:[0,-1,-.4]},{c:[0,13.4,-10.5],a:.72,b:.62},{c:[0,10.6,-10.6],a:.78,b:.7},{c:[0,8,-10.3],a:.55,b:.5},{c:[0,6.4,-10],a:.2,b:.2}],Z67);
+ E67.both(B,10,HIGH67,(s,f)=>B.limb(f,[{c:[s*.55,22.9,11.5],a:.3,b:.24,n:[s*.15,1,.05]},{c:[s*.68,23.5,11.6],a:.3,b:.2},{c:[s*.7,24.4,11.75],a:.08,b:.07}],Z67));
+ B.region([7,8,9,10].map(i=>B.seg(i,1)),p=>{const n=v67.un([0,.62,-.78]),h=Math.max(.12,Math.min(1.25,(p[2]-6.2)*.55));return[p[0]*.35,p[1]+n[1]*h,p[2]+n[2]*h]});
+ return B.done().smooth(1).bump([1,21.8,13.2],[.4,.35,.5],[.16,0,0],1).bump([2.3,12.6,-5.6],[1.2,2.4,1.9],[.45,0,-.25],1).bump([1.9,11.6,-6.6],[1.2,1.8,1.4],[0,0,-.7],1).bump([2,12.6,4.8],[1,2,1.5],[.35,0,.2],1).bump([.62,17.2,17],[.22,.25,.3],[-.1,0,-.12],1)};
+E67.bull=function(){const B=new E67.Build();
+ B.tube([s67(10.2,-10.7,1.2,1.4),s67(10.1,-9.9,2.3,2.5,{d:2.8}),s67(9.9,-7.4,2.9,2.7,{d:3.3}),s67(9.5,-4,2.95,2.6,{d:3.6}),s67(9.3,-.5,3.15,2.8,{d:4.1}),s67(9.4,2.8,3.25,3.6,{d:4.4}),s67(9.7,5.6,3.05,4.3,{d:4.5,t:.36}),s67(10,7.6,2.4,3.6,{d:3.9,n:[0,.05,1]}),
+  s67(10.4,9.1,1.8,2.7,{d:2.7,n:[0,.1,1]}),s67(10.9,10.1,1.45,1.7,{d:1.9,n:[0,-.1,1]}),s67(10.5,11.1,1.4,1.45,{d:1.75,n:[0,-.6,1]}),s67(9.4,12.1,1.2,1.25,{d:1.5,n:[0,-.9,1]}),s67(8.2,13.1,1.25,1.1,{d:1.2,n:[0,-1,1]}),s67(7.6,13.6,1,.85,{d:.95,n:[0,-1,1]})],Y67);
+ E67.both(B,2,LOW67,(s,f)=>{B.limb(f,[{c:[s*2,6.8,-6.1],a:1,b:1.7},{c:[s*1.95,5.4,-6.6],a:.72,b:1.1},{c:[s*1.9,4.1,-7.8],a:.52,b:.72},{c:[s*1.9,3.4,-7.9],a:.46,b:.58},{c:[s*1.9,2,-7.6],a:.4,b:.46},{c:[s*1.9,1.2,-7.4],a:.5,b:.56},{c:[s*1.9,.7,-7.1],a:.56,b:.66},{c:[s*1.9,0,-6.9],a:.66,b:.82,n:[0,-1,0]}],Z67)});
+ E67.both(B,5,LOW67,(s,f)=>{B.limb(f,[{c:[s*2,6,4.6],a:.95,b:1.3},{c:[s*1.95,4.9,4.7],a:.72,b:.92},{c:[s*1.9,3.7,4.9],a:.55,b:.64},{c:[s*1.9,3,4.9],a:.48,b:.54},{c:[s*1.9,1.9,4.8],a:.42,b:.47},{c:[s*1.9,1.2,4.9],a:.5,b:.56},{c:[s*1.9,.7,5.1],a:.56,b:.66},{c:[s*1.9,0,5.3],a:.66,b:.82,n:[0,-1,0]}],Z67)});
+ B.limb(B.cap0[1],[{c:[0,11.6,-11.3],a:.3,b:.3,n:[0,.1,-1]},{c:[0,10.6,-12],a:.24,b:.24,n:[0,-1,-.3]},{c:[0,7.5,-12.4],a:.2,b:.2},{c:[0,5,-12.5],a:.2,b:.2},{c:[0,4.2,-12.5],a:.5,b:.45},{c:[0,3.2,-12.5],a:.5,b:.45},{c:[0,2.4,-12.4],a:.12,b:.12}],Z67);
+ E67.both(B,9,HIGH67,(s,f)=>{B.limb(f,[{c:[s*1.5,12.4,10.7],a:.42,b:.42,n:[s,.35,0]},{c:[s*2.5,12.7,10.9],a:.38,b:.38,n:[s,.3,.2]},{c:[s*3.35,13.3,11.4],a:.3,b:.3,n:[s*.5,.9,.4]},{c:[s*3.5,14.3,11.8],a:.2,b:.2},{c:[s*3.35,15.1,12],a:.06,b:.06}],Y67)});
+ E67.both(B,8,SIDE67,(s,f)=>{B.limb(f,[{c:[s*1.95,11.3,9.5],a:.22,b:.38,n:[s,.05,-.2]},{c:[s*2.6,11.2,9.3],a:.2,b:.5},{c:[s*3.2,11,9.1],a:.08,b:.14}],Y67)});
+ return B.done().smooth(1).bump([0,5.3,6],[.5,1.6,2.6],[0,-.5,0]).bump([2.3,7.8,-7],[1.2,2,1.8],[.4,0,-.4],1).bump([2.3,7.6,4.8],[1,1.8,1.6],[.3,0,.2],1).bump([.95,8.6,13],[.4,.4,.4],[.12,0,.05],1).bump([1.15,10.9,11.3],[.4,.35,.45],[.2,0,.05],1)};
+E67.trex=function(){const B=new E67.Build();
+ B.tube([s67(20.4,-47.2,.25,.3),s67(20.2,-40,.8,.95),s67(20.2,-31,1.5,1.8),s67(20.6,-22,2.4,3),s67(21.4,-13,3.5,4.5),s67(22.2,-5.5,4.4,5.7,{d:6}),s67(22.4,1,4.6,5.9,{d:6.6}),s67(22.5,7.5,4.4,5.3,{d:6.3}),s67(23.6,12.5,3.6,4.6,{d:5,n:[0,.5,1]}),s67(26.3,15.8,2.6,3.7,{d:3.7,n:[0,1,.8]}),s67(29.2,17.8,2.3,3.1,{d:3,n:[0,.9,1]}),
+  s67(30.9,20.2,3.1,3.7,{d:3.2,n:[0,.2,1]}),s67(31.3,23.5,3.7,4.3,{d:3}),s67(31.1,26.8,3.1,3.9,{d:2.3,n:[0,-.1,1]}),s67(30.8,30.2,2.5,3.5,{d:1.9,n:[0,-.1,1]}),s67(30.5,33.6,2.1,2.9,{d:1.7,n:[0,-.1,1]}),s67(30.3,35,1.3,1.8,{d:1.2,n:[0,-.1,1]})],Y67);
+ E67.both(B,5,LOW67,(s,f)=>{const x=s*4.9,L=B.limb(f,[{c:[s*4.3,18.8,-.8],a:2.1,b:4,n:[s*.35,-1,.2]},{c:[x,15.6,1.4],a:1.9,b:3.2},{c:[x,12.6,3],a:1.5,b:2.2},{c:[x,9.6,.6],a:1.15,b:1.7},{c:[x,6.8,-2],a:.85,b:1.15},{c:[x,4.4,-1.6],a:.8,b:.95},{c:[x,2.1,-.4],a:.95,b:1.05},{c:[x,0,-.1],a:1.15,b:1.25,n:[0,-1,0]}],Z67),q=L.side[7];
+  const toe=(d,l)=>{const u=v67.un(d),o=[x,0,-.1],P=(t,y)=>[o[0]+u[0]*t,y,o[2]+u[2]*t];B.limb(B.facing(q,d),[{c:P(2.3,.85),a:.72,b:.75},{c:P(2.3+l*.55,.6),a:.62,b:.55},{c:P(2.3+l*.8,.45),a:.42,b:.4},{c:P(2.3+l,.15),a:.1,b:.12}],Y67)};
+  toe([0,0,1],3.8);toe([s,0,.75],2.6);toe([-s,0,.75],2.6);toe([0,0,-1],1)});
+ E67.both(B,8,LOW67,(s,f)=>B.limb(f,[{c:[s*3.1,21,15.4],a:.75,b:.75,n:[s*.2,-.6,.7]},{c:[s*3.3,19.2,16.3],a:.55,b:.55,n:[0,-.6,.8]},{c:[s*3.2,18.9,18],a:.42,b:.42,n:[0,.1,1]},{c:[s*3.1,18.5,19.2],a:.42,b:.3},{c:[s*3,17.7,20.1],a:.1,b:.1}],Y67));
+ // lower jaw, open
+ B.limb(B.seg(11,5),[{c:[0,26.8,23],a:2.9,b:1.7,n:[0,-.5,1]},{c:[0,25.4,26],a:2.7,b:1.5,n:[0,-.4,1]},{c:[0,24.4,29.4],a:2.2,b:1.25},{c:[0,23.7,32.4],a:1.7,b:1.05},{c:[0,23.6,33.6],a:1,b:.6}],Y67);
+ return B.done().smooth(1).bump([4,18.5,0],[2,4.5,3.6],[1.1,0,0],1).bump([4.5,18,-3],[2,4,2.4],[0,0,-1.6],1).bump([4.5,17,3.4],[2,3.4,2.4],[0,0,1.2],1).bump([1.9,34.2,25.2],[.8,.8,1.5],[.3,1,0],1).bump([.8,32.6,32.4],[.5,.5,.8],[0,.35,0],1)};
+E67.lizard=function(){const B=new E67.Build(),S=[[.05,-3.82,.015,.015],[.07,-3.1,.045,.04],[.1,-2.4,.08,.07],[.15,-1.75,.125,.11],[.22,-1.25,.18,.15],[.27,-.95,.235,.175],[.3,-.6,.25,.185],[.33,-.15,.3,.2],[.36,.25,.285,.2],[.42,.5,.22,.185]];
+ B.tube([...S.map(([y,z,w,h])=>s67(y,z,w,h)),s67(.52,.72,.145,.15,{n:[0,.6,1]}),s67(.62,.88,.165,.14,{n:[0,.4,1]}),s67(.665,1.05,.235,.145,{n:[0,0,1]}),s67(.65,1.22,.2,.125,{n:[0,-.1,1]}),s67(.63,1.42,.12,.085,{n:[0,-.1,1]}),s67(.62,1.57,.06,.05,{n:[0,-.1,1]})],Y67);
+ const leg=(i,z,dir)=>E67.both(B,i,SIDE67,(s,f)=>{const L=B.limb(f,[{c:[s*.36,.33,z],a:.1,b:.09,n:[s,.1,0]},{c:[s*.58,.38,z+dir*.14],a:.075,b:.075,n:[s,-.2,dir*.4]},{c:[s*.68,.24,z+dir*.12],a:.055,b:.055,n:[s*.35,-1,-dir*.2]},{c:[s*.72,.1,z+dir*.02],a:.05,b:.05,n:[s*.3,-1,0]},{c:[s*.73,0,z+dir*.02],a:.075,b:.075,n:[0,-1,0]}],Z67),q=L.side[4],
+   toe=(d,l)=>{const u=v67.un(d),o=[s*.73,.0,z+dir*.02];B.limb(B.facing(q,d),[{c:[o[0]+u[0]*.12,.035,o[2]+u[2]*.12],a:.035,b:.03},{c:[o[0]+u[0]*l,.02,o[2]+u[2]*l],a:.012,b:.014}],Y67)};toe([s,0,.35],.27);toe([.3*s,0,1],.27);toe([.3*s,0,-1],.2)});
+ leg(5,-.78,-1);leg(8,.38,1);
+ return B.done().smooth(1).bump([.17,.77,1.1],[.07,.06,.08],[.03,.05,0],1)};
+E67.fish=function(){const B=new E67.Build();
+ B.tube([s67(0,-.98,.035,.1),s67(0,-.86,.06,.115),s67(0,-.6,.11,.2),s67(0,-.3,.165,.31),s67(0,.0,.2,.37),s67(0,.28,.2,.35),s67(0,.52,.17,.27),s67(-.01,.72,.115,.17),s67(-.02,.86,.055,.075),s67(-.02,.9,.03,.04)],Y67);
+ // tail: the end quad spreads into two lobes
+ const T=B.limb(B.cap0[1],[{c:[0,0,-1.07],a:.022,b:.13},{c:[0,0,-1.16],a:.018,b:.22}],Y67);
+ for(const s of[1,-1])B.limb(B.facing(T.side[1],[0,s,0]),[{c:[0,s*.36,-1.27],a:.014,b:.075,n:[0,s,-.8]},{c:[0,s*.52,-1.4],a:.006,b:.03,n:[0,s,-.8]}],[0,0,1]);
+ // back fin, belly fins
+ const fin=(ids,h,back,s)=>{B.region(ids,p=>[p[0]*.3,p[1]+s*h*.12,p[2]]);B.region(ids,(p,c)=>[p[0]*.6,p[1]+s*h*(.45+.35*(p[2]-c[2])/.45),p[2]-back*.5]);B.region(ids,(p,c)=>[p[0]*.35,p[1]+s*h*.4,c[2]+(p[2]-c[2])*.75-back*.5])};
+ fin([3,4,5].map(i=>B.seg(i,1)),.46,.3,1);fin([1,2].map(i=>B.seg(i,5)),.17,.12,-1);
+ E67.both(B,5,LOW67,(s,f)=>B.limb(f,[{c:[s*.2,-.16,.3],a:.075,b:.02,n:[s,-.35,-.4]},{c:[s*.34,-.22,.18],a:.12,b:.012,n:[s,-.3,-.9]},{c:[s*.47,-.27,-.02],a:.05,b:.006,n:[s,-.3,-1]}],Y67));
+ return B.done().smooth(1).bump([.12,.05,.68],[.05,.05,.06],[.035,0,0],1)};
+// ---------------------------------------------------------------- 4. Soccer Ball: our own layout with the measured 542 points / 540 polygons
+// A truncated icosahedron (60 corners, 90 edges, 32 panels). Each edge gets a middle point; each panel a ring of 2n points just inside its seam and one
+// middle point: 60 + 90 + 360 + 32 = 542 points; 2n seam quads + n inner quads per panel: 360 + 180 = 540 quads. Seams lie a little lower.
+E67.soccer=function(R){const v=[],f=[],[iv,jf]=ICO,I=iv.map(v67.un),id=new Map(),seam=R*.965,put=(p,r)=>v.push(v67.mul(v67.un(p),r))-1,
+  cor=(a,b)=>{const k=a+'_'+b;if(!id.has(k))id.set(k,put(I[a].map((x,q)=>x*2/3+I[b][q]/3),seam));return id.get(k)},mid=(a,b)=>{const k='m'+Math.min(a,b)+'_'+Math.max(a,b);if(!id.has(k))id.set(k,put(v67.add(v[a],v[b]),seam));return id.get(k)},P=[];
+ jf.forEach(l=>P.push(l.flatMap((a,i)=>{const b=l[(i+1)%3];return[cor(a,b),cor(b,a)]})));
+ I.forEach((n,a)=>{const nb=[...new Set(jf.filter(l=>l.includes(a)).flat())].filter(b=>b!==a),u=v67.un(v67.cr(n,Math.abs(n[1])<.9?[0,1,0]:[1,0,0])),w=v67.cr(n,u);P.push(nb.sort((x,y)=>Math.atan2(v67.dot(I[x],w),v67.dot(I[x],u))-Math.atan2(v67.dot(I[y],w),v67.dot(I[y],u))).map(b=>cor(a,b)))});
+ P.forEach(l=>{const c=[0,1,2].map(k=>l.reduce((s,i)=>s+v[i][k],0)/l.length),nn=v67.cr(v67.sub(v[l[1]],v[l[0]]),v67.sub(v[l[2]],v[l[1]]));if(v67.dot(nn,c)<0)l.reverse();
+  const o=l.flatMap((a,i)=>[a,mid(a,l[(i+1)%l.length])]),m=o.length,uc=v67.un(c),r=o.map(i=>put(v67.un(v[i]).map((x,k)=>x+(uc[k]-x)*.17),R)),z=put(uc,R);
+  o.forEach((a,i)=>f.push([a,o[(i+1)%m],r[(i+1)%m],r[i]]));for(let i=0;i<m;i+=2)f.push([z,r[(i+m-1)%m],r[i],r[i+1]])});return[v,f]};
+E67.DATA={"rigs":{"Skeleton - Man - Basic":{"m":"ManSkeletonBasic","b":[[-9.055,0.0,-0.674],[9.042,19.134,2.191]],"o":"Skeleton,n,-1,f;GlobalSRT,n,0,m;CONTROLS,n,1,m;COG,n,2,m;SpineRoot,r,2,m;Spine1,b,4,f;Spine2,b,5,f;Spine3,b,6,f;SpineEff,e,4,f;HeadRoot,r,8,f;Neck,b,9,f;Head,b,10,f;NeckEff,e,9,f;LRootShoulder,r,8,f;LShoulder,b,13,f;LShoulderEff,e,13,f;LArmRoot,r,15,f;LBicept,b,16,f;LForearm,b,17,f;LArmEff,e,16,f;LHandRoot,r,19,f;LHand,b,20,f;LHandEff,e,20,f;RRootShoulder,r,8,f;RShoulder,b,23,f;RShoulderEff,e,23,f;RArmRoot,r,25,f;RBicept,b,26,f;RForearm,b,27,f;RArmEff,e,26,f;RHandRoot,r,29,f;RHand,b,30,f;RHandEff,e,30,f;LLegRoot,r,4,f;LThigh,b,33,f;LShin,b,34,f;LFootEff,e,33,f;LRootFoot,r,36,f;LFoot,b,37,f;LToe,b,38,f;LToeEff,e,37,f;RLegRoot,r,4,f;RThigh,b,41,f;RShin,b,42,f;RFootEff,e,41,f;RRootFoot,r,44,f;RFoot,b,45,f;RToe,b,46,f;RToeEff,e,45,f"},"Skeleton - Man - Complete":{"m":"ManSkeleton_Complete","b":[[-9.82,0.0,-3.0],[9.823,19.803,6.734]],"o":"Skeleton,n,-1,f;GlobalSRT,n,0,m;CONTROLS,n,1,m;COG,n,2,m;SpineRoot,r,2,m;Spine01,b,4,f;Spine02,b,5,f;Spine03,b,6,f;SpineEffector,e,4,f;LShoulderRoot,r,8,f;LShoulder,b,9,f;LShoulderEffector,e,9,f;LArmRoot,r,11,f;LBicept,b,12,m;LForearm,b,13,f;LArmUpVector,p,12,m;RShoulderRoot,r,8,f;RShoulder,b,16,f;RShoulderEffector,e,16,f;RArmRoot,r,18,f;RBicept,b,19,f;RForearm,b,20,f;RArmUpVector,p,19,f;NeckRoot,r,8,f;neck,b,23,f;head,b,24,f;AdamApple,n,25,f;CEyeBrow,n,25,f;Forehead,n,25,f;LCEyebrow,n,25,f;LCheek,n,25,f;LCheekFix,n,25,f;LEye,n,25,f;LEyebrow,n,25,f;LMouthCorner,n,25,f;LNostril,n,25,f;NoseFix,n,25,f;Nosetip,n,25,f;RCEyebrow,n,25,f;RCheek,n,25,f;RCheekFix,n,25,f;REye,n,25,f;REyebrow,n,25,f;RMouthCorner,n,25,f;RNostril,n,25,f;UnderNose,n,25,f;UpperJaw,n,25,f;CTopLip,n,46,f;LTopLip,n,46,f;RTopLip,n,46,f;LowJaw,r,25,f;JawBone,b,50,f;RLowLip,n,51,f;LLowLip,n,51,f;CLowLip,n,51,f;RJaw,n,51,f;LJaw,n,51,f;JawEff,e,50,f;HeadEffector,e,23,f;LLegRoot,r,4,f;LThigh,b,59,f;LShin,b,60,f;RLegRoot,r,4,f;RThigh,b,62,f;RShin,b,63,f;RLegUpVector,p,4,f;LLegUpVector,p,4,f;LArmEffector,e,2,m;LHandRoot,r,67,f;LHand,b,68,f;LPinkyRoot,r,69,f;LPinky1,b,70,f;LPinky2,b,71,f;LPinky3,b,72,f;LPinkyEffector,e,70,f;LThumbRoot,r,69,f;LThumb1,b,75,f;LThumb2,b,76,f;LThumb3,b,77,f;LThumbEffector,e,75,f;LRingRoot,r,69,f;LRing1,b,80,f;LRing2,b,81,f;LRing3,b,82,f;LRingEffector,e,80,f;LMiddleRoot,r,69,f;LMiddle1,b,85,f;LMiddle2,b,86,f;LMiddle3,b,87,f;LMiddleEffector,e,85,f;LIndexRoot,r,69,f;LIndex1,b,90,f;LIndex2,b,91,f;LIndex3,b,92,f;LIndexEffector,e,90,f;LHandEffector,e,68,f;LLegEffector,e,2,m;LFootRoot,r,96,f;LFoot,b,97,f;LToe,b,98,f;LToeEffector,e,97,f;RArmEffector,e,2,m;RHandRoot,r,101,f;RHand,b,102,f;RPinkyRoot,r,103,f;RPinky1,b,104,f;RPinky2,b,105,f;RPinky3,b,106,f;RPinkyEffector,e,104,f;RRingRoot,r,103,f;RRing1,b,109,f;RRing2,b,110,f;RRing3,b,111,f;RRingEffector,e,109,f;RThumbRoot,r,103,f;RThumb1,b,114,f;RThumb2,b,115,f;RThumb3,b,116,f;RThumbEffector,e,114,f;RIndexRoot,r,103,f;RIndex1,b,119,f;RIndex2,b,120,f;RIndex3,b,121,f;RIndexEffector,e,119,f;RMiddleRoot,r,103,f;RMiddle1,b,124,f;RMiddle2,b,125,f;RMiddle3,b,126,f;RMiddleEffector,e,124,f;RHandEffector,e,102,f;RLegEffector,e,2,m;RFootRoot,r,130,f;RFoot,b,131,f;RToe,b,132,f;RToeEffector,e,131,f"},"Skeleton - Woman - Basic":{"m":"WomanSkeleton_Basic","b":[[-9.057,0.0,-0.692],[9.044,19.03,2.141]],"o":"Skeleton,n,-1,f;GlobalSRT,n,0,m;CONTROLS,n,1,m;COG,n,2,m;SpineRoot,r,2,m;Spine1,b,4,f;Spine2,b,5,f;Spine3,b,6,f;SpineEff,e,4,f;HeadRoot,r,8,f;Neck,b,9,f;Head,b,10,f;NeckEff,e,9,f;LRootShoulder,r,8,f;LShoulder,b,13,f;LShoulderEff,e,13,f;LArmRoot,r,15,f;LBicept,b,16,f;LForearm,b,17,f;LArmEff,e,16,f;LHandRoot,r,19,f;LHand,b,20,f;LHandEff,e,20,f;RRootShoulder,r,8,f;RShoulder,b,23,f;RShoulderEff,e,23,f;RArmRoot,r,25,f;RBicept,b,26,f;RForearm,b,27,f;RArmEff,e,26,f;RHandRoot,r,29,f;RHand,b,30,f;RHandEff,e,30,f;LLegRoot,r,4,f;LThigh,b,33,f;LShin,b,34,f;LFootEff,e,33,f;LRootFoot,r,36,f;LFoot,b,37,f;LToe,b,38,f;LToeEff,e,37,f;RLegRoot,r,4,f;RThigh,b,41,f;RShin,b,42,f;RFootEff,e,41,f;RRootFoot,r,44,f;RFoot,b,45,f;RToe,b,46,f;RToeEff,e,45,f"},"Skeleton - Woman - Complete":{"m":"WomanSkeleton_Complete","b":[[-9.82,0.0,-2.998],[9.821,19.707,6.734]],"o":"Skeleton,n,-1,f;GlobalSRT,n,0,m;CONTROLS,n,1,m;COG,n,2,m;SpineRoot,r,2,m;Spine01,b,4,f;Spine02,b,5,f;Spine03,b,6,f;SpineEffector,e,4,f;LShoulderRoot,r,8,f;LShoulder,b,9,f;LShoulderEffector,e,9,f;LArmRoot,r,11,f;LBicept,b,12,m;LForearm,b,13,f;LArmUpVector,p,12,m;RShoulderRoot,r,8,f;RShoulder,b,16,f;RShoulderEffector,e,16,f;RArmRoot,r,18,f;RBicept,b,19,f;RForearm,b,20,f;RArmUpVector,p,19,f;NeckRoot,r,8,f;neck,b,23,f;head,b,24,f;AdamApple,n,25,f;CEyeBrow,n,25,f;Forehead,n,25,f;LCEyebrow,n,25,f;LCheek,n,25,f;LCheekFix,n,25,f;LEye,n,25,f;LEyebrow,n,25,f;LMouthCorner,n,25,f;LNostril,n,25,f;NoseFix,n,25,f;Nosetip,n,25,f;RCEyebrow,n,25,f;RCheek,n,25,f;RCheekFix,n,25,f;REye,n,25,f;REyebrow,n,25,f;RMouthCorner,n,25,f;RNostril,n,25,f;UnderNose,n,25,f;UpperJaw,n,25,f;CTopLip,n,46,f;LTopLip,n,46,f;RTopLip,n,46,f;LowJaw,r,25,f;JawBone,b,50,f;RLowLip,n,51,f;LLowLip,n,51,f;CLowLip,n,51,f;RJaw,n,51,f;LJaw,n,51,f;JawEff,e,50,f;HeadEffector,e,23,f;LLegRoot,r,4,f;LThigh,b,59,f;LShin,b,60,f;RLegRoot,r,4,f;RThigh,b,62,f;RShin,b,63,f;RLegUpVector,p,4,f;LLegUpVector,p,4,f;LArmEffector,e,2,m;LHandRoot,r,67,f;LHand,b,68,f;LPinkyRoot,r,69,f;LPinky1,b,70,f;LPinky2,b,71,f;LPinky3,b,72,f;LPinkyEffector,e,70,f;LThumbRoot,r,69,f;LThumb1,b,75,f;LThumb2,b,76,f;LThumb3,b,77,f;LThumbEffector,e,75,f;LRingRoot,r,69,f;LRing1,b,80,f;LRing2,b,81,f;LRing3,b,82,f;LRingEffector,e,80,f;LMiddleRoot,r,69,f;LMiddle1,b,85,f;LMiddle2,b,86,f;LMiddle3,b,87,f;LMiddleEffector,e,85,f;LIndexRoot,r,69,f;LIndex1,b,90,f;LIndex2,b,91,f;LIndex3,b,92,f;LIndexEffector,e,90,f;LHandEffector,e,68,f;LLegEffector,e,2,m;LFootRoot,r,96,f;LFoot,b,97,f;LToe,b,98,f;LToeEffector,e,97,f;RArmEffector,e,2,m;RHandRoot,r,101,f;RHand,b,102,f;RPinkyRoot,r,103,f;RPinky1,b,104,f;RPinky2,b,105,f;RPinky3,b,106,f;RPinkyEffector,e,104,f;RRingRoot,r,103,f;RRing1,b,109,f;RRing2,b,110,f;RRing3,b,111,f;RRingEffector,e,109,f;RThumbRoot,r,103,f;RThumb1,b,114,f;RThumb2,b,115,f;RThumb3,b,116,f;RThumbEffector,e,114,f;RIndexRoot,r,103,f;RIndex1,b,119,f;RIndex2,b,120,f;RIndex3,b,121,f;RIndexEffector,e,119,f;RMiddleRoot,r,103,f;RMiddle1,b,124,f;RMiddle2,b,125,f;RMiddle3,b,126,f;RMiddleEffector,e,124,f;RHandEffector,e,102,f;RLegEffector,e,2,m;RFootRoot,r,130,f;RFoot,b,131,f;RToe,b,132,f;RToeEffector,e,131,f"},"Biped - Box":{"m":"Biped_Box","b":[[-9.592,0.0,-1.099],[9.592,17.939,1.093]],"o":"GlobalSRT,c,-1,f;UpperBody,p,0,m;LThigh,p,1,f;LForeleg,p,2,f;LFoot,p,3,f;LFoot1,p,4,f;RThigh,p,1,f;RForeleg,p,6,f;RFoot,p,7,f;RFoot1,p,8,f;Lumbar0,p,1,f;Lumbar1,p,10,f;Lumbar2,p,11,f;Chest,p,12,f;LShoulder,p,13,f;LBicep,p,14,f;LForearm,p,15,f;LHand,p,16,f;LThumb1,p,17,f;LThumb2,p,18,f;LThumb3,p,19,f;LIndex1,p,17,f;LIndex2,p,21,f;LIndex3,p,22,f;LMiddle1,p,17,f;LMiddle2,p,24,f;LMiddle3,p,25,f;LRing1,p,17,f;LRing2,p,27,f;LRing3,p,28,f;LPinky1,p,17,f;LPinky2,p,30,f;LPinky3,p,31,f;Neck,p,13,f;Head,p,33,f;RShoulder,p,13,f;RBicep,p,35,f;RForearm,p,36,f;RHand,p,37,f;RPinky1,p,38,f;RPinky2,p,39,f;RPinky3,p,40,f;RRing1,p,38,f;RRing2,p,42,f;RRing3,p,43,f;RMiddle1,p,38,f;RMiddle2,p,45,f;RMiddle3,p,46,f;RIndex1,p,38,f;RIndex2,p,48,f;RIndex3,p,49,f;RThumb1,p,38,f;RThumb2,p,51,f;RThumb3,p,52,f"},"Biped - SI|3D Skeleton":{"m":"Biped_SI3DSkeleton","b":[[-9.851,0.0,-1.191],[9.851,19.107,2.193]],"o":"GlobalSRT,c,-1,f;UpperBody,n,0,m;LLegRoot,r,1,f;LThigh,b,2,f;LShin,b,3,f;LFootEff,e,4,f;LRootFoot,r,5,f;LFoot,b,6,m;LToe,b,7,f;LToeEff,e,8,f;RLegRoot,r,1,f;RThigh,b,10,f;RShin,b,11,f;RFootEff,e,12,f;RRootFoot,r,13,f;RFoot,b,14,m;RToe,b,15,f;RToeEff,e,16,f;SpineRoot,r,1,f;Lumber1,b,18,f;Lumber2,b,19,f;Lumber3,b,20,f;Chest,b,21,f;ChestEffector,e,22,f;HeadRoot,r,23,f;Neck,b,24,f;Head,b,25,f;NeckEff,e,26,f;LRootShoulder,r,23,f;LShoulder,b,28,f;LShoulderEff,e,29,f;LArmRoot,r,30,f;LBicep,b,31,m;LForearm,b,32,f;LArmEff,e,33,f;LHandRoot,r,34,f;LHand,b,35,m;LHandEffector,e,36,f;LThumbRoot,r,37,f;LThumb1,b,38,f;LThumb2,b,39,f;LThumb3,b,40,f;LThumbEffector,e,41,f;LPinkyRoot,r,37,f;LPinky1,b,43,f;LPinky2,b,44,f;LPinky3,b,45,f;LPinkyEffector,e,46,f;LRingRoot,r,37,f;LRing1,b,48,f;LRing2,b,49,f;LRing3,b,50,f;LRingEffector,e,51,f;LMiddleRoot,r,37,f;LMiddle1,b,53,f;LMiddle2,b,54,f;LMiddle3,b,55,f;LMiddleEffector,e,56,f;LIndexRoot,r,37,f;LIndex1,b,58,f;LIndex2,b,59,f;LIndex3,b,60,f;LIndexEffector,e,61,f;RRootShoulder,r,23,f;RShoulder,b,63,f;RShoulderEff,e,64,f;RArmRoot,r,65,f;RBicep,b,66,m;RForearm,b,67,f;RArmEff,e,68,f;RHandRoot,r,69,f;RHand,b,70,m;RHandEffector,e,71,f;RThumbRoot,r,72,f;RThumb1,b,73,f;RThumb2,b,74,f;RThumb3,b,75,f;RThumbEffector,e,76,f;RIndexRoot,r,72,f;RIndex1,b,78,f;RIndex2,b,79,f;RIndex3,b,80,f;RIndexEffector,e,81,f;RMiddleRoot,r,72,f;RMiddle1,b,83,f;RMiddle2,b,84,f;RMiddle3,b,85,f;RMiddleEffector,e,86,f;RRingRoot,r,72,f;RRing1,b,88,f;RRing2,b,89,f;RRing3,b,90,f;RRingEffector,e,91,f;RPinkyRoot,r,72,f;RPinky1,b,93,f;RPinky2,b,94,f;RPinky3,b,95,f;RPinkyEffector,e,96,f"},"Biped - Skeleton":{"m":"Biped_Skeleton","b":[[-9.851,0.0,-1.191],[9.851,19.107,2.193]],"o":"GlobalSRT,c,-1,f;UpperBody,n,0,m;LLegRoot,r,1,f;LThigh,b,2,f;LShin,b,3,f;LFootEff,e,2,f;LRootFoot,r,5,f;LFootBone1,b,6,m;LFootBone2,b,7,f;LToeEff,e,6,m;RLegRoot,r,1,f;RThigh,b,10,f;RShin,b,11,f;RFootEff,e,10,f;RRootFoot,r,13,f;RFootBone1,b,14,m;RFootBone2,b,15,f;RToeEff,e,14,m;SpineRoot,r,1,f;Spine1,b,18,f;Spine2,b,19,f;Spine3,b,20,f;Chest,b,21,f;ChestEffector,e,18,f;HeadRoot,r,23,f;Neck,b,24,f;Head,b,25,f;NeckEff,e,24,f;LRootShoulder,r,23,f;LShoulder,b,28,f;LShoulderEff,e,28,f;LArmRoot,r,30,f;LBicep,b,31,m;LForearm,b,32,f;LArmEff,e,31,m;LHandRoot,r,34,f;LHand,b,35,m;LHandEffector,e,35,m;LThumbRoot,r,37,f;LThumb1,b,38,f;LThumb2,b,39,f;LThumb3,b,40,f;LThumbEffector,e,38,f;LPinkyRoot,r,37,f;LPinky1,b,43,f;LPinky2,b,44,f;LPinky3,b,45,f;LPinkyEffector,e,43,f;LRingRoot,r,37,f;LRing1,b,48,f;LRing2,b,49,f;LRing3,b,50,f;LRingEffector,e,48,f;LMiddleRoot,r,37,f;LMiddle1,b,53,f;LMiddle2,b,54,f;LMiddle3,b,55,f;LMiddleEffector,e,53,f;LIndexRoot,r,37,f;LIndex1,b,58,f;LIndex2,b,59,f;LIndex3,b,60,f;LIndexEffector,e,58,f;RRootShoulder,r,23,f;RShoulder,b,63,f;RShoulderEff,e,63,f;RArmRoot,r,65,f;RBicep,b,66,m;RForearm,b,67,f;RArmEff,e,66,m;RHandRoot,r,69,f;RHand,b,70,m;RHandEffector,e,70,m;RThumbRoot,r,72,f;RThumb1,b,73,f;RThumb2,b,74,f;RThumb3,b,75,f;RThumbEffector,e,73,f;RIndexRoot,r,72,f;RIndex1,b,78,f;RIndex2,b,79,f;RIndex3,b,80,f;RIndexEffector,e,78,f;RMiddleRoot,r,72,f;RMiddle1,b,83,f;RMiddle2,b,84,f;RMiddle3,b,85,f;RMiddleEffector,e,83,f;RRingRoot,r,72,f;RRing1,b,88,f;RRing2,b,89,f;RRing3,b,90,f;RRingEffector,e,88,f;RPinkyRoot,r,72,f;RPinky1,b,93,f;RPinky2,b,94,f;RPinky3,b,95,f;RPinkyEffector,e,93,f"},"Biped - Rig":{"m":"Biped_Rig","b":[[-9.929,-0.334,-10.323],[9.929,18.809,1.304]],"o":"GlobalSRT,c,-1,f;UpperBody,c,0,o;Hip,c,1,f;HipPlate,c,2,m;SpineStart,n,3,f;spinecurve,c,3,f;SpineVertebra,q,5,m;SpineVertebra1,q,5,m;SpineVertebra2,q,5,m;ChestBone,c,3,f;RShoulderRoot,r,9,f;RShoulder,b,10,f;RShoulderEff,e,10,f;RRoot,r,12,f;RBicep,b,13,f;RForearm,b,14,f;RArmEff,e,13,f;RHandRoot,r,16,f;RHand,b,17,f;RPinkyRoot,r,18,f;RPinky1,b,19,o;RPinky2,b,20,o;RPinky3,b,21,o;RPinkyEffector,e,19,f;RRingRoot,r,18,f;RRing1,b,24,o;RRing2,b,25,o;RRing3,b,26,o;RRingEffector,e,24,f;RMiddleRoot,r,18,f;RMiddle1,b,29,o;RMiddle2,b,30,o;RMiddle3,b,31,o;RMiddleEffector,e,29,f;RIndexRoot,r,18,f;RIndex1,b,34,o;RIndex2,b,35,o;RIndex3,b,36,o;RIndexEffector,e,34,f;RThumbRoot,r,18,f;RThumb1,b,39,o;RThumb2,b,40,o;RThumb3,b,41,o;RThumbEffector,e,39,f;RHand_grab,q,18,f;RHandEffector,e,17,f;RArmUpV,c,9,o;LShoulderRoot,r,9,f;LShoulder,b,47,f;LShoulderEff,e,47,f;LRoot,r,49,f;LBicep,b,50,f;LForearm,b,51,f;LArmEff,e,50,f;LHandRoot,r,53,f;LHand,b,54,f;LPinkyRoot,r,55,f;LPinky1,b,56,o;LPinky2,b,57,o;LPinky3,b,58,o;LPinkyEffector,e,56,f;LRingRoot,r,55,f;LRing1,b,61,o;LRing2,b,62,o;LRing3,b,63,o;LRingEffector,e,61,f;LMiddleRoot,r,55,f;LMiddle1,b,66,o;LMiddle2,b,67,o;LMiddle3,b,68,o;LMiddleEffector,e,66,f;LIndexRoot,r,55,f;LIndex1,b,71,o;LIndex2,b,72,o;LIndex3,b,73,o;LIndexEffector,e,71,f;LThumbRoot,r,55,f;LThumb1,b,76,o;LThumb2,b,77,o;LThumb3,b,78,o;LThumbEffector,e,76,f;LHand_grab,q,55,f;LHandEffector,e,54,f;LArmUpV,c,9,o;Head,c,9,o;TopDepth,n,84,f;NeckBase,n,9,f;BaseDepth,n,86,f;spinecurve1,c,9,f;TopVertebra,q,88,m;NeckVertebra,q,88,m;NeckVertebra1,q,88,m;LRoot1,r,3,f;LThigh,b,92,f;LShin,b,93,f;LlegEff,e,92,f;LFootRoot,r,95,f;LFootBone1,b,96,f;LFootBone2,b,97,f;LFootEff,e,96,f;LlegUpV,c,3,o;RRoot1,r,3,f;RThigh,b,101,f;RShin,b,102,f;RlegEff,e,101,f;RFootRoot,r,104,f;RFootBone1,b,105,f;RFootBone2,b,106,f;RFootEff,e,105,f;RlegUpV,c,2,o;HipDepth,n,2,m;Chest,c,1,o;SpineEnd,n,111,f;ChestDepth,n,112,m;LeftFoot,c,0,o;LeftTip,c,114,o;LeftRoll,c,115,o;LPivotBase,n,115,f;LFootGuide1,n,117,f;LFootGuide2,n,118,m;LFootGuide3,n,119,f;LFootBind1,c,120,m;LToeOffset1,c,121,m;LFootBind2,c,122,m;LFootUpV2,n,122,m;LPlacePivot,n,118,m;LPivotRight,n,118,m;LPivotLeft,n,118,m;LFootUpV1,n,118,m;RightFoot,c,0,o;RightTip,c,129,o;RightRoll,c,130,o;RPivotBase,n,130,f;RFootGuide1,n,132,f;RFootGuide2,n,133,m;RFootGuide3,n,134,f;RFootBind1,c,135,m;RToeOffset1,c,136,m;RFootBind2,c,137,m;RFootUpV2,n,137,m;RPlacePivot,n,133,m;RPivotRight,n,133,m;RPivotLeft,n,133,m;RFootUpV1,n,133,m"},"Quadruped - Rig":{"m":"Quadruped_Rig","b":[[-2.556,-0.268,-9.251],[2.556,9.193,9.216]],"o":"GlobalSRT,c,-1,f;UpperBody,c,0,o;Hip,c,1,f;HipPlate,c,2,m;SpineStart,n,3,f;spinecurve,c,3,f;TopVertebra,q,5,m;RShoulderRoot,r,6,f;RShoulder,b,7,f;RShoulderEff,e,7,f;RRoot,r,9,f;RThigh,b,10,f;RShin,b,11,f;RlegEff,e,10,f;RFootRoot,r,13,f;RFootBone1,b,14,f;RFootBone2,b,15,f;RFootBone3,b,16,f;RFootEff,e,14,f;RlegUpV,c,6,o;LShoulderRoot,r,6,f;LShoulder,b,20,f;LShoulderEff,e,20,f;LRoot,r,22,f;LThigh,b,23,f;LShin,b,24,f;LlegEff,e,23,f;LFootRoot,r,26,f;LFootBone1,b,27,f;LFootBone2,b,28,f;LFootBone3,b,29,f;LFootEff,e,27,f;LlegUpV,c,6,o;HeadRoot,r,6,f;Neck,b,33,f;Head,b,34,f;HeadEff,e,33,f;Vertebra,q,5,m;Vertebra1,q,5,m;Vertebra2,q,5,m;BLLegRoot,r,3,f;BLFemur,b,40,f;BLTibia,b,41,f;BLMetarsal,b,42,f;BLLegEff,e,40,f;BLFootRoot,r,44,f;BLFootBone1,b,45,f;BLFootBone2,b,46,f;BLFootBone3,b,47,f;BLFootEff,e,45,f;BLUpVectorParent,n,40,f;BLUpVector,c,50,f;BLkneeGuide,n,40,f;BLtarsusGuide,n,40,f;BRLegRoot,r,3,f;BRFemur,b,54,f;BRTibia,b,55,f;BRMetarsal,b,56,f;BRLegEff,e,54,f;BRFootRoot,r,58,f;BRFootBone1,b,59,f;BRFootBone2,b,60,f;BRFootBone3,b,61,f;BRFootEff,e,59,f;BRUpVectorParent,n,54,f;BRUpVector,c,64,f;BRkneeGuide,n,54,f;BRtarsusGuide,n,54,f;root,r,3,o;bone,b,68,f;eff,e,68,f;root1,r,70,f;bone1,b,71,f;eff1,e,71,f;root2,r,73,f;bone2,b,74,f;eff2,e,74,f;tailctrl2,s,74,f;tailctrl_upv2,n,77,f;springtarget2,n,74,f;tailctrl1,s,71,f;tailctrl_upv1,n,80,f;springtarget1,n,71,f;tailcurve,c,68,f;tailcurve_crv,c,68,f;root3,r,68,f;Tail1,b,85,f;Tail2,b,86,f;Tail3,b,87,f;Tail4,b,88,f;Tail5,b,89,f;Tail6,b,90,f;Tail7,e,85,f;tailctrl,s,68,f;tailctrl_upv,n,93,f;springtarget,n,68,f;HipDepth,n,2,m;Chest,c,1,o;SpineEnd,n,97,f;ChestDepth,n,98,m;BLeftFoot,c,0,o;BLeftTip,c,100,o;BLeftRoll,c,101,o;BLeftExtension,c,102,m;BLPivotBase,n,101,f;BLFootGuide1,n,104,f;BLFootGuide2,n,105,m;BLFootGuide3,n,106,f;BLFootGuide4,n,107,f;BLFootBind1,c,108,m;BLToeOffset1,c,109,m;BLFootBind2,c,110,m;BLToeOffset2,c,111,m;BLFootBind3,c,112,m;BLFootUpV3,n,112,m;BLFootUpV2,n,110,m;BLPlacePivot,n,105,m;BLPivotRight,n,105,m;BLPivotLeft,n,105,m;BLFootUpV1,n,105,m;baseNull,n,100,f;lastboneUpV,n,100,f;BRightFoot,c,0,o;BRightTip,c,122,o;BRightRoll,c,123,o;BRightExtension,c,124,m;BRPivotBase,n,123,f;BRFootGuide1,n,126,f;BRFootGuide2,n,127,m;BRFootGuide3,n,128,f;BRFootGuide4,n,129,f;BRFootBind1,c,130,m;BRToeOffset1,c,131,m;BRFootBind2,c,132,m;BRToeOffset2,c,133,m;BRFootBind3,c,134,m;BRFootUpV3,n,134,m;BRFootUpV2,n,132,m;BRPlacePivot,n,127,m;BRPivotRight,n,127,m;BRPivotLeft,n,127,m;BRFootUpV1,n,127,m;baseNull1,n,122,f;lastboneUpV1,n,122,f;LeftFoot,c,0,o;LeftTip,c,144,o;LeftRoll,c,145,o;LPivotBase,n,145,f;LFootGuide1,n,147,f;LFootGuide2,n,148,m;LFootGuide3,n,149,f;LFootGuide4,n,150,f;LFootBind1,c,151,m;LToeOffset1,c,152,m;LFootBind2,c,153,m;LToeOffset2,c,154,m;LFootBind3,c,155,m;LFootUpV3,n,155,m;LFootUpV2,n,153,m;LPlacePivot,n,148,m;LPivotRight,n,148,m;LPivotLeft,n,148,m;LFootUpV1,n,148,m;RightFoot,c,0,o;RightTip,c,163,o;RightRoll,c,164,o;RPivotBase,n,164,f;RFootGuide1,n,166,f;RFootGuide2,n,167,m;RFootGuide3,n,168,f;RFootGuide4,n,169,f;RFootBind1,c,170,m;RToeOffset1,c,171,m;RFootBind2,c,172,m;RToeOffset2,c,173,m;RFootBind3,c,174,m;RFootUpV3,n,174,m;RFootUpV2,n,172,m;RPlacePivot,n,167,m;RPivotRight,n,167,m;RPivotLeft,n,167,m;RFootUpV1,n,167,m"}},"meshes":{"Body - Man":{"m":"Man","p":[["Man",[[-9.8568,0.0011,-1.6133],[9.8568,20.2932,2.038]]]]},"Body - Woman":{"m":"Woman","p":[["Woman",[[-9.8568,-0.0334,-1.2575],[9.8568,20.2844,1.9489]]]]},"Character - Man":{"m":"Man_Character","p":[["Character",[[-9.8991,0.031,-1.5944],[9.8519,20.4262,2.1813]]],["left_eye",[[-0.12,-0.1327,-0.0416],[0.12,0.1327,0.0995]]],["left_highlight",[[-0.0462,-0.0129,0.0694],[-0.0165,0.0171,0.099]]],["right_eye",[[-0.12,-0.1327,-0.0416],[0.12,0.1327,0.0995]]],["right_highlight",[[-0.0418,-0.0116,0.0682],[-0.0128,0.0183,0.0972]]]]},"Mesh - Bull":{"m":"Bull","p":[["Bull",[[-3.4298,0.0641,-13.144],[3.4298,14.4913,12.8438]]]]},"Mesh - Car":{"m":"Car","p":[["Car",[[-9.6762,1.3144,-21.4658],[9.6762,12.2871,24.2632]]],["Wheel_Front_L",[[5.9754,-0.0367,9.9332],[10.1168,6.5231,16.4932]]],["Wheel_Front_R",[[-10.1168,-0.0367,9.9332],[-5.9754,6.5231,16.4932]]],["Wheel_Rear_L",[[5.9754,-0.0367,-16.1468],[10.1168,6.5231,-9.5868]]],["Wheel_Rear_R",[[-10.1168,-0.0367,-16.1468],[-5.9754,6.5231,-9.5868]]]]},"Mesh - Fish":{"m":"Fish","p":[["Fish",[[-0.4827,-0.3708,-1.3526],[0.4827,0.8958,0.8948]]]]},"Mesh - Horse":{"m":"Horse","p":[["Horse",[[-3.4086,0.004,-10.3531],[3.4086,23.9041,16.6219]]]]},"Mesh - Lizard":{"m":"Lizard","p":[["Lizard",[[-0.9887,-0.0296,-3.8183],[0.9887,0.8043,1.5883]]]]},"Mesh - Male":{"m":"Male","p":[["Man",[[-5.4873,-0.0447,-1.4832],[5.4873,20.9473,1.9509]]]]},"Mesh - T.rex":{"m":"Trex","p":[["Trex",[[-7.2291,-0.0831,-47.2795],[7.2291,34.8909,34.0767]]]]},"Face - Man":{"m":"Man_Face"},"Face - Woman":{"m":"Woman_Face"}},"ball":{"n":"SoccerBall","r":9.4362}};
+// ---------------------------------------------------------------- 5. rigs: measured names, types and parents on our own figure
+// The figure: standing height = 1, arms out. Segment lengths are the usual textbook shares of body height (upper arm .186, forearm .146, hand .108,
+// half shoulder width .129, knee .285, hip .530, foot .152 ...), the bends are our own; nothing here is read from a Softimage position. The whole rig is
+// then stretched along X, Y and Z (each side of the origin on its own) so that the box around all object centres is the measured one.
+E67.HUM=(()=>{const F={thumb:[.012,.028,[.022,.018,.015]],index:[.05,.019,[.027,.017,.013]],middle:[.052,.006,[.03,.019,.014]],ring:[.05,-.007,[.027,.018,.013]],pinky:[.045,-.019,[.02,.013,.011]]},
+  X={sh:.129,el:.315,wr:.461},spine=[[0,.565,-.012],[0,.635,-.03],[0,.715,-.037],[0,.785,-.028],[0,.845,-.014]],chest=[0,.73,-.037],mix=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t);
+ const J={spine:()=>spine,head:()=>[[0,.845,-.014],[0,.888,-.012],[0,.952,-.006]],shoulder:s=>[[s*.022,.838,-.02],[s*X.sh,.836,-.012]],arm:s=>[[s*X.sh,.836,-.012],[s*X.el,.834,-.024],[s*X.wr,.832,-.014]],
+  hand:s=>[[s*X.wr,.832,-.014],[s*(X.wr+.055),.83,-.014]],leg:s=>[[s*.055,.53,-.012],[s*.066,.285,.002],[s*.076,.045,-.022]],foot:s=>[[s*.076,.045,-.022],[s*.08,.014,.07],[s*.082,.008,.118]],jaw:()=>[[0,.925,.006],[0,.893,.056]],
+  finger:(s,n)=>{const[x,z,L]=F[n],th=n==='thumb',P=[[X.wr+x,.83,-.014+z]];L.forEach(l=>{const q=P[P.length-1];P.push(th?[q[0]+l*.72,q[1]-l*.2,q[2]+l*.62]:[q[0]+l,q[1]-l*.05,q[2]+l*(z-.004)*4])});return P.map(p=>[s*p[0],p[1],p[2]])}};
+ const FACE={adamapple:[0,.872,.022],ceyebrow:[0,.95,.062],forehead:[0,.972,.054],lceyebrow:[.012,.95,.06],leyebrow:[.027,.95,.052],lcheek:[.024,.916,.05],lcheekfix:[.034,.928,.036],leye:[.018,.94,.05],lmouthcorner:[.015,.902,.053],lnostril:[.008,.918,.062],
+  nosefix:[0,.938,.064],nosetip:[0,.92,.074],undernose:[0,.913,.064],upperjaw:[0,.907,.052],ctoplip:[0,.906,.066],ltoplip:[.008,.906,.062],clowlip:[0,.9,.065],llowlip:[.008,.9,.061],ljaw:[.022,.892,.042]};
+ // place of an object that is no chain element
+ const at=n=>{const l=n.toLowerCase();if(FACE[l])return FACE[l];const m=l.match(/^([lr])(eft|ight)?(.*)$/),s=m&&m[1]==='l'?1:-1;
+  if(m&&m[1]==='r'&&FACE['l'+m[3]]&&!m[2])return[-FACE['l'+m[3]][0],...FACE['l'+m[3]].slice(1)];const k=m?m[3]:l,L=J.leg(s),T=J.foot(s);let q;
+  if(/^(skeleton|globalsrt|controls|spinecurve1?)$/.test(l))return'origin';
+  if(/^(cog|upperbody|hip|spinestart)$/.test(l))return l==='cog'?spine[0]:[0,.6,-.02];if(l==='hipplate')return spine[0];
+  if(l==='hipdepth')return[0,.65,-.033];if(l==='chestdepth')return[0,.685,-.036];if(/^(chestbone|chest|spineend)$/.test(l))return chest;
+  if((q=l.match(/^spinevertebra(\d?)$/)))return mix([0,.6,-.02],chest,(+(q[1]||0)+1)/4);
+  if(/^(head|topvertebra)$/.test(l))return[0,.945,-.008];if((q=l.match(/^neckvertebra(\d?)$/)))return mix(spine[4],[0,.945,-.008],(+(q[1]||0)+1)/3);
+  if(l==='neckbase')return spine[4];if(l==='basedepth')return[0,.875,-.013];if(l==='topdepth')return[0,.915,-.01];
+  if(!m)return null;
+  if(k==='armupvector')return[s*(X.el+.01),.83,-.15];if(k==='legupvector')return[s*.14,.37,.34];if(k==='armupv')return[s*X.sh,.836,-.31];if(k==='legupv')return[s*.055,.53,-.52];if(k==='hand_grab')return J.hand(s)[1];
+  if(/^(foot|roll|footguide3)$/.test(k))return T[0];if(/^(tip|footguide1|footbind2)$/.test(k))return T[2];if(/^(footguide2|footbind1|toeoffset1)$/.test(k))return T[1];
+  if(/^(pivotbase|placepivot)$/.test(k))return[s*.076,.005,-.05];if(k==='pivotright')return[s*.076-.025,.005,-.05];if(k==='pivotleft')return[s*.076+.025,.005,-.05];if(k==='footupv1')return[s*.076,.01,-.022];if(k==='footupv2')return[s*.08,-.02,.07];
+  return null};
+ // class of a chain from its bones' names -> joints
+ const chain=(bones)=>{const l=bones[0].toLowerCase(),s=l[0]==='r'?-1:1,q=l.match(/^[lr]?(thumb|index|middle|ring|pinky)/);if(q)return J.finger(s,q[1]);
+  if(/^(spine|lumber)/.test(l))return J.spine();if(l==='neck')return J.head();if(l==='jawbone')return J.jaw();for(const[re,k]of[[/shoulder/,'shoulder'],[/bicep/,'arm'],[/hand/,'hand'],[/thigh/,'leg'],[/foot/,'foot']])if(re.test(l))return J[k](s);return null};
+ // Biped - Box: each box runs from its joint to the next; [from, to, half height, half depth]
+ const box=n=>{const l=n.toLowerCase(),s=l[0]==='r'?-1:1,k=l.replace(/^[lr](?!umbar)/,'');let q;const S=(P,i,a,b)=>[P[i],P[i+1],a,b];if(l==='upperbody')return[spine[0],spine[1],.08,.05];
+  if((q=l.match(/^lumbar(\d)/)))return[mix(spine[0],chest,(+q[1]+1)/4),mix(spine[0],chest,(+q[1]+2)/4),.066+.004*q[1],.045];if(l==='chest')return[chest,spine[4],.09,.056];if(l==='neck')return S(J.head(),0,.026,.028);if(l==='head')return S(J.head(),1,.04,.052);
+  if((q=k.match(/^(thumb|index|middle|ring|pinky)(\d)/)))return S(J.finger(s,q[1]),q[2]-1,.0055,.006);
+  return{thigh:S(J.leg(s),0,.038,.042),foreleg:S(J.leg(s),1,.027,.031),foot:S(J.foot(s),0,.022,.026),foot1:S(J.foot(s),1,.012,.026),shoulder:S(J.shoulder(s),0,.026,.032),bicep:S(J.arm(s),0,.025,.027),forearm:S(J.arm(s),1,.02,.022),hand:S(J.hand(s),0,.01,.024)}[k]||null};
+ return{at,chain,box}})();
+// a four-legged figure of our own: height of the neck's upper end = 1, body along Z
+E67.QUAD=(()=>{const hip=[0,.765,-.3],wi=[0,.775,.31],mix=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),foot=(s,z)=>[[s*.2,.066,z],[s*.203,.044,z+.045],[s*.205,.028,z+.09],[s*.203,.02,z+.14]],
+  hind=s=>[[s*.105,.67,-.35],[s*.165,.43,-.3],[s*.2,.245,-.53],[s*.2,.066,-.56]],fore=s=>[[s*.1,.63,.42],[s*.165,.41,.31],[s*.2,.066,.33]],tail=[[0,.75,-.34],[0,.725,-.46],[0,.765,-.57],[0,.8,-.68]];
+ const at=n=>{const l=n.toLowerCase();let q;if(/^(globalsrt|spinecurve|tailcurve|tailcurve_crv)$/.test(l))return'origin';
+  if(/^(upperbody|hip|spinestart)$/.test(l))return hip;if(l==='hipplate')return[0,.73,-.31];if(l==='hipdepth')return mix(hip,wi,.38);if(l==='chestdepth')return mix(hip,wi,.56);if(/^(chest|spineend|topvertebra)$/.test(l))return wi;
+  if((q=l.match(/^vertebra(\d?)$/)))return mix(hip,wi,(+(q[1]||0)+1)/4);
+  if((q=l.match(/^tailctrl(\d?)$/))||(q=l.match(/^springtarget(\d?)$/)))return tail[+(q[1]||0)+1];if((q=l.match(/^tailctrl_upv(\d?)$/)))return v67.add(tail[+(q[1]||0)],[.11,0,0]);
+  if((q=l.match(/^(basenull|lastboneupv)(1?)$/))){const s=q[2]?-1:1;return q[1]==='basenull'?[s*.2,.245,-.9]:[s*.15,.46,-.93]}
+  if(!(q=l.match(/^(b?)([lr])(eft|ight)?(.*)$/)))return null;const s=q[2]==='l'?1:-1,H=hind(s),F=fore(s),z=q[1]?-.56:.33,T=foot(s,z),k=q[4];
+  if(/^upvector(parent)?$/.test(k))return[s*.105,.67,-1];if(k==='kneeguide')return H[1];if(k==='tarsusguide')return H[2];if(k==='legupv')return[s*.1,.63,1];
+  if(/^(foot|roll|extension|footguide4)$/.test(k))return T[0];if(/^(footguide3|footbind1|toeoffset1)$/.test(k))return T[1];if(/^(footguide2|footbind2|toeoffset2)$/.test(k))return T[2];if(/^(tip|footguide1|footbind3)$/.test(k))return T[3];
+  if(/^(pivotbase|placepivot)$/.test(k))return[s*.2,.002,z-.035];if(k==='pivotright')return[s*.2-.055,.002,z-.035];if(k==='pivotleft')return[s*.2+.055,.002,z-.035];if(k==='footupv1')return[s*.2,.015,z];if(k==='footupv2')return[s*.203,-.005,z+.045];if(k==='footupv3')return[s*.205,-.028,z+.09];return null};
+ const chain=(bones)=>{const l=bones[0].toLowerCase(),b=l[0]==='b'&&/^b[lr]/.test(l),s=(b?l[1]:l[0])==='r'?-1:1;let q;if((q=l.match(/^bone(\d?)$/)))return[tail[+(q[1]||0)],tail[+(q[1]||0)+1]];if(/^tail/.test(l))return tail;if(l==='neck')return[wi,[0,1,.41],[0,.955,.66]];
+  if(/femur/.test(l))return hind(s);if(/thigh/.test(l))return fore(s);if(/shoulder/.test(l))return[[s*.08,.775,.31],fore(s)[0]];if(/foot/.test(l))return foot(s,b?-.56:.33);return null};
+ return{at,chain,box:()=>null}})();
+// n + 1 points along a line of points, evenly by length (when the rig has another number of bones than our line has pieces)
+E67.along=(P,n)=>{if(P.length===n+1)return P;const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(...v67.sub(P[i],P[i-1])));return Array.from({length:n+1},(_,k)=>{const d=L[L.length-1]*k/n;let i=0;while(i<P.length-2&&L[i+1]<d)i++;const t=(d-L[i])/(L[i+1]-L[i]);return P[i].map((x,q)=>x+(P[i+1][q]-x)*t)})};
+E67.TYPE={n:'null',r:'root',b:'bone',e:'eff',c:'crvlist',p:'polymsh',q:'cube',s:'surfmsh'};
+E67.boxMesh=(lo,hi)=>({v:[[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,1,0],[1,1,0],[1,1,1],[0,1,1]].map(p=>p.map((t,k)=>t?hi[k]:lo[k])),f:[[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]});
+E67.rig=function(label,D){const O=D.o.split(';').map(s=>{const[n,t,p,h]=s.split(',');return{n,t,p:+p,h}}),FIG=/^Quadruped/.test(label)?E67.QUAD:E67.HUM,N=O.length,pos=Array(N).fill(null),chain=[];
+ // chains: root -> its bones; the effector is the one listed in the chain, or (hung elsewhere in the original) the one with the same name stem
+ const up=i=>{let p=O[i].p;while(p>=0&&O[p].t==='b')p=O[p].p;return p>=0&&O[p].t==='r'?p:-1};
+ O.forEach((o,i)=>{if(o.t==='r')chain[i]={bones:[],eff:-1};if(o.t==='b')chain[up(i)].bones.push(i)});
+ O.forEach((o,i)=>{if(o.t==='e'){const r=up(i);if(r>=0&&chain[r].eff<0){chain[r].eff=i;o.r=r}}});const stem=s=>s.toLowerCase().replace(/(root|effector|eff)$/,'');
+ O.forEach((o,i)=>{if(o.t==='e'&&o.r==null){const r=O.findIndex((q,k)=>q.t==='r'&&chain[k].eff<0&&stem(q.n)===stem(o.n));if(r<0)throw new Error('engine67: no chain for '+o.n);chain[r].eff=i;o.r=r}});
+ O.forEach((o,i)=>{if(o.t!=='r')return;const c=chain[i];c.J=E67.along(FIG.chain(c.bones.map(b=>O[b].n)),c.bones.length);pos[i]=c.J[0];c.bones.forEach((b,k)=>pos[b]=c.J[k]);pos[c.eff]=c.J[c.J.length-1]});
+ O.forEach((o,i)=>{if(pos[i])return;const b=o.t==='p'?FIG.box(o.n):null;if(b){o.box=b;pos[i]=b[0]}else pos[i]=FIG.at(o.n);if(!pos[i])throw new Error('engine67: no place for '+o.n);if(pos[i]==='origin')pos[i]=[0,0,0]});
+ // stretch onto the measured box
+ const lo=[0,1,2].map(k=>Math.min(...pos.map(p=>p[k]))),hi=[0,1,2].map(k=>Math.max(...pos.map(p=>p[k]))),fit=p=>p.map((x,k)=>x>0?x*D.b[1][k]/hi[k]:x<0?x*(D.b[0][k]<0?D.b[0][k]/lo[k]:0):0),H=D.b[1][1];
+ chain.forEach(c=>{if(c)c.J=c.J.map(fit)});const P=pos.map(fit),name=[];snap();
+ const top={kind:'group',name:uniq(D.m),v:[],f:[],members:[],model:true,pos:[0,0,0],rot:[0,0,0],scl:[1,1,1],stack:[],si67:label};objs.push(top);
+ const used=new Set(objs.map(o=>o.name)),free=b=>{let n=b,i=0;while(used.has(n))n=b+(++i);used.add(n);return n};O.forEach((o,i)=>name[i]=free(o.n));
+ const S=H*.011,wire=(segs,q)=>{const v=[],f=[];segs.forEach(l=>f.push(l.map(p=>v.push(p.map(x=>x*q))-1)));return{v,f,open:true}},X3=[[[-1,0,0],[1,0,0]],[[0,-1,0],[0,1,0]],[[0,0,-1],[0,0,1]]],
+  circ=(n,ax)=>Array.from({length:n+1},(_,i)=>{const a=i/n*2*Math.PI,c=Math.cos(a),s=Math.sin(a);return ax===0?[0,c,s]:ax===1?[s,0,c]:[c,s,0]}),kid=O.map(()=>[]);O.forEach((o,i)=>{if(o.p>=0)kid[o.p].push(i)});
+ const shape=(o,i)=>{const n=o.n.toLowerCase();if(o.t==='n')return wire(X3,S*(/upv|guide|pivot|null|spring|depth/.test(n)?.7:1));if(o.t==='r')return wire([...X3,circ(12,1)],S*.8);if(o.t==='e')return wire([...X3,circ(12,0)],S*.6);if(o.t==='b')return{v:[[0,0,0],[1,0,0]],f:[[0,1]],open:true};
+  if(o.t==='q')return E67.boxMesh([-1.3*S,-.7*S,-1.3*S],[1.3*S,.7*S,1.3*S]);
+  if(o.t==='s'){const nu=8,nv=6,R=[];for(let j=0;j<=nv;j++){const b=(j/nv-.5)*Math.PI;R.push(Array.from({length:nu},(_,k)=>[Math.cos(b)*Math.cos(k/nu*2*Math.PI),Math.sin(b),Math.cos(b)*Math.sin(k/nu*2*Math.PI)].map(x=>x*S*1.6)))}return{grid:R}}
+  if(o.t==='p'){if(!o.box)return E67.boxMesh([-1.4*S,-1.4*S,-1.4*S],[1.4*S,1.4*S,1.4*S]);const L=Math.hypot(...v67.sub(fit(o.box[1]),fit(o.box[0]))),a=o.box[2]*H,b=o.box[3]*H;return E67.boxMesh([L*.03,-b,-a],[L*.97,b,a])}
+  if(/curve/.test(n)){const tail=/tail/.test(n),K=tail?chain.find(c=>c&&/^tail1$/i.test(O[c.bones[0]].n)).J:n==='spinecurve1'?['ChestBone','NeckBase','NeckVertebra','NeckVertebra1','TopVertebra'].map(q=>P[O.findIndex(o=>o.n===q)])
+    :['SpineStart',...O.filter(o=>/^(spine)?vertebra\d?$/i.test(o.n)).map(o=>o.n),'SpineEnd'].map(q=>P[O.findIndex(o=>o.n===q)]);return wire([catmull(K,false,4)],1)}
+  const big=/^globalsrt$/.test(n)?17:/^(upperbody)$/.test(n)?13:/^(hip|chest)$/.test(n)?10.5:/^hipplate|chestbone/.test(n)?8.5:/^head$/.test(n)?7:/upv/.test(n)?1.6:/foot$/.test(n)?4.4:/roll|extension/.test(n)?3.4:2.2;
+  if(/upv/.test(n))return wire([[[0,1,0],[1,0,0],[0,-1,0],[-1,0,0],[0,1,0]],[[0,1,0],[0,0,1],[0,-1,0],[0,0,-1],[0,1,0]]],S*big);
+  if(/^(hipplate|chestbone)$/.test(n))return wire([[[-1,0,-.7],[1,0,-.7],[1,0,.7],[-1,0,.7],[-1,0,-.7]]],S*big);
+  if(/foot$/.test(n))return wire([[[-.6,0,-.7],[.6,0,-.7],[.6,0,2.1],[-.6,0,2.1],[-.6,0,-.7]]],S*big);
+  return wire([circ(24,/roll|extension|bind|offset|tip/.test(n)?0:1)],S*big)};
+ const made=O.map((o,i)=>{const T=E67.TYPE[o.t],kind={r:'null',b:'null',e:'null',q:'polymsh'}[o.t]||T,q={kind,name:name[i],...shape(o,i),pos:[0,0,0],rot:[0,0,0],scl:[1,1,1],stack:[],si67type:T};if(q.name!==o.n)q.si67name=o.n;if(q.grid){const R=q.grid;delete q.grid;q.v=[];q.f=[];setGrid(q,R,true,false)}
+  if(kind!=='null'&&kind!=='crvlist')q.rest=q.v.map(p=>p.slice());const par=o.t==='e'?o.r:o.p;q.parent=par<0?top.name:name[par];
+  if(par!==o.p)q.si67parent=o.p<0?top.name:name[o.p];if(o.h!=='f')q.si67parentguess=o.h==='m'?'several objects fit':'worked out from the listing order';
+  const c=chain[i];if(o.t==='r')q.chain={role:'root',dim:2,nrm:[0,0,1],bones:c.bones.map(b=>name[b]),eff:name[c.eff]};if(o.t==='b')q.chain={role:'bone',root:name[up(i)],length:1};if(o.t==='e')q.chain={role:'eff',root:name[o.r],last:name[chain[o.r].bones.slice(-1)[0]]};
+  objs.push(q);return q});
+ top.members=made.filter((q,i)=>O[i].p<0).map(q=>q.name);
+ made.forEach((q,i)=>{const t=O[i].t;if(t==='b'||t==='e')return;let M=I20();if(O[i].box)M=R19(boneRot13(fit(O[i].box[0]),fit(O[i].box[1]),/foot|thigh|foreleg|spine|lumbar|chest|neck|head|upperbody/i.test(O[i].n)?[-1,0,0]:[0,-1,0]));setG20(q,{pos:P[i],M});if(t==='r')rest19(q,chain[i].J,q.rot)});
+ made.forEach(dirty);return top};
+// ---------------------------------------------------------------- 6. the meshes of each preset, fitted to the measured boxes
+E67.PARTS={'Body - Man':()=>[E67.person({arms:'T',level:1})],'Body - Woman':()=>[E67.person({arms:'T',level:1,woman:1})],'Mesh - Male':()=>[E67.person({arms:'A',level:2})],'Mesh - Bull':()=>[E67.bull()],'Mesh - Fish':()=>[E67.fish()],
+ 'Mesh - Horse':()=>[E67.horse()],'Mesh - Lizard':()=>[E67.lizard()],'Mesh - T.rex':()=>[E67.trex()],
+ 'Mesh - Car':()=>[E67.car(),...[1,-1,1,-1].map(s=>{const w=E67.wheel();if(s<0){w.v=w.v.map(p=>[-p[0],p[1],p[2]]);w.f=w.f.map(l=>l.slice().reverse())}return w})],
+ 'Character - Man':()=>{const B=E67.person({arms:'T',level:2,hair:.16});return[B,E67.ball(16,10,1),E67.ball(8,6,1),E67.ball(16,10,1),E67.ball(8,6,1)]}};
+E67.CACHE={};
+E67.parts=function(label){if(E67.CACHE[label])return E67.CACHE[label];let L;const D=E67.DATA.meshes[label];
+ if(/^Face/.test(label)){const H=E67.head(/Woman/.test(label)),e=H.marks.eye;L=[{n:'face',v:H.v,f:H.f},...[1,-1].map(s=>{const b=E67.ball(16,10,.52);return{n:s>0?'left_eye':'right_eye',v:b.v,f:b.f,pos:[s*e[0],e[1],e[2]]}})]}
+ else{const B=E67.PARTS[label]();L=D.p.map(([n,box],i)=>{B[i].fit(box[0],box[1]);return{n,v:B[i].v,f:B[i].f}});if(label==='Mesh - Fish')L[0].pos=[0,-D.p[0][1][0][1],0]; // stands on y = 0
+  if(label==='Character - Man'){const e=B[0].marks.eye;L.slice(1).forEach(q=>{const s=/^left/.test(q.n)?1:-1;q.pos=[s*e[0],e[1],e[2]-.05]})}}
+ return E67.CACHE[label]=L};
+E67.mesh=function(label){const L=E67.parts(label),D=E67.DATA.meshes[label];snap();const top={kind:'group',name:uniq(D.m),v:[],f:[],members:[],model:true,pos:[0,0,0],rot:[0,0,0],scl:[1,1,1],stack:[],si67:label};objs.push(top);
+ L.forEach(p=>{const q={kind:'polymsh',name:uniq(p.n),v:p.v.map(a=>a.slice()),f:p.f.map(a=>a.slice()),pos:(p.pos||[0,0,0]).slice(),rot:[0,0,0],scl:[1,1,1],stack:[],parent:top.name,si67type:'polymsh'};if(q.name!==p.n)q.si67name=p.n;q.rest=q.v.map(a=>a.slice());objs.push(q);top.members.push(q.name)});return top};
+// ---------------------------------------------------------------- 7. the menu entries. A build that carries the user's own preset files (MODELS has data) keeps using them.
+E67.make=function(label){const rig=E67.DATA.rigs[label],n0=objs.length,m=rig?E67.rig(label,rig):E67.mesh(label);setSel([m]);changed();const N=objs.slice(n0+1),np=N.reduce((s,o)=>s+(o.kind==='polymsh'?o.v.length:0),0),nf=N.reduce((s,o)=>s+(o.kind==='polymsh'?o.f.length:0),0);
+ say(label+": AfterImage's own stand-in, not Softimage's preset. "+(rig?m.name+' has '+(N.length+1)+' objects with the measured names and types on our own figure (its pose and shapes are ours)'
+  :m.name+' holds '+N.map(o=>o.name).join(', ')+' ('+np+' points, '+nf+' polygons), our own shape'+(/^Face/.test(label)?'; its size and parts are ours too, only the model name and the number of objects were measured':', fitted to the measured size')));return m};
+E67.makeBall=function(){const D=E67.DATA.ball,[v,f]=E67.soccer(D.r);snap();const q={kind:'polymsh',name:uniq(D.n),v,f,pos:[0,0,0],rot:[0,0,0],scl:[1,1,1],stack:[],si67type:'polymsh'};q.rest=v.map(p=>p.slice());objs.push(q);setSel([q]);changed();
+ say(q.name+": AfterImage's own stand-in with the measured size and counts ("+v.length+' points, '+f.length+' polygons); the point layout is ours, not Softimage\'s');return q};
+(()=>{const _c=cmd;cmd=function(P,label){const f=_c(P,label);
+ if(/Primitive > Model$/.test(P)&&(E67.DATA.rigs[label]||E67.DATA.meshes[label])){if(MODELS[label]&&MODELS[label].length)return f;return()=>{lastCmd=[P,label];E67.make(label)}}
+ if(/Primitive > Polygon Mesh$/.test(P)&&label==='Soccer Ball')return()=>{lastCmd=[P,label];E67.makeBall()};
+ return f}})();
+
+
 function setFrame(f){frame=Math.max(1,Math.min(100,Math.round(f)));$('#frame').value=frame;$('#sf').textContent='frame '+frame;applyAnim();fields();draw()}
 const tl=$('#tl');let scrub=false;const at=e=>setFrame(1+(e.offsetX-6)*99/(tl.clientWidth-12));tl.onmousedown=e=>{scrub=true;at(e)};tl.onmousemove=e=>scrub&&at(e);window.addEventListener('mouseup',()=>scrub=false);
 $('#frame').onchange=e=>setFrame(+e.target.value||1);

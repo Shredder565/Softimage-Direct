@@ -338,3 +338,16 @@ Model ledger (399 entries): 118 match, 87 measured and different, 123 built but 
 
 Not settled: the rule for an edge crease of 0.5; Quadrangulate's 135° corner (rounding decides); the torus's last Polygon Reduction steps;
 Metric cost on bumpy meshes; View Nudge in an interactive session; branch selection; the scene camera and light as scene objects; the Footprints page.
+
+## Engines 66 and 67: AfterImage's own best guesses (30 December)
+
+Unlike most earlier engines, these follow Softimage's public documentation or a stated guess, not measurements.
+
+- **Engine 66, editors:** Render Tree, Texture Layer Editor, Expression Editor, Animation Mixer (with camera-sequencer shots), Image Clip Viewer, Fx Tree and Fx Viewer,
+  Browser, Netview, SDK Explorer, Weight Editor, Object View, Scene Search, inspected-node history, reference planes, Manipulate tool, 3D context menu, subdivision display.
+  Guesses are listed in `UNV66`. Every new key has a check of its effect (`cmp31/keys66.py`).
+  Only the diffuse colour reaching a material's Surface port is drawn. Mixer, clips, Fx tree, shots and reference planes are not saved in scene files and can't be undone.
+  Shift+V (Toggle PropVolume) is deliberately unbound: the volume operator moves no points here, so the key would do nothing visible.
+- **Engine 67, preset models and rigs:** 22 original stand-ins with Softimage's measured names, object counts and overall sizes. Shapes, poses and joint places are AfterImage's own;
+  no Autodesk points are used. Rig controls are drawn but do not drive the rig. The ledger class is BEST-GUESS, never MATCHED. The presets now work in this public copy.
+- compare27 counts 11 presets as matching because it compares only names and object counts for them. That is not a geometry match.

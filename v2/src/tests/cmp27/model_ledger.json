@@ -1,10 +1,11 @@
 {
  "totals": {
   "MATCHED": 272,
-  "DIFFERENT": 55,
+  "BEST-GUESS": 22,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 44,
-  "RECORDED-ONLY": 7
+  "RECORDED-ONLY": 7,
+  "DIFFERENT": 33
  },
  "totals_before_fixes": {
   "MATCHED": 63,
@@ -170,10 +171,10 @@
   {
    "entry": "Get > Primitive > Polygon Mesh > Soccer Ball",
    "softimage": "Mesh Soccer Ball (GetPrim)",
-   "afterimage": "live; new polymsh soccer ball (60pts/32f); selection ->soccer ball / says: Created soccer ball",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 542/540, radius 9.4362 (measured box half height 9.4362); box differs by up to 0.20, the points lie elsewhere; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "compare27.py: results7b 542 points / 540 polygons (radius about 9.4), ours 60 / 32 | before: never measured | compare27 round 34 (a27b): prim.Mesh.SoccerBall DIFF",
+   "evidence": "compare27.py: results7b 542 points / 540 polygons (radius about 9.4), ours 60 / 32 | before: never measured | compare27 round 34 (a27b): prim.Mesh.SoccerBall DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py COUNTS-MATCH (structure only)",
    "tests": "m27.prim.Mesh.SoccerBall"
   },
   {
@@ -692,190 +693,190 @@
   {
    "entry": "Get > Primitive > Model > Skeleton - Man - Basic",
    "softimage": "Get Skeleton Man Basic (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 50 objects; parents: 49 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonManBasic DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonManBasic DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.SkeletonManBasic"
   },
   {
    "entry": "Get > Primitive > Model > Skeleton - Man - Complete",
    "softimage": "Get Skeleton Man Complete (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 136 objects; parents: 135 agree with the printed transforms, 0 unproved; 4 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonManComplete DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonManComplete DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.SkeletonManComplete"
   },
   {
    "entry": "Get > Primitive > Model > Skeleton - Woman - Basic",
    "softimage": "Get Skeleton Woman Basic (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 50 objects; parents: 49 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonWomanBasic DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonWomanBasic DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.SkeletonWomanBasic"
   },
   {
    "entry": "Get > Primitive > Model > Skeleton - Woman - Complete",
    "softimage": "Get Skeleton Woman Complete (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 136 objects; parents: 135 agree with the printed transforms, 0 unproved; 4 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonWomanComplete DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.SkeletonWomanComplete DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.SkeletonWomanComplete"
   },
   {
    "entry": "Get > Primitive > Model > Biped - Box",
    "softimage": "Get Biped Box (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 55 objects; parents: 54 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedBox DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedBox DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.BipedBox"
   },
   {
    "entry": "Get > Primitive > Model > Biped - SI|3D Skeleton",
    "softimage": "Get Biped SI|3D Skeleton (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 99 objects; parents: 98 agree with the printed transforms, 0 unproved; 22 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedSI3DSkeleton DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedSI3DSkeleton DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.BipedSI3DSkeleton"
   },
   {
    "entry": "Get > Primitive > Model > Biped - Skeleton",
    "softimage": "Get Biped Skeleton (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 99 objects; parents: 98 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedSkeleton DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedSkeleton DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.BipedSkeleton"
   },
   {
    "entry": "Get > Primitive > Model > Biped - Rig",
    "softimage": "Get Biped Rig (GetPresetModel)",
-   "afterimage": "live; new chain biped (25pts/5f); selection ->biped / says: Created biped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 145 objects; parents: 101 agree with the printed transforms, 43 unproved; 0 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedRig DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.BipedRig DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.BipedRig"
   },
   {
    "entry": "Get > Primitive > Model > Quadruped - Rig",
    "softimage": "Get Quadruped Rig (GetPresetModel)",
-   "afterimage": "live; new chain quadruped (22pts/6f); selection ->quadruped / says: Created quadruped",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 183 objects; parents: 165 agree with the printed transforms, 17 unproved; 0 effectors moved under their chain root; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.QuadrupedRig DIFF",
+   "evidence": "results7b: the preset model has 54-187 objects (rig of nulls, bones, curves); AfterImage makes one stand-in chain | before: never measured; AfterImage makes one stand-in chain for every skeleton / rig preset | compare27 round 34 (a27b): prim.Model.QuadrupedRig DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py STRUCTURE-MATCH (structure only)",
    "tests": "m27.prim.Model.QuadrupedRig"
   },
   {
    "entry": "Get > Primitive > Model > Body - Man",
    "softimage": "Get Model Man (GetPresetModel)",
-   "afterimage": "live; new pointcloud man (1191pts/0f); selection ->man / says: Loaded Body - Man from your install: man (1191 points, points only: its polygons could not be read)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Man 1274/1272 (measured 1191/1206); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Man DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Man DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Body - Woman",
    "softimage": "Get Model Woman (GetPresetModel)",
-   "afterimage": "live; new pointcloud woman (1191pts/0f); selection ->woman / says: Loaded Body - Woman from your install: woman (1191 points, points only: its polygons could not be read)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Woman 1274/1272 (measured 1191/1206); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Woman DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Woman DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Face - Man",
    "softimage": "Face Man preset model (GetPresetModel; face rig)",
-   "afterimage": "not live (menu shows it in italics: recorded only) / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 4 objects, model Man_Face; parts, size and shape not measured; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "RECORDED-ONLY",
-   "evidence": "results7b: makes an empty-looking model Man_Face (its children not listed) | never measured; AfterImage has no face model (entry shown in italics) | compare27 round 34 (a27b): prim.Model.FaceMan DIFF",
+   "evidence": "results7b: makes an empty-looking model Man_Face (its children not listed) | never measured; AfterImage has no face model (entry shown in italics) | compare27 round 34 (a27b): prim.Model.FaceMan DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+COUNT-MATCH (structure only)",
    "tests": "m27.prim.Model.FaceMan"
   },
   {
    "entry": "Get > Primitive > Model > Face - Woman",
    "softimage": "Face Woman preset model (GetPresetModel; face rig)",
-   "afterimage": "not live (menu shows it in italics: recorded only) / says: Object Select Tool: click to select, drag a box to select several; hold S (or Alt) and drag to orbit",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: 4 objects, model Woman_Face; parts, size and shape not measured; the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "RECORDED-ONLY",
-   "evidence": "results7b: makes model Woman_Face | never measured; AfterImage has no face model (entry shown in italics) | compare27 round 34 (a27b): prim.Model.FaceWoman DIFF",
+   "evidence": "results7b: makes model Woman_Face | never measured; AfterImage has no face model (entry shown in italics) | compare27 round 34 (a27b): prim.Model.FaceWoman DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+COUNT-MATCH (structure only)",
    "tests": "m27.prim.Model.FaceWoman"
   },
   {
    "entry": "Get > Primitive > Model > Character - Man",
    "softimage": "Get Man Character (GetPresetModel)",
-   "afterimage": "live; new pointcloud character (1744pts/0f); selection ->character / says: Loaded Character - Man from your install: character (1744 points, points only: its polygons could not be read)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Character 5282/5280 (measured 7240/7630), left_eye 146/144 (measured 140/130), left_highlight 42/40 (measured 58/64), right_eye 146/144 (measured 140/130), right_highlight 42/40 (measured 58/64); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.ManCharacter DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.ManCharacter DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Bull",
    "softimage": "?",
-   "afterimage": "live; new polymsh bull (2554pts/2552f); selection ->bull / says: Loaded Mesh - Bull from your install: bull (2554 points, 2552 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Bull 1322/1320 (measured 2554/2552); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Bull DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Bull DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Car",
    "softimage": "?",
-   "afterimage": "live; new polymsh car (2084pts/2074f); selection ->car / says: Loaded Mesh - Car from your install: car (2084 points, 2074 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Car 982/980 (measured 2042/2040), Wheel_Front_L 532/530 (measured 2084/2074), Wheel_Front_R 532/530 (measured 2084/2074), Wheel_Rear_L 532/530 (measured 2084/2074), Wheel_Rear_R 532/530 (measured 2084/2074); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Car DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Car DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Fish",
    "softimage": "?",
-   "afterimage": "live; new polymsh fish (420pts/418f); selection ->fish / says: Loaded Mesh - Fish from your install: fish (420 points, 418 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Fish 674/672 (measured 420/418); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Fish DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Fish DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Horse",
    "softimage": "?",
-   "afterimage": "live; new polymsh horse (1298pts/1296f); selection ->horse / says: Loaded Mesh - Horse from your install: horse (1298 points, 1296 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Horse 1442/1440 (measured 1298/1296); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Horse DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Horse DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Lizard",
    "softimage": "?",
-   "afterimage": "live; new polymsh lizard (1360pts/1358f); selection ->lizard / says: Loaded Mesh - Lizard from your install: lizard (1360 points, 1358 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Lizard 1210/1208 (measured 1360/1358); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Lizard DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Lizard DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - Male",
    "softimage": "?",
-   "afterimage": "live; new polymsh man (8274pts/8272f); selection ->man / says: Loaded Mesh - Male from your install: man (8274 points, 8272 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Man 5090/5088 (measured 8274/8272); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Male DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Male DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
    "entry": "Get > Primitive > Model > Mesh - T.rex",
    "softimage": "?",
-   "afterimage": "live; new polymsh trex (1814pts/1812f); selection ->trex / says: Loaded Mesh - T.rex from your install: trex (1814 points, 1812 polygons)",
-   "category": "DIFFERENT",
+   "afterimage": "live; makes AfterImage's own original stand-in: Trex 1546/1544 (measured 1814/1812); the message says it is a stand-in",
+   "category": "BEST-GUESS",
    "category_before": "UNMEASURED-BUILT",
-   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Trex DIFF",
+   "evidence": "never measured; AfterImage loads the preset model file from the install (points read from the file itself): no test needed for the geometry | compare41 round 41 (a41): model.Trex DIFF | round 67 (engine67.js): own stand-in, NOT Softimage's shape or pose; cmp67/compare67.py NAMES+BOXES-MATCH (structure only)",
    "tests": ""
   },
   {
@@ -3702,6 +3703,13 @@
  "totals_round64": {
   "MATCHED": 274,
   "DIFFERENT": 53,
+  "NOT-APPLICABLE": 21,
+  "UNMEASURED-BUILT": 44,
+  "RECORDED-ONLY": 7
+ },
+ "totals_round66": {
+  "MATCHED": 272,
+  "DIFFERENT": 55,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 44,
   "RECORDED-ONLY": 7
