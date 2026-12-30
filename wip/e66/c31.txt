@@ -1,0 +1,488 @@
+MATCH     (application) | Close Inspector | Esc | ok
+MATCH     (application) | Help | F1 | same as Help > Softimage Help
+MATCH     (application) | Window Switching | Ctrl+Tab | front #exp z [61, 0] [same key as Global's Next Floating Window, which answers first; both switch to the next window]
+MATCH     Curve Direct Manip Tool | Goto Next Knot | Alt+Right | knot {'i': 0, 'mult': 3, 'ncp': 19} -> {'i': 1, 'mult': 1, 'ncp': 19}
+MATCH     Curve Direct Manip Tool | Goto Previous Knot | Alt+Left | knot {'i': 3, 'mult': 1, 'ncp': 19} -> {'i': 2, 'mult': 1, 'ncp': 19}
+MATCH     Curve Direct Manip Tool | Toggle Knot Bezier | B | knot {'i': 3, 'mult': 1, 'ncp': 19} -> {'i': 3, 'mult': 3, 'ncp': 21}; other case ok [the curve keeps its shape both ways (7 points compared)]
+MATCH     Drive Tool | Look down | S | eye moved [0.0, 0.0, 0.0], line of sight y -0.4078 -> -0.4184, sideways -0.0000
+MATCH     Drive Tool | Look up | W | eye moved [0.0, 0.0, 0.0], line of sight y -0.4078 -> -0.3971, sideways 0.0000
+MATCH     Drive Tool | Move down | Q | moved forward 0.0000 right 0.0000 up -0.1667 (eye and interest together: True)
+MATCH     Drive Tool | Move up | E | moved forward 0.0000 right 0.0000 up 0.1667 (eye and interest together: True)
+MATCH     Drive Tool | Move/Look left | A | eye moved [0.0, 0.0, 0.0], line of sight y -0.4078 -> -0.4078, sideways -0.0106
+MATCH     Drive Tool | Move/Look right | D | eye moved [0.0, 0.0, 0.0], line of sight y -0.4078 -> -0.4078, sideways 0.0106
+MATCH     Global | Close Floating Window | Ctrl+` | ok
+MATCH     Global | Copy | Ctrl+C | same as Edit > Copy
+MATCH     Global | Cut | Ctrl+X | same as Edit > Cut
+MATCH     Global | Delete | Delete | ['sphere']
+MATCH     Global | Next Floating Window | Ctrl+Tab | front #exp z [62, 0]; other case ok [with no floating window open the key passes on (Window Switching)]
+MATCH     Global | Paste | Ctrl+V | same as Edit > Paste
+MATCH     Global | Previous Floating Window | Ctrl+Shift+Tab | front #se40 z [63, 65]
+MATCH     Global | Quit | Ctrl+Q | same as File > Exit
+MATCH     Global | Repeat | . | same as Edit > Repeat
+MATCH     Global | Select All | Ctrl+A | sels=['cube', 'sphere'] (want ['cube', 'sphere']) [XSI 'Select All Using Filter' shares Ctrl+A and runs in the views; with the object filter both select every object]
+MATCH     Global | Users Guide | F1 | same as Help > Softimage Help
+MATCH     Object View | Help | F1 | same as Help > Softimage Help
+MATCH     Object View | Update | F6 | ov {'shown': True, 'list': ['cube'], 'locked': ['cube']} -> {'shown': True, 'list': ['sphere'], 'locked': ['sphere']}
+MATCH     Scene Explorer | Application | A | Explorer: Application×Application  application   Preferences  preferences      scripting  
+MATCH     Scene Explorer | Collapse All Branches Below Selected Node(s) | Num/ | ok
+MATCH     Scene Explorer | Collapse One Level Below Selected Node(s) | Num- | ok
+MATCH     Scene Explorer | Current Layer | Y | ok
+MATCH     Scene Explorer | Current Pass | U | ok
+MATCH     Scene Explorer | Delete Selection | Delete | ['sphere']
+MATCH     Scene Explorer | Delete Selection Permanently | Shift+Delete | ['sphere']
+MATCH     Scene Explorer | Down Arrow | Down | sels=['disc'] (want ['disc']); other case ok
+MATCH     Scene Explorer | Escape | Esc | explorer tool='select' (want 'select'); other case ok
+MATCH     Scene Explorer | Expand All Branches Below Selected Node(s) | Num* | ok
+MATCH     Scene Explorer | Expand One Level Below Selected Node(s) | Num+ | ok
+MATCH     Scene Explorer | Find Next Selected Node | F | ok
+MATCH     Scene Explorer | Help | F1 | same as Help > Softimage Help
+MATCH     Scene Explorer | Layer | L | ok
+MATCH     Scene Explorer | Left Arrow | Left | ok; other case ok
+MATCH     Scene Explorer | Page Down | PageDown | sels=['cone'] (want ['cone']) [the five rows fit in one page]
+MATCH     Scene Explorer | Page Up | PageUp | sels=['cube'] (want ['cube'])
+MATCH     Scene Explorer | Passes | P | ok
+MATCH     Scene Explorer | Refresh All | F5 | 'Explorer: Scene_Root×cube  polymshsphere  polymsh' -> 'Explorer: Scene_Root×cube  polymshball  polymsh'
+MATCH     Scene Explorer | Rename | F2 | ok [typing a name and Enter: see EX40 section]
+MATCH     Scene Explorer | Reorder Tool | I | explorer tool='reorder' (want 'reorder') [dragging a node: see EX40 section]
+MATCH     Scene Explorer | Reset Layout | R | expLeft 520px -> 
+MATCH     Scene Explorer | Right Arrow | Right | ok; other case ok
+MATCH     Scene Explorer | SHIFT Down Arrow | Shift+Down | sels ['cylinder', 'disc'] (want ['cylinder', 'disc'])
+MATCH     Scene Explorer | SHIFT Page Down | Shift+PageDown | sels ['cube', 'sphere', 'cylinder', 'disc', 'cone'] (want ['cone', 'cube', 'cylinder', 'disc', 'sphere'])
+MATCH     Scene Explorer | SHIFT Page Up | Shift+PageUp | sels ['cone', 'disc', 'cylinder', 'sphere', 'cube'] (want ['cone', 'cube', 'cylinder', 'disc', 'sphere'])
+MATCH     Scene Explorer | SHIFT Up Arrow | Shift+Up | sels ['cylinder', 'sphere'] (want ['cylinder', 'sphere'])
+MATCH     Scene Explorer | Scene | S | exp='Scene' (want 'Scene')
+MATCH     Scene Explorer | Selection | E | exp='Selection' (want 'Selection')
+MATCH     Scene Explorer | Selection Tool | Space | ok
+MATCH     Scene Explorer | Sources/Clips | O | ok
+MATCH     Scene Explorer | Sources/Clips - Materials | M | ok; other case ok
+MATCH     Scene Explorer | Up Arrow | Up | sels=['sphere'] (want ['sphere']); other case ok
+MATCH     Scene Explorer | Update | F6 | exl ['cube'] -> ['sphere']
+MATCH     Scene Explorer | Virtual Slider Tool | F4 | vs=True (want True)
+MATCH     Scene Search | Help | F1 | same as Help > Softimage Help
+MATCH     Scene Search | Rename | F2 | ss {'shown': True, 'results': ['cube', 'sphere'], 'hi': 'cube', 'ren': None} -> {'shown': True, 'results': ['cube', 'sphere'], 'hi': 'cube', 'ren': 'cube'} [typing the name: see EX66]
+MATCH     Scene Search | Select All | Ctrl+A | ss {'shown': True, 'results': ['cube', 'sphere', 'cone'], 'hi': 'cube', 'ren': None} -> {'shown': True, 'results': ['cube', 'sphere', 'cone'], 'hi': 'cube', 'ren': None} [the results only: disc is not among them]
+MATCH     Scene Search | Update | F5 | ss {'shown': True, 'results': ['cube', 'sphere'], 'hi': 'cube', 'ren': None} -> {'shown': True, 'results': ['cube', 'sphere', 'sphere1'], 'hi': 'cube', 'ren': None}
+MATCH     Transform Tool Proportional | Adjust proportional distance | R | adj='dist' (want 'dist')
+MATCH     Transform Tool Proportional | Adjust proportional falloff bias | Shift+R | adj='bias' (want 'bias')
+MATCH     Transform Tool Proportional | Decrease proportional distance | Down | propR=2.7273 (want 2.7273)
+MATCH     Transform Tool Proportional | Decrease proportional falloff (bias) | Shift+Down | bias=0.45 (want 0.45)
+MATCH     Transform Tool Proportional | Increase proportional distance | Up | propR=3.3 (want 3.3)
+MATCH     Transform Tool Proportional | Increase proportional falloff (bias) | Shift+Up | bias=0.55 (want 0.55)
+MATCH     Tweak Normals Tool | Copy Normal | Ctrl+C | same as Model > Modify > Component > Set User Normals > Copy
+MATCH     Tweak Normals Tool | Paste Normal | Ctrl+V | same as Model > Modify > Component > Set User Normals > Paste
+MATCH     Tweak Tool | Rotate Manipulator | C | ok
+MATCH     Tweak Tool | Scale Manipulator | X | ok
+MATCH     Tweak Tool | Show Next Manipulator | Tab | {'m': 'r', 'slide': False, 'weld': False}
+MATCH     Tweak Tool | Show Prev Manipulator | Shift+Tab | {'m': 's', 'slide': False, 'weld': False}
+MATCH     Tweak Tool | Slide Components | J | {'m': 't', 'slide': True, 'weld': False}
+MATCH     Tweak Tool | Translate Manipulator | V | ok; hold-to-use: the tool does not change
+MATCH     Tweak Tool | Weld Components | L | {'m': 't', 'slide': False, 'weld': True}
+MATCH     Tweak Tool Proportional | Adjust proportional distance | R | adj='dist' (want 'dist')
+MATCH     Tweak Tool Proportional | Adjust proportional falloff bias | Shift+R | adj='bias' (want 'bias')
+MATCH     Tweak Tool Proportional | Decrease proportional distance | Down | propR=2.7273 (want 2.7273)
+MATCH     Tweak Tool Proportional | Decrease proportional falloff (bias) | Shift+Down | bias=0.45 (want 0.45)
+MATCH     Tweak Tool Proportional | Increase proportional distance | Up | propR=3.3 (want 3.3)
+MATCH     Tweak Tool Proportional | Increase proportional falloff (bias) | Shift+Up | bias=0.55 (want 0.55)
+MATCH     Tweak Tool Proportional | Rotate Manipulator | C | ok
+MATCH     Tweak Tool Proportional | Scale Manipulator | X | ok
+MATCH     Tweak Tool Proportional | Show Next Manipulator | Tab | {'m': 'r', 'slide': False, 'weld': False}
+MATCH     Tweak Tool Proportional | Show Prev Manipulator | Shift+Tab | {'m': 's', 'slide': False, 'weld': False}
+MATCH     Tweak Tool Proportional | Slide Components | J | {'m': 't', 'slide': True, 'weld': False}
+MATCH     Tweak Tool Proportional | Translate Manipulator | V | ok; hold-to-use: the tool does not change
+MATCH     Tweak Tool Proportional | Weld Components | L | {'m': 't', 'slide': False, 'weld': True}
+MATCH     View Shortcuts | Animation Editor | 0 | {'shown': True, 'only': None, 'curves': ['cube.posx']}
+MATCH     View Shortcuts | Animation Mixer | Alt+0 | mx {'shown': False, 'tracks': 0, 'clips': []} -> {'shown': True, 'tracks': 1, 'clips': []} [clips: see EX66]
+MATCH     View Shortcuts | Browser | 5 | br {'shown': False, 'folder': 'Materials', 'items': ['Phong', 'Lambert', 'Blinn', 'Cook-Torrance', 'Strauss', 'Anisotropic', 'Constant', 'Ice Particle Volume', 'Ambient Occlusion', 'Architectural', 'Car Paint', 'Toon Host', 'Toon Paint', 'Toon Paint Ambient', 'Toon Paint And Host', 'Toon Paint Highlight', 'Toon Paint Rimlight', 'Toon Paint Rounded']} -> {'shown': True, 'folder': 'Materials', 'items': ['Phong', 'Lambe [using an item: see EX66]
+MATCH     View Shortcuts | Explorer | 8 | exp='Scene' (want 'Scene')
+MATCH     View Shortcuts | Expression Editor | Ctrl+9 | xe {'shown': False, 'target': None} -> {'shown': True, 'target': 'cube.kine.local.posx'}; other case ok [expressions: see EX66]
+MATCH     View Shortcuts | Fx Tree | Alt+1 | fx {'shown': False, 'nodes': ['Invert']} -> {'shown': True, 'nodes': ['Invert']} [effects: see EX66]
+MATCH     View Shortcuts | Fx Viewer | Alt+2 | fxv {'shown': False, 'size': None} -> {'shown': True, 'size': [160, 120]} [shows the viewed operator's image]
+MISSING   View Shortcuts | ICE Tree | Alt+9 | command not in AfterImage; key taken, no change
+MATCH     View Shortcuts | Image Clip Viewer | Alt+6 | ic {'shown': False, 'clip': None, 'paint': False} -> {'shown': True, 'clip': 'Render_Clip', 'paint': False} [clip settings: see EX66]
+MATCH     View Shortcuts | Material Manager | Ctrl+7 | shown True, shelf ['Scene_Material', 'Material'] [assign and rename: see EX54 section]
+MATCH     View Shortcuts | Netview | Alt+5 | nv {'shown': False, 'page': None} -> {'shown': True, 'page': 'home'} [links: see EX66]
+MATCH     View Shortcuts | Render Tree | 7 | rt {'shown': False, 'mat': None, 'nodes': [], 'links': []} -> {'shown': True, 'mat': 'Material', 'nodes': ['Material', 'Lambert'], 'links': ['Lambert>Material.surface', 'Lambert>Material.shadow', 'Lambert>Material.photon']}; other case ok [editing: see EX66]
+MATCH     View Shortcuts | SDK Explorer | Ctrl+Shift+4 | sdk {'shown': False, 'target': 'cube', 'rows': []} -> {'shown': True, 'target': 'cube', 'rows': [['Class', 'X3DObject'], ['Type', 'polymsh'], ['Name', 'cube'], ['FullName', 'cube'], ['Parent', 'Scene_Root'], ['Children', '(none)'], ['kine.local.posx', '1.5'], ['kine.local.posy', '0'], ['kine.local.posz', '0'], ['kine.local.rotx', '0'], ['kine.local.roty', '0'], ['kine.local.rotz', '0'], ['kine.local.sclx', '1'], ['ki
+MATCH     View Shortcuts | Scene Layer Manager | 6 | alt='KP/L' (want 'KP/L')
+MATCH     View Shortcuts | Scene Search | Ctrl+F | active='search' (want 'search')
+MATCH     View Shortcuts | Schematic | 9 | nodes [['cube', 120, 10], ['sphere', 10, 54], ['cylinder', 120, 54], ['disc', 230, 54], ['cone', 340, 10]] [children drawn under their parent; clicking a node: see EX40 section]
+MATCH     View Shortcuts | Script Editor | Alt+4 | se=True (want True) [running a line: see EX40 section]
+MATCH     View Shortcuts | SpreadSheet | Alt+3 | shown True, rows ['cube', 'sphere'], columns ['kine.local.posx', 'kine.local.posy', 'kine.local.posz', 'kine.local.rotx', 'kine.local.roty', 'kine.local.rotz', 'kine.local.sclx', 'kine.local.scly', 'kine.local.sclz'] [editing cells: see EX54 section]
+MATCH     View Shortcuts | Texture Editor | Alt+7 | texture editor shown True, object cube, projection Texture_Projection, 24 UVs (want cube, Texture_Projection, 24); other case ok [the selected object's UVs; selecting and moving sample points: see EX54 section]
+MATCH     View Shortcuts | Texture Layer Editor | Shift+7 | tl {'shown': False, 'shader': None, 'layers': 0} -> {'shown': True, 'shader': 'Phong', 'layers': 0} [layers: see EX66]
+MATCH     View Shortcuts | Weight Editor | Ctrl+E | we {'shown': False, 'obj': 'cube', 'cols': [], 'rows': 0} -> {'shown': True, 'obj': 'cube', 'cols': ['null', 'null1'], 'rows': 8}; other case ok [rows: all points, or the selected ones; setting weights: see EX66]
+MATCH     View Shortcuts | XSI Explorer | Alt+8 | exp='Scene' (want 'Scene') [AfterImage has one explorer]
+MATCH     Virtual Slider Interactive Tool | Decrease the value of the parameters by 0.1 | Shift+Down | cube pos [0.9, 1.9, 2.9] (marked: pos, Translate tool); other case ok
+MATCH     Virtual Slider Interactive Tool | Decrease the value of the parameters by one | Down | cube pos [0, 1, 2] (marked: pos, Translate tool); other case ok
+MATCH     Virtual Slider Interactive Tool | Decrease the value of the parameters by ten | Ctrl+Down | cube pos [-9, -8, -7] (marked: pos, Translate tool); other case ok
+MATCH     Virtual Slider Interactive Tool | Increase the value of the parameters by 0.1 | Shift+Up | cube pos [1.1, 2.1, 3.1] (marked: pos, Translate tool); other case ok
+MATCH     Virtual Slider Interactive Tool | Increase the value of the parameters by one | Up | cube pos [2, 3, 4] (marked: pos, Translate tool); other case ok
+MATCH     Virtual Slider Interactive Tool | Increase the value of the parameters by ten | Ctrl+Up | cube pos [11, 12, 13] (marked: pos, Translate tool); other case ok
+MATCH     Walk Tool | Move backwards | S | moved forward -0.3334 right 0.0000 up 0.0000 (eye and interest together: True)
+MATCH     Walk Tool | Move down | Q | moved forward 0.0000 right 0.0000 up -0.1667 (eye and interest together: True)
+MATCH     Walk Tool | Move forward | W | moved forward 0.3334 right -0.0000 up 0.0000 (eye and interest together: True)
+MATCH     Walk Tool | Move left | A | moved forward 0.0000 right -0.1666 up 0.0000 (eye and interest together: True)
+MATCH     Walk Tool | Move right | D | moved forward -0.0000 right 0.1666 up 0.0000 (eye and interest together: True)
+MATCH     Walk Tool | Move up | E | moved forward 0.0000 right 0.0000 up 0.1667 (eye and interest together: True)
+MATCH     XSI | Activate Current Select Tool using Filter | Alt+Space | ok
+MATCH     XSI | Activate Group/Cluster Select Tool using Filter | = | sels=['cube', 'sphere'] (want ['cube', 'sphere']) [AfterImage's Group select button acts at once on the selection rather than as a pick tool]
+MATCH     XSI | Activate Marking Set | Ctrl+M | marking None -> ['rotx', 'roty', 'rotz']; other case ok [Save Key then keys only those: see EX45 section]
+MATCH     XSI | Add Edge Tool | \ | same as Model > Modify > Poly. Mesh > Add Edge Tool; hold-to-use ok
+MATCH     XSI | Add First Child to Selection | Alt+Shift+Down | sels=['cube', 'sphere'] (want ['cube', 'sphere'])
+MATCH     XSI | Add Next Sibling Branch to Selection | Ctrl+Alt+Shift+Right | sels=['sphere', 'cylinder'] (want ['sphere', 'cylinder'])
+MATCH     XSI | Add Next Sibling to Selection | Alt+Shift+Right | sels=['sphere', 'cylinder'] (want ['sphere', 'cylinder'])
+MATCH     XSI | Add Parent to Selection | Alt+Shift+Up | sels=['sphere', 'cube'] (want ['sphere', 'cube'])
+MATCH     XSI | Add Polygon Tool | N | same as Model > Modify > Poly. Mesh > Add/Edit Polygon Tool; hold-to-use ok
+MATCH     XSI | Add Previous Sibling Branch to Selection | Ctrl+Alt+Shift+Left | sels=['sphere', 'disc'] (want ['sphere', 'disc'])
+MATCH     XSI | Add Previous Sibling to Selection | Alt+Shift+Left | sels=['sphere', 'disc'] (want ['sphere', 'disc'])
+MATCH     XSI | Add Vertex Tool | Insert | same as Model > Modify > Poly. Mesh > Add Vertex Tool; hold-to-use ok
+MATCH     XSI | Camera Visibility Options | Shift+S | Manipulate Tool✓ GridFrame RateSelection InfoLightsCameras3D
+MATCH     XSI | Center Selection | Alt+C | ok
+MATCH     XSI | Center Selection (All 3D Views) | Alt+Shift+C | ok
+MATCH     XSI | Change Subdivision Down | Num- | subd {'cube': 2, 'sphere': 0} -> {'cube': 1, 'sphere': 0}; other case ok
+MATCH     XSI | Change Subdivision Up | Num+ | subd {'cube': 0, 'sphere': 0} -> {'cube': 1, 'sphere': 0}; other case ok [the views change; the geometry does not: see EX66]
+MATCH     XSI | Collapse | Ctrl+Delete | same as Model > Modify > Poly. Mesh > Collapse Components
+MATCH     XSI | Create Cluster | Ctrl+L | clusters on cube: 1
+MATCH     XSI | Create Group from Objects | Ctrl+G | ['Group', 'group']
+MATCH     XSI | Create Marking Set | Ctrl+Shift+M | cube marking set ['rotx', 'roty', 'rotz'] (want ['rotx', 'roty', 'rotz']), others [None]; other case ok [stores the marked parameters (the transform tool's) on the selection]
+MATCH     XSI | Create Reference Plane | Ctrl+- | rp {'planes': [], 'active': None} -> {'planes': ['ReferencePlane'], 'active': 'ReferencePlane'}; other case ok [moving in it: see EX66]
+MATCH     XSI | Create Transform Group | Shift+/ | group [['transfogroup', 'null', 0, 0, [0, 0, 0], False, None, '', 0, 0, 0, 0, '']] at [0, 0, 0], parents transfogroup transfogroup, global kept True [measured k40.xfo.two: the null at the scene origin (no common parent), children keep their transforms]
+MATCH     XSI | Cut Hierarchical Link | Ctrl+/ | parent None
+MATCH     XSI | Delete Component | Alt+Delete | same as Model > Modify > Poly. Mesh > Delete Components
+MATCH     XSI | Delete Objects Tool | Backspace | ok; hold-to-use ok
+MATCH     XSI | Delete Selected Permanently | Shift+Delete | ['sphere']
+MATCH     XSI | Deselect All | Ctrl+Shift+A | sels=[] (want [])
+MATCH     XSI | Deselect All Using Filter | Ctrl+Shift+F | ok
+MATCH     XSI | Dissolve & Clean Adjacent Vertices | ; | same as Model > Modify > Poly. Mesh > Dissolve and Clean Adjacent Vertices
+MATCH     XSI | Dissolve Component | Ctrl+; | same as Model > Modify > Poly. Mesh > Dissolve Components
+MATCH     XSI | Dolly Tool | P | ok; hold-to-use ok
+MATCH     XSI | Duplicate Single w/o Options | Ctrl+Alt+D | ['cube1']
+MATCH     XSI | Duplicate Tool | D | ok [not hold-to-use: the key map gives it no 0x200 flag]
+MATCH     XSI | Duplicate/Extrude Multiple | Ctrl+Shift+D | dlg='Duplicate Multiple' (want 'Duplicate Multiple'); other case ok
+MATCH     XSI | Duplicate/Extrude Single | Ctrl+D | same as Model > Modify > Poly. Mesh > Extrude Along Axis; other case ok
+MATCH     XSI | Edge Select Tool | E | ok; hold-to-use ok
+MATCH     XSI | Edge Select Tool (Extended Selection) | Shift+E | ok; hold-to-use ok
+MATCH     XSI | Escape Pick Session | Esc | picking=None (want None); other case ok
+MISSING   XSI | Face Robot Act Floating Panel | F6 | command not in AfterImage; key taken, no change
+MATCH     XSI | First Frame | Home | frame=1 (want 1)
+MATCH     XSI | First Key | Ctrl+Up | frame=10 (want 10)
+MATCH     XSI | Frame All | A | ok
+MATCH     XSI | Frame All (All 3D Views) | Shift+A | ok
+MATCH     XSI | Frame Selection | F | ok
+MATCH     XSI | Frame Selection (All 3D Views) | Shift+F | ok
+MATCH     XSI | Freeform Select Tool | F9 | ok; hold-to-use ok
+MATCH     XSI | Grid (All Cameras) | Shift+G | grid=[False, False, False, False] (want [False, False, False, False])
+MATCH     XSI | Grow Selection | Shift+= | same as MCP Select > Grow Selection
+MISSING   XSI | Hair Tip Select Tool | ' | command not in AfterImage; key taken, no change
+MATCH     XSI | Hide Unselected Objects/Polygons | Ctrl+Shift+H | hidden [False, True]; other case ok
+MATCH     XSI | Hide/Unhide Selection | H | hidden [True, False]; other case ok
+MATCH     XSI | Hide/Unhide Texture Supports | Shift+J | supports hidden [True]; other case ok
+MATCH     XSI | Info Scene | Ctrl+Enter | same as MCP Edit > Info Scene...
+MATCH     XSI | Info Selection | Shift+Enter | same as MCP Edit > Info Selection...
+MATCH     XSI | Inspect All Node Properties | Alt+Enter | ia {'shown': False, 'obj': None, 'only': None} -> {'shown': True, 'obj': 'cube', 'only': None} [editing: see EX66]
+MATCH     XSI | Inspect Chain Properties | Ctrl+R | same as Model > Create > Skeleton > Inspect Chain Properties...
+MATCH     XSI | Inspect Local Transform | Ctrl+K | cube : Local Transform×
+MATCH     XSI | Inspect Object | Enter | alt='PPG' (want 'PPG')
+MATCH     XSI | Instantiate Multiple | Ctrl+Shift+I | dlg='Instantiate Multiple' (want 'Instantiate Multiple')
+MATCH     XSI | Instantiate Single | Ctrl+I | sels ['Model_Instance']
+MATCH     XSI | Instantiate Single w/o Options | Ctrl+Alt+I | sels ['Model_Instance']; other case ok
+MATCH     XSI | Lasso Select Tool | F8 | ok; hold-to-use ok
+MATCH     XSI | Last Auxiliary Tool | , | ok; other case ok [the transform tools pressed in between do not count]
+MATCH     XSI | Last Frame | End | frame=100 (want 100)
+MATCH     XSI | Last Key | Ctrl+Down | frame=60 (want 60)
+MATCH     XSI | Last Operator in Stack | Ctrl+End | ppg True, last 'cube : Bend (bendop)Remove'
+MATCH     XSI | MCP Setting: Set Transform Modifier COG | Alt+Num1 | cog=True (want True)
+MATCH     XSI | MCP Setting: Set Transform Modifier Sym | Alt+Num3 | sym=True (want True)
+MATCH     XSI | MCP Setting: Set Transform Ref Global | Alt+Num7 | ref='Global' (want 'Global')
+MATCH     XSI | MCP Setting: Set Transform Ref Local | Alt+Num8 | ref='Local' (want 'Local')
+MATCH     XSI | MCP Setting: Set Transform Ref Parent | Alt+Num4 | ref='Par' (want 'Par')
+MATCH     XSI | MCP Setting: Set Transform Ref Plane | Alt+Num6 | ref='Plane' (want 'Plane')
+MATCH     XSI | MCP Setting: Set Transform Ref Reference | Alt+Num5 | ref='Ref' (want 'Ref')
+MATCH     XSI | MCP Setting: Set Transform Ref View | Alt+Num9 | ref='View' (want 'View')
+MATCH     XSI | MCP Setting: Set Transform Tool Axis X | Alt+Num/ | axm=[0, 1, 1] (want [0, 1, 1])
+MATCH     XSI | MCP Setting: Set Transform Tool Axis Y | Alt+Num* | axm=[1, 0, 1] (want [1, 0, 1])
+MATCH     XSI | MCP Setting: Set Transform Tool Axis Z | Alt+Num- | axm=[1, 1, 0] (want [1, 1, 0])
+MATCH     XSI | MCP Setting: Toggle Prop Modeling | Alt+Num2 | prop=True (want True)
+MATCH     XSI | Manipulate Tool | B | mp {'on': False, 'mode': 't'} -> {'on': True, 'mode': 't'} [dragging, hold-to-use: see EX66]
+MATCH     XSI | Maximize/Restore Current Viewport | F12 | ok
+MATCH     XSI | Modify Projection | J | same as Render > Modify > Projection > Edit Projection Tool
+MATCH     XSI | Move Component Tool | M | tool='tweak' (want 'tweak'); hold-to-use ok
+MATCH     XSI | Move Joint Tool | Ctrl+J | same as Model > Create > Skeleton > Move Joint/Branch
+MATCH     XSI | Navigation Tool | S | ok; hold-to-use ok [left drag tracks; middle dolly, right orbit: see MOUSE]
+MATCH     XSI | New Custom Parameter | Shift+P | same as Animate > Create > Parameter > New Custom Parameter
+MATCH     XSI | New Scene | Ctrl+N | same as File > New Scene
+MATCH     XSI | Next Frame | Right | frame=51 (want 51)
+MATCH     XSI | Next Inspected Node | PageDown | hist {'list': ['cube:kine.global', 'sphere:all'], 'i': 0} -> {'list': ['cube:kine.global', 'sphere:all'], 'i': 1}; ia {'shown': False, 'obj': 'sphere', 'only': None} -> {'shown': True, 'obj': 'sphere', 'only': None}; other case ok [with none open: the latest one]
+MATCH     XSI | Next Key | Ctrl+Right | frame=60 (want 60)
+MATCH     XSI | Object Select Tool | Space | ok; hold-to-use ok
+MATCH     XSI | Object Select Tool (Extended Selection) | Shift+Space | ok; hold-to-use ok
+MATCH     XSI | Open Animation Editor on Kinematics | Ctrl+Num0 | {'shown': True, 'only': ['posx', 'posy', 'posz', 'rotx', 'roty', 'rotz', 'sclx', 'scly', 'sclz'], 'curves': ['cube.posx', 'cube.posy', 'cube.posz', 'cube.rotx', 'cube.roty', 'cube.rotz', 'cube.sclx', 'cube.scly', 'cube.sclz']}
+MATCH     XSI | Open Animation Editor on PosX | Ctrl+Num1 | {'shown': True, 'only': ['posx'], 'curves': ['cube.posx']}
+MATCH     XSI | Open Animation Editor on PosY | Ctrl+Num2 | {'shown': True, 'only': ['posy'], 'curves': ['cube.posy']}
+MATCH     XSI | Open Animation Editor on PosZ | Ctrl+Num3 | {'shown': True, 'only': ['posz'], 'curves': ['cube.posz']}
+MATCH     XSI | Open Animation Editor on RotX | Ctrl+Num4 | {'shown': True, 'only': ['rotx'], 'curves': ['cube.rotx']}
+MATCH     XSI | Open Animation Editor on RotY | Ctrl+Num5 | {'shown': True, 'only': ['roty'], 'curves': ['cube.roty']}
+MATCH     XSI | Open Animation Editor on RotZ | Ctrl+Num6 | {'shown': True, 'only': ['rotz'], 'curves': ['cube.rotz']}
+MATCH     XSI | Open Animation Editor on SclX | Ctrl+Num7 | {'shown': True, 'only': ['sclx'], 'curves': ['cube.sclx']}
+MATCH     XSI | Open Animation Editor on SclY | Ctrl+Num8 | {'shown': True, 'only': ['scly'], 'curves': ['cube.scly']}
+MATCH     XSI | Open Animation Editor on SclZ | Ctrl+Num9 | {'shown': True, 'only': ['sclz'], 'curves': ['cube.sclz']}
+MATCH     XSI | Open Attachments | F3 | exp='Selection' (want 'Selection'); other case ok [no attachment: explorer of the selection; else the Annotation]
+MATCH     XSI | Open Scene | Ctrl+O | same as File > Open...
+MATCH     XSI | Open Transient Explorer | Shift+F3 | exp='Scene' (want 'Scene')
+MATCH     XSI | Orbit Tool | O | ok; hold-to-use ok
+MATCH     XSI | Paint Properties | Ctrl+W | same as Model > Get > Property > Map Paint Tools > Brush Properties...
+MATCH     XSI | Paint Select Tool | F11 | ok; hold-to-use ok
+MATCH     XSI | Paint Texture Tool | Alt+Shift+W | ic {'shown': False, 'clip': None, 'paint': False} -> {'shown': True, 'clip': 'Texture_Paint', 'paint': True} [painting: see EX66]
+MATCH     XSI | Paint Tool | W | same as Model > Get > Property > Map Paint Tools > Paint Tool; hold-to-use ok
+MATCH     XSI | Paint Vertex Color Tool | Shift+W | same as Model > Get > Property > Map Paint Tools > Paint Vertex Color Tool; hold-to-use ok
+MATCH     XSI | Pan and Zoom Tool | Z (Shift) allowed | ok; hold-to-use ok
+MATCH     XSI | Parent Tool | / | picking='parent' (want 'parent')
+MATCH     XSI | Play Forwards | Up | playing=True (want True)
+MATCH     XSI | Play in Real Time | Shift+Up | playing=True (want True) [AfterImage plays at about 30 frames a second in both cases]
+MATCH     XSI | Point Select Tool | T | ok; hold-to-use ok
+MATCH     XSI | Point Select Tool (Extended Selection) | Shift+T | ok; hold-to-use ok
+MATCH     XSI | PolyMesh Hulls | Ctrl+Num+ | hulls [True, True, True, True] -> [True, False, True, True] [only the active view's picture changes]
+MATCH     XSI | Polygon Select Tool | Y | ok; hold-to-use ok
+MATCH     XSI | Polygon Select Tool (Extended Selection) | Shift+Y | ok; hold-to-use ok
+MATCH     XSI | Previous Frame | Left | frame=49 (want 49)
+MATCH     XSI | Previous Inspected Node | PageUp | hist {'list': ['cube:kine.global', 'sphere:all'], 'i': 1} -> {'list': ['cube:kine.global', 'sphere:all'], 'i': 0}
+MATCH     XSI | Previous Key | Ctrl+Left | frame=10 (want 10)
+MATCH     XSI | Raycast Edge Select Tool | I | ok; hold-to-use ok
+MATCH     XSI | Raycast Edge Select Tool (Extended Selection) | Shift+I | ok; hold-to-use ok
+MATCH     XSI | Raycast Polygon Select Tool | U | ok; hold-to-use ok
+MATCH     XSI | Raycast Polygon Select Tool (Extended Selection) | Shift+U | ok; hold-to-use ok
+MATCH     XSI | Raycast Select Tool | F10 | ok; hold-to-use ok
+MATCH     XSI | Rectangle Raycast Select Tool | Shift+F10 | ok; hold-to-use ok
+MATCH     XSI | Rectangle Select Tool | F7 | ok; hold-to-use ok
+MATCH     XSI | Redo | Ctrl+Y | [5, 0, 0]
+MATCH     XSI | Redo Camera | Alt+Y | interest [5, 0, 0] (want [5, 0, 0])
+MATCH     XSI | Refresh All Render Regions | F5 | same as Render > Render > Regions > Refresh
+MATCH     XSI | Refresh Render Region | F5 | same as Render > Render > Regions > Refresh
+MATCH     XSI | Remove Animation | Ctrl+Shift+K | keys 
+MATCH     XSI | Remove Cluster | Ctrl+Shift+L | clusters [1, 0] -> [0, 0]
+MATCH     XSI | Remove Group | Ctrl+Shift+G | same as MCP Edit > Remove Group
+MATCH     XSI | Remove Key Hot Key | Shift+K | keys 10
+MATCH     XSI | Remove Transform Group | Ctrl+Shift+/ | [['cube', [2, 0, 0], 'polymsh'], ['sphere', [-2, 1, 4], 'polymsh']]
+MATCH     XSI | Render Region Tool | Q | same as Render > Render > Regions > Region Tool; hold-to-use ok
+MATCH     XSI | Reset Active Transform | Shift+R | ['cube', [1, 2, 3], [0, 0, 0], [1, 1, 1]]; other case ok
+MATCH     XSI | Reset All Transforms | Ctrl+Shift+R | same as MCP Transform > Reset All Transforms
+MATCH     XSI | Reset Camera | R | ok
+MATCH     XSI | Roll Tool | L | ok; hold-to-use ok
+MATCH     XSI | Rotation Tool | C | tool='r' (want 'r'); hold-to-use ok
+MATCH     XSI | Save Key Hot Key | K | keys 7
+MATCH     XSI | Save Key on Pos (X,Y,Z) | Num1 | keys 7
+MATCH     XSI | Save Key on Rot (X,Y,Z) | Num4 | keys 7
+MATCH     XSI | Save Key on Scl (X,Y,Z) | Num7 | keys 7
+MATCH     XSI | Save Pivot Key on Pos | Num2 | keys ['pcpos', 'ppos'] at {'ppos': ['3'], 'pcpos': ['3']} (want ('ppos', 'pcpos') at 3, values = the pivot {'ppos': [4, 4, 0], 'pcpos': [0, -8, 0]}); cube global [0, 0, 0] -> [0, 0, 0] [keys pposx..z and pcposx..z (constant); playback: see EX45 section]
+MATCH     XSI | Save Pivot Key on Rot | Num5 | keys ['pcrot', 'prot'] at {'prot': ['3'], 'pcrot': ['3']} (want ('prot', 'pcrot') at 3, values = the pivot {'prot': [0, 30, 0], 'pcrot': [33.69006752597977, -25.658906273255297, -16.102113751986053]}); cube global [0, 0, 0] -> [0, 0, 0] [keys protx..z and pcrotx..z (constant)]
+MATCH     XSI | Save Pivot Key on Scl | Num8 | keys ['pcscl', 'pscl'] at {'pscl': ['3'], 'pcscl': ['3']} (want ('pscl', 'pcscl') at 3, values = the pivot {'pscl': [2, 2, 2], 'pcscl': [1, 1, 1]}); cube global [0, 0, 0] -> [0, 0, 0] [keys psclx..z and pcsclx..z (constant)]
+MATCH     XSI | Save Scene | Ctrl+S | same as File > Save
+MATCH     XSI | Scaling Tool | X | tool='s' (want 's'); hold-to-use ok
+MATCH     XSI | Select All Objects | Ctrl+Alt+A | sels=['cube', 'sphere'] (want ['cube', 'sphere'])
+MATCH     XSI | Select All Using Filter | Ctrl+A | ok; other case ok
+MATCH     XSI | Select First | Alt+Home | sels=['cube'] (want ['cube']); other case ok
+MATCH     XSI | Select First Child | Alt+Down | sels=['sphere'] (want ['sphere'])
+MATCH     XSI | Select First Child in Branch | Ctrl+Alt+Down | sels=['sphere'] (want ['sphere'])
+MATCH     XSI | Select First in Branch | Ctrl+Alt+Home | sels=['cube', 'sphere', 'cylinder', 'disc'] (want ['cube', 'sphere', 'cylinder', 'disc'])
+MATCH     XSI | Select Last | Alt+End | sels=['sphere'] (want ['sphere']); other case ok
+MATCH     XSI | Select Last in Branch | Ctrl+Alt+End | sels=['sphere'] (want ['sphere'])
+MATCH     XSI | Select Model | Ctrl+Shift+T | sels=['Model'] (want ['Model'])
+MATCH     XSI | Select Next Sibling | Alt+Right | sels=['cone'] (want ['cone']); other case ok [root level: cube -> cone; under cube: sphere -> cylinder (other case)]
+MATCH     XSI | Select Next Sibling in Branch | Ctrl+Alt+Right | sels=['cylinder'] (want ['cylinder'])
+MATCH     XSI | Select Parent | Alt+Up | sels=['cube'] (want ['cube']); other case ok
+MATCH     XSI | Select Parent in Branch | Ctrl+Alt+Up | sels=['cube', 'sphere', 'cylinder', 'disc'] (want ['cube', 'sphere', 'cylinder', 'disc'])
+MATCH     XSI | Select Previous Sibling | Alt+Left | sels=['disc'] (want ['disc']); other case ok
+MATCH     XSI | Select Previous Sibling in Branch | Ctrl+Alt+Left | sels=['disc'] (want ['disc'])
+MATCH     XSI | Select Tree | Ctrl+T | same as MCP Select > Select Tree
+MATCH     XSI | Sequence First Frame | Alt+M | seq {'t': 15, 'playing': False} -> {'t': 1, 'playing': False}
+MATCH     XSI | Sequence Last Frame | Alt+/ | seq {'t': 15, 'playing': False} -> {'t': 21, 'playing': False}
+MATCH     XSI | Sequence Next Frame | Alt+N | seq {'t': 10, 'playing': False} -> {'t': 11, 'playing': False} [from the end of shot 1 to the start of shot 2]
+MATCH     XSI | Sequence Play Forwards | Alt+. | seq {'t': 1, 'playing': False} -> {'t': 1, 'playing': True} [frames shown: see EX66]
+MATCH     XSI | Sequence Play in Real Time | Alt+Shift+. | seq {'t': 1, 'playing': False} -> {'t': 1, 'playing': True} [frames shown: see EX66]
+MATCH     XSI | Sequence Previous Frame | Alt+B | seq {'t': 11, 'playing': False} -> {'t': 10, 'playing': False}
+MATCH     XSI | Sequence Stop | Alt+, | seq {'t': 1, 'playing': True} -> {'t': 2, 'playing': False}
+MATCH     XSI | Set Branch Key Using Marking Set | Alt+K | cube keyed {'posx': [4], 'posy': [4], 'posz': [4]}, sphere (child) keyed {'rotx': [4], 'roty': [4], 'rotz': [4]}, cone (no set, not below) keys None; other case ok [the selected object and its children, each on its own marking set]
+MATCH     XSI | Set Filter to Edge | Ctrl+F9 | ok
+MATCH     XSI | Set Filter to Object | Ctrl+F7 | ok
+MATCH     XSI | Set Filter to Point | Ctrl+F8 | ok
+MATCH     XSI | Set Filter to Polygon | Ctrl+F10 | ok
+MATCH     XSI | Set Transient Reference Plane | - | rp {'planes': [], 'active': None} -> {'planes': [], 'active': 'Transient'} [moving in it: see EX66]
+MATCH     XSI | Show 3D Context Menu | Menu | cubeInspect All PropertiesRename...DuplicateDeleteHide/Unhid; other case ok [choosing an entry: see EX66]
+MATCH     XSI | Show Next Manipulator | Tab | tool='r' (want 'r'); other case ok
+MATCH     XSI | Show Next OGL Projection | Ctrl+] | cube Texture_Projection -> Texture_Projection1 (want Texture_Projection -> Texture_Projection1), sphere (not selected) Texture_Projection; other case ok [steps through the projections of each selected object (wrapping); the texture editor follows: see EX54]
+MATCH     XSI | Show Previous Manipulator | Shift+Tab | tool='s' (want 's'); other case ok
+MATCH     XSI | Show Previous OGL Projection | Ctrl+[ | cube Texture_Projection -> Texture_Projection1 (want Texture_Projection -> Texture_Projection1), sphere (not selected) Texture_Projection; other case ok
+MATCH     XSI | Show Texture Supports | Ctrl+Shift+J | supports hidden [False]
+MATCH     XSI | Show/Hide Grid | G | grid=[True, False, True, True] (want [True, False, True, True])
+MATCH     XSI | Show/Hide Render Region | Shift+Q | same as Render > Render > Regions > Hide/Unhide
+MATCH     XSI | Shrink Selection | Shift+- | same as MCP Select > Shrink Selection; other case ok
+MATCH     XSI | Simplified Wireframe Display | Alt+Num+ | simp False -> True
+MATCH     XSI | Slice Polygons Tool | [ | same as Model > Modify > Poly. Mesh > Slice Polygons; hold-to-use ok
+MATCH     XSI | Split Edge Tool | ] | same as Model > Modify > Poly. Mesh > Split Edge Tool; hold-to-use ok
+MATCH     XSI | StartChannelCapture | Ctrl+Shift+Up | same as Animate > Tools > Devices > Start Capture
+MATCH     XSI | Stop | Down | playing=False (want False)
+MATCH     XSI | StopChannelCapture | Ctrl+Shift+Down | same as Animate > Tools > Devices > Stop Capture
+MATCH     XSI | Subdivide | Shift+D | same as Model > Modify > Poly. Mesh > Subdivide Polygons/Edges
+MATCH     XSI | Switch to Animate Toolbar | 2 | module='Animate' (want 'Animate')
+MISSING   XSI | Switch to Hair Toolbar | Ctrl+2 | command not in AfterImage; key taken, no change
+MISSING   XSI | Switch to ICE Toolbar | 4 | command not in AfterImage; key taken, no change
+MATCH     XSI | Switch to Model Toolbar | 1 | module='Model' (want 'Model')
+MATCH     XSI | Switch to Panel Toolbar | Ctrl+1 | panel weight -> toolbar; tools False -> True
+MATCH     XSI | Switch to Panel Weight | Ctrl+3 | panel toolbar -> weight; tools True -> False; wcur None -> null [setting weights in it: see EX66]
+MATCH     XSI | Switch to Render Toolbar | 3 | module='Render' (want 'Render')
+MISSING   XSI | Switch to Simulate Toolbar | Ctrl+4 | command not in AfterImage; key taken, no change
+MATCH     XSI | Toggle PropVolume | Shift+V | pv [False] -> [True]; other case ok [the operator's state; it moves no points (engine46)]
+MATCH     XSI | Translate Tool | V | tool='t' (want 't'); hold-to-use ok
+MATCH     XSI | Undo | Ctrl+Z | [0, 0, 0]
+MATCH     XSI | Undo Camera | Alt+Z | ok
+MATCH     XSI | Unhide All Objects | Shift+H | hidden [False, False]
+MATCH     XSI | Unhide All Polygons | Ctrl+H | hidden polygons ['', '']
+MATCH     XSI | View Nudge Down | Shift+PageDown | moved 0.000 right, -0.991 up
+MATCH     XSI | View Nudge Left | Shift+Home | moved -1.517 right, 0.000 up
+MATCH     XSI | View Nudge Right | Shift+End | moved 1.517 right, -0.000 up
+MATCH     XSI | View Nudge Up | Shift+PageUp | moved -0.000 right, 0.991 up
+MATCH     XSI | Virtual Slider Tool | F4 | vs=True (want True) [middle-drag: see EX40 section]
+MATCH     XSI | Visibility Options (All Cameras) | Ctrl+Shift+S | same as Display > Display Insertion Point
+
+Totals by keylist (bindings with a key):
+  (application)                    MATCH   3  MISSING   0  DIFFERENT   0
+  Curve Direct Manip Tool          MATCH   3  MISSING   0  DIFFERENT   0
+  Drive Tool                       MATCH   6  MISSING   0  DIFFERENT   0
+  Global                           MATCH  11  MISSING   0  DIFFERENT   0
+  Object View                      MATCH   2  MISSING   0  DIFFERENT   0
+  Scene Explorer                   MATCH  35  MISSING   0  DIFFERENT   0
+  Scene Search                     MATCH   4  MISSING   0  DIFFERENT   0
+  Transform Tool Proportional      MATCH   6  MISSING   0  DIFFERENT   0
+  Tweak Normals Tool               MATCH   2  MISSING   0  DIFFERENT   0
+  Tweak Tool                       MATCH   7  MISSING   0  DIFFERENT   0
+  Tweak Tool Proportional          MATCH  13  MISSING   0  DIFFERENT   0
+  View Shortcuts                   MATCH  21  MISSING   1  DIFFERENT   0
+  Virtual Slider Interactive Tool  MATCH   6  MISSING   0  DIFFERENT   0
+  Walk Tool                        MATCH   6  MISSING   0  DIFFERENT   0
+  XSI                              MATCH 214  MISSING   5  DIFFERENT   0
+  ALL                              MATCH 339  MISSING   6  DIFFERENT   0
+
+MOUSE (tools driven with the mouse):
+MATCH     S left: Tracking | I [0, 0, 0] -> [-2.4688, 0, 1.7625]
+MATCH     S middle: Dolly | dist 30 -> 22.2245
+MATCH     S right: Orbit | yaw 0.62 -> 1.1 pitch 0.42 -> 0.66
+MATCH     S Shift+left: Constrained Tracking | I [0, 0, 0] -> [-2.4688, 0, 1.7625]
+MATCH       (constrained = the horizontal part only) | constrained [-2.4688, 0, 1.7625], horizontal-only drag [-2.4688, 0, 1.7625]
+MATCH     S Shift+middle: Roll | roll 0 -> 30
+MATCH     S Shift+right: Constrained Orbit | yaw 0.62 -> 1.1 pitch 0.42 -> 0.42
+MATCH     S left in Top: Tracking | pan [0, 0, 0] -> [-3.9796, 0, 0]
+MATCH     S middle in Top: Zoom | zoom 1 -> 1.3499
+MATCH     S right in Top: nothing | unchanged
+MATCH     O left: Free orbit | yaw 1.1 pitch 0.66
+MATCH     O middle: Horizontal | yaw 1.1 pitch 0.42
+MATCH     O right: Vertical | yaw 0.62 pitch 0.66
+MATCH     P: Dolly normal / slow / fast | log dist change {'left': -0.3, 'middle': -0.075, 'right': -1.2}
+MATCH     P in Top: zoom | zoom 1.3499
+MATCH     L: Roll normal / slow / fast | roll {'left': 30, 'middle': 7.5, 'right': 120}
+MATCH     Z left: Pan | I [-2.4688, 0, 1.7625]
+MATCH     Z middle: Zoom IN | fov 53.638 -> 42.1932
+MATCH     Z right: Zoom OUT | fov 53.638 -> 68.1872
+MATCH     Z middle in Front: Zoom IN | zoom 1.2712
+MATCH     Alt+Z after a drag | I [0, 0, 0] -> [-2.4688, 0, 1.7625] -> [0, 0, 0]
+MATCH     Top view panned to (3,0,0) shows that point at its centre | [[300, 196], 300, 196]
+MATCH       and unprojects its centre to it | [3, 0, 4]
+MATCH     Lasso round the whole cube: its 8 points | cs [0, 1, 2, 3, 4, 5, 6, 7]
+MATCH     Lasso round empty space in the middle: no point | cs []
+MATCH     Rectangle Raycast round the cube: only the points the camera sees (7 of 8: the far bottom corner is behind) | cs [1, 2, 3, 4, 5, 6, 7]
+MATCH     Raycast Polygon click at the centre: the front polygon only | cs [5]
+MATCH     Freeform stroke across the cube: polygons under the stroke (front only with raycast off: front and back) | cs [0, 1, 2, 3, 5]
+MATCH     Raycast Edge drag across the front: visible edges only | cs [2, 7, 10]
+MATCH     Paint (brush 60) across the cube front | cs [0, 1, 4]
+MATCH     Lasso (objects) round the left half of the Top view | sels ['sphere']
+MATCH     Duplicate Tool click: a copy on the ground under the cursor, no parent | ['cube1', 'polymsh', 8, 6, [5.8816, 0, 8.2385], False, None]
+MATCH       right click ends it | None
+MATCH     Delete Objects Tool left click on the cube | ['sphere']
+MATCH     Duplicate Multiple: 3 copies, T x 2 | copies at x [2, 4, 6], sels ['cube1', 'cube2', 'cube3']
+MATCH     Tweak scale (X) on a polygon: its points move away from their centre, centre kept | moved [4, 5, 6, 7] centre [0.0, 0.0, 4.0] -> [0.0, 0.0, 4.0]
+MATCH     Tweak rotate (C) on a polygon: its points turn about their centre | moved [4, 5, 6, 7]
+MATCH     Tweak slide (J): a dragged point stays on its surface plane... (moves, no part along the corner normal) | moved [4] delta [-1.1539, 1.211, -0.0157]
+MATCH     Tweak weld (L): point dropped on its neighbour is merged | cube points 7, polygons 6
+MATCH     R then drag: proportional distance | propR 4.9462 adj None
+MOUSE totals: MATCH 40  DIFFERENT 0
+MATCH     Explorer F2, type "box", Enter: cube renamed, its children follow | [['box', 'sphere', 'cone', 'cylinder', 'disc'], [None, 'box', None, 'box', 'box']]
+MATCH       a name already used gets a number | ['cube', 'cone1', 'cone', 'cylinder', 'disc']
+MATCH     Explorer Reorder Tool: drag cone onto cube puts it first (selection unchanged) | [['cone', 'cube', 'sphere', 'cylinder', 'disc'], ['disc'], ['cone', 'cube', 'sphere', 'cylinder', 'disc']] selection before ['disc']
+MATCH     Explorer: clicking the - of cube closes it | [['cube'], ['cube', 'cone']]
+MATCH     Virtual slider: middle-drag 140 px right moves the marked pos by 140/width x 100 | pos [9.999997, 9.999997, 9.999997] want 10.0000 each
+MATCH       Ctrl: ten times coarser | pos x 9.999997 -> 19.999997
+MATCH       right-click ends it | on False
+MATCH     Camera menu > Walk Tool starts it | walk
+MATCH       W with no mouse button held: nothing moves | [0, 0, 0] -> [0, 0, 0]
+MATCH       holding W for 0.5 s (left button) walks about 5 units (10 units/s) | moved 5.267
+MATCH       S stops when it is let go (the key map keeps its key-up for navigation) | after release [-1.7187020048704649, 0, -2.4074524748093387], then [-1.7187020048704649, 0, -2.4074524748093387]
+MATCH       Esc ends it | None
+MATCH     Camera menu > Drive Tool starts it | drive
+MATCH     Script Editor: Run makes the cone | [['cube', 'sphere', 'cone'], 'CreatePrim "Cone", "MeshSurface"\n// INFO : Created cone\n']
+MATCH     Animation Editor: dragging the frame-60 PosX key up raises its value | [3.7129, 0]
+MATCH     Schematic: clicking the cylinder node selects it | ['cylinder']
+EX40 totals: MATCH 16  DIFFERENT 0
+MATCH     Num2 Save Pivot Key on Pos: rotating about the bottom edge rolls the cube 8 units per quarter turn | frame 10 [8, 0, 0], frame 20 [16, 0, 0]
+MATCH       playback holds each pivot key (constant): frame 9 still on the frame-1 pivot, frame 10 the new one, frame 1 back home | [[[8, 0, 0], [4, 4, 0]], [[7.7788, 0.2096, 0], [4, -4, 0], [0, 0, -86.91358024691357]], [0, 0, 0], [4, -4, 0]]
+MATCH       (control: with no pivot keys, frame 1 is no longer at the origin) | [8, -8, 0]
+MATCH     Ctrl+Shift+M (Rotate tool), Ctrl+M, then K keys only rotx/y/z | [{'rotx': [6], 'roty': [6], 'rotz': [6]}, ['6'], [0, 30, 0]]
+MATCH       choosing a transform tool (V) gives the tool's marking back: K then keys all nine again | []
+MATCH     Alt+K at frames 1 and 11: frame 6 interpolates the cube's position and the child's rotation; the child's position (not in its set) is left alone | [[2, 0, 0], [0, 45, 0], [7, 7, 7]]
+MATCH     Ctrl+Shift+M over an existing marking set asks "There are already marking sets on the selection. This will reset them. Continue?"; No keeps it, Yes replaces it | dialog ['Create Marking Set', 'There are already marking sets on the selection. This will reset them. Continue?', ['Yes', 'No'], ['rotx', 'roty', 'rotz']], after No ['rotx', 'roty', 'rotz'], after Yes ['sclx', 'scly', 'sclz']
+MATCH     Ctrl+M with no marking set: nothing marked, K keys nothing | [[], None]
+EX45 totals: MATCH 8  DIFFERENT 0
+MATCH     Alt+7 Texture Editor: clicking the UV point (0,0) selects the samples of one point of the cube (its 3 polygon corners, glued) | selected samples [0, 4, 8] of points [0, 0, 0]
+MATCH       dragging it to (0.5, 0.5) moves those samples' UVs there; the other 21 samples keep theirs | moved [0, 4, 8] to [[0.4986, 0.5041, 0], [0.4986, 0.5041, 0], [0.4986, 0.5041, 0]]
+MATCH       Ctrl+Z puts the UVs back | after undo [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+MATCH       dragging a rectangle round the square selects all 24 samples | 24 selected
+MATCH       typing 0.75 in the U box moves the selected point to U 0.75 (V kept) | selected [2, 13, 19] now [[0.75, 1, 0], [0.75, 1, 0], [0.75, 1, 0]]
+MATCH     Ctrl+] with the texture editor open: it now shows Texture_Projection1 (the cylindrical UVs); Ctrl+[ goes back | projections Texture_Projection -> Texture_Projection1 -> Texture_Projection
+MATCH     Ctrl+7 Material Manager: clicking the Material tile then Assign gives the sphere the cube's material (used by 2; Who Uses? lists both) | [[['cube', {'name': 'Material', 'usedby': 2, 'shader': 'Lambert', 'progid': 'Softimage.material-lambert.1.0'}], ['sphere', {'name': 'Material', 'usedby': 2, 'shader': 'Lambert', 'progid': 'Softimage.material-lambert.1.0'}]], ['cube', 'sphere'], ['Material']]
+MATCH       double-click, type Shiny, Enter: both objects use Shiny; the explorer's Materials scope shows Shiny and Scene_Material <Not Used> | [['Shiny', 'Shiny'], ['Scene_Material', 'Shiny']] | Explorer: Materials×Sources  sources   Materials  material libraries      DefaultLib  library (current)         Scene_Ma
+MATCH       Highlight (cube selected) highlights Shiny; the Unused filter shows only Scene_Material | [['Shiny'], ['Scene_Material']]
+MATCH       Scene_Material assigned back to the cube: the sphere alone keeps Shiny | [['cube', 'Scene_Material', 1], ['sphere', 'Shiny', 1]]
+MATCH     Alt+3 SpreadSheet: click the cube's Local posx, click again, type 5, Enter: the cube moves to x 5 (the sphere stays) | [[5, 0, 0], [0, 0, -2]]
+MATCH       click the Local posy heading (whole column), click a cell, type 2: both objects get y 2 | [[5, 2, 0], [0, 2, -2]]
+MATCH       right-click edits one cell alone (the highlighted sclx cells are left): sphere scly 3 | [[1, 1, 1], [1, 3, 1]]
+MATCH       the sheet does not follow the scene by itself; Update reads the values again | before Update 5, after 9
+MATCH       right-click on the sphere's row heading selects the sphere | ['sphere']
+MATCH       Properties query: rows cube.Display and cube.Transform Setup; Display xray set to 0 and Transform Setup xaxis to False in their cells | [['cube.Display', 'cube.Transform Setup'], 15, 17] [['Display', 0, None], ['Transform Setup', None, False]]
+EX54 totals: MATCH 16  DIFFERENT 0
+MATCH     7 Render Tree: the Phong node's diffuse set to orange draws the cube orange (the sphere, on Scene_Material, keeps its colour) | [[255, 128, 0], None, 'Phong']
+MATCH       a Lambert node added and its output dragged onto Surface: the material's shader is Lambert, drawn with its diffuse 0.7 | ['Lambert', 'Softimage.material-lambert.1.0', [179, 179, 179], ['Phong>Material.shadow', 'Phong>Material.photon', 'Lambert>Material.surface']]
+MATCH       a colour output dropped on the scalar Shiny port is refused | [3, 'the port types differ (color to scalar)']
+MATCH       Ctrl+Z: Phong and orange again | ['Phong', [255, 128, 0]]
+MATCH       right-click on the Shadow port disconnects it | ['Phong>Material.surface', 'Phong>Material.photon']
+MATCH     Shift+7 Texture Layer Editor: a red layer at weight 0.5 (Mix) on diffuse 0.7: the cube is drawn 0.85, 0.35, 0.35 | [217, 89, 89]
+MATCH       mode Bounded Plus: min(1, 0.7 + 0.5), 0.7, 0.7 | [255, 179, 179]
+MATCH       unticking the layer's Diffuse cell: the shader's own diffuse | [179, 179, 179]
+MATCH     Ctrl+9 Expression Editor: Validate refuses "foo+1" and applies nothing; "Fc/10" applied to posx gives 2 at frame 20, 3.5 at 35 | [['Invalid: unknown name "foo"', None], [2, 3.5]]
+MATCH       posy = sphere.kine.local.posx*2+1, applied by closing the editor: 7 with the sphere at x 3, then 9 with it at 4 | [7, 9, False]
+MATCH     Alt+0 Animation Mixer: Insert Source at frame 30 (keys 1 to 20 of the source): x 0 at 30, 5 at 49, between at 39; outside the clip the cube is where it was | [[[0, 'Action1_Clip', 'Action1', 30]], [0, 5, 2.3028, 0, 0]]
+MATCH       track weight 0.5: 2.5 at frame 49 (and again after leaving it) | [2.5, 2.48, 2.5]
+MATCH       Mute: back at rest | [0]
+MATCH       the clip dragged 42 pixels (10 frames) right starts at 40 | [40, [0, 2.5]]
+MATCH     Alt+6 Image Clip Viewer: From Render makes Render_Clip 160x120; Flip X mirrors every row; the pixel under the pointer is read out | [['Render_Clip', 160, 120, 0, 4242], 'x 83  y 62   R 136  G 144  B 153  A 255']
+MATCH     Alt+Shift+W Paint Texture Tool: a drag paints a red stroke into the texture; the cube's colour (the texture's mean) turns redder, the sphere's stays | [[179, 179, 179], [1317, [185, 165, 165], None]]
+MATCH     Alt+1 Fx Tree: File Input dragged into Invert, View: the Fx Viewer shows every pixel inverted | [True, 160, 120, 0]
+MATCH       File Output > Render writes it as the image clip Fx_Output | [160, 120, True]
+MATCH     5 Browser: double-clicking Lambert gives the selected cube a Lambert material; Primitives > Torus gets a torus | ['Lambert', ['cube', 'sphere', 'torus']]
+MATCH       a scene saved in the browser opens again from Scenes | ['cube', 'sphere', 'torus']
+MATCH     Alt+5 Netview: the Cube link gets a cube; Views > Render Tree opens it | [['cube', 'sphere', 'cube1'], 'views', True]
+MATCH     Ctrl+Shift+4 SDK Explorer: follows the selection to the sphere; Lock keeps it there | ['sphere', 'sphere']
+MATCH     Ctrl+E Weight Editor: point 0 set to 100 on null (null1 gets 0): moving null1 leaves it, moving null 5 up carries it 5 | ['100', '0', [-4, -4, -4], [-4, -4, -4], [-4, 1, -4]]
+MATCH       on a weight map: the column heading takes all 8 points, 0.25 and Enter sets them | [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+MATCH     Ctrl+3 weight paint panel: null1 at 100 on the two selected points only | [[0, 100], [0, 100], [61, 39]]
+MATCH     Object View: draws the selection only (cube, then sphere), Lock keeps the sphere, F6 over it takes the cube | [['cube'], ['sphere'], ['sphere'], ['cube'], 2493]
+MATCH     Scene Search: typing "sph" lists the sphere; F2 over the list, ball, Enter renames it (its child still belongs to it) | [['sphere'], [['cube', 'ball', 'cone'], ['ball'], 'ball']]
+MATCH     Explorer: its Lock button locks it on the selection | ['cone']
+MATCH     - (Set Transient Reference Plane) on a cube turned 30 about X, then the sphere dragged in Plane mode: it moves in that plane (normal 0, cos 30, sin 30: y = -z tan 30), not in the ground plane | [-0.1353, 1.7588, -3.0464]
+MATCH     Ctrl+- (Create Reference Plane) on a cube turned 90 about Z: Plane mode keeps global y and z and stops x, the plane's normal | [0, 2, 3]
+MATCH     Num+ on the cube: drawn with 26 points and 24 polygons (corner at 5/9, the Catmull-Clark corner of a cube), 24 of its edges from the hull; the geometry still 8 points, 6 polygons | [26, 24, 24, 8, 6, 8, [0.5556, 0.5556, 0.5556]]
+MATCH     B Manipulate Tool: a level drag moves the cube sideways in the view; Tab, then a 50-pixel drag scales it 1.5; Esc ends it | [[[2.4687504415905552, 0, -1.7624631754454743], True], [1.5, 1.5, 1.5], False]
+MATCH       held, used and let go: the Translate tool is back | ['t', False, True]
+MATCH     Menu key: the 3D context menu's Delete deletes the cube | ['sphere']
+MATCH     Alt+Enter Inspect All Node Properties: 4 typed in posx moves the cube | [4, 0, 0]
+MATCH     Alt+. Sequence Play Forwards: only the shots' frames 1-3 and 50-52 are shown, in both shots, until Alt+, | [2, 3, 50, 51, 52, 1, 2, 3, 50, 51, 52, 1, 2, 3, 50, 51, 52, 1, 2, 3, 50]
+MATCH     Alt+Shift+. in Real Time: only the shots' frames 1-3 and 50-52 are shown, in both shots, until Alt+, | [2, 2, 3, 50, 51, 52, 1, 2, 3, 50, 51, 52, 1, 2, 3, 50, 51, 52, 1, 2, 3, 50]
+EX66 totals: MATCH 37  DIFFERENT 0
+page errors: []
