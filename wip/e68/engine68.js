@@ -97,28 +97,29 @@ E68.tail2=function(r,before,T){const B=r.chain.bones.map(byName),e=byName(r.chai
 // ---------------------------------------------------------------- 5. Intersect Surfaces on curved cuts (best guess of the fit)
 // Measured (m10.intersect.*, m62.intersect.*, m27.crv.IntersectSurfaces.sphere): the result is a cubic curve (one per piece of the cut) whose
 // control points come from a fit within the operator's tolerances (fitpostol 0.01). What the measurements show, and is built here:
-//  - with enough spans the data points are where the cut crosses the FIRST surface's knot lines (sphere with 8 / 12 U spans cut by a plane:
+//  - with enough spans the data points are where the cut crosses the FIRST surface's U knot lines (V lines are not used: sphere cut through
+//    its axis has 5 control points per quarter although 3 V lines cross it; sphere with 8 / 12 U spans cut by a plane:
 //    11 / 15 control points = crossings + 1 closing point + 2); the cut runs along (first normal) x (second normal) and is split at the seams of
-//    both surfaces' closed directions (a cut crossing one seam once is one curve from seam to seam);
+//    both surfaces' closed directions (a cut crossing one seam once is one curve from seam to seam) and where it touches a surface's border;
 //  - the curve interpolates them with knots spaced by length along the cut (measured spans 3.04 for 45 degrees of a radius 3.873 circle) and
 //    its end tangents are the cut's own (first control point offset 1.013 = span / 3);
 //  - with few spans (4-span sphere: 18 control points, uneven knots) more points are added: built as a GUESS - a span whose curve strays more
 //    than fitpostol (0.01) from the cut gets the cut's point at its middle length, repeated until every span is within it.
 //  NOT reproduced: the measured data points are not exactly on the knot lines (tolerance-fit noise up to ~0.025), the grid-first case uses
-//  other points (11 control points where the grid's knot lines give many more), and cuts lying along a knot line (sphere / plane through its
-//  axis or equator) are split into pieces in a way not worked out (AfterImage keeps its earlier result there).
+//  other points (11 control points where the grid's knot lines give many more).
 E68.ISX={N:12,tol:.01};
-E68.tess=function(o,N){const S=E63.srfOf(o.cp),W=world(o),nu=S.nu*N,nv=S.nv*N,G=[];for(let j=0;j<=nv;j++){const r=[];for(let i=0;i<=nu;i++)r.push(W(S.at(Math.min(S.nu,i/N),Math.min(S.nv,j/N))));G.push(r)}return{S,G,nu,nv,N}};
+// (the sampling lines are placed off the knot lines, so that a cut lying exactly on a knot line still crosses the triangles properly)
+E68.tess=function(o,N){const S=E63.srfOf(o.cp),W=world(o),ln=n=>{const r=[0];for(let i=1;i<=n*N;i++)r.push((i-.37)/N);r.push(n);return r},U=ln(S.nu),V=ln(S.nv),G=V.map(t=>U.map(s=>W(S.at(s,t))));return{S,W,G,U,V,nu:U.length-1,nv:V.length-1}};
 E68.segTri=function(a,b,A,B,C){const e1=sub(B,A),e2=sub(C,A),d=sub(b,a),p=cross(d,e2),det=dot(e1,p);if(Math.abs(det)<1e-14)return null;const f=1/det,s=sub(a,A),u=f*dot(s,p);if(u<-1e-12||u>1+1e-12)return null;
  const q=cross(s,e1),v=f*dot(d,q);if(v<-1e-12||u+v>1+1e-12)return null;const t=f*dot(e2,q);if(t<-1e-12||t>1+1e-12)return null;return{t,u,v,p:a.map((x,k)=>x+d[k]*t)}};
 E68.isect=function(o1,o2){const ok=o=>o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cpSig===sig11(o.v)&&!o.cp.subs41;if(!ok(o1)||!ok(o2))return null;const N=E68.ISX.N,T1=E68.tess(o1,N),T2=E68.tess(o2,N);
  // the second surface's triangles (with their parameters) in a grid of cells
- const tri2=[];for(let j=0;j<T2.nv;j++)for(let i=0;i<T2.nu;i++){const q=(a,b)=>[T2.G[b][a],[a,b]],a=q(i,j),b=q(i+1,j),c=q(i+1,j+1),d=q(i,j+1);tri2.push([a,b,c],[a,c,d])}
+ const tri2=[];for(let j=0;j<T2.nv;j++)for(let i=0;i<T2.nu;i++){const q=(a,b)=>[T2.G[b][a],[T2.U[a],T2.V[b]]],a=q(i,j),b=q(i+1,j),c=q(i+1,j+1),d=q(i,j+1);tri2.push([a,b,c],[a,c,d])}
  const bb=T=>[0,1,2].map(k=>[Math.min(T[0][k],T[1][k],T[2][k]),Math.max(T[0][k],T[1][k],T[2][k])]),B2=tri2.map(T=>bb(T.map(x=>x[0])));let cz=0;B2.forEach(b=>{cz=Math.max(cz,b[0][1]-b[0][0],b[1][1]-b[1][0],b[2][1]-b[2][0])});cz=cz||1;
  const cell=new Map(),fl=x=>Math.floor(x/cz),over=(b,fn)=>{for(let x=fl(b[0][0]);x<=fl(b[0][1]);x++)for(let y=fl(b[1][0]);y<=fl(b[1][1]);y++)for(let z=fl(b[2][0]);z<=fl(b[2][1]);z++)fn(x+','+y+','+z)};
  B2.forEach((b,ti)=>over(b,k=>{if(!cell.has(k))cell.set(k,[]);cell.get(k).push(ti)}));
  const segs=[],lerp=(a,b,t)=>a.map((x,k)=>x+(b[k]-x)*t),bary=(T,u,v)=>[0,1].map(k=>T[0][1][k]*(1-u-v)+T[1][1][k]*u+T[2][1][k]*v);
- for(let j=0;j<T1.nv;j++)for(let i=0;i<T1.nu;i++){const q=(a,b)=>[T1.G[b][a],[a,b]],P=[q(i,j),q(i+1,j),q(i+1,j+1),q(i,j+1)];
+ for(let j=0;j<T1.nv;j++)for(let i=0;i<T1.nu;i++){const q=(a,b)=>[T1.G[b][a],[T1.U[a],T1.V[b]]],P=[q(i,j),q(i+1,j),q(i+1,j+1),q(i,j+1)];
   for(const tr of [[P[0],P[1],P[2]],[P[0],P[2],P[3]]]){const A=tr.map(x=>x[0]),b=bb(A),cand=new Set();over(b,k=>(cell.get(k)||[]).forEach(t=>cand.add(t)));
    for(const ti of cand){const u=B2[ti];if([0,1,2].some(k=>b[k][0]>u[k][1]||b[k][1]<u[k][0]))continue;const T=tri2[ti],B=T.map(x=>x[0]),pts=[];
     for(let e=0;e<3;e++){const f=(e+1)%3,r=E68.segTri(A[e],A[f],B[0],B[1],B[2]);if(r)pts.push({p:r.p,st:lerp(tr[e][1],tr[f][1],r.t),st2:bary(T,r.u,r.v)})}
@@ -134,26 +135,38 @@ E68.isect=function(o1,o2){const ok=o=>o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cp
  const used=new Set(),chains=[];const walk=s0=>{const c=[s0];used.add(s0);let cur=s0;for(;;){const nx=nodes[cur].nb.find(x=>!used.has(x));if(nx==null)return{c,closed:c.length>2&&nodes[cur].nb.includes(s0)};used.add(nx);c.push(nx);cur=nx}};
  for(const g of [1,2])nodes.forEach((n,i)=>{if(!used.has(i)&&n.nb.length===g)chains.push(walk(i))});
  const S1=T1.S,S2=T2.S,out=[],WR=[['s',S1.cu,S1.nu],['t',S1.cv,S1.nv],['s2',S2.cu,S2.nu],['t2',S2.cv,S2.nv]];
- for(const ch of chains){const pts=ch.c.map(i=>{const n=nodes[i];return{p:n.p,s:n.st[0]/N,t:n.st[1]/N,s2:n.st2[0]/N,t2:n.st2[1]/N,nA:n.nA,nB:n.nB}});if(pts.length<3)continue;
-  // a cut lying along the first surface's knot lines (sphere cut through its axis or at its equator) is split by Softimage in a way not worked out
-  {let on=0;for(let k=1;k<pts.length;k++)for(const c of ['s','t']){const A=pts[k-1][c],B=pts[k][c],m=Math.round(A);if(Math.abs(A-m)<1e-7&&Math.abs(B-m)<1e-7)on++}if(on>0.3*pts.length)return null}
+ for(const ch of chains){const pts=ch.c.map(i=>{const n=nodes[i];return{p:n.p,s:n.st[0],t:n.st[1],s2:n.st2[0],t2:n.st2[1],nA:n.nA,nB:n.nB}});if(pts.length<3)continue;
   if(ch.closed)pts.push(Object.assign({},pts[0]));
   if(dot(sub(pts[1].p,pts[0].p),cross(pts[0].nA,pts[0].nB))<0)pts.reverse();
   for(let k=1;k<pts.length;k++)WR.forEach(([c,cl,n])=>{if(!cl)return;while(pts[k][c]-pts[k-1][c]>n/2)pts[k][c]-=n;while(pts[k-1][c]-pts[k][c]>n/2)pts[k][c]+=n});
   pts[0].a=0;for(let k=1;k<pts.length;k++)pts[k].a=pts[k-1].a+Math.hypot(...sub(pts[k].p,pts[k-1].p));const L=pts[pts.length-1].a;if(!(L>1e-9))continue;
-  const lines=(c,step)=>{const X=[];for(let k=1;k<pts.length;k++){const A=pts[k-1],B=pts[k];if(A[c]===B[c])continue;const lo=Math.min(A[c],B[c]),hi=Math.max(A[c],B[c]);
+  // how fast the point moves per unit of a parameter: where that is under a tenth of the chain's largest (next to a pole), its lines are not counted
+  const spd={};WR.forEach(([c,cl,n],w)=>{const S=w<2?S1:S2,W=(w<2?T1:T2).W,a=w<2?'s':'s2',b=w<2?'t':'t2',wr=(x,cl2,m)=>cl2?((x%m)+m)%m:Math.max(0,Math.min(m,x));
+   spd[c]=pts.map(q=>{const s=wr(q[a],S.cu,S.nu),t=wr(q[b],S.cv,S.nv),h=1e-3,u=c===a,lo=u?[Math.max(0,s-h),t]:[s,Math.max(0,t-h)],hi=u?[Math.min(S.nu,s+h),t]:[s,Math.min(S.nv,t+h)];return Math.hypot(...sub(W(S.at(...hi)),W(S.at(...lo))))/((hi[0]-lo[0])+(hi[1]-lo[1]))});spd[c].max=Math.max(...spd[c])});
+  const lines=(c,step)=>{const X=[],nr=k=>{const m=Math.round(pts[k][c]/step)*step;return Math.abs(pts[k][c]-m)<5e-3?m:null},along=new Set();
+   for(let k=0;k<pts.length;){const m=nr(k);let e=k;while(m!==null&&e+1<pts.length&&nr(e+1)===m)e++;if(e>k&&pts[e].a-pts[k].a>.02*L)for(let q=k+1;q<=e;q++)along.add(q);k=e+1}// running along a line is not crossing it
+   for(let k=1;k<pts.length;k++){const A=pts[k-1],B=pts[k];if(A[c]===B[c]||along.has(k)||Math.min(spd[c][k-1],spd[c][k])<.1*spd[c].max)continue;const lo=Math.min(A[c],B[c]),hi=Math.max(A[c],B[c]);
     for(let m=Math.ceil((lo-1e-12)/step)*step;m<=hi+1e-12;m+=step){const f=Math.max(0,Math.min(1,(m-A[c])/(B[c]-A[c])));if(f<=1e-12&&k>1)continue;X.push({a:A.a+(B.a-A.a)*f,p:lerp(A.p,B.p,f)})}}return X};
-  const knotX=lines('s',1).concat(lines('t',1)),cuts=[];WR.forEach(([c,cl,n],w)=>{if(cl)lines(c,n).forEach(x=>cuts.push({a:x.a,first:w<2}))});
+  const knotX=lines('s',1),cuts=[];WR.forEach(([c,cl,n],w)=>{if(cl)lines(c,n).forEach(x=>cuts.push({a:x.a,first:w<2}))});
+  const near=L*5e-3;
+  // the cut touching the border of either surface (sphere of radius 4 and the 8 x 8 grid at its middle: 4 touching points) also ends a piece there
+  [['s',S1.cu,S1.nu,T1,'s','t'],['t',S1.cv,S1.nv,T1,'s','t'],['s2',S2.cu,S2.nu,T2,'s2','t2'],['t2',S2.cv,S2.nv,T2,'s2','t2']].forEach(([c,cl,n,T,cs_,ct])=>{if(cl)return;for(const end of [0,n]){let best=null;const flush=()=>{if(best&&best.d<E68.ISX.tol){// the touching point: the bottom of a parabola through the chain points 4 before and 4 after
+     let g=best.a;const n1=pts.length-1,nb=j=>pts[ch.closed?((j%n1)+n1)%n1:Math.max(0,Math.min(n1,j))],v=q=>Math.abs(q[c]-end),da=q=>{let x=q.a-best.a;if(ch.closed){if(x>L/2)x-=L;if(x<-L/2)x+=L}return x},A=nb(best.k-4),B=nb(best.k+4),x=da(A),y=da(B),fa=v(A)-v(pts[best.k]),fb=v(B)-v(pts[best.k]),q=(fb/y-fa/x)/(y-x),l=fa/x-q*x;
+     if(q>1e-9&&Math.abs(l/(2*q))<Math.max(-x,y))g=((g-l/(2*q))%L+L)%L;const kx=knotX.find(z=>Math.abs(z.a-g)<near);cuts.push({a:kx?kx.a:g})}best=null};
+   pts.forEach((q,qk)=>{if(Math.abs(q[c]-end)>.1){flush();return}const wr=(x,cl2,m)=>cl2?((x%m)+m)%m:Math.max(0,Math.min(m,x)),Sx=T.S,s=c===cs_?end:wr(q[cs_],Sx.cu,Sx.nu),t=c===ct?end:wr(q[ct],Sx.cv,Sx.nv),d=Math.hypot(...sub(T.W(Sx.at(s,t)),q.p));if(!best||d<best.d)best={a:q.a,d,k:qk}});flush()}});
   const at=g=>{g=Math.max(0,Math.min(L,g));let lo=0,hi=pts.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(pts[m].a<=g)lo=m;else hi=m}const A=pts[lo],B=pts[hi];return lerp(A.p,B.p,B.a>A.a?(g-A.a)/(B.a-A.a):0)};
   const piece=(g0,len)=>{const loc=g=>ch.closed?((g-g0)%L+L)%L:g-g0,go=q=>at(ch.closed&&g0+q>L?g0+q-L:g0+q),P=[{a:0,p:at(g0)}];
-   knotX.map(x=>({a:loc(x.a),p:x.p})).sort((x,y)=>x.a-y.a).forEach(x=>{if(x.a>1e-6&&x.a<len-1e-6&&x.a-P[P.length-1].a>1e-6)P.push(x)});P.push({a:len,p:go(len)});return{pts:P,at:go,L:len}};
-  const U=[];cuts.sort((x,y)=>x.a-y.a).forEach(x=>{const y=U.find(q=>Math.abs(q.a-x.a)<1e-6||(ch.closed&&Math.abs(Math.abs(q.a-x.a)-L)<1e-6));if(!y)U.push(x);else if(x.first)y.first=true});
-  if(ch.closed){if(!U.length)U.push({a:knotX.length?knotX.sort((x,y)=>x.a-y.a)[0].a:0,first:true});const st=Math.max(0,U.findIndex(x=>x.first)),O=U.slice(st).concat(U.slice(0,st));
-   O.forEach((x,i)=>{const len=O.length===1?L:((O[(i+1)%O.length].a-x.a)%L+L)%L,f=E68.fitCut(piece(x.a,len),O.length===1);if(f)out.push(f)})}
-  else{const V=[0].concat(U.map(x=>x.a).filter(g=>g>1e-6&&g<L-1e-6),[L]);for(let i=0;i+1<V.length;i++){const f=E68.fitCut(piece(V[i],V[i+1]-V[i]),false);if(f)out.push(f)}}}
+   knotX.map(x=>({a:loc(x.a),p:x.p})).sort((x,y)=>x.a-y.a).forEach(x=>{if(x.a>near&&x.a<len-near&&x.a-P[P.length-1].a>near)P.push(x)});P.push({a:len,p:go(len)});return{pts:P,at:go,L:len,tan:q=>tan(ch.closed&&g0+q>L?g0+q-L:g0+q)}};
+  // the cut's direction from the two surfaces' own normals (the facets of the search are up to 2 degrees off)
+  const nrmAt=(T,s,t)=>{const S=T.S,wr=(x,cl2,m)=>cl2?((x%m)+m)%m:Math.max(0,Math.min(m,x)),h=1e-4;s=wr(s,S.cu,S.nu);t=wr(t,S.cv,S.nv);const s0=Math.max(0,s-h),s1=Math.min(S.nu,s+h),t0=Math.max(0,t-h),t1=Math.min(S.nv,t+h),f=(a,b)=>T.W(S.at(a,b));return un13(cross(sub(f(s1,t),f(s0,t)),sub(f(s,t1),f(s,t0))))};
+  const tan=g=>{let k=1;while(k<pts.length-1&&pts[k].a<g)k++;const A=pts[k-1],B=pts[k],f=B.a>A.a?Math.max(0,Math.min(1,(g-A.a)/(B.a-A.a))):0,z=c=>A[c]+(B[c]-A[c])*f,ch0=un13(sub(B.p,A.p)),n1=nrmAt(T1,z('s'),z('t')),n2=nrmAt(T2,z('s2'),z('t2')),u=n1&&n2&&un13(cross(n1,n2));return u&&ch0&&dot(u,ch0)>.98?u:ch0||[1,0,0]};
+  const U=[];cuts.sort((x,y)=>x.a-y.a).forEach(x=>{const y=U.find(q=>Math.abs(q.a-x.a)<near||(ch.closed&&Math.abs(Math.abs(q.a-x.a)-L)<near));if(!y)U.push(x);else if(x.first)y.first=true});
+  if(ch.closed){if(!U.length)U.push({a:knotX.length?knotX.sort((x,y)=>x.a-y.a)[0].a:0,first:true});const st=Math.max(0,U.findIndex(x=>x.first)),O=U.slice(st).concat(U.slice(0,st)),here=[];
+   O.forEach((x,i)=>{const len=O.length===1?L:((O[(i+1)%O.length].a-x.a)%L+L)%L,f=E68.fitCut(piece(x.a,len),O.length===1);if(f)here.push(f)});out.push(...here.reverse())}// (several pieces of a closed cut are listed last first: measured on two cases, sphere.sphere and gridy0)
+  else{const V=[0].concat(U.map(x=>x.a).filter(g=>g>near&&g<L-near),[L]);for(let i=0;i+1<V.length;i++){const f=E68.fitCut(piece(V[i],V[i+1]-V[i]),false);if(f)out.push(f)}}}
  return out.length?out:null};
 // cubic interpolation of data points at lengths a_k with the cut's end tangents (unit length per unit length), then refinement by tolerance
-E68.fitCut=function(D,closed){let P=D.pts.slice();const h=1e-4*D.L,un=(a,b)=>un13(sub(b,a))||[1,0,0],T0=closed?un(D.at(D.L-h),D.at(h)):un(D.at(0),D.at(h)),T1=closed?T0:un(D.at(D.L-h),D.at(D.L));
+E68.fitCut=function(D,closed){let P=D.pts.slice();const T0=D.tan(0),T1=closed?T0:D.tan(D.L);
  let res=null;for(let it=0;it<8;it++){res=E68.interp(P,T0,T1);if(!res)return null;const add=[];
   for(let k=0;k+1<P.length;k++){let worst=0;for(let q=1;q<8;q++){const g=P[k].a+(P[k+1].a-P[k].a)*q/8;worst=Math.max(worst,Math.hypot(...sub(E68.deBoor(res.C,res.K,g),D.at(g))))}if(worst>E68.ISX.tol){const g=(P[k].a+P[k+1].a)/2;add.push({a:g,p:D.at(g)})}}
   if(!add.length)break;P=P.concat(add).sort((x,y)=>x.a-y.a)}
