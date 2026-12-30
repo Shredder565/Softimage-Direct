@@ -112,7 +112,8 @@ E68.ISX={N:12,tol:.01};
 E68.tess=function(o,N){const S=E63.srfOf(o.cp),W=world(o),ln=n=>{const r=[0];for(let i=1;i<=n*N;i++)r.push((i-.37)/N);r.push(n);return r},U=ln(S.nu),V=ln(S.nv),G=V.map(t=>U.map(s=>W(S.at(s,t))));return{S,W,G,U,V,nu:U.length-1,nv:V.length-1}};
 E68.segTri=function(a,b,A,B,C){const e1=sub(B,A),e2=sub(C,A),d=sub(b,a),p=cross(d,e2),det=dot(e1,p);if(Math.abs(det)<1e-14)return null;const f=1/det,s=sub(a,A),u=f*dot(s,p);if(u<-1e-12||u>1+1e-12)return null;
  const q=cross(s,e1),v=f*dot(d,q);if(v<-1e-12||u+v>1+1e-12)return null;const t=f*dot(e2,q);if(t<-1e-12||t>1+1e-12)return null;return{t,u,v,p:a.map((x,k)=>x+d[k]*t)}};
-E68.isect=function(o1,o2){const ok=o=>o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cpSig===sig11(o.v)&&!o.cp.subs41;if(!ok(o1)||!ok(o2))return null;const N=E68.ISX.N,T1=E68.tess(o1,N),T2=E68.tess(o2,N);
+E68.isect=function(o1,o2,whole){// whole: the cut itself (for Fillet Intersection), not split at seams / borders
+ const ok=o=>o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cpSig===sig11(o.v)&&!o.cp.subs41;if(!ok(o1)||!ok(o2))return null;const N=E68.ISX.N,T1=E68.tess(o1,N),T2=E68.tess(o2,N);
  // the second surface's triangles (with their parameters) in a grid of cells
  const tri2=[];for(let j=0;j<T2.nv;j++)for(let i=0;i<T2.nu;i++){const q=(a,b)=>[T2.G[b][a],[T2.U[a],T2.V[b]]],a=q(i,j),b=q(i+1,j),c=q(i+1,j+1),d=q(i,j+1);tri2.push([a,b,c],[a,c,d])}
  const bb=T=>[0,1,2].map(k=>[Math.min(T[0][k],T[1][k],T[2][k]),Math.max(T[0][k],T[1][k],T[2][k])]),B2=tri2.map(T=>bb(T.map(x=>x[0])));let cz=0;B2.forEach(b=>{cz=Math.max(cz,b[0][1]-b[0][0],b[1][1]-b[1][0],b[2][1]-b[2][0])});cz=cz||1;
@@ -147,6 +148,7 @@ E68.isect=function(o1,o2){const ok=o=>o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cp
    for(let k=0;k<pts.length;){const m=nr(k);let e=k;while(m!==null&&e+1<pts.length&&nr(e+1)===m)e++;if(e>k&&pts[e].a-pts[k].a>.02*L)for(let q=k+1;q<=e;q++)along.add(q);k=e+1}// running along a line is not crossing it
    for(let k=1;k<pts.length;k++){const A=pts[k-1],B=pts[k];if(A[c]===B[c]||along.has(k)||Math.min(spd[c][k-1],spd[c][k])<.1*spd[c].max)continue;const lo=Math.min(A[c],B[c]),hi=Math.max(A[c],B[c]);
     for(let m=Math.ceil((lo-1e-12)/step)*step;m<=hi+1e-12;m+=step){const f=Math.max(0,Math.min(1,(m-A[c])/(B[c]-A[c])));if(f<=1e-12&&k>1)continue;X.push({a:A.a+(B.a-A.a)*f,p:lerp(A.p,B.p,f)})}}return X};
+  let hold=null;if(whole){const D={L,at:null,tan:null,par:g=>{let k=1;while(k<pts.length-1&&pts[k].a<g)k++;const A=pts[k-1],B=pts[k],f=B.a>A.a?Math.max(0,Math.min(1,(g-A.a)/(B.a-A.a))):0;return['s','t','s2','t2'].map(c=>A[c]+(B[c]-A[c])*f)}};out.push({D});hold=D}
   const knotX=lines('s',1),cuts=[];WR.forEach(([c,cl,n],w)=>{if(cl)lines(c,n).forEach(x=>cuts.push({a:x.a,first:w<2}))});
   const near=L*5e-3;
   // the cut touching the border of either surface (sphere of radius 4 and the 8 x 8 grid at its middle: 4 touching points) also ends a piece there
@@ -160,6 +162,7 @@ E68.isect=function(o1,o2){const ok=o=>o&&o.kind==='surfmsh'&&o.cp&&o.cp.nu&&o.cp
   // the cut's direction from the two surfaces' own normals (the facets of the search are up to 2 degrees off)
   const nrmAt=(T,s,t)=>{const S=T.S,wr=(x,cl2,m)=>cl2?((x%m)+m)%m:Math.max(0,Math.min(m,x)),h=1e-4;s=wr(s,S.cu,S.nu);t=wr(t,S.cv,S.nv);const s0=Math.max(0,s-h),s1=Math.min(S.nu,s+h),t0=Math.max(0,t-h),t1=Math.min(S.nv,t+h),f=(a,b)=>T.W(S.at(a,b));return un13(cross(sub(f(s1,t),f(s0,t)),sub(f(s,t1),f(s,t0))))};
   const tan=g=>{let k=1;while(k<pts.length-1&&pts[k].a<g)k++;const A=pts[k-1],B=pts[k],f=B.a>A.a?Math.max(0,Math.min(1,(g-A.a)/(B.a-A.a))):0,z=c=>A[c]+(B[c]-A[c])*f,ch0=un13(sub(B.p,A.p)),n1=nrmAt(T1,z('s'),z('t')),n2=nrmAt(T2,z('s2'),z('t2')),u=n1&&n2&&un13(cross(n1,n2));return u&&ch0&&dot(u,ch0)>.98?u:ch0||[1,0,0]};
+  if(whole){hold.at=at;hold.tan=tan;continue}
   const U=[];cuts.sort((x,y)=>x.a-y.a).forEach(x=>{const y=U.find(q=>Math.abs(q.a-x.a)<near||(ch.closed&&Math.abs(Math.abs(q.a-x.a)-L)<near));if(!y)U.push(x);else if(x.first)y.first=true});
   if(ch.closed){if(!U.length)U.push({a:knotX.length?knotX.sort((x,y)=>x.a-y.a)[0].a:0,first:true});const st=Math.max(0,U.findIndex(x=>x.first)),O=U.slice(st).concat(U.slice(0,st)),here=[];
    O.forEach((x,i)=>{const len=O.length===1?L:((O[(i+1)%O.length].a-x.a)%L+L)%L,f=E68.fitCut(piece(x.a,len),O.length===1);if(f)here.push(f)});out.push(...here.reverse())}// (several pieces of a closed cut are listed last first: measured on two cases, sphere.sphere and gridy0)
@@ -244,3 +247,32 @@ E68.dice=function(v,f,ids,obj,runs,tol){v=v.slice();f=f.map(l=>l.slice());const 
    if(grid){const g=Math.max(1e-6,+Q.gridsize||1),n=Math.floor(size/g+1e-9)+1;for(let i=0;i<n;i++)C.push((lo+hi)/2+(i-(n-1)/2)*g)}else for(let i=1;i<nb[k]+1;i++)C.push(lo+size*i/(nb[k]+1));
    runs.push({n:fr[k],cs:C.filter(c=>c>lo+tol&&c<hi-tol)})});
   return E68.dice(v,f,ids,obj,runs,tol)||r0}}
+// ---------------------------------------------------------------- 9. Create > Surf. Mesh > Fillet Intersection (best guess)
+// Measured (m27.gen.SurfaceFillet, m62.srffillet.*: two flat NURBS grids crossing at 90 degrees, Rad 0.1 / 0.5 / 1): a rolling-ball fillet on the side
+// both surfaces' normals point to. Across: 3 control points - touching point on the second surface, corner, touching point on the first - with
+// knots 0,0,2r,2r (a quarter circle); along the cut (direction first normal x second normal): a cubic whose inner knots are evenly spaced, 0.56 /
+// 0.6667 / 0.8 for Rad 0.1 / 0.5 / 1, with odd short spans at the two ends.
+// Built: the ball's centre is found from the surfaces themselves (so curved surfaces work too: NOT measured). FITTED: the inner spacing (8 + 4 Rad) / 15
+// (exact on the three radii; the measured 2 x 2-span grids have 0.9333 instead) and floor(length / spacing) inner knots plus one near each end.
+// GUESSED: where the even knots start (centred here; measured 0.5 / 0.1667 left at the ends for Rad 0.5), the end knots at 1/8 of the end gap, the
+// corner's weight cos(half angle) (a true circle; the measurement does not list weights). Control points are stored in o.cp without weights: the drawn
+// surface is the true arc, commands that read o.cp see the unweighted (slightly flatter) section.
+E68.solveN=function(F,x){for(let it=0;it<30;it++){const f=F(x);if(Math.hypot(...f)<1e-10)return x;const h=1e-5,J=f.map(()=>[]);x.forEach((_,j)=>{const y=x.slice();y[j]+=h;const g=F(y);g.forEach((v,i)=>J[i][j]=(v-f[i])/h)});const d=E68.solve(J,f.map(v=>[-v]));if(!d)return null;let k=1;const m=Math.max(...d.map(q=>Math.abs(q[0])));if(m>.5)k=.5/m;x=x.map((v,i)=>v+d[i][0]*k)}return Math.hypot(...F(x))<1e-6?x:null};
+E68.fillet=function(o1,o2,r){const fits=E68.isect(o1,o2,true);if(!fits)return null;const mk=o=>{const S=E63.srfOf(o.cp),W=world(o),cl=(x,c,n)=>c?((x%n)+n)%n:Math.max(0,Math.min(n,x)),at=(s,t)=>W(S.at(cl(s,S.cu,S.nu),cl(t,S.cv,S.nv))),h=1e-4;
+   const N=(s,t)=>{const a=S.cu?s-h:Math.max(0,s-h),b=S.cu?s+h:Math.min(S.nu,s+h),c=S.cv?t-h:Math.max(0,t-h),d=S.cv?t+h:Math.min(S.nv,t+h);return un13(cross(sub(at(b,t),at(a,t)),sub(at(s,d),at(s,c))))||[0,1,0]};
+   // past an open border the surface is carried on straight (the ball can touch just outside)
+   const ext=(s,t)=>{const s0=cl(s,S.cu,S.nu),t0=cl(t,S.cv,S.nv),p=at(s,t),du=S.cu?0:s-s0,dv=S.cv?0:t-t0;if(!du&&!dv)return p;const a=Math.max(0,Math.min(S.nu-h,s0)),b=Math.max(0,Math.min(S.nv-h,t0)),Su=sub(at(a+h,t0),at(a,t0)).map(x=>x/h),Sv=sub(at(s0,b+h),at(s0,b)).map(x=>x/h);return p.map((x,k)=>x+du*Su[k]+dv*Sv[k])};return{at:ext,N}},A=mk(o1),B=mk(o2),out=[];
+ for(const F of fits){const D=F.D,L=D.L,h=(8+4*r)/15,m=Math.max(1,Math.floor(L/h+1e-9)),e=(L-(m-1)*h)/2,K=[0,0,0,0];if(m>1||e<L/2){K.push(e/8);for(let i=0;i<m;i++)K.push(e+i*h);K.push(L-e/8)}else K.push(L/2);K.push(L,L,L,L);
+  const n=K.length-4,G=[...Array(n).keys()].map(i=>i===n-1?L:i?(K[i+1]+K[i+2]+K[i+3])/3:0),rows=[];let x0=null;
+  for(const g of G){const p=D.at(g),T=D.tan(g),q=D.par(g);const x=E68.solveN(x=>{const a=A.at(x[0],x[1]),na=A.N(x[0],x[1]),b=B.at(x[2],x[3]),nb=B.N(x[2],x[3]),c1=a.map((v,k)=>v+r*na[k]),c2=b.map((v,k)=>v+r*nb[k]);return[...sub(c1,c2),dot(sub(c1,p),T)]},q);if(!x)return null;
+   const a=A.at(x[0],x[1]),b=B.at(x[2],x[3]),c=a.map((v,k)=>v+r*A.N(x[0],x[1])[k]),M=a.map((v,k)=>(v+b[k])/2),md=sub(M,c),mm=dot(md,md);if(mm<1e-12*r*r)return null;rows.push({b,k:c.map((v,k)=>v+md[k]*r*r/mm),a,w:Math.sqrt(mm)/r})}
+  const Mx=G.map(g=>[...Array(n).keys()].map(i=>E68.N3(K,i,g))),X=E68.solve(Mx,rows.map(q=>[...q.b,...q.k.map(v=>v*q.w),...q.a,q.w]));if(!X)return null;
+  out.push({K,L,R:X.map(x=>[x.slice(0,3),x.slice(3,6).map(v=>v/x[9]),x.slice(6,9)]),w:X.map(x=>x[9])})}
+ return out};
+E68.mkFillet=function(S,r){const F=S[0],n=F.R.length,Kv=F.K,at=(u,t)=>{const N=F.R.map((_,i)=>E68.N3(Kv,i,t)),b=[(1-u)*(1-u),2*u*(1-u),u*u];let p=[0,0,0],w=0;F.R.forEach((q,i)=>{if(!N[i])return;for(let k=0;k<3;k++){const c=N[i]*b[k]*(k===1?F.w[i]:1);w+=c;p=p.map((x,j)=>x+c*q[k][j])}});return p.map(x=>x/w)};
+ const kn=[...new Set(Kv)],vs=[];kn.forEach((k,i)=>{vs.push(k);if(i+1<kn.length)vs.push((k+kn[i+1])/2)});const g=vs.map(t=>[0,.125,.25,.375,.5,.625,.75,.875,1].map(u=>at(u,t)));
+ lastGrid=null;const o=add({kind:'surfmsh',name:uniq('surfmsh'),v:[],f:[]});setGrid(o,g,false,false);o.rest=o.v.map(p=>p.slice());
+ o.cp={p:F.R.flat().map(p=>p.slice()),nu:3,nv:n,u:{deg:2,closed:false,knots:[0,0,2*r,2*r]},v:{deg:3,closed:false,knots:Kv.slice(1,-1)},w68:F.w.flatMap(w=>[1,w,1])};o.cpSig=sig11(o.v);dirty(o);return o};
+(()=>{const _c=cmd;cmd=function(P,label){const fn=_c.apply(this,arguments);if(!/Create > Surf\. Mesh$/.test(P)||String(label).toLowerCase().replace(/[. ]+$/,'').trim()!=='fillet intersection'||!fn)return fn;
+ return()=>{const g=sels.filter(o=>o.kind==='surfmsh'),r=.1,S=g.length===2?E68.fillet(g[0],g[1],r):null;if(!S)return fn();lastCmd=[P,label];snap();const os=S.map(F=>E68.mkFillet([F],r));setSel([os[0]]);changed();
+  say('Fillet Intersection: '+os.map(o=>o.name+' (3 x '+o.cp.nv+' control points)').join(', ')+', radius '+r+' (a best guess of Softimage\'s rows)')}}})();
