@@ -349,3 +349,25 @@ E68.e2p=function(kind,c1,c2,c3){const o=TOPO22.birail(kind,c1,c3,c2,{fixk68:1});
  if(kind==='polymsh'){const v=[],to=o.v.map(p=>{const i=v.findIndex(q=>Math.hypot(...sub(p,q))<1e-6);return i>=0?i:v.push(p)-1});if(v.length<o.v.length){o.v=v;o.f=o.f.map(l=>l.map(i=>to[i]).filter((x,i,a)=>x!==a[(i+a.length-1)%a.length])).filter(l=>l.length>2);dirty(o)}}changed();return o};
 (()=>{const _c=cmd;cmd=function(P,label){const f=_c.apply(this,arguments);if(!/^Create > (Surf|Poly)\. Mesh$/.test(P)||!/^extrusion - 2 profiles/i.test(String(label).trim()))return f;
  return()=>{const c=sels.filter(o=>o.kind==='crvlist');if(c.length!==3)return f&&f();lastCmd=[P,label];snap();const o=E68.e2p(/Poly/.test(P)?'polymsh':'surfmsh',...c);if(!o)return;setSel([o]);say('Extrusion - 2 Profiles: '+c[0].name+' along '+c[2].name+' and '+c[1].name+' into '+o.name)}}})();
+// ---------------------------------------------------------------- 13. Get > Primitive > Polygon Mesh > Soccer Ball (best guess)
+// Measured (m27.prim.Mesh.SoccerBall): 542 points, 540 polygons, box about +-9.4; 100 points listed, no polygons. A hand-shaped ball (its radii vary by up
+// to 0.07 between points that would be equal by symmetry), so it cannot be reproduced exactly. Built from the football pattern itself: 12 pentagon axes
+// (one pair on Y, turned 18 degrees), 20 hexagons between them; every face = its centre, a ring of its corners and edge middles set in from the seam,
+// and the seam ring: 32 + 180 + 180 + 60 + 90 points, 3 quads per face corner - the counts measured. FITTED: the angles from the pentagon axis
+// (seam middle 13.52, seam corner 16.99, inner corners 16.53 and 17.28 / 1.69) and mean radii (seam 9.157 / 9.165, inner corners 9.372, centre 9.436).
+// GUESSED (never listed): radii of the seam corners, inner edge middles and hexagon centres; the point and polygon order.
+E68.ball=function(){const D=Math.PI/180,sm=(a,k)=>a.map(x=>x*k),ad=(...v)=>v.reduce((s,q)=>s.map((x,i)=>x+q[i])),A=[[0,1,0],[0,-1,0]],th=Math.atan(2);
+ for(let k=0;k<5;k++){const a=(18+72*k)*D,b=[Math.sin(th)*Math.cos(a),Math.cos(th),Math.sin(th)*Math.sin(a)];A.push(b,sm(b,-1))}
+ const nb=A.map((a,i)=>{const n=A.map((b,j)=>j).filter(j=>j!==i&&dot(a,A[j])>.3),e=un13(sub(A[n[0]],sm(a,dot(a,A[n[0]])))),f=cr13(a,e);return n.map(j=>[Math.atan2(dot(A[j],f),dot(A[j],e)),j]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])});// counter-clockwise from outside
+ const v=[],key=new Map(),put=(k,p,r)=>{if(!key.has(k))key.set(k,v.push(sm(un13(p),r))-1);return key.get(k)},dir=(i,j,t,ph)=>{const a=A[i],e=un13(sub(A[j],sm(a,dot(a,A[j])))),f=cr13(a,e),s=Math.sin(t*D);return ad(sm(a,Math.cos(t*D)),sm(e,s*Math.cos(ph*D)),sm(f,s*Math.sin(ph*D)))};
+ const corner=(i,j)=>put('c'+i+'_'+j,dir(i,j,16.99,0),9.157),midP=(i,j,k)=>put('p'+i+'_'+Math.min(j,k)+'_'+Math.max(j,k),dir(i,j,13.52,36),9.157),midH=(i,j)=>put('h'+Math.min(i,j)+'_'+Math.max(i,j),ad(A[i],A[j]),9.165),f=[];
+ const face=(id,cen,rc,S,N)=>{const c=put('o'+id,cen,rc),n=S.length;for(let k=0;k<n;k++){const p=(k+n-1)%n,I=N[k],Ip=N[p];// S[k]: [seam corner, seam middle after it]; N[k]: [inner corner, inner middle after it]
+   f.push([c,Ip[1],I[0],I[1]],[Ip[1],S[p][1],S[k][0],I[0]],[I[0],S[k][0],S[k][1],I[1]])}};
+ A.forEach((a,i)=>{const n=nb[i];face('p'+i,a,9.436,n.map((j,k)=>[corner(i,j),midP(i,j,n[(k+1)%5])]),n.map((j,k)=>[put('ip'+i+'_'+j,dir(i,j,16.53,0),9.379),put('iq'+i+'_'+k,dir(i,j,13.145,36),9.39)]))});
+ A.forEach((a,i)=>nb[i].forEach((j,k)=>{const l=nb[i][(k+1)%5];if(i>j||i>l)return;const T=[i,j,l],S=[],N=[],id='x'+T.join('_');// hexagon between the pentagons i, j, l (counter-clockwise)
+  T.forEach((p,q)=>{const x=T[(q+1)%3],y=T[(q+2)%3];// round the hexagon: seam p-y corner, along pentagon p's edge, corner towards x, then the hexagon-hexagon seam p-x
+   S.push([corner(p,y),midP(p,x,y)],[corner(p,x),midH(p,x)]);N.push([put(id+'a'+q,dir(p,y,17.284,-1.69),9.368),put(id+'b'+q,dir(p,x,14.02,36),9.39)],[put(id+'c'+q,dir(p,x,17.284,1.69),9.368),put(id+'d'+q,ad(sm(un13(ad(A[p],A[x])),Math.cos(.5*D)),sm(un13(sub(A[y],sm(un13(ad(A[p],A[x])),dot(A[y],un13(ad(A[p],A[x])))))),Math.sin(.5*D))),9.39)])});
+  face(id,ad(...T.map(q=>A[q])),9.42,S,N)}));
+ // every polygon facing out
+ f.forEach((l,i)=>{const n=cross(sub(v[l[1]],v[l[0]]),sub(v[l[2]],v[l[0]]));if(dot(n,v[l[0]])<0)f[i]=l.slice().reverse()});return{v,f}};
+(()=>{const base=prim;prim=function(n,k){const before=new Set(objs),r=base.apply(this,arguments),o=sel;if(/^soccer ?ball$/i.test(String(n))&&o&&!before.has(o)&&o.kind==='polymsh'){const b=E68.ball();o.v=b.v;o.f=b.f;if(o.rest)o.rest=b.v.map(p=>p.slice());dirty(o);changed()}return r}})();
