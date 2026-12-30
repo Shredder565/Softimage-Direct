@@ -264,6 +264,7 @@ _k54 = _os45.path.join(_os45.path.dirname(_os45.path.abspath(__file__)), 'keys54
 _k66 = _os45.path.join(_os45.path.dirname(_os45.path.abspath(__file__)), 'keys66.py'); _K66 = {}; exec(open(_k66).read(), _K66)   # engine66: the editors and commands of the last missing keys
 SRC = SRC[:i] + NEW + NEW40 + _K45["NEW45"] + _K54["NEW54"] + _K66["NEW66"] + "\n" + SRC[i:]
 
+assert "VOLATILE = {'yaw'}" in SRC; SRC = SRC.replace("VOLATILE = {'yaw'}", "VOLATILE = {'yaw', 'ink'}")
 # engine66: the pointer goes over the Object View / Scene Search results for their keylists, as over the explorer for its own
 for _a, _b in (("            if kl == 'Scene Explorer':", "            if kl in ('Scene Explorer', 'Object View', 'Scene Search'):"),
                ("(()=>{const r=$('#exp').getBoundingClientRect()", "(()=>{const r=$(\" + {'Scene Explorer': \"'#exp'\", 'Object View': \"'#ov66'\", 'Scene Search': \"'#ssr66'\"}[kl] + \").getBoundingClientRect()")):

@@ -6,12 +6,13 @@
 # checks that their edits reach the scene. These are checks of AfterImage's behaviour against the public documentation or a stated best guess
 # (UNV66 in engine66.js), NOT against measurements of Softimage.
 INIT66 = r"""()=>{
-const _S=window.S28;window.S28=()=>{const s=_S();s.e66=E66.state();s.e66.expLeft=$('#exp').style.left;s.e66.ink=V.map(v=>v.c.width&&v.c.height?v.c.getContext('2d').getImageData(0,0,v.c.width,v.c.height).data.reduce((a,x,i)=>(a*31+x)%1000003,7):0);
+const _S=window.S28;window.S28=()=>{const s=_S();s.e66=E66.state();s.e66.expLeft=$('#exp').style.left;s.ink=V.map(v=>v.c.width&&v.c.height?v.c.getContext('2d').getImageData(0,0,v.c.width,v.c.height).data.reduce((a,x,i)=>(a*31+x)%1000003,7):0);
  s.e66.arc=(()=>{const o=objs.find(o=>o.kind==='crvlist');if(!o)return null;const c=cpOf11(o);return [0,1.3,2.9,3,3.2,9.7,16].map(t=>NC11.at(c,t).map(x=>+x.toFixed(6)+0))})();return s};
 const _R=window.R28;window.R28=()=>{E66.reset();SC.actions=[];_R()}}"""
 
 NEW66 = r'''
 # ======================================================================== engine66 expectations
+# 'ink' (a number made from each view's pixels) is for the rows that ask for it, not for key = menu comparisons
 for _k in ('Curve Direct Manip Tool', 'Object View', 'Scene Search'): UNREACHABLE.pop(_k, None)
 def T6(fn, *keys):   # fn(before66, after66, before, after); keys: what to print of the engine66 state after
     return lambda b, a: (bool(fn(b['e66'], a['e66'], b, a)), '; '.join('%s %s -> %s' % (k, b['e66'][k], a['e66'][k]) for k in keys)[:420])
@@ -50,11 +51,11 @@ X(CD, 'Toggle Knot Bezier', setup="KN66.set(sel,3)", check=T6(lambda b, a, *_: b
 # ---- XSI
 X('XSI', 'Switch to Panel Weight', setup=ENV, check=T6(lambda b, a, *_: b['tools'] and a['panel'] == 'weight' and a['wcur'] == 'null' and not a['tools'], 'panel', 'tools', 'wcur'), note='setting weights in it: see EX66')
 X('XSI', 'Switch to Panel Toolbar', setup="WP66.show('weight')", check=T6(lambda b, a, *_: not b['tools'] and a['panel'] == 'toolbar' and a['tools'], 'panel', 'tools'))
-X('XSI', 'Change Subdivision Up', check=T6(lambda b, a, *_: a['subd'] == {'cube': 1, 'sphere': 0} and b['ink'] != a['ink'], 'subd', 'ink'), extra=("setSel(objs.slice());changed()", T6(lambda b, a, *_: a['subd'] == {'cube': 1, 'sphere': 1}, 'subd')), note='the views change; the geometry does not: see EX66')
-X('XSI', 'Change Subdivision Down', setup="E51.addProp(objs[0],'geomapprox').params.gapproxmosl=2;changed()", check=T6(lambda b, a, *_: a['subd']['cube'] == 1 and b['ink'] != a['ink'], 'subd', 'ink'), extra=('', T6(lambda b, a, *_: a['subd']['cube'] == 0, 'subd')))
+X('XSI', 'Change Subdivision Up', check=T6(lambda b, a, B, A: a['subd'] == {'cube': 1, 'sphere': 0} and B['ink'] != A['ink'], 'subd'), extra=("setSel(objs.slice());changed()", T6(lambda b, a, B, A: a['subd'] == {'cube': 1, 'sphere': 1}, 'subd')), note='the views change; the geometry does not: see EX66')
+X('XSI', 'Change Subdivision Down', setup="E51.addProp(objs[0],'geomapprox').params.gapproxmosl=2;changed()", check=T6(lambda b, a, B, A: a['subd']['cube'] == 1 and B['ink'] != A['ink'], 'subd'), extra=('', T6(lambda b, a, B, A: a['subd']['cube'] == 0, 'subd')))
 SUB1 = "E51.addProp(objs[0],'geomapprox').params.gapproxmosl=1;changed()"
-X('XSI', 'PolyMesh Hulls', setup=SUB1, check=T6(lambda b, a, *_: a['hulls'] == [True, False, True, True] and [x != y for x, y in zip(b['ink'], a['ink'])] == [False, True, False, False], 'hulls', 'ink'), note='only the active view\'s picture changes')
-X('XSI', 'Simplified Wireframe Display', setup=SUB1, check=T6(lambda b, a, *_: a['simp'] is True and b['ink'] != a['ink'], 'simp', 'ink'))
+X('XSI', 'PolyMesh Hulls', setup=SUB1, check=T6(lambda b, a, B, A: a['hulls'] == [True, False, True, True] and [x != y for x, y in zip(B['ink'], A['ink'])] == [False, True, False, False], 'hulls'), note='only the active view\'s picture changes')
+X('XSI', 'Simplified Wireframe Display', setup=SUB1, check=T6(lambda b, a, B, A: a['simp'] is True and B['ink'] != A['ink'], 'simp'))
 X('XSI', 'Set Transient Reference Plane', setup="objs[0].rot=[30,0,0];changed()", check=T6(lambda b, a, *_: a['rp'] == {'planes': [], 'active': 'Transient'}, 'rp'), note='moving in it: see EX66')
 X('XSI', 'Create Reference Plane', check=T6(lambda b, a, *_: a['rp'] == {'planes': ['ReferencePlane'], 'active': 'ReferencePlane'}, 'rp'), extra=("RP66.make(1)", T6(lambda b, a, *_: a['rp'] == {'planes': ['ReferencePlane', 'ReferencePlane1'], 'active': 'ReferencePlane1'}, 'rp')), note='moving in it: see EX66')
 X('XSI', 'Inspect All Node Properties', check=T6(lambda b, a, *_: a['ia'] == {'shown': True, 'obj': 'cube', 'only': None}, 'ia'), note='editing: see EX66')
@@ -62,7 +63,7 @@ INS = "open29('kine.global',objs[0]);IA66.open(objs[1])"
 X('XSI', 'Previous Inspected Node', setup=INS, check=T6(lambda b, a, B, A: b['hist']['i'] == 1 and a['hist']['i'] == 0 and (A['p29'] or '').startswith('cube') and not a['ia']['shown'], 'hist'))
 X('XSI', 'Next Inspected Node', setup=INS + ";H66.step(-1)", check=T6(lambda b, a, B, A: b['hist']['i'] == 0 and a['hist']['i'] == 1 and a['ia'] == {'shown': True, 'obj': 'sphere', 'only': None}, 'hist', 'ia'),
   extra=("open29('kine.global',objs[0]);$('#ppg29').style.display='none'", T6(lambda b, a, B, A: B['p29'] is None and (A['p29'] or '').startswith('cube'), 'hist')), note='with none open: the latest one')
-X('XSI', 'Manipulate Tool', check=T6(lambda b, a, *_: a['mp'] == {'on': True, 'mode': 't'} and b['ink'] != a['ink'], 'mp'), note='dragging, hold-to-use: see EX66')
+X('XSI', 'Manipulate Tool', check=T6(lambda b, a, B, A: a['mp'] == {'on': True, 'mode': 't'} and B['ink'] != A['ink'], 'mp'), note='dragging, hold-to-use: see EX66')
 X('XSI', 'Show Next Manipulator', setup=TOOLKEY, check=eq('tool', 'r'), extra=("MP66.start()", T6(lambda b, a, *_: a['mp'] == {'on': True, 'mode': 's'}, 'mp')))
 X('XSI', 'Show Previous Manipulator', setup=TOOLKEY, check=eq('tool', 's'), extra=("setTool('s')", eq('tool', 'r')))
 X('XSI', 'Open Attachments', check=eq('exp', 'Selection'), extra=("E51.addProp(objs[0],'annotation')", T6(lambda b, a, *_: a['ia'] == {'shown': True, 'obj': 'cube', 'only': 'Annotation'}, 'ia')), note='no attachment: explorer of the selection; else the Annotation')
@@ -190,9 +191,10 @@ async def ex66(pg, errs):
         await fresh("prim('Cone','polymsh',1);objs[1].parent='cube';explorer('Scene');changed()"); await click('#exp .lk66'); r = await js("EXL66.lock"); rec('Explorer: its Lock button locks it on the selection', r == ['cone'], r)
     async def commands():
         await fresh("objs[0].rot=[30,0,0];changed()"); await key('Minus'); await pg.evaluate("()=>[...document.querySelectorAll('[data-grp=ref]')].find(b=>b.textContent==='Plane').click()"); await js("setSel([objs[1]]);setTool('t');changed()")
-        await drag([cam[0] + 60, cam[1] + 60], [cam[0] + 60, cam[1] - 20]); r = await js("objs[1].pos.map(x=>+x.toFixed(4))")
+        c = await js("(()=>{const v=V[1],r=v.c.getBoundingClientRect(),q=proj(v,v.c.clientWidth,v.c.clientHeight).P(world(objs[1])([0,0,0]));return [r.x+q[0],r.y+q[1]]})()")
+        await drag(c, [c[0] + 20, c[1] - 80]); r = await js("objs[1].pos.map(x=>+x.toFixed(4))")
         import math
-        rec('- (Set Transient Reference Plane) on a cube turned 30 about X, then the sphere dragged in Plane mode: it moves in that plane (y = z tan 30), not in the ground plane', abs(r[1]) > .1 and abs(r[1] - r[2] * math.tan(math.radians(30))) < 2e-3, r)
+        rec('- (Set Transient Reference Plane) on a cube turned 30 about X, then the sphere dragged in Plane mode: it moves in that plane (normal 0, cos 30, sin 30: y = -z tan 30), not in the ground plane', abs(r[1]) > .1 and abs(r[1] + r[2] * math.tan(math.radians(30))) < 2e-3, r)
         await fresh("objs[0].rot=[0,0,90];changed()"); await key('Control+Minus'); r = await js("(()=>{document.querySelectorAll('[data-grp=ref]').forEach(b=>b.classList.toggle('on',b.textContent==='Plane'));return frameDelta(objs[1],[1,2,3]).map(x=>+x.toFixed(4)+0)})()")
         rec('Ctrl+- (Create Reference Plane) on a cube turned 90 about Z: Plane mode keeps global y and z and stops x, the plane\'s normal', r == [0, 2, 3], r)
         await fresh(); await key('NumpadAdd'); r = await js("(()=>{const S=E66.subMesh(objs[0]);return [S.v.length,S.f.length,S.iso.size,objs[0].v.length,objs[0].f.length,ev(objs[0]).length,S.v[0].map(x=>+(x/objs[0].v[0][0]).toFixed(4))]})()")
@@ -203,7 +205,7 @@ async def ex66(pg, errs):
         await fresh(); await pg.mouse.move(cam[0] + 30, cam[1] + 30); await key('ContextMenu'); await click('.pop div:text-is("Delete")'); r = await js("objs.map(o=>o.name)"); rec('Menu key: the 3D context menu\'s Delete deletes the cube', r == ['sphere'], r)
         await fresh(); await key('Alt+Enter'); await pg.fill('#ia66 [data-ia66="kine.local.posx"]', '4'); await key('Enter'); r = await js("objs[0].pos"); rec('Alt+Enter Inspect All Node Properties: 4 typed in posx moves the cube', r == [4, 0, 0], r)
         for k, n in (('Alt+Period', 'Alt+. Sequence Play Forwards'), ('Alt+Shift+Period', 'Alt+Shift+. in Real Time')):
-            await fresh("SQ66.addShot(1,3);SQ66.addShot(50,52);window.F66=[];{const f=setFrame;window.f66=f;setFrame=function(x){F66.push(x);return f(x)}}"); await key(k); await pg.wait_for_timeout(700); await key('Alt+Comma'); r = await js("(()=>{setFrame=f66;return F66})()")
+            await fresh("SQ66.addShot(1,3);SQ66.addShot(50,52);window.F66=[];{const f=setFrame;window.f66=f;setFrame=function(x){F66.push(x);return f(x)}};0"); await key(k); await pg.wait_for_timeout(700); await key('Alt+Comma'); r = await js("(()=>{setFrame=f66;return F66})()")
             rec(n + ': only the shots\' frames 1-3 and 50-52 are shown, in both shots, until Alt+,', set(r) <= {1, 2, 3, 50, 51, 52} and {1, 2, 3} & set(r) and {50, 51, 52} & set(r) and len(r) > 6 and not await js("SQ66.playing"), r)
     ACT66 = "SC.actions.push({name:'Action1',kind:'t',items:[{n:'cube',vals:{pos:[0,0,0],rot:[0,0,0],scl:[1,1,1]},keys:{1:{pos:[0,0,0],rot:[0,0,0],scl:[1,1,1]},20:{pos:[5,0,0],rot:[0,0,0],scl:[1,1,1]}}}]})"
     ENV66 = "act('Get > Primitive','Null');act('Get > Primitive','Null');objs[2].pos=[-3,0,0];objs[3].pos=[3,0,0];changed();setSel([objs[0],objs[2],objs[3]]);act('Deform > Envelope','Set Envelope');setSel([objs[0]]);changed()"
