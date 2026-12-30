@@ -190,3 +190,28 @@ E68.mkCut=function(fits){// one curve object; several pieces keep every control 
   fn();const o=sel,made=o&&!before.has(o)&&o.kind==='crvlist';if(ms.length!==2||(made&&o.cp&&o.cpSig===sig11(o.v)))return;
   fits=E68.isect(ms[0],ms[1]);if(!fits)return;if(made)objs.splice(objs.indexOf(o),1);else snap();const c=E68.mkCut(fits);setSel([c]);changed();
   say('Intersect Surfaces: '+fits.length+' cubic curve'+(fits.length>1?'s':'')+' fitted through the cut ('+fits.map(F=>F.C.length).join(' + ')+' control points; a best guess of Softimage\'s fit)')}}})();
+// ---------------------------------------------------------------- 6. Weld Points: the number kept when the welded edges close a loop
+// engine46 joins the welded points edge by edge, the second point's group going to the first's. FITTED to m10.weld.cube.p0123 (cube polygon
+// [0,2,3,1], edges 0-2, 2-3, 3-1, 1-0, measured to keep 1): when the edge that closes a loop runs INTO the point kept so far, its first point is kept
+// instead. This changes no other measured case; cube 0,1,4,5 (keeps 4 or 5, here 1) still has no rule.
+E46.weld=function(v,f,ids){const S=[...new Set(ids)].filter(i=>i>=0&&i<v.length);if(S.length<2)return null;const inS=new Set(S),cnt=new Map(),key=(a,b)=>a<b?a+','+b:b+','+a;
+ f.forEach(l=>l.forEach((a,k)=>{const q=key(a,l[(k+1)%l.length]);cnt.set(q,(cnt.get(q)||0)+1)}));
+ const all=edges({v,f}).filter(e=>inS.has(e[0])&&inS.has(e[1])),inner=all.filter(e=>cnt.get(key(e[0],e[1]))>1),es=inner.length?inner:all;
+ const tgt=es.length?[0,1,2].map(k=>es.reduce((s,e)=>s+(v[e[0]][k]+v[e[1]][k])/2,0)/es.length):[0,1,2].map(k=>S.reduce((s,i)=>s+v[i][k],0)/S.length);
+ const par=new Map(S.map(s=>[s,s])),root=x=>{while(par.get(x)!==x)x=par.get(x);return x};
+ es.forEach(([a,b])=>{const ra=root(a),rb=root(b);if(ra!==rb)par.set(rb,ra);else if(b===rb){const g=S.filter(x=>root(x)===b);g.forEach(x=>par.set(x,a))}});
+ const size=new Map();S.forEach(s=>{const r=root(s);size.set(r,(size.get(r)||0)+1)});let keep=null;[...size.keys()].sort((x,y)=>x-y).forEach(r=>{if(keep===null||size.get(r)>size.get(keep))keep=r});
+ const rest=S.filter(x=>x!==keep),r=E46.baseWeld(v,f,ids,rest.map(x=>[keep,x]));if(!r)return null;
+ const dead=new Set(rest),idx=E37.compact(v.map((_,i)=>i),dead),at=idx.indexOf(keep);if(at>=0)r.v[at]=tgt;return r};
+// ---------------------------------------------------------------- 7. Duplicate Polygons: numbering of the copies and walls next to a mesh border
+// Measured (m58.dup.grid.*, m39.duplicate.grid.poly40): away from a border the copies are numbered in increasing old number and the walls follow the
+// selection's outline round from its first edge. When k of the outline's edges are border edges of the mesh, the last k copies come first, the highest
+// first (grid polygon 0, k 2: copies of 10,9,0,1; polygon 40, k 1: 55,45,46,54; polygons 40 and 41: 56,45,46,47,54,55), and the walls are moved
+// round the same way (polygon 0: 9-0, 10-9, 0-1, 1-10). One rule for all eight measured grid cases; why it is so is not known.
+(()=>{const base=E39.split;E39.split=function(v,f,ids,walls){const r=base.apply(this,arguments);if(!walls||!r||!r.outline)return r;
+ const n0=v.length,cnt=new Map(),key=(a,b)=>Math.min(a,b)+'_'+Math.max(a,b);f.forEach(l=>l.forEach((a,i)=>{const k=key(a,l[(i+1)%l.length]);cnt.set(k,(cnt.get(k)||0)+1)}));
+ const k=r.outline.filter(([a,b])=>cnt.get(key(a,b))===1).length,pull=l=>{const a=l.slice(),h=[];for(let i=0;i<k&&a.length;i++)h.push(a.pop());return h.concat(a)};
+ const left=r.outline.map((e,i)=>i),loop=[];while(left.length){let i=left.shift();loop.push(i);for(;;){const j=left.findIndex(q=>r.outline[q][0]===r.outline[i][1]);if(j<0)break;i=left.splice(j,1)[0];loop.push(i)}}
+ const ord=pull(loop),olds=[...r.cp.entries()].sort((a,b)=>a[1]-b[1]).map(e=>e[0]),neu=pull(olds),to=new Map();neu.forEach((a,i)=>to.set(r.cp.get(a),n0+i));
+ const mp=i=>to.has(i)?to.get(i):i,v2=r.v.slice(),nw=r.f.length-r.outline.length;r.v.forEach((p,i)=>{v2[mp(i)]=p});const F=r.f.map(l=>l.map(mp));
+ return{v:v2,f:F.slice(0,nw).concat(ord.map(i=>F[nw+i])),selOf:a=>mp(r.selOf(a)),restOf:a=>mp(r.restOf(a)),cp:new Map([...r.cp].map(([a,b])=>[a,mp(b)])),outline:ord.map(i=>r.outline[i])}}})();
