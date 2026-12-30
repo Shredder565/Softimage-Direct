@@ -371,3 +371,14 @@ E68.ball=function(){const D=Math.PI/180,sm=(a,k)=>a.map(x=>x*k),ad=(...v)=>v.red
  // every polygon facing out
  f.forEach((l,i)=>{const n=cross(sub(v[l[1]],v[l[0]]),sub(v[l[2]],v[l[0]]));if(dot(n,v[l[0]])<0)f[i]=l.slice().reverse()});return{v,f}};
 (()=>{const base=prim;prim=function(n,k){const before=new Set(objs),r=base.apply(this,arguments),o=sel;if(/^soccer ?ball$/i.test(String(n))&&o&&!before.has(o)&&o.kind==='polymsh'){const b=E68.ball();o.v=b.v;o.f=b.f;if(o.rest)o.rest=b.v.map(p=>p.slice());dirty(o);changed()}return r}})();
+// ---------------------------------------------------------------- 14. Create Chain from Curve with constraints: the chain follows the curve (best guess)
+// Measured once (m63.chaincrv.arc3cns.crv: Arc, 3 bones, the arc's last control point then moved up 2): the first bone stays, bone1 turns to -45.4172
+// (from -45.3332), bone2 to -69.0354. The last target is the point of the CHANGED curve at the ORIGINAL curve's length (6.2831 of 7.6329: found to
+// 0.0002). Built: the points of <curve>_crv sit at k x original length / bones along the curve as it is now, and every bone keeps its length and is
+// aimed at the next of them. NOT explained: the middle target lies 0.012 further along than that (bone1 0.084 degree off, later joints 0.003).
+E68.follow=()=>{for(const r of objs){const q=r.chain&&r.chain.role==='root'&&r.chain.follow68;if(!q)continue;const c=byName(q.curve),k=byName(q.crv);if(!c||c.kind!=='crvlist'||r.chain.bones.some(b=>!byName(b)))continue;
+ const sg=JSON.stringify([c.pos,c.rot,c.scl,c.parent||0,cpOf11(c).p]);if(sg===q.sig)continue;q.sig=sg;const C=E63.curveLen(c),n=r.chain.bones.length,Q=[];for(let i=0;i<=n;i++)Q.push(C.at(q.len*i/n));
+ const J=[Q[0]];for(let i=1;i<=n;i++){const a=J[i-1],u=un13(sub(Q[i],a))||[1,0,0],L=byName(r.chain.bones[i-1]).chain.length;J.push(a.map((x,j)=>x+u[j]*L))}
+ if(!r.parent)r.pos=J[0].slice();rest19(r,J,r.rot);[r,...r.chain.bones.map(byName),byName(r.chain.eff)].forEach(o=>o&&dirty(o));if(k){const T=unworld20(k);k.v=Q.map(T);dirty(k)}}};
+(()=>{const base=E63.chainFromCurve;E63.chainFromCurve=function(c,n,cns){const r=base.apply(this,arguments);if(r&&cns&&r.chain.bones.length>1){r.chain.follow68={curve:c.name,crv:c.name+'_crv',len:E63.curveLen(c).total,sig:JSON.stringify([c.pos,c.rot,c.scl,c.parent||0,cpOf11(c).p])}}return r};
+ E41.chainFromCurve=(c,n,cns)=>E63.chainFromCurve(c,n,cns);const ch=changed;changed=function(){E68.follow();return ch.apply(this,arguments)}})();
