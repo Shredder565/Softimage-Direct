@@ -125,6 +125,7 @@ E66.readout=(I,q)=>{const i=(q[1]*I.w+q[0])*4;return'x '+q[0]+'  y '+q[1]+'   R 
 // name from engine41) plugged into Surface, Shadow and Photon. Shader nodes list their parameters as ports. AfterImage draws each object with one flat
 // colour: the colour reaching the Material's Surface port (the surface shader's Diffuse, or Color for Constant, after its texture layers) becomes
 // the drawn colour of every object using the material, and the shader plugged into Surface names the material's shader (E41.matInfo).
+unv66('drawn and recorded ports','only the colour reaching Surface through a shader\'s Diffuse (Color for Constant) is drawn; ambient, specular, shininess, reflectivity, transparency and the Material\'s other ports are kept and shown but change nothing in the views or renders');
 unv66('render tree','a new tree has the surface shader on Surface, Shadow and Photon; new shader nodes start at ambient 0.3, diffuse 0.7, specular 1, shininess 50, reflectivity and transparency 0; ports of Blinn, Cook-Torrance, Strauss, Anisotropic and the phenomena follow Phong\'s; editing Scene_Material is not part of the undo history (it lives outside the scene objects), editing an object\'s own material is');
 const SURF66={};Object.entries(E41.SHADERS).forEach(([k,v])=>{SURF66[v[0]]=k});
 const LPORTS66=['ambient','diffuse','specular','transparency','reflectivity'];
@@ -161,10 +162,10 @@ function build(){if(b)return;b=win66('rt66','Render Tree','left:16%;top:9%;width
  const add_=el('select');add_.title='Nodes: the shader node to add';Object.keys(RTT66).filter(t=>t!=='Material').forEach(t=>add_.append(el('option','',t)));const btn=(t,ti,f)=>{const q=el('button','',t);q.title=ti;q.onclick=f;return q};
  const lk=el('label');lc=el('input');lc.type='checkbox';lc.title='Lock onto this material';lc.onchange=()=>{lock=lc.checked?cur().name:null;render(1)};lk.append(lc,' Lock');
  bar.append(lab,add_,btn('Add','Add the chosen node to the render tree',()=>add(add_.value)),btn('Delete','Delete the selected node (the Material node stays)',()=>delNode(pick)),btn('Update','Show the render tree of the selected object\'s material',()=>{lock=null;lc.checked=false;render(1)}),lk);
- host=el('div','g66');msg=el('div','msg66');b.append(bar,host,msg)}
+ host=el('div','g66');msg=el('div','msg66','Drawn here: the colour reaching Surface (a shader\'s diffuse). The other ports are kept, not drawn.');b.append(bar,host,msg)}
 const cur=()=>(lock&&E54.lib().find(m=>m.name===lock))||(sel?E41.matOf(sel):E41.SCENEMAT),tree=()=>E66.treeOf(cur(),1);
 function edit(fn,what){const m=cur();snap();const T=E66.treeOf(m,1),e=fn(T);if(e){undoS.pop();msg.textContent=e;return say('Render Tree: '+e)}E66.setTree(m,T);E66.applyMat(m);changed();render(1);msg.textContent=what;say('Render Tree: '+what)}
-function add(type){edit(T=>{pick=E66.rtNode(T,type,40+(T.nodes.length%4)*30,200+(T.nodes.length%3)*40).id},'added '+type)}
+function add(type){edit(T=>{pick=E66.rtNode(T,type,40+((T.nodes.length-2+400)%4)*160,220+Math.floor(Math.max(0,T.nodes.length-2)/4)*120).id},'added '+type)}
 function delNode(id){const n=tree().nodes.find(q=>q.id===id);if(!n)return say('Render Tree: select a node first');if(n.type==='Material')return say('Render Tree: the Material node cannot be deleted');
  edit(T=>{T.nodes=T.nodes.filter(q=>q.id!==id);T.links=T.links.filter(l=>l.from!==id&&l.to!==id);pick=null},'deleted '+n.name)}
 const api={model:tree,types:rtt66,sel:()=>pick,pick:id=>{pick=id},set:(n,p,v)=>edit(T=>{T.nodes.find(x=>x.id===n.id).p[p]=v},n.name+'.'+p+' = '+(Array.isArray(v)?v.map(f466).join(', '):v)),
@@ -180,7 +181,7 @@ return{open,render,add,cur,tree,get shown(){return mshown66(b)},reset(){lock=nul
 const TL66=(()=>{let b=null,shSel=null,grid=null,msg=null,cur=null;
 function build(){if(b)return;b=win66('tl66','Texture Layer Editor','left:24%;top:14%;width:620px;height:300px;');const bar=el('div','bar54');shSel=el('select');shSel.title='Shader list: the material\'s surface shaders';shSel.onchange=()=>{cur=shSel.value;render()};
  const ab=el('button','','Add Blank Layer');ab.onclick=()=>addLayer();const rb=el('button','','Remove');rb.title='Remove the last layer';rb.onclick=()=>{const s=shader();if(s&&s.layers.length)edit(n=>{n.layers.pop()},'removed a layer')};
- bar.append(el('span','','Shader'),shSel,ab,rb);grid=el('div','tl66');grid.style.cssText='flex:1;overflow:auto';msg=el('div','msg66');b.append(bar,grid,msg)}
+ bar.append(el('span','','Shader'),shSel,ab,rb);grid=el('div','tl66');grid.style.cssText='flex:1;overflow:auto';msg=el('div','msg66','Drawn here: the Diffuse column. The other ports are kept, not drawn.');b.append(bar,grid,msg)}
 const mat=()=>sel?E41.matOf(sel):E41.SCENEMAT,shaders=()=>E66.treeOf(mat(),1).nodes.filter(n=>rtt66(n.type).surf),shader=()=>{const L=shaders();return L.find(n=>n.id===cur)||L[0]||null};
 function edit(fn,what){const s=shader();if(!s)return say('Texture Layer Editor: the material has no surface shader');const m=mat();snap();const T=E66.treeOf(m,1),n=T.nodes.find(q=>q.id===s.id);n.layers=n.layers||[];fn(n);E66.setTree(m,T);E66.applyMat(m);changed();render();msg.textContent=what;say('Texture Layer Editor: '+what)}
 function addLayer(){edit(n=>{n.layers.push({name:'Layer'+(n.layers.length+1),color:[1,1,1],mode:'Mix',weight:1,ports:{ambient:true,diffuse:true,specular:false,transparency:false,reflectivity:false}})},'added a blank layer')}
