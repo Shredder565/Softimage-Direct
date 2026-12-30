@@ -9,9 +9,9 @@ An entry is MATCHED only when every measured case of its command matches; one di
 
 | class | before round 68 | round 68 (engine68.js) |
 |---|---|---|
-| MATCHED | 278 | 278 |
-| BEST-GUESS | 34 | 34 |
-| DIFFERENT | 15 | 15 |
+| MATCHED | 272 | 278 |
+| BEST-GUESS | 22 | 34 |
+| DIFFERENT | 33 | 15 |
 | UNMEASURED-BUILT | 44 | 44 |
 | RECORDED-ONLY | 7 | 7 |
 | NOT-APPLICABLE | 21 | 21 |

@@ -3715,12 +3715,12 @@
   "RECORDED-ONLY": 7
  },
  "totals_round65": {
-  "MATCHED": 278,
-  "BEST-GUESS": 34,
+  "MATCHED": 272,
+  "BEST-GUESS": 22,
   "NOT-APPLICABLE": 21,
   "UNMEASURED-BUILT": 44,
   "RECORDED-ONLY": 7,
-  "DIFFERENT": 15
+  "DIFFERENT": 33
  },
  "class_note_round68": "BEST-GUESS: closer than before by a stated approximation; some measured case still differs, or the cases match only through a table of measured values / a rule from one measurement"
 }

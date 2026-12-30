@@ -73,7 +73,7 @@ for i, r in enumerate(J['rows']):
         r['category'] = cls; r['evidence'] = strip(r['evidence']) + ' | round 68 (a68, engine68.js): ' + note + det; touched.add(i); print('%-62s %s -> %s %s' % (e, c0, cls, det[2:]))
     elif e in NOTE: seen.add(e); r['evidence'] = strip(r['evidence']) + ' | round 68 (a68): ' + NOTE[e]; touched.add(i)
 assert not (set(ENT) | set(NOTE)) - seen, (set(ENT) | set(NOTE)) - seen
-after = Counter(r['category'] for r in J['rows']); J['totals_round65'] = dict(before); J['totals'] = dict(after)
+after = Counter(r['category'] for r in J['rows']); merged = 'class_note_round68' in J; before = Counter(J['totals_round65']) if merged else before; J['totals_round65'] = dict(before); J['totals'] = dict(after)  # (run again on its own output: the earlier totals are kept)
 J['class_note_round68'] = 'BEST-GUESS: closer than before by a stated approximation; some measured case still differs, or the cases match only through a table of measured values / a rule from one measurement'
 os.makedirs(OUT, exist_ok=True); json.dump(J, open(OUT + '/model_ledger.json', 'w'), indent=1)
 md = open(LED + '/model_ledger.md').read(); K = ['MATCHED', 'BEST-GUESS', 'DIFFERENT', 'UNMEASURED-BUILT', 'RECORDED-ONLY', 'NOT-APPLICABLE']
