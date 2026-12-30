@@ -32,10 +32,10 @@ E67.Build=class{
   const n=v67.un(N),c=this.cen([...all]);all.forEach(a=>M.set(a,this.pt(fn(this.v[a],c,n))));ids.forEach(i=>this.f[i]=this.f[i].map(a=>M.get(a)));
   E.forEach(([a,b])=>{if(!E.has(b+'_'+a))this.f.push([a,b,M.get(b),M.get(a)])});return ids}
  done(){this.f=this.f.filter(Boolean);const used=new Map();this.f=this.f.map(l=>l.map(i=>{if(!used.has(i))used.set(i,used.size);return used.get(i)}));const v=[];used.forEach((n,o)=>v[n]=this.v[o]);this.v=v;return this}
- smooth(n){for(let r=0;r<n;r++)[this.v,this.f]=E67.cc(this.v,this.f);return this}
+ smooth(n){this.done();for(let r=0;r<n;r++)[this.v,this.f]=E67.cc(this.v,this.f);return this}
  // push points near c (radii r) along d: weight falls off as a bell
  bump(c,r,d,both){const go=(c,d)=>{this.v=this.v.map(p=>{const e=((p[0]-c[0])/r[0])**2+((p[1]-c[1])/r[1])**2+((p[2]-c[2])/r[2])**2;if(e>9)return p;const w=Math.exp(-e);return p.map((x,k)=>x+d[k]*w)})};go(c,d);if(both)go([-c[0],c[1],c[2]],[-d[0],d[1],d[2]]);return this}
- fit(lo,hi){const a=[1/0,1/0,1/0],b=a.map(x=>-x);this.v.forEach(p=>p.forEach((x,k)=>{a[k]=Math.min(a[k],x);b[k]=Math.max(b[k],x)}));this.v=this.v.map(p=>p.map((x,k)=>{const y=lo[k]+(x-a[k])/(b[k]-a[k])*(hi[k]-lo[k]);return Math.round(y*1e5)/1e5}));return this}};
+ fit(lo,hi){const a=[1/0,1/0,1/0],b=a.map(x=>-x);this.v.forEach(p=>p.forEach((x,k)=>{a[k]=Math.min(a[k],x);b[k]=Math.max(b[k],x)}));const T=p=>p.map((x,k)=>Math.round((lo[k]+(x-a[k])/(b[k]-a[k])*(hi[k]-lo[k]))*1e5)/1e5);this.v=this.v.map(T);if(this.marks)Object.keys(this.marks).forEach(m=>this.marks[m]=T(this.marks[m]));return this}};
 // Catmull-Clark on a closed mesh
 E67.cc=(v,f)=>{const n=v.length,out=v.map(()=>[0,0,0]),val=v.map(()=>0),fp=f.map(l=>[0,1,2].map(k=>l.reduce((s,i)=>s+v[i][k],0)/l.length)),E=new Map();
  f.forEach((l,i)=>l.forEach((a,k)=>{const b=l[(k+1)%l.length],key=a<b?a*1e6+b:b*1e6+a;if(!E.has(key))E.set(key,{a,b,F:[],id:0});E.get(key).F.push(i)}));
@@ -65,33 +65,31 @@ E67.person=function(o){const W=o.woman?1:0,B=new E67.Build(),Y=[0,1,0],Z=[0,0,1]
    arm=B.limb(face,A,A[1].c[1]<16?Z:Y),th=B.facing(arm.side[7],Z);
   if(o.arms==='A')B.limb(th,[{c:[x(sh+2.5),9.35,.92],a:.17*q,b:.17*q,n:[0,-.6,1]},{c:[x(sh+2.5),8.85,1.12],a:.14*q,b:.14*q},{c:[x(sh+2.52),8.45,1.18],a:.1*q,b:.1*q}],[1,0,0]);
   else B.limb(th,[{c:[x(sh+6.62),16.3,.6],a:.2*q,b:.17*q,n:[s*.6,-.05,1]},{c:[x(sh+6.98),16.26,.88],a:.16*q,b:.14*q},{c:[x(sh+7.3),16.22,1.02],a:.1*q,b:.1*q}],Y)}
- if(o.hair){const H=[];for(let i=11;i<14;i++)for(let j=0;j<8;j++)if(i>=13||(j!==1&&!(i<12&&(j===0||j===2))))H.push(B.seg(i,j));B.cap1.forEach(i=>H.push(i));B.region(H,(p,c,n)=>{const d=v67.un(v67.sub(p,[0,19.4,-.05]));return v67.add(p,v67.mul(d,o.hair))})}
+ if(o.hair){const H=[];for(let i=11;i<14;i++)for(let j=0;j<8;j++)if(i>=13||(j!==1&&j!==0&&j!==2))H.push(B.seg(i,j));B.cap1.forEach(i=>H.push(i));B.region(H,(p,c,n)=>{const d=v67.un(v67.sub(p,[0,19.4,-.05]));return v67.add(p,v67.mul(d,o.hair))})}
  B.done().smooth(o.level||1);
  // face and chest, pushed out of the smoothed shape
  const g=B.v.reduce((s,p)=>Math.max(s,p[1]>18.2&&p[1]<20&&Math.abs(p[0])<.2?p[2]:-9),-9);
  B.bump([0,19.12,g],[.16,.24,.45],[0,-.04,.3]).bump([0,18.98,g],[.2,.12,.4],[0,0,.14]).bump([.33,19.42,g-.12],[.2,.14,.35],[0,0,-.17],1).bump([0,19.72,g],[.6,.12,.5],[0,0,.07]).bump([0,18.72,g],[.26,.08,.4],[0,0,.09]).bump([0,18.45,g],[.26,.14,.4],[0,0,.12]);
  B.bump([.86,19.2,0],[.2,.28,.16],[.13,0,-.05],1);
- if(W)B.bump([.68,15.05,1.1],[.55,.55,.7],[0,-.03,.62],1).bump([.75,10.4,-1.2],[.7,.7,.8],[0,0,-.18],1);else B.bump([.75,15.6,1.1],[.7,.45,.6],[0,0,.14],1).bump([.7,10.4,-1.2],[.6,.6,.7],[0,0,-.12],1);
- return B};
-// head for the Face models: rows round a vertical axis, then features pushed in and out
+ if(W)B.bump([.68,15.05,1.1],[.62,.6,.8],[0,-.02,.5],1).bump([.75,10.4,-1.2],[.7,.7,.8],[0,0,-.18],1);else B.bump([.75,15.6,1.1],[.7,.45,.6],[0,0,.14],1).bump([.7,10.4,-1.2],[.6,.6,.7],[0,0,-.12],1);
+ B.marks={eye:[.36,19.42,Math.max(...B.v.filter(p=>Math.abs(p[0]-.36)<.14&&Math.abs(p[1]-19.42)<.14).map(p=>p[2]))]};return B};
+// head for the Face models: rows round a vertical axis, ears (and hair) pulled out, smoothed, then the features pushed in and out
 E67.head=function(woman){const W=woman?1:0,K=[ // height, half width, front, back
-  [-4.6,1.75-.35*W,1.1,2.0],[-3.6,1.5-.25*W,1.15,1.85],[-2.75,1.55-.2*W,1.7,1.95],[-2.25,1.9-.25*W,2.75,2.15],[-1.5,2.3-.22*W,3.05,2.6],[-.5,2.62-.15*W,3.1,3.1],[.6,2.8-.1*W,3.12,3.5],[1.7,2.85-.05*W,3.1,3.6],[2.7,2.7,2.85,3.35],[3.5,2.2,2.2,2.75],[4.05,1.45,1.35,1.85],[4.3,.75,.65,1.0]],
-  nu=36,nv=34,at=t=>{const x=t*(K.length-1),i=Math.min(K.length-2,Math.floor(x)),u=x-i,P=j=>K[Math.max(0,Math.min(K.length-1,j))];return K[0].map((_,q)=>{const[a,b,c,d]=[P(i-1)[q],P(i)[q],P(i+1)[q],P(i+2)[q]];return .5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u)})};
- const rows=[];for(let j=0;j<=nv;j++){const[y,w,f,b]=at(j/nv);rows.push(Array.from({length:nu},(_,i)=>{const a0=i/nu*2*Math.PI,a=a0-.32*Math.sin(a0)*(1+Math.cos(a0))/2*.9,c=Math.cos(a),s=Math.sin(a),e=.86,cs=Math.sign(c)*Math.abs(c)**e,sn=Math.sign(s)*Math.abs(s)**e;return[w*sn,y+(c>0&&y<-2?-.18*c*Math.max(0,1-Math.abs(y+2.4)):0),(c>0?f:b)*cs]}))}
- const B=E67.rows(rows,[0,-4.7,-.4],[0,4.42,-.15]),n=1-.18*W;
- B.bump([.95,.72,2.9],[.62,.36,.9],[0,0,-.62],1)                                             // eye sockets
-  .bump([.95,1.35,2.9],[.75,.22,.9],[0,0,.16*(1-W)],1).bump([0,1.45,3],[1.5,.4,1],[0,0,.12-.06*W])  // brow
-  .bump([0,.55,3.1],[.24,.55,1.2],[0,0,.42*n]).bump([0,-.05,3.2],[.27,.42,1.2],[0,0,.55*n]).bump([0,-.38,3.4],[.3,.27,1.2],[0,-.05,.62*n]) // nose
-  .bump([.36,-.45,3.2],[.2,.17,.8],[.05,0,.26*n],1)                                          // nostril wings
-  .bump([0,-.78,3.1],[.55,.13,.9],[0,0,-.12]).bump([0,-1.12,3.1],[.55+.05*W,.15,.9],[0,.02,.24+.08*W]).bump([0,-1.32,3.1],[.75,.07,.9],[0,0,-.26]).bump([0,-1.52,3.1],[.48+.05*W,.16,.9],[0,-.02,.25+.08*W]) // lips
-  .bump([0,-1.82,3],[.5,.14,.9],[0,0,-.12]).bump([0,-2.25,2.8],[.55-.1*W,.3,.9],[0,-.04,.3-.1*W])  // chin
-  .bump([1.45,-.2,2.3],[.55,.45,.8],[.05,0,.18],1).bump([1.6,-1.2,2],[.5,.5,.8],[-.1,0,-.12],1);
- // ears: a patch of polygons on each side pulled out and back
- const cen=B.f.map(l=>B.cen(l));for(const s of[1,-1]){const ids=[];cen.forEach((c,i)=>{if(c[0]*s>1.8&&c[2]>-.75&&c[2]<.12&&c[1]>-.55&&c[1]<1.2)ids.push(i)});if(ids.length){
-   B.region(ids,(p,c)=>[p[0]+s*.12,c[1]+(p[1]-c[1])*.9,c[2]+(p[2]-c[2])*.8]);B.region(ids,(p,c)=>[p[0]+s*.32,c[1]+(p[1]-c[1])*1.3+.05,c[2]+(p[2]-c[2])*1.35-.3]);B.region(ids,(p,c)=>[p[0]+s*.08,c[1]+(p[1]-c[1])*.72,c[2]+(p[2]-c[2])*.66]);B.region(ids,(p,c)=>[p[0]-s*.2,c[1]+(p[1]-c[1])*.8,c[2]+(p[2]-c[2])*.7])}}
- if(W){ // hair: the back and top of the skull thickened, with a hairline
-  const c2=B.f.map(l=>B.cen(l)),ids=[];c2.forEach((c,i)=>{if((c[1]>2.35-.35*Math.min(1.5,Math.abs(c[0]))&&c[1]<9)||(c[2]<-1.05&&c[1]>-2.6))ids.push(i)});B.region(ids,p=>{const d=v67.un([p[0],p[1]>0?p[1]*.8:0,p[2]]);return v67.add(p,v67.mul(d,.42))})}
- return B.done()};
+  [-4.6,1.8-.35*W,1.0,2.2],[-3.6,1.5-.25*W,1.0,2.0],[-2.8,1.62-.2*W,1.9,2.05],[-2.35,1.9-.3*W,2.98,2.15],[-1.5,2.22-.27*W,3.02,2.5],[-.5,2.42-.17*W,3.05,2.95],[.6,2.52-.1*W,3.08,3.35],[1.7,2.55-.07*W,3.0,3.45],[2.7,2.4,2.7,3.2],[3.5,1.95,2.05,2.6],[4.05,1.3,1.25,1.75],[4.3,.7,.6,.9]],
+  nu=28,nv=26,at=t=>{const x=t*(K.length-1),i=Math.min(K.length-2,Math.floor(x)),u=x-i,P=j=>K[Math.max(0,Math.min(K.length-1,j))];return K[0].map((_,q)=>{const[a,b,c,d]=[P(i-1)[q],P(i)[q],P(i+1)[q],P(i+2)[q]];return .5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u)})};
+ const rows=[];for(let j=0;j<=nv;j++){const[y,w,f,b]=at(j/nv);rows.push(Array.from({length:nu},(_,i)=>{const a0=i/nu*2*Math.PI,a=a0-.28*Math.sin(a0)*(1+Math.cos(a0))/2,c=Math.cos(a),s=Math.sin(a),e=.88,cs=Math.sign(c)*Math.abs(c)**e,sn=Math.sign(s)*Math.abs(s)**e;return[w*sn,y,(c>0?f:b)*cs]}))}
+ const B=E67.rows(rows,[0,-4.7,-.4],[0,4.4,-.15]),n=1-.2*W,cen=B.f.map(l=>B.cen(l));
+ for(const s of[1,-1]){const ids=[];cen.forEach((c,i)=>{if(c[0]*s>1.8&&c[2]>-.95&&c[2]<.1&&c[1]>-.7&&c[1]<.8)ids.push(i)});
+  const sh=(sy,sz,dx,dz)=>B.region(ids,(p,c)=>[p[0]+s*dx,c[1]+(p[1]-c[1])*sy,c[2]+(p[2]-c[2])*sz+dz]);sh(.95,.7,.16,-.05);sh(1.3,1.35,.3,-.28);sh(1,1,.12,-.05);sh(.62,.6,-.02,0);sh(.8,.8,-.2,.05)}
+ if(W){const ids=[];cen.forEach((c,i)=>{if(i<nu*nv){const j=Math.floor(i/nu),k=Math.min(i%nu,nu-1-i%nu);if(j>=(k<2?21:k<5?20:k<7?18:k<9?17:5))ids.push(i)}else if(c[1]>0)ids.push(i)});
+  B.region(ids,(p,c)=>{const d=v67.un([p[0],Math.max(0,p[1])*.7,p[2]]);return v67.add(p,v67.mul(d,.3))});B.region(ids,(p,c)=>{const d=v67.un([p[0],Math.max(0,p[1])*.7,p[2]]);return v67.add([p[0],p[1]-(p[1]<-1?.35:0),p[2]],v67.mul(d,.14))})}
+ B.smooth(1)
+  .bump([.98,.62,2.9],[.55,.36,.8],[0,0,-.6],1).bump([.98,1.18,2.85],[.7,.2,.8],[0,-.04,.2-.12*W],1).bump([0,1.2,3],[.45,.3,.8],[0,0,.12])          // sockets, brow
+  .bump([0,.55,3.1],[.2,.55,1.1],[0,0,.34*n]).bump([0,.0,3.2],[.23,.42,1.1],[0,0,.42*n]).bump([0,-.42,3.4],[.27,.24,1.1],[0,-.04,.58*n])               // nose
+  .bump([.34,-.5,3.1],[.17,.17,.8],[.05,0,.3*n],1).bump([0,-.84,3.1],[.5,.14,.8],[0,0,-.06])                                                      // nostril wings
+  .bump([0,-1.24,3],[.52+.04*W,.15,.8],[0,.02,.1+.06*W]).bump([0,-1.45,3],[.7,.08,.8],[0,0,-.16]).bump([0,-1.66,3],[.44+.05*W,.17,.8],[0,-.02,.09+.06*W])  // lips
+  .bump([0,-1.98,2.9],[.5,.13,.8],[0,0,-.1]).bump([0,-2.4,2.7],[.6-.1*W,.34,.8],[0,-.03,.34-.1*W]).bump([1.45,-.3,2.2],[.5,.4,.7],[.05,0,.16],1).bump([1.45,-1.3,2],[.45,.45,.7],[-.08,0,-.1],1);
+ B.marks={eye:[.95,.6,2.36]};return B};
 E67.car=function(){const B=new E67.Build(),S=[]; // half ring: floor, sill, door, shoulder, roof edge as [x,y]
  const add=(z,a)=>S.push([z,a]),arch=(z0,dir)=>{};
  const body=(z,fl,x,bl,ro,xr)=>add(z,[[x*.72,fl],[x*.97,fl+.12],[x,Math.max((fl+bl)/2,fl+.35)],[x*.94,bl],[xr,ro]]);
@@ -102,13 +100,12 @@ E67.car=function(){const B=new E67.Build(),S=[]; // half ring: floor, sill, door
  S.forEach(([z,h])=>{h.forEach(p=>B.pt([p[0],p[1],z]));h.slice().reverse().forEach(p=>B.pt([-p[0],p[1],z]))});
  const R=(i,k)=>i*10+k%10,seg=(i,k)=>i*10+k;for(let i=0;i<S.length-1;i++)for(let k=0;k<10;k++)B.f.push([R(i,k),R(i,k+1),R(i+1,k+1),R(i+1,k)]);
  const n=S.length-1;for(let k=0;k<4;k++){B.f.push([R(0,k),R(0,9-k),R(0,8-k),R(0,k+1)]);B.f.push([R(n,k),R(n,k+1),R(n,8-k),R(n,9-k)])}
- // glass: pressed in a little (k 4 = roof / screens, 3 and 5 = side windows)
- const inset=(ids,s,d)=>B.region(ids,(p,c,m)=>p.map((x,k)=>c[k]+(x-c[k])*s-m[k]*d));
- for(const k of[3,5]){inset([seg(9,k),seg(10,k),seg(11,k)],.86,.12);inset([seg(7,k),seg(8,k)],.8,.12)}
- inset([seg(12,4)],.86,.12);inset([seg(6,4),seg(7,4)],.86,.12);
- // lamps and grille
- for(const k of[2,6]){inset([seg(20,k)],.7,.12);inset([seg(0,k)],.7,.1)}inset([B.f.length&&B.facing([(n)*10+3,(n)*10+5,(n)*10+1,(n)*10+7],[0,0,1])],.75,.2);
- return B.done().smooth(1)};
+ // smoothed first; polygon i of the cage is then polygons 4i .. 4i+3, and the glass, lamps and grille are pressed in with sharp edges
+ const FR=[1,2].map(k=>B.f.length-8+k*2+1);B.smooth(1);const inset=(ids,s,d)=>B.region(ids.flatMap(i=>[0,1,2,3].map(q=>i*4+q)),(p,c,m)=>p.map((x,k)=>c[k]+(x-c[k])*s-m[k]*d));
+ for(const k of[3,5]){inset([seg(10,k),seg(11,k)],.93,.2);inset([seg(8,k),seg(9,k)],.9,.2)}
+ inset([seg(12,4)],.94,.16);inset([seg(6,4),seg(7,4)],.94,.16);
+ for(const k of[2,6]){inset([seg(20,k)],.72,.2);inset([seg(0,k)],.72,.15)}inset([FR[0]],.86,.35);
+ return B.done()};
 // wheel: a turned profile about the X axis, outer side at +X, with five spokes left between pressed-in windows
 E67.wheel=function(){const P=[[-1.5,.55],[-1.5,1.7],[-1.25,2.05],[-1.6,2.3],[-1.9,2.8],[-1.7,3.15],[-.9,3.28],[.9,3.28],[1.7,3.15],[1.95,2.8],[1.75,2.35],[1.35,2.15],[1.15,2],[1.2,.75],[1.45,.62],[1.5,.35]],nu=30,
   rows=P.map(([x,r])=>Array.from({length:nu},(_,i)=>{const a=i/nu*2*Math.PI;return[x,r*Math.cos(a),r*Math.sin(a)]})),B=E67.rows(rows,[-1.5,0,0],[1.52,0,0]);
@@ -120,13 +117,13 @@ const LOW67=[6,4],SIDE67=[7,3],HIGH67=[0,2];
 E67.horse=function(){const B=new E67.Build();
  B.tube([s67(15.6,-8.7,1.2,1.3),s67(15.7,-7.9,2.3,2.5,{d:2.6}),s67(15.6,-5.8,2.95,2.95,{d:3.2}),s67(15.2,-3.4,2.85,2.85,{d:3.1}),s67(14.8,-.6,2.75,2.7,{d:3.1}),s67(14.6,2,2.8,2.9,{d:3.6}),s67(14.7,4.5,2.6,3.5,{d:3.6,t:.3}),s67(15.4,6.6,2.2,3.1,{d:3.4,n:[0,.35,1],t:.3}),
   s67(17.2,8.6,1.45,2.35,{d:2.6,n:[0,.9,.8],t:.3}),s67(19.6,10.2,1.1,2,{d:1.9,n:[0,1,.6],t:.35}),s67(21.6,11.3,.95,1.6,{d:1.6,n:[0,1,.6],t:.4}),s67(22.4,12.35,1.05,1.2,{d:1.95,n:[0,.2,1]}),
-  s67(21.7,13.4,1.22,1.25,{d:2.15,n:[0,-.7,1]}),s67(20.5,14.6,1.05,1.05,{d:1.75,n:[0,-.95,1]}),s67(19.1,15.8,.78,.9,{d:1.05,n:[0,-1,.95]}),s67(17.9,16.8,.88,.95,{d:.95,n:[0,-1,.9]}),s67(17.1,17.4,.8,.78,{d:.85,n:[0,-1,.9]}),s67(16.8,17.6,.55,.5,{d:.55,n:[0,-1,.9]})],Y67);
+  s67(21.6,13.3,1.25,1.2,{d:2.5,n:[0,-.8,1]}),s67(20.4,14.2,1.1,1,{d:2.1,n:[0,-1,.9]}),s67(18.9,15.2,.8,.85,{d:1.15,n:[0,-1,.75]}),s67(17.7,16,.95,1.05,{d:1.2,n:[0,-1,.7]}),s67(16.9,16.45,.95,.95,{d:1.15,n:[0,-1,.6]}),s67(16.5,16.6,.7,.6,{d:.75,n:[0,-1,.6]})],Y67);
  E67.both(B,2,LOW67,(s,f)=>{const L=B.limb(f,[{c:[s*1.85,11.6,-4.4],a:1.05,b:1.75},{c:[s*1.85,9.9,-4.7],a:.8,b:1.25},{c:[s*1.8,8.2,-5.9],a:.58,b:.82},{c:[s*1.8,6.7,-7],a:.46,b:.66},{c:[s*1.8,5.9,-7.1],a:.4,b:.5},{c:[s*1.8,3.3,-6.7],a:.33,b:.38},{c:[s*1.8,2.1,-6.5],a:.4,b:.46},{c:[s*1.8,1.35,-6.1],a:.34,b:.38},{c:[s*1.8,.85,-5.9],a:.52,b:.6},{c:[s*1.8,0,-5.6],a:.64,b:.78,n:[0,-1,0]}],Z67)});
  E67.both(B,5,LOW67,(s,f)=>{B.limb(f,[{c:[s*1.7,11.2,4.7],a:.9,b:1.2},{c:[s*1.65,9.6,4.8],a:.66,b:.86},{c:[s*1.6,7.4,5.1],a:.46,b:.54},{c:[s*1.6,6.4,5.15],a:.48,b:.54},{c:[s*1.6,5.6,5.05],a:.38,b:.42},{c:[s*1.6,3.3,4.95],a:.33,b:.37},{c:[s*1.6,2.1,4.95],a:.4,b:.46},{c:[s*1.6,1.35,5.3],a:.34,b:.38},{c:[s*1.6,.85,5.5],a:.52,b:.6},{c:[s*1.6,0,5.75],a:.64,b:.78,n:[0,-1,0]}],Z67)});
  B.limb(B.cap0[1],[{c:[0,16.6,-9.4],a:.42,b:.42,n:[0,.1,-1]},{c:[0,15.7,-10.15],a:.5,b:.45,n:[0,-1,-.4]},{c:[0,13.4,-10.5],a:.72,b:.62},{c:[0,10.6,-10.6],a:.78,b:.7},{c:[0,8,-10.3],a:.55,b:.5},{c:[0,6.4,-10],a:.2,b:.2}],Z67);
  E67.both(B,10,HIGH67,(s,f)=>B.limb(f,[{c:[s*.55,22.9,11.5],a:.3,b:.24,n:[s*.15,1,.05]},{c:[s*.68,23.5,11.6],a:.3,b:.2},{c:[s*.7,24.4,11.75],a:.08,b:.07}],Z67));
- B.region([7,8,9,10].map(i=>B.seg(i,1)),(p,c)=>{const n=v67.un([0,.62,-.78]);return[p[0]*.35,p[1]+n[1]*1.25,p[2]+n[2]*1.25]});
- return B.done().smooth(1).bump([1,21.8,13.2],[.4,.35,.5],[.16,0,0],1).bump([2.3,12.6,-5.6],[1.2,2.4,1.9],[.45,0,-.25],1).bump([1.9,11.6,-6.6],[1.2,1.8,1.4],[0,0,-.7],1).bump([2,12.6,4.8],[1,2,1.5],[.35,0,.2],1).bump([.62,17.6,17.4],[.22,.25,.3],[-.1,0,-.12],1)};
+ B.region([7,8,9,10].map(i=>B.seg(i,1)),p=>{const n=v67.un([0,.62,-.78]),h=Math.max(.12,Math.min(1.25,(p[2]-6.2)*.55));return[p[0]*.35,p[1]+n[1]*h,p[2]+n[2]*h]});
+ return B.done().smooth(1).bump([1,21.8,13.2],[.4,.35,.5],[.16,0,0],1).bump([2.3,12.6,-5.6],[1.2,2.4,1.9],[.45,0,-.25],1).bump([1.9,11.6,-6.6],[1.2,1.8,1.4],[0,0,-.7],1).bump([2,12.6,4.8],[1,2,1.5],[.35,0,.2],1).bump([.62,17.2,17],[.22,.25,.3],[-.1,0,-.12],1)};
 E67.bull=function(){const B=new E67.Build();
  B.tube([s67(10.2,-10.7,1.2,1.4),s67(10.1,-9.9,2.3,2.5,{d:2.8}),s67(9.9,-7.4,2.9,2.7,{d:3.3}),s67(9.5,-4,2.95,2.6,{d:3.6}),s67(9.3,-.5,3.15,2.8,{d:4.1}),s67(9.4,2.8,3.25,3.6,{d:4.4}),s67(9.7,5.6,3.05,4.3,{d:4.5,t:.36}),s67(10,7.6,2.4,3.6,{d:3.9,n:[0,.05,1]}),
   s67(10.4,9.1,1.8,2.7,{d:2.7,n:[0,.1,1]}),s67(10.9,10.1,1.45,1.7,{d:1.9,n:[0,-.1,1]}),s67(10.5,11.1,1.4,1.45,{d:1.75,n:[0,-.6,1]}),s67(9.4,12.1,1.2,1.25,{d:1.5,n:[0,-.9,1]}),s67(8.2,13.1,1.25,1.1,{d:1.2,n:[0,-1,1]}),s67(7.6,13.6,1,.85,{d:.95,n:[0,-1,1]})],Y67);
