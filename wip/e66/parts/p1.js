@@ -39,6 +39,28 @@ const mshown66=b=>!!b&&b.style.display!=='none'&&b.style.display!=='';
 // run fn after every redraw while its window is open and the user is not typing in it
 const live66=(box,fn)=>{const _d=draw;draw=function(){const r=_d.apply(this,arguments),b=box();if(mshown66(b)&&!(document.activeElement&&b.contains(document.activeElement)))fn();return r}};
 
+// ================================================================ display subdivision: Num+ / Num- (Change Subdivision Up / Down), Ctrl+Num+ hulls, Alt+Num+ simplified wireframe
+// + and - change the OpenGL subdivision level of the selected polygon meshes (gapproxmosl of their Geometry Approximation, made local first when the
+// object has none). The views then draw the mesh smoothed by that many Catmull-Clark steps; the geometry itself, selection and picking keep the hull.
+// PolyMesh Hulls draws the low-resolution hull over a smoothed mesh; Simplified Wireframe draws only the lines that come from the hull's edges.
+unv66('subdivision display','levels 0 to 4, Catmull-Clark without creases; a selected mesh is drawn unsmoothed while its components are being edited; Simplified Wireframe is one switch for all views, PolyMesh Hulls is per view (on at first)');
+E66.subLevel=o=>{const p=(o.pp51||[]).find(q=>q.key==='geomapprox');return p?Math.min(4,+p.params.gapproxmosl||0):0};
+const ek66=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+E66.cc=function(v,f,iso){const E=new Map(),V=v.length,avg=L=>[0,1,2].map(k=>L.reduce((s,p)=>s+p[k],0)/L.length);f.forEach((l,fi)=>l.forEach((a,i)=>{const b=l[(i+1)%l.length],k=ek66(a,b);let e=E.get(k);if(!e)E.set(k,e={a,b,f:[]});e.f.push(fi)}));
+ const fp=f.map(l=>avg(l.map(i=>v[i]))),ve=v.map(()=>[]);let n=V+f.length;E.forEach(e=>{e.i=n++;ve[e.a].push(e);ve[e.b].push(e)});const out=v.map((p,i)=>{const es=ve[i],bd=es.filter(e=>e.f.length!==2);if(!es.length)return p.slice();
+  if(bd.length){if(bd.length!==2)return p.slice();const o=bd.map(e=>v[e.a===i?e.b:e.a]);return p.map((x,k)=>(6*x+o[0][k]+o[1][k])/8)}const m=es.length,F=avg([...new Set(es.flatMap(e=>e.f))].map(j=>fp[j])),R=avg(es.map(e=>avg([v[e.a],v[e.b]])));return p.map((x,k)=>(F[k]+2*R[k]+(m-3)*x)/m)}).concat(fp);
+ const ni=new Set();E.forEach((e,k)=>{out[e.i]=avg(e.f.length===2?[v[e.a],v[e.b],fp[e.f[0]],fp[e.f[1]]]:[v[e.a],v[e.b]]);if(iso.has(k)){ni.add(ek66(e.a,e.i));ni.add(ek66(e.i,e.b))}});
+ return{v:out,f:f.flatMap((l,fi)=>l.map((a,i)=>[a,E.get(ek66(a,l[(i+1)%l.length])).i,V+fi,E.get(ek66(l[(i+l.length-1)%l.length],a)).i])),iso:ni}};
+const SUB66=new WeakMap();
+E66.subMesh=function(o){const L=E66.subLevel(o);if(!L)return null;const P=ev(o),hid=new Set(o.hp||[]),f=o.f.filter((l,i)=>l.length>2&&!hid.has(i)),k=L+'|'+JSON.stringify([P,f]),c=SUB66.get(o);if(c&&c.k===k)return c.r;let r={v:P,f,iso:new Set(f.flatMap(l=>l.map((a,i)=>ek66(a,l[(i+1)%l.length]))))};for(let i=0;i<L;i++)r=E66.cc(r.v,r.f,r.iso);SUB66.set(o,{k,r});return r};
+// the swap lasts for the base drawing only; it is installed before the editors below, so they always see the real geometry
+{const _d=draw;draw=function(){const L=objs.filter(o=>o.kind==='polymsh'&&isMesh(o)&&!o.hidden&&E66.subLevel(o)&&!(o===sel&&comp!=='object'));E66.drawnSub=L.map(o=>o.name);if(!L.length)return _d.apply(this,arguments);
+ const _e=edges,KEY=['v','f','stack','hp','shapes','env','un'],sw=L.map(o=>({o,S:E66.subMesh(o),keep:KEY.map(k=>o[k])}));let r;
+ try{sw.forEach(({o,S})=>{KEY.forEach(k=>delete o[k]);o.v=S.v;o.f=S.f;o.stack=[];dirty(o)});if(E66.simp){const M=new Map(sw.map(({o,S})=>[o,[...S.iso].map(k=>k.split('_').map(Number))]));edges=o=>M.get(o)||_e(o)}r=_d.apply(this,arguments)}
+ finally{edges=_e;sw.forEach(({o,keep})=>{KEY.forEach((k,i)=>{if(keep[i]===undefined)delete o[k];else o[k]=keep[i]});dirty(o)})}
+ V.forEach(v=>{const w=v.c.clientWidth,h=v.c.clientHeight;if(v.hull66===false||!w||!h)return;const g=v.c.getContext('2d'),{P}=proj(v,w,h);g.save();g.setLineDash([3,3]);g.strokeStyle='#9aa4ad';g.beginPath();L.forEach(o=>{const W=world(o),p=ev(o).map(q=>P(W(q)));edges(o).forEach(([a,b])=>{if(p[a]&&p[b]){g.moveTo(p[a][0],p[a][1]);g.lineTo(p[b][0],p[b][1])}})});g.stroke();g.restore()});return r}}
+function subStep66(d){const L=sels.filter(o=>o.kind==='polymsh'&&isMesh(o));if(!L.length)return say('Change Subdivision: select polygon meshes');snap();L.forEach(o=>{const p=E51.addProp(o,'geomapprox');p.params.gapproxmosl=Math.max(0,Math.min(4,(+p.params.gapproxmosl||0)+d))});changed();say('Subdivision level '+L.map(o=>o.name+' '+E66.subLevel(o)).join(', ')+' (display only; the geometry is unchanged)')}
+
 // ================================================================ a node graph (render tree and Fx tree share it)
 // Nodes {id,type,name,x,y,p:{param:value}}; links {from,out,to,port}. Drag a node's title bar to move it; drag from an output port onto an input port
 // (or the other way) to connect; the port colours give the data type (gold colour, blue scalar, purple image) and only equal types connect
