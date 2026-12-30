@@ -1,0 +1,112 @@
+{
+"Skeleton - Man - Basic": {
+"st": "STRUCTURE-MATCH",
+"info": "50 objects; parents: 49 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root",
+"bad": []
+},
+"Skeleton - Man - Complete": {
+"st": "STRUCTURE-MATCH",
+"info": "136 objects; parents: 135 agree with the printed transforms, 0 unproved; 4 effectors moved under their chain root",
+"bad": []
+},
+"Skeleton - Woman - Basic": {
+"st": "STRUCTURE-MATCH",
+"info": "50 objects; parents: 49 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root",
+"bad": []
+},
+"Skeleton - Woman - Complete": {
+"st": "STRUCTURE-MATCH",
+"info": "136 objects; parents: 135 agree with the printed transforms, 0 unproved; 4 effectors moved under their chain root",
+"bad": []
+},
+"Biped - Box": {
+"st": "STRUCTURE-MATCH",
+"info": "55 objects; parents: 54 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root",
+"bad": []
+},
+"Biped - SI|3D Skeleton": {
+"st": "STRUCTURE-MATCH",
+"info": "99 objects; parents: 98 agree with the printed transforms, 0 unproved; 22 effectors moved under their chain root",
+"bad": []
+},
+"Biped - Skeleton": {
+"st": "STRUCTURE-MATCH",
+"info": "99 objects; parents: 98 agree with the printed transforms, 0 unproved; 0 effectors moved under their chain root",
+"bad": []
+},
+"Biped - Rig": {
+"st": "STRUCTURE-MATCH",
+"info": "145 objects; parents: 101 agree with the printed transforms, 43 unproved; 0 effectors moved under their chain root",
+"bad": []
+},
+"Quadruped - Rig": {
+"st": "STRUCTURE-MATCH",
+"info": "183 objects; parents: 165 agree with the printed transforms, 17 unproved; 0 effectors moved under their chain root",
+"bad": []
+},
+"Body - Man": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Man 1274/1272 (measured 1191/1206)",
+"bad": []
+},
+"Body - Woman": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Woman 1274/1272 (measured 1191/1206)",
+"bad": []
+},
+"Character - Man": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Character 5282/5280 (measured 7240/7630), left_eye 146/144 (measured 140/130), left_highlight 42/40 (measured 58/64), right_eye 146/144 (measured 140/130), right_highlight 42/40 (measured 58/64)",
+"bad": []
+},
+"Mesh - Bull": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Bull 1322/1320 (measured 2554/2552)",
+"bad": []
+},
+"Mesh - Car": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Car 982/980 (measured 2042/2040), Wheel_Front_L 532/530 (measured 2084/2074), Wheel_Front_R 532/530 (measured 2084/2074), Wheel_Rear_L 532/530 (measured 2084/2074), Wheel_Rear_R 532/530 (measured 2084/2074)",
+"bad": []
+},
+"Mesh - Fish": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Fish 674/672 (measured 420/418)",
+"bad": []
+},
+"Mesh - Horse": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Horse 1442/1440 (measured 1298/1296)",
+"bad": []
+},
+"Mesh - Lizard": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Lizard 1210/1208 (measured 1360/1358)",
+"bad": []
+},
+"Mesh - Male": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Man 5090/5088 (measured 8274/8272)",
+"bad": []
+},
+"Mesh - T.rex": {
+"st": "NAMES+BOXES-MATCH",
+"info": "Trex 1546/1544 (measured 1814/1812)",
+"bad": []
+},
+"Face - Man": {
+"st": "NAMES+COUNT-MATCH",
+"info": "4 objects, model Man_Face; parts, size and shape not measured",
+"bad": []
+},
+"Face - Woman": {
+"st": "NAMES+COUNT-MATCH",
+"info": "4 objects, model Woman_Face; parts, size and shape not measured",
+"bad": []
+},
+"Soccer Ball": {
+"st": "COUNTS-MATCH",
+"info": "542/540, radius 9.4362 (measured box half height 9.4362); box differs by up to 0.20, the points lie elsewhere",
+"bad": []
+}
+}
