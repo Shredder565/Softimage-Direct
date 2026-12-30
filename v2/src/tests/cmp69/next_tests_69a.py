@@ -1,0 +1,13 @@
+# Batch 27: definitions (UID, arguments, defaults) of the commands behind the Animate and Render menus. Nothing is executed.
+G={
+'param':'AddExpr,SetExpr,AddProxyParam,SIAddProxyParameter,SIAddCustomParameter,AddCustomParam,RemoveAnimation,RemoveAllAnimation,Randomize Marked Parameters,RandomizeMarkedParameters,RandomizeParameters,SIAddCustomParameterSet,CopyAnimation,PasteAnimation,DeleteCustomParam,SIRemoveCustomParameter,DisplayInfo',
+'path':'ApplyPath,SaveKeyOnPath,SavePathKey,SaveKey,ConvertPosAnimToPath,PathRetime,ApplyTrajectory,ApplyCns,SetTrajectory,ApplyTrajectoryCns,SavePositionKeyOnPath',
+'shape':'StoreShapeKey,StoreAndApplyShapeKey,SaveShapeKey,ApplyShapeKey,SelectShapeKey,ReplaceShapeKey,ConvertShapeReferenceMode,CopyShape,PasteShape,ApplyDeformKey,SaveDeformKey,LinkDeformWithMarking,LinkDeformWithOrientation,RemoveShapeKey,ConnectWeightMap',
+'env':'ApplyFlexEnv,ApplyRigidEnv,SetEnvelope,RemoveFlexEnvDeformer,RemoveFlexEnv,SetDefaultEnvelope,ReassignEnvelopeWeights,ResetActor,SetReferencePose,SetReferencePoses,SmoothEnvelopeWeights,MirrorEnvelopeWeights,CreateSymmetryMappingTemplate,LockEnvelopeWeights,UnlockEnvelopeWeights,ClearEnvelopeWeightLocks,AssociateEnvelopeBoundingVolume,ReassignLocally,NormalizeEnvelopeWeights,FreezeInitialEnvelopeWeights,SelectDeformersFromEnvelope',
+'action':'StoreAction,ApplyAction,AddClip,AddTrack,PlotToAction,PlotAndApplyActions,PlotSingularParameterToAction,PlotConstrainedTransformsToAction,PlotShapeToAction,PlotCurve,ImportAction,ExportAction,ImportMixer,ExportMixer,CreateConnectionMap,CreateEmptyValueMap,AddMappingRule,CreateValueMap,FreezeClip,RestoreAnimation,AddPoseActionItems,DisconnectMixer',
+'char':'CreateCharacterKeySet,CreateHierarchyFromBiped,MakeBipedGuide,MakeQuadrupedGuide,MakeBiped,MakeQuadruped,CreateBipedGuide,CreateBipedRig,ApplyTagsToRig,MakeBipedDogLegGuide,MakeBipedDogLeg,BipedGuide,QuadrupedGuide',
+'pass':'CreatePass,CreatePassWithPartition,CreatePassFromLayers,DuplicatePass,DeletePass,SetCurrentPass,CreatePartition,CreateEmptyPartition,AddToPartition,RemoveFromPartition,CreateFramebuffer,CopyPartition,CreateImageBasedLightingPass,RenderPasses,RenderAllPasses,PreviewRenderPasses,PreviewCurrentRenderPass,RenderCurrentPass,RenderRegion',
+'rprop':'AddProp,ApplyShader,ApplyTexture,AddImageClip,CreateImageClip,CreateImageClip2,SIConnectShaderToCnxPoint,SIApplyShaderToCnxPoint,CreateShaderFromProgID,CreateShaderFromPreset,BlendClipsInTextureLayers,AddTextureLayer,InspectUV,FreezeProjection,StickProjection,SwimProjection,ReprojectUV',
+}
+for k,v in G.items():
+    T('a69.cmd.'+k,'  NewScene , False\n  Dim s\n  On Error Resume Next\n  s = CMDS16(Array('+','.join('"%s"'%x for x in v.split(','))+'))\n  T = s & ERRS("end")')
