@@ -295,3 +295,36 @@ E68.mkFillet=function(S,r){const F=S[0],n=F.R.length,Kv=F.K,at=(u,t)=>{const N=F
  const _c=cmd;cmd=function(P,label){const f=_c.apply(this,arguments);if(!/^Create > (Surf|Poly)\. Mesh$/.test(P)||E39.cmdName(label)!=='curve net')return f;
   return()=>{const c=sels.filter(o=>o.kind==='crvlist'),s=o=>{const w=G11.world(o);return w.deg===1&&w.p.length===2},S=c.filter(s),C=c.filter(o=>!s(o));if(c.length!==5||S.length!==2||C.length!==3)return f&&f();
    snap();lastCmd=[P,label];const o=s(c[0])?E64.curveNet(S,C,/Poly/.test(P)?'polymsh':'surfmsh'):E64.curveNet(C,S,/Poly/.test(P)?'polymsh':'surfmsh');if(!o){undoS.pop();return f&&f()}say('Curve Net: '+o.name+' from '+C.map(x=>x.name).join(',')+' crossed by '+S.map(x=>x.name).join(','))}}})();
+// ---------------------------------------------------------------- 11. Birail: the profile along climbing, turning and widening rails
+// Worked out from gen5 / gen6.Birail.* and m62.birail.* (every NURBS control point of 11 rail / profile combinations, no fitted number): the profile
+// is first turned (shortest turn) so that its chord lies along the first pair of rail points; after that it is NOT turned any more. In section j
+// control point i goes to  A_j + t_i W_j + (|W_j| / |chord|) (p_i - t_i chord),  W_j = B_j - A_j, t_i = smoothstep(g_i), g_i the control point's knot
+// average (0..1). (engine22 turned every section with its rail chord, which is the same only while the chord keeps its direction.)
+// Snap off: no first turn and the end is not pulled to the second rail: A_j + k_j (p_i - p_0), k_j = W_j . chord / |chord|^2 - from ONE measurement
+// (gen6.Birail.curved.arc.snap0, scale 0.5). A closed profile (circle) gives an unrelated 28-point shape in Softimage: not reproduced.
+E68.birailRows=function(P,A,B,s0,u,lu,snap){if(snap===false)return A.p.map((ca,j)=>{const k=dot(sub(B.p[j],ca),u)/(lu*lu);return P.p.map(q=>ca.map((x,c)=>x+k*(q[c]-s0[c])))});const n=NC11.spans(P),g=G11.grev(P).map(x=>x/n),w0=sub(B.p[0],A.p[0]),l0=Math.hypot(...w0),un=u.map(x=>x/lu),d0=l0>1e-12?w0.map(x=>x/l0):un,R=G11.rot(un,d0);
+ return A.p.map((ca,j)=>{const w=sub(B.p[j],ca),k=Math.hypot(...w)/lu;return P.p.map((q,i)=>{const t=g[i]*g[i]*(3-2*g[i]),o=sub(R(sub(q,s0)),d0.map(x=>x*lu*t));return ca.map((x,c)=>x+w[c]*t+k*o[c])})})};
+(()=>{const{add:a3,sub:s3,mul:m3,dot:d3,len:l3}=TOPO16;
+function compat(A,B){// re-express the rail with fewer control points on the other's layout (rails of the same layout are kept as they are)
+ if(A.p.length===B.p.length&&A.deg===B.deg&&JSON.stringify(A.knots||null)===JSON.stringify(B.knots||null))return[A,B];
+ const big=A.p.length>=B.p.length?A:B,small=big===A?B:A,g=G11.grev(big),n=NC11.spans(big),ns=NC11.spans(small);const p=g.map(t=>NC11.at(small,t/n*ns));const R={p,deg:big.deg,closed:big.closed,knots:big.knots};return big===A?[A,R]:[R,B]}
+function rev(c){if(c.closed)return c;const K=c.knots;return{p:c.p.slice().reverse(),deg:c.deg,closed:false,knots:K?K.map(x=>K[K.length-1]-x).reverse():K}}
+TOPO22.birail=function(kind,prof,railA,railB,opt){let P=G11.world(prof),A=G11.world(railA),B=G11.world(railB);const ends=c=>[NC11.at(c,0),NC11.at(c,NC11.spans(c))],[p0,p1]=ends(P),ea=ends(A),eb=ends(B),dist=(e,q)=>Math.min(l3(s3(e[0],q)),l3(s3(e[1],q)));
+ const straight=dist(ea,p0)+dist(eb,p1)<=dist(ea,p1)+dist(eb,p0)+1e-9,qa=straight?p0:p1,qb=straight?p1:p0;
+ if(l3(s3(ea[1],qa))<l3(s3(ea[0],qa))-1e-9)A=rev(A);if(l3(s3(eb[1],qb))<l3(s3(eb[0],qb))-1e-9)B=rev(B);if(!straight)P=rev(P);
+ [A,B]=compat(A,B);const s0=NC11.at(P,0),u=s3(NC11.at(P,NC11.spans(P)),s0),lu=l3(u)||1;
+ const rows=E68.birailRows(P,A,B,s0,u,lu,!(opt&&opt.snap!=null&&(opt.snap===false||String(opt.snap)==='False'||String(opt.snap)==='false'||+opt.snap===0)));
+ const U={deg:P.deg,closed:P.closed,knots:P.knots},V={deg:A.deg,closed:A.closed,knots:A.knots};
+ if(kind!=='polymsh')return G11.make(kind,'birail',rows,U,V);
+ // polygon mesh: Subdivision Type 0 reads the surface Subdivisions U / V per span at every span (starting values 1 and 1); type 1 reads it at
+ // Subdivisions U / V equal steps over the whole curve (measured on curved rails: 121, 55, 20 points for 10x10, 4x10, 4x3; 66 and 132 for 2 and 3 per span)
+ const S=Object.assign({subdivtype:0,subdivu:10,subdivv:10,subdivuperspan:1,subdivvperspan:1},opt||{}),pars=(c,per,tot)=>{const n=NC11.spans(c),k=+S.subdivtype===1?Math.max(1,tot|0):n*Math.max(1,per|0);return[...Array(k+1).keys()].map(i=>n*i/k)};
+ const UC={p:rows[0],deg:U.deg,closed:U.closed,knots:U.knots},VC={p:rows.map(r=>r[0]),deg:V.deg,closed:V.closed,knots:V.knots},us=pars(UC,S.subdivuperspan,S.subdivu),vs=pars(VC,S.subdivvperspan,S.subdivv);
+ const cols=rows.map(r=>us.map(t=>NC11.at({p:r,deg:U.deg,closed:U.closed,knots:U.knots},t))),grid=vs.map(t=>us.map((_,k)=>NC11.at({p:cols.map(c=>c[k]),deg:V.deg,closed:V.closed,knots:V.knots},t)));
+ // point order (measured with 11 x 11 and 17 x 2 grids): the first row, then each inner row's first and last point, then the last row, then the
+ // inner points row by row; quads (j,k) (j,k+1) (j+1,k+1) (j+1,k)
+ const nu=grid[0].length,nvv=grid.length,id=grid.map(r=>r.map(()=>-1)),v=[],put=(j,k)=>{if(id[j][k]<0)id[j][k]=v.push(grid[j][k].slice())-1};
+ for(let k=0;k<nu;k++)put(0,k);for(let j=1;j<nvv-1;j++){put(j,0);put(j,nu-1)}for(let k=0;k<nu;k++)put(nvv-1,k);for(let j=1;j<nvv-1;j++)for(let k=0;k<nu;k++)put(j,k);
+ const f=[];for(let j=0;j+1<nvv;j++)for(let i=0;i+1<nu;i++)f.push([id[j][i],id[j][i+1],id[j+1][i+1],id[j+1][i]]);
+ const o=add({kind:'polymsh',name:'birail',v,f});changed();return o};
+})();
