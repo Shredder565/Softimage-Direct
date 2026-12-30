@@ -312,8 +312,8 @@ function rev(c){if(c.closed)return c;const K=c.knots;return{p:c.p.slice().revers
 TOPO22.birail=function(kind,prof,railA,railB,opt){let P=G11.world(prof),A=G11.world(railA),B=G11.world(railB);const ends=c=>[NC11.at(c,0),NC11.at(c,NC11.spans(c))],[p0,p1]=ends(P),ea=ends(A),eb=ends(B),dist=(e,q)=>Math.min(l3(s3(e[0],q)),l3(s3(e[1],q)));
  const straight=dist(ea,p0)+dist(eb,p1)<=dist(ea,p1)+dist(eb,p0)+1e-9,qa=straight?p0:p1,qb=straight?p1:p0;
  if(l3(s3(ea[1],qa))<l3(s3(ea[0],qa))-1e-9)A=rev(A);if(l3(s3(eb[1],qb))<l3(s3(eb[0],qb))-1e-9)B=rev(B);if(!straight)P=rev(P);
- [A,B]=compat(A,B);const s0=NC11.at(P,0),u=s3(NC11.at(P,NC11.spans(P)),s0),lu=l3(u)||1;
- const rows=E68.birailRows(P,A,B,s0,u,lu,!(opt&&opt.snap!=null&&(opt.snap===false||String(opt.snap)==='False'||String(opt.snap)==='false'||+opt.snap===0)));
+ [A,B]=opt&&opt.fixk68?(E68.railPair(A,B)||compat(A,B)):compat(A,B);const s0=NC11.at(P,0),u=s3(NC11.at(P,NC11.spans(P)),s0),lu=l3(u)||1;
+ const rows=opt&&opt.fixk68?E68.e2pRows(P,A,B,s0,u,lu):E68.birailRows(P,A,B,s0,u,lu,!(opt&&opt.snap!=null&&(opt.snap===false||String(opt.snap)==='False'||String(opt.snap)==='false'||+opt.snap===0)));
  const U={deg:P.deg,closed:P.closed,knots:P.knots},V={deg:A.deg,closed:A.closed,knots:A.knots};
  if(kind!=='polymsh')return G11.make(kind,'birail',rows,U,V);
  // polygon mesh: Subdivision Type 0 reads the surface Subdivisions U / V per span at every span (starting values 1 and 1); type 1 reads it at
@@ -328,3 +328,24 @@ TOPO22.birail=function(kind,prof,railA,railB,opt){let P=G11.world(prof),A=G11.wo
  const f=[];for(let j=0;j+1<nvv;j++)for(let i=0;i+1<nu;i++)f.push([id[j][i],id[j][i+1],id[j+1][i+1],id[j+1][i]]);
  const o=add({kind:'polymsh',name:'birail',v,f});changed();return o};
 })();
+// ---------------------------------------------------------------- 12. Extrusion - 2 Profiles (operator ExtrusionTwoProfiles)
+// Worked out from m62.e2p.* and m10.gen.Extrusion2Profiles.*.forms (every listed control point, no fitted number). The FIRST curve is the shape that is
+// moved, the THIRD curve the first rail (A), the SECOND curve the second rail (B). The shape is turned and sized once, so that its chord spans the first
+// pair of rail points; then each end is carried by its own rail, turning with that rail's direction but not changing size, and the two are blended:
+//   control point i in section j = (1 - t)(A_j + Ra_j (p_i - p_0)) + t (B_j + Rb_j (p_i - p_n)),   t = smoothstep(knot average of i),
+// Ra / Rb = the turn of the rail's tangent from its start to the section (carried along the rail). The rails are put on one knot vector (union; a
+// closed rail is opened at its start by knot insertion). Points of the mesh form that fall together are one point.
+E68.railPair=function(A,B){const line=c=>c.deg===1&&!c.closed&&c.p.length===2;if(line(A)&&line(B))return null;if([A,B].some(c=>!line(c)&&c.deg!==3))return null;const S=new Set();
+ [A,B].forEach(c=>{if(line(c))return;const n=NC11.spans(c);let k=[];if(c.closed||!c.knots)for(let i=1;i<n;i++)k.push(i/n);else{const e=c.knots[c.knots.length-1],s0=c.knots[0];k=[...new Set(c.knots)].filter(x=>x>s0&&x<e).map(x=>(x-s0)/(e-s0))}k.forEach(x=>S.add(+x.toFixed(9)))});
+ const I=[...S].sort((a,b)=>a-b),K=[0,0,0,0,...I,1,1,1,1],n=K.length-4,g=[...Array(n).keys()].map(i=>i===n-1?1:(K[i+1]+K[i+2]+K[i+3])/3),M=g.map(t=>[...Array(n).keys()].map(i=>E68.N3(K,i,t)));
+ const out=[A,B].map(c=>{const m=NC11.spans(c),X=E68.solve(M,g.map(t=>NC11.at(c,E68.spanAt(c,t))));return X&&{p:X,deg:3,closed:false,knots:K.slice(1,-1).map(x=>+(x*(I.length+1)).toFixed(9))}});return out[0]&&out[1]?out:null};
+E68.spanAt=(c,t)=>t*NC11.spans(c);// a curve's parameter runs over its knot values, 0 to the last knot
+E68.turns=function(c,g){const n=NC11.spans(c),T=t=>{const h=1e-4,a=Math.max(0,t-h),b=Math.min(1,t+h);return un13(sub(NC11.at(c,E68.spanAt(c,b)),NC11.at(c,E68.spanAt(c,a))))||[1,0,0]};let M=[[1,0,0],[0,1,0],[0,0,1]],t=0,u=T(0);const out=[];
+ for(const x of g){const m=Math.max(1,Math.ceil((x-t)*n*8));for(let q=1;q<=m;q++){const w=T(t+(x-t)*q/m),r=G11.rot(u,w);M=M.map(row=>r(row));u=w}t=x;out.push(M)}return out};// M's rows are the turned axes
+E68.e2pRows=function(P,A,B,s0,u,lu){const n=NC11.spans(P),t=G11.grev(P).map(x=>{const g=x/n;return g*g*(3-2*g)}),w0=sub(B.p[0],A.p[0]),l0=Math.hypot(...w0),un=u.map(x=>x/lu),d0=l0>1e-12?w0.map(x=>x/l0):un,Rt=G11.rot(un,d0),k=l0/lu,e1=NC11.at(P,n);
+ const X0=P.p.map(q=>Rt(sub(q,s0)).map(x=>x*k)),X1=P.p.map(q=>Rt(sub(q,e1)).map(x=>x*k)),gv=c=>{const m=NC11.spans(c);return G11.grev(c).map(x=>x/m)},ga=gv(A),Ra=E68.turns(A,ga),Rb=E68.turns(B,gv(B)),ap=(M,x)=>[0,1,2].map(c=>x[0]*M[0][c]+x[1]*M[1][c]+x[2]*M[2][c]);
+ return A.p.map((a,j)=>P.p.map((_,i)=>{const x=ap(Ra[j],X0[i]),y=ap(Rb[j],X1[i]);return a.map((v,c)=>(1-t[i])*(v+x[c])+t[i]*(B.p[j][c]+y[c]))}))};
+E68.e2p=function(kind,c1,c2,c3){const o=TOPO22.birail(kind,c1,c3,c2,{fixk68:1});if(!o)return o;o.name=uniq(kind==='polymsh'?'polymsh':'surfmsh');
+ if(kind==='polymsh'){const v=[],to=o.v.map(p=>{const i=v.findIndex(q=>Math.hypot(...sub(p,q))<1e-6);return i>=0?i:v.push(p)-1});if(v.length<o.v.length){o.v=v;o.f=o.f.map(l=>l.map(i=>to[i]).filter((x,i,a)=>x!==a[(i+a.length-1)%a.length])).filter(l=>l.length>2);dirty(o)}}changed();return o};
+(()=>{const _c=cmd;cmd=function(P,label){const f=_c.apply(this,arguments);if(!/^Create > (Surf|Poly)\. Mesh$/.test(P)||!/^extrusion - 2 profiles/i.test(String(label).trim()))return f;
+ return()=>{const c=sels.filter(o=>o.kind==='crvlist');if(c.length!==3)return f&&f();lastCmd=[P,label];snap();const o=E68.e2p(/Poly/.test(P)?'polymsh':'surfmsh',...c);if(!o)return;setSel([o]);say('Extrusion - 2 Profiles: '+c[0].name+' along '+c[2].name+' and '+c[1].name+' into '+o.name)}}})();
