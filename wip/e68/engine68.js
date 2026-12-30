@@ -276,3 +276,22 @@ E68.mkFillet=function(S,r){const F=S[0],n=F.R.length,Kv=F.K,at=(u,t)=>{const N=F
 (()=>{const _c=cmd;cmd=function(P,label){const fn=_c.apply(this,arguments);if(!/Create > Surf\. Mesh$/.test(P)||String(label).toLowerCase().replace(/[. ]+$/,'').trim()!=='fillet intersection'||!fn)return fn;
  return()=>{const g=sels.filter(o=>o.kind==='surfmsh'),r=.1,S=g.length===2?E68.fillet(g[0],g[1],r):null;if(!S)return fn();lastCmd=[P,label];snap();const os=S.map(F=>E68.mkFillet([F],r));setSel([os[0]]);changed();
   say('Fillet Intersection: '+os.map(o=>o.name+' (3 x '+o.cp.nv+' control points)').join(', ')+', radius '+r+' (a best guess of Softimage\'s rows)')}}})();
+// ---------------------------------------------------------------- 10. Curve Net: three curved curves crossed by two straight lines
+// Measured (m62.crvnet.curved3mid1 / curved3first / curved3.vfirst, m10.gen.CurveNet.*.curved): the result is a surface straight across the family that
+// goes through the MIDDLE curve only. With v = 0, p, 1 for the three curves (p from the mean distance between paired control points: first - middle,
+// middle - last; 0.5327 in curved3first) each control-point column is middle + (v - p) x D, D = the plain mean of its two chord slopes
+// (middle - first) / p and (last - middle) / (1 - p). Gives every measured control point (3,1,2 high curves: heights 1.4301 / 0.6227, z -0.1398 /
+// 3.8773). Across-knots 0..E: E = (sum of the two mean distances) / (mean control-polygon length of the FIRST TWO curves): fits 0.7808 (3 cases) and
+// 0.7183; "first two" is a reading of those numbers (first and middle), not understood. Four or more curved curves: NOT measured, left as before.
+(()=>{const base=E64.curveNet;E64.curveNet=function(A,B,kind){const W=c=>G11.world(c),st=c=>{const w=W(c);return w.deg===1&&w.p.length===2},poly=p=>p.reduce((s,q,i)=>i?s+Math.hypot(...sub(q,p[i-1])):0,0);
+ const F=[A,B].find(g=>g.length===3&&!g.every(st)),O=F===A?B:A;if(!F||O.length!==2||!O.every(st))return base.apply(this,arguments);const c=F.map(W);
+ if(c.some(q=>q.closed||q.deg!==c[0].deg||q.p.length!==c[0].p.length||JSON.stringify(q.knots||null)!==JSON.stringify(c[0].knots||null)))return base.apply(this,arguments);
+ const dist=(a,b)=>a.p.reduce((s,p,i)=>s+Math.hypot(...sub(b.p[i],p)),0)/a.p.length,d0=dist(c[0],c[1]),d1=dist(c[1],c[2]);if(!(d0>1e-9&&d1>1e-9))return base.apply(this,arguments);
+ const p=d0/(d0+d1),E=(d0+d1)/((poly(c[0].p)+poly(c[1].p))/2||1),row=v=>c[1].p.map((m,i)=>m.map((x,k)=>x+(v-p)*((x-c[0].p[i][k])/p+(c[2].p[i][k]-x)/(1-p))/2)),rows=[row(0),row(1)];
+ const U={deg:c[0].deg,closed:false,knots:E64.norm(c[0].knots?c[0].knots.slice():NC11.knotsOpen(c[0].p.length,c[0].deg))},V={deg:1,closed:false,knots:[0,E]};
+ if(kind==='polymsh'){const o=G11.make('polymsh','polymsh',rows,U,V);changed();return o}
+ const o=add({kind:'surfmsh',name:uniq('surfmsh'),v:[],f:[]});G11.surf(o,rows,U,V);o.net64={a:A.map(c=>c.name),b:B.map(c=>c.name)};changed();return o};
+ // the menu entry: with curved and straight curves selected, the straight ones are the other family (the pick order split them in half before)
+ const _c=cmd;cmd=function(P,label){const f=_c.apply(this,arguments);if(!/^Create > (Surf|Poly)\. Mesh$/.test(P)||E39.cmdName(label)!=='curve net')return f;
+  return()=>{const c=sels.filter(o=>o.kind==='crvlist'),s=o=>{const w=G11.world(o);return w.deg===1&&w.p.length===2},S=c.filter(s),C=c.filter(o=>!s(o));if(c.length!==5||S.length!==2||C.length!==3)return f&&f();
+   snap();lastCmd=[P,label];const o=s(c[0])?E64.curveNet(S,C,/Poly/.test(P)?'polymsh':'surfmsh'):E64.curveNet(C,S,/Poly/.test(P)?'polymsh':'surfmsh');if(!o){undoS.pop();return f&&f()}say('Curve Net: '+o.name+' from '+C.map(x=>x.name).join(',')+' crossed by '+S.map(x=>x.name).join(','))}}})();
