@@ -351,3 +351,15 @@ Unlike most earlier engines, these follow Softimage's public documentation or a 
 - **Engine 67, preset models and rigs:** 22 original stand-ins with Softimage's measured names, object counts and overall sizes. Shapes, poses and joint places are AfterImage's own;
   no Autodesk points are used. Rig controls are drawn but do not drive the rig. The ledger class is BEST-GUESS, never MATCHED. The presets now work in this public copy.
 - compare27 counts 11 presets as matching because it compares only names and object counts for them. That is not a geometry match.
+
+## Engine 68: best guesses for the unsolved Model rules (30 December)
+
+Fitted constants and heuristics are allowed here, and each ledger entry's evidence says what is fitted.
+- **Now matching every measured case:** Deform by Cage (weights 1/(distance+1)^4 over the cage's triangles), Duplicate Polygons, Curve Net with three curved curves (fitted reading of the
+  knot value), Extend to Curve (fitted: a span near 1 snaps to 1). Symmetrize needed no change; its open case was a limit of the comparison script.
+- **Closer, still BEST-GUESS:** Birail and Extrusion 2 Profiles (exact except for a closed circle as the profile), Dice numbering (31 of 34), Unique UVs (11 of 17),
+  Intersect Surfaces (within 0.018), surface Fillet, Weld numbering (26 of 27), Chain Preferred Axis, Chain from Curve.
+  Wave uses a table of the three measured start frames, so matching those proves nothing about other values.
+- The agent's fitted Soccer Ball was left out because it was derived from listed points of the original mesh; engine 67's own ball is used.
+
+Ledger: 278 matched, 34 best guess, 15 different, 44 built but unmeasured, 7 recorded only, 21 not applicable (399).
