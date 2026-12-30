@@ -215,3 +215,32 @@ E46.weld=function(v,f,ids){const S=[...new Set(ids)].filter(i=>i>=0&&i<v.length)
  const ord=pull(loop),olds=[...r.cp.entries()].sort((a,b)=>a[1]-b[1]).map(e=>e[0]),neu=pull(olds),to=new Map();neu.forEach((a,i)=>to.set(r.cp.get(a),n0+i));
  const mp=i=>to.has(i)?to.get(i):i,v2=r.v.slice(),nw=r.f.length-r.outline.length;r.v.forEach((p,i)=>{v2[mp(i)]=p});const F=r.f.map(l=>l.map(mp));
  return{v:v2,f:F.slice(0,nw).concat(ord.map(i=>F[nw+i])),selOf:a=>mp(r.selOf(a)),restOf:a=>mp(r.restOf(a)),cp:new Map([...r.cp].map(([a,b])=>[a,mp(b)])),outline:ord.map(i=>r.outline[i])}}})();
+// ---------------------------------------------------------------- 8. Dice Polygons: numbering of points and polygons, one rule
+// Worked out from all 31 fresh Dice measurements without Disconnect Edges (topo.DicePolygons.*, dice22.* cube / grid / sphere, whole object and
+// polygons, Grid-like and slice counts): every listed point and polygon is reproduced by number. On top of engine60's rule (the piece with corner 0
+// stays in the slot, the other goes to the end; polygons taken from the highest number down):
+//  - between planes of one axis the work list carries on: the two pieces of each polygon just cut (slot piece, new piece), in the order they were
+//    cut, then the polygons not cut; each new axis starts again from the highest number down (polygon selection: the selected ones, then the pieces);
+//  - a polygon's new points are made in corner order, but on a piece made by an earlier cut the closing edge (last corner - first) comes first;
+//  - a new point is entered at once in the neighbour polygons too (selected or not); a corner lying on the plane is used as a cut point as it is.
+E68.dice=function(v,f,ids,obj,runs,tol){v=v.slice();f=f.map(l=>l.slice());const nf0=f.length,dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],use=new Map(),reg=fi=>f[fi].forEach(a=>{if(!use.has(a))use.set(a,new Set());use.get(a).add(fi)});f.forEach((_,i)=>reg(i));
+ const own=ids.slice().sort((a,b)=>b-a);let made=[];
+ for(const{n,cs:C}of runs){let ord=obj?f.map((_,i)=>i).reverse():own.concat(made.slice().sort((a,b)=>b-a));
+  for(const c of C){const d=a=>{const x=dot3(v[a],n)-c;return Math.abs(x)<tol?0:x},cut=new Map(),pairs=[],work=ord.filter(fi=>{const s=f[fi].map(d);return s.some(x=>x>0)&&s.some(x=>x<0)});
+   for(const fi of work){const l0=f[fi].slice(),m=l0.length;let X=[];for(let i=0;i<m;i++)if(d(l0[i])*d(l0[(i+1)%m])<0)X.push([l0[i],l0[(i+1)%m]]);
+    if(fi>=nf0&&X.length>1&&d(l0[m-1])*d(l0[0])<0)X.unshift(X.pop());
+    for(const[a,b]of X){const da=d(a),t=da/(da-d(b)),p=v.push(v[a].map((x,k)=>x+(v[b][k]-x)*t))-1;use.set(p,new Set());
+     for(const g of use.get(a)){const l=f[g],i=l.findIndex((x,j)=>(x===a&&l[(j+1)%l.length]===b)||(x===b&&l[(j+1)%l.length]===a));if(i>=0){l.splice(i+1,0,p);use.get(p).add(g)}}}}
+   for(const fi of work){const l=f[fi],z=[];l.forEach((a,i)=>{if(d(a)===0)z.push(i)});if(z.length!==2)return null;const[i,j]=z;if(j-i<2||(i===0&&j===l.length-1))continue;
+    const nw=l.slice(i+1,j+1).concat([l[i]]);l.slice(i+1,j).forEach(a=>use.get(a).delete(fi));f[fi]=l.slice(0,i+1).concat(l.slice(j));const k=f.push(nw)-1;reg(k);pairs.push(fi,k);made.push(k)}
+   const done=new Set(pairs);ord=pairs.concat(ord.filter(x=>!done.has(x)))}}
+ return{v,f}};
+{const OPS=TOPO12.OPS,base=OPS.DicePolygons;
+ OPS.DicePolygons=function(v,f,T,P){const Q=Object.assign({},TOPO16.DEFS.DicePolygons.start,P||{}),r0=base.apply(this,arguments);// the earlier code still runs first: it writes the Grid-like slice counts, and is kept where this part does not apply
+  if(!r0||Q.disconnectedges===true||String(Q.disconnectedges)==='true'||(T.type!=='poly'&&T.type!=='obj'))return r0;
+  const obj=T.type==='obj',ids=obj?f.map((_,i)=>i):T.ids,fr=obj?[[1,0,0],[0,1,0],[0,0,1]]:TOPO12.localFrame(v,f,ids),pts=[...new Set(ids.flatMap(i=>f[i]))],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],style=+Q.style,
+   axes=style===3?[0,1,2]:style===2?[0,2]:style===1?[0,1]:[0],tol=+Q.tolerance||1e-3,nb=[Q.nbslicesx,Q.nbslicesy,Q.nbslicesz].map(x=>Math.max(0,x|0)),grid=Q.gridlike===true||String(Q.gridlike)==='true',runs=[];
+  axes.forEach(k=>{let lo=1e30,hi=-1e30;pts.forEach(a=>{const c=dot3(v[a],fr[k]);lo=Math.min(lo,c);hi=Math.max(hi,c)});const size=hi-lo,C=[];if(size<1e-9)return;
+   if(grid){const g=Math.max(1e-6,+Q.gridsize||1),n=Math.floor(size/g+1e-9)+1;for(let i=0;i<n;i++)C.push((lo+hi)/2+(i-(n-1)/2)*g)}else for(let i=1;i<nb[k]+1;i++)C.push(lo+size*i/(nb[k]+1));
+   runs.push({n:fr[k],cs:C.filter(c=>c>lo+tol&&c<hi-tol)})});
+  return E68.dice(v,f,ids,obj,runs,tol)||r0}}
