@@ -9,7 +9,7 @@ E66.state=function(){const T=RT66.shown?RT66.tree():null,nm=id=>T.nodes.find(n=>
 E66.reset=function(){E66.mixReset();SC.mixer66=SC.fx66=null;SC.clips66=[];MP66.end();E66.simp=false;V.forEach(v=>{delete v.hull66});delete E41.SCENEMAT.rt66;[E41.SCENEMAT.shader,E41.SCENEMAT.progid]=E41.SHADERS.phong;
  [SQ66,RP66,H66,KN66,EXL66,SS66,RT66,IC66,FX66,BR66,NV66,SDK66,MX66,WE66,OV66,WP66].forEach(m=>m.reset());FLOATS.filter(q=>/66$/.test(q)).forEach(q=>{$(q).style.display='none'})};
 // a new or opened scene starts with an empty mixer, no clips, Fx operators, shots or reference planes, and Scene_Material's default tree
-{const _n=FILE30['New Scene'];FILE30['New Scene']=()=>{const f=_n();return()=>{f();E66.reset();draw()}}}
+{const _c=cmd;cmd=function(P,label){const f=_c.apply(this,arguments);return f&&P==='File'&&label==='New Scene'?()=>{f();E66.reset();draw()}:f}}
 {const _o=openScene;openScene=function(){const old=objs,r=_o.apply(this,arguments);if(objs!==old){E66.reset();draw()}return r}}
 unv66('scene files','the mixer, image clips, Fx tree, shots and reference planes are kept only in the open session: a saved scene file does not hold them (render trees, texture layers, expressions and weights are saved: they live on the objects)');
 
