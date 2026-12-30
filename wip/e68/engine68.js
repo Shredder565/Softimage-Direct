@@ -382,3 +382,22 @@ E68.follow=()=>{for(const r of objs){const q=r.chain&&r.chain.role==='root'&&r.c
  if(!r.parent)r.pos=J[0].slice();rest19(r,J,r.rot);[r,...r.chain.bones.map(byName),byName(r.chain.eff)].forEach(o=>o&&dirty(o));if(k){const T=unworld20(k);k.v=Q.map(T);dirty(k)}}};
 (()=>{const base=E63.chainFromCurve;E63.chainFromCurve=function(c,n,cns){const r=base.apply(this,arguments);if(r&&cns&&r.chain.bones.length>1){r.chain.follow68={curve:c.name,crv:c.name+'_crv',len:E63.curveLen(c).total,sig:JSON.stringify([c.pos,c.rot,c.scl,c.parent||0,cpOf11(c).p])}}return r};
  E41.chainFromCurve=(c,n,cns)=>E63.chainFromCurve(c,n,cns);const ch=changed;changed=function(){E68.follow();return ch.apply(this,arguments)}})();
+// ---------------------------------------------------------------- 15. Deform by Cage (measured m27.deform2.byCage, m10.deform.byCage.*, m63.cage.*)
+// Worked out from the 58-point sphere and 25-point grid under a moved cage cube (one corner moved in X, in Y, in X/Y/Z, the whole cage widened):
+//  - the cage's polygons are cut into triangles from their first corner;
+//  - each point is tied to EVERY cage triangle in its rest shape: the place of its projection in the triangle's plane (edge coordinates) and its height
+//    above it. The moved triangle gives the point back at the same edge coordinates and the SAME height (not scaled) along the moved normal;
+//  - the results are averaged with weights 1 / (d + 1)^4, d = the distance from the point to the rest triangle (the triangle itself, not its plane).
+// The form 1 / (d + c)^p was fitted: p 3.9998 and c 0.9996 with every printed point within 0.00006, so p = 4 and c = 1 are taken as exact. They are
+// presumably the Strength / Falloff starting values of the Automatic Cage Assignment (4 and 1): other values are NOT measured to act.
+E68.triClosest=function(p,a,b,c){const ab=sub(b,a),ac=sub(c,a),ap=sub(p,a),d1=dot(ab,ap),d2=dot(ac,ap),at=(v,w)=>Math.hypot(...p.map((x,k)=>x-a[k]-v*ab[k]-w*ac[k]));if(d1<=0&&d2<=0)return at(0,0);
+ const bp=sub(p,b),d3=dot(ab,bp),d4=dot(ac,bp);if(d3>=0&&d4<=d3)return at(1,0);const vc=d1*d4-d3*d2;if(vc<=0&&d1>=0&&d3<=0)return at(d1/(d1-d3),0);
+ const cp=sub(p,c),d5=dot(ab,cp),d6=dot(ac,cp);if(d6>=0&&d5<=d6)return at(0,1);const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0)return at(0,d2/(d2-d6));
+ const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0){const w=(d4-d3)/((d4-d3)+(d5-d6));return at(1-w,w)}const q=1/(va+vb+vc);return at(vb*q,vc*q)};
+E68.cageBind=function(P,rest,T){return P.map(p=>{let s=0;const b=T.map(([i,j,k])=>{const a=rest[i],e=sub(rest[j],a),f=sub(rest[k],a),n=un13(cross(e,f)),o=sub(p,a);if(!n)return[0,0,0,0];const ee=dot(e,e),ff=dot(f,f),ef=dot(e,f),oe=dot(o,e),of=dot(o,f),D=ee*ff-ef*ef,w=Math.pow(E68.triClosest(p,rest[i],rest[j],rest[k])+1,-4);s+=w;return[(oe*ff-of*ef)/D,(of*ee-oe*ef)/D,dot(o,n),w]});b.forEach(q=>q[3]/=s);return b})};
+E68.cageCache=new Map();
+(()=>{const base=applyOp;applyOp=function(op,V0,o){if(!op||op.k!=='bycage'||!op.p||!op.p.rest)return base.apply(this,arguments);const c=byName(op.p.ref);if(!c||!c.f||!V0.length)return base.apply(this,arguments);const cur=ev(c).map(world(c)),rest=op.p.rest;if(cur.length!==rest.length)return V0;
+ const T=c.f.flatMap(l=>l.slice(1,-1).map((_,i)=>[l[0],l[i+1],l[i+2]]));if(!T.length)return V0;const Wo=world(o),P=V0.map(Wo),sum=A=>A.reduce((s,q,i)=>s+q[0]*(i+1)+q[1]*(i*3+2)+q[2]*(i*7+3),0),key=o.name+'|'+op.p.ref+'|'+P.length+'|'+T.length+'|'+sum(P)+'|'+sum(rest);
+ let B=E68.cageCache.get(key);if(!B){if(E68.cageCache.size>12)E68.cageCache.clear();B=E68.cageBind(P,rest,T);E68.cageCache.set(key,B)}
+ const F=T.map(([i,j,k])=>{const a=cur[i],e=sub(cur[j],a),f=sub(cur[k],a);return[a,e,f,un13(cross(e,f))||[0,0,0]]}),toL=unworld20(o);
+ return B.map(b=>{const q=[0,0,0];for(let t=0;t<F.length;t++){const[u,v,h,w]=b[t],[a,e,f,n]=F[t];for(let k=0;k<3;k++)q[k]+=w*(a[k]+u*e[k]+v*f[k]+h*n[k])}return toL(q)})}})();
