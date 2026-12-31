@@ -1,0 +1,2690 @@
+'=== a70.fn.01
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sin(30)"
+  s = s & ERRS("SetExpr") & " fn70=sin(30) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.02
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "cos(60)"
+  s = s & ERRS("SetExpr") & " fn70=cos(60) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.03
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "tan(45)"
+  s = s & ERRS("SetExpr") & " fn70=tan(45) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.04
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "asin(0.5)"
+  s = s & ERRS("SetExpr") & " fn70=asin(0.5) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.05
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "acos(0.5)"
+  s = s & ERRS("SetExpr") & " fn70=acos(0.5) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.06
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "atan(1)"
+  s = s & ERRS("SetExpr") & " fn70=atan(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.07
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "atan2(1, 1)"
+  s = s & ERRS("SetExpr") & " fn70=atan2(1, 1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.08
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sinh(1)"
+  s = s & ERRS("SetExpr") & " fn70=sinh(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.09
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "cosh(1)"
+  s = s & ERRS("SetExpr") & " fn70=cosh(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.10
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "tanh(1)"
+  s = s & ERRS("SetExpr") & " fn70=tanh(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.11
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "rtod(1)"
+  s = s & ERRS("SetExpr") & " fn70=rtod(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.12
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "dtor(90)"
+  s = s & ERRS("SetExpr") & " fn70=dtor(90) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.13
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "abs(-3)"
+  s = s & ERRS("SetExpr") & " fn70=abs(-3) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.14
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sqr(3)"
+  s = s & ERRS("SetExpr") & " fn70=sqr(3) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.15
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sqrt(9)"
+  s = s & ERRS("SetExpr") & " fn70=sqrt(9) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.16
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "exp(1)"
+  s = s & ERRS("SetExpr") & " fn70=exp(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.17
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "exp(2, 3)"
+  s = s & ERRS("SetExpr") & " fn70=exp(2, 3) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.18
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "log(10)"
+  s = s & ERRS("SetExpr") & " fn70=log(10) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.19
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "log10(100)"
+  s = s & ERRS("SetExpr") & " fn70=log10(100) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.20
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "log2(8)"
+  s = s & ERRS("SetExpr") & " fn70=log2(8) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.21
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "ln(2)"
+  s = s & ERRS("SetExpr") & " fn70=ln(2) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.22
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "pow(2, 0.5)"
+  s = s & ERRS("SetExpr") & " fn70=pow(2, 0.5) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.23
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "max(1, 2)"
+  s = s & ERRS("SetExpr") & " fn70=max(1, 2) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.24
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "trunc(2.7)"
+  s = s & ERRS("SetExpr") & " fn70=trunc(2.7) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.25
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "trunc(-2.7)"
+  s = s & ERRS("SetExpr") & " fn70=trunc(-2.7) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.26
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "ceil(2.2)"
+  s = s & ERRS("SetExpr") & " fn70=ceil(2.2) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.27
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "floor(2.8)"
+  s = s & ERRS("SetExpr") & " fn70=floor(2.8) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.28
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "round(2.5)"
+  s = s & ERRS("SetExpr") & " fn70=round(2.5) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.29
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "frac(2.75)"
+  s = s & ERRS("SetExpr") & " fn70=frac(2.75) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.30
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "mod(7, 4)"
+  s = s & ERRS("SetExpr") & " fn70=mod(7, 4) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.31
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "fmod(7, 4)"
+  s = s & ERRS("SetExpr") & " fn70=fmod(7, 4) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.32
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "7 % 4"
+  s = s & ERRS("SetExpr") & " fn70=7 % 4 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.33
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "2 ^ 3"
+  s = s & ERRS("SetExpr") & " fn70=2 ^ 3 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.34
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "cond(1 == 1, 5, 6)"
+  s = s & ERRS("SetExpr") & " fn70=cond(1 == 1, 5, 6) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.35
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "cond(1 != 1, 5, 6)"
+  s = s & ERRS("SetExpr") & " fn70=cond(1 != 1, 5, 6) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.36
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "cond(1 < 2 && 2 > 3, 5, 6)"
+  s = s & ERRS("SetExpr") & " fn70=cond(1 < 2 && 2 > 3, 5, 6) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.37
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "cond(1 < 2 || 2 > 3, 5, 6)"
+  s = s & ERRS("SetExpr") & " fn70=cond(1 < 2 || 2 > 3, 5, 6) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.38
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "if(1 < 2, 5, 6)"
+  s = s & ERRS("SetExpr") & " fn70=if(1 < 2, 5, 6) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.39
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "rand_f(1)"
+  s = s & ERRS("SetExpr") & " fn70=rand_f(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.40
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "rand_t(1)"
+  s = s & ERRS("SetExpr") & " fn70=rand_t(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.41
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "rand(1)"
+  s = s & ERRS("SetExpr") & " fn70=rand(1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.42
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "noise(1.5)"
+  s = s & ERRS("SetExpr") & " fn70=noise(1.5) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.43
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "noise1(1.5)"
+  s = s & ERRS("SetExpr") & " fn70=noise1(1.5) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.44
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "noise2(1.5, 0)"
+  s = s & ERRS("SetExpr") & " fn70=noise2(1.5, 0) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.45
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "noise3(1.5, 0, 0)"
+  s = s & ERRS("SetExpr") & " fn70=noise3(1.5, 0, 0) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.46
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "smoothstep(0, 1, 0.3)"
+  s = s & ERRS("SetExpr") & " fn70=smoothstep(0, 1, 0.3) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.47
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "linear(0, 1, 0.3)"
+  s = s & ERRS("SetExpr") & " fn70=linear(0, 1, 0.3) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.48
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "clamp(5, 0, 1)"
+  s = s & ERRS("SetExpr") & " fn70=clamp(5, 0, 1) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.49
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sign(-2)"
+  s = s & ERRS("SetExpr") & " fn70=sign(-2) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.50
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "PI"
+  s = s & ERRS("SetExpr") & " fn70=PI :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.51
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "-3 + 2 * 4"
+  s = s & ERRS("SetExpr") & " fn70=-3 + 2 * 4 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.52
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "(1 + 2) * 3"
+  s = s & ERRS("SetExpr") & " fn70=(1 + 2) * 3 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.53
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "1 / 0"
+  s = s & ERRS("SetExpr") & " fn70=1 / 0 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.54
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "Frame"
+  s = s & ERRS("SetExpr") & " fn70=Frame :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.55
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "this"
+  s = s & ERRS("SetExpr") & " fn70=this :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.56
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "this + 1"
+  s = s & ERRS("SetExpr") & " fn70=this + 1 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.57
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sphere.kine.local.posx"
+  s = s & ERRS("SetExpr") & " fn70=sphere.kine.local.posx :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.58
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sphere.kine.global.posy * 2"
+  s = s & ERRS("SetExpr") & " fn70=sphere.kine.global.posy * 2 :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.59
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "at(sphere.kine.local.posx, 10)"
+  s = s & ERRS("SetExpr") & " fn70=at(sphere.kine.local.posx, 10) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.60
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "at_frame(sphere.kine.local.posx, 10)"
+  s = s & ERRS("SetExpr") & " fn70=at_frame(sphere.kine.local.posx, 10) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.61
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "at_frame(10, sphere.kine.local.posx)"
+  s = s & ERRS("SetExpr") & " fn70=at_frame(10, sphere.kine.local.posx) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.62
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "at_time(1, sphere.kine.local.posx)"
+  s = s & ERRS("SetExpr") & " fn70=at_time(1, sphere.kine.local.posx) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.63
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "ctr_dist(cone., sphere.)"
+  s = s & ERRS("SetExpr") & " fn70=ctr_dist(cone., sphere.) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.64
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "ctr_dist_cam(cone., sphere.)"
+  s = s & ERRS("SetExpr") & " fn70=ctr_dist_cam(cone., sphere.) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.65
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "speed(sphere.)"
+  s = s & ERRS("SetExpr") & " fn70=speed(sphere.) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.66
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "deriv(sphere.kine.local.posx)"
+  s = s & ERRS("SetExpr") & " fn70=deriv(sphere.kine.local.posx) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.fn.67
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Sphere", "MeshSurface")
+  Set z = CreatePrim("Cone", "MeshSurface")
+  Translate z, 0, 0, 5, siAbsolute, siGlobal, siObj, siXYZ
+  SaveKey "sphere.kine.local.posx", 1, 1
+  SaveKey "sphere.kine.local.posx", 30, 12
+  SetValue "sphere.kine.local.posy", 4
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "ctr_dist(cone., sphere., 10)"
+  s = s & ERRS("SetExpr") & " fn70=ctr_dist(cone., sphere., 10) :" & KEYP69("cube.kine.local.posy") & AT69("cube.kine.local.posy", Array(1, 10, 25))
+  T = s & ERRS("end")
+End Function
+'=== a70.proxy
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set q = o.AddProperty("CustomProperty", False, "MySet")
+  AddProxyParam "cube.MySet", "cube.kine.local.posx"
+  s = s & ERRS("AddProxyParam") & PDEF69(q)
+  SetValue "cube.MySet.posx", 5
+  s = s & ERRS("SetValue") & POS(o)
+  SetValue "cube.kine.local.posx", 7
+  s = s & " proxy=" & NUM16(GetValue("cube.MySet.posx"))
+  AddProxyParam "cube.MySet", "cube.kine.local.posy", "pre_"
+  s = s & ERRS("prefix") & PDEF69(q)
+  SaveKey "cube.MySet.posx", 1, 3
+  s = s & ERRS("SaveKey") & KEYP69("cube.kine.local.posx")
+  T = s & ERRS("end")
+End Function
+'=== a70.rand.false.0.1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.1, False, 0
+  s = s & ERRS("rand") & POS(o)
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  SetValue "cube.kine.local.rotz", 0
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.1, False, 0
+  s = s & " again" & POS(o)
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.1, False, 7
+  s = s & " seed7" & POS(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.rand.false.0.5
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.5, False, 0
+  s = s & ERRS("rand") & POS(o)
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  SetValue "cube.kine.local.rotz", 0
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.5, False, 0
+  s = s & " again" & POS(o)
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.5, False, 7
+  s = s & " seed7" & POS(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.rand.false.1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 1, False, 0
+  s = s & ERRS("rand") & POS(o)
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  SetValue "cube.kine.local.rotz", 0
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 1, False, 0
+  s = s & " again" & POS(o)
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 1, False, 7
+  s = s & " seed7" & POS(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.rand.true.0.1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.1, True, 0
+  s = s & ERRS("rand") & POS(o)
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  SetValue "cube.kine.local.rotz", 0
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.1, True, 0
+  s = s & " again" & POS(o)
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.1, True, 7
+  s = s & " seed7" & POS(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.rand.true.0.5
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.5, True, 0
+  s = s & ERRS("rand") & POS(o)
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  SetValue "cube.kine.local.rotz", 0
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.5, True, 0
+  s = s & " again" & POS(o)
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 0.5, True, 7
+  s = s & " seed7" & POS(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.rand.true.1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 1, True, 0
+  s = s & ERRS("rand") & POS(o)
+  SetValue "cube.kine.local.posx", 10
+  SetValue "cube.kine.local.posy", 10
+  SetValue "cube.kine.local.rotz", 0
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 1, True, 0
+  s = s & " again" & POS(o)
+  RandomizeParameters "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.rotz", 1, True, 7
+  s = s & " seed7" & POS(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.custom.set1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set q = o.AddProperty("CustomProperty", False, "MySet")
+  SIAddCustomParameter "cube.MySet", "b", siInt4, 3, 0, 10
+  SetValue "cube.MySet.b", 10
+  s = s & ERRS("ten") & " b=" & NUM16(GetValue("cube.MySet.b"))
+  SetValue "cube.MySet.b", 11
+  s = s & ERRS("eleven") & " b=" & NUM16(GetValue("cube.MySet.b"))
+  SIAddCustomParameter "cube.MySet", "e", siDouble, 5, -100, 100, , 5, 0, 10
+  s = s & ERRS("e") & PDEF69(q)
+  T = s & ERRS("end")
+End Function
+'=== a70.path.plain
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  ApplyPath "cube", "arc", 1, 100
+  s = s & ERRS("ApplyPath") & KEYP69("cube.kine.pathcns.perc") & AT69("cube.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.rotz", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.linear
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  ApplyPath "cube", "arc", 1, 100, 2, True
+  s = s & ERRS("ApplyPath") & KEYP69("cube.kine.pathcns.perc") & AT69("cube.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.rotz", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.tangent
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  ApplyPath "cube", "arc", 1, 100, 2, False, True
+  s = s & ERRS("ApplyPath") & KEYP69("cube.kine.pathcns.perc") & AT69("cube.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.rotz", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.five
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  ApplyPath "cube", "arc", 1, 100, 5
+  s = s & ERRS("ApplyPath") & KEYP69("cube.kine.pathcns.perc") & AT69("cube.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.rotz", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.retime
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  ApplyPath "cube", "arc", 1, 100
+  PathRetime "cube", 1, 100, 1, 50
+  s = s & ERRS("PathRetime") & KEYP69("cube.kine.pathcns.perc")
+  PathRetime "cube", 1, 50, 20, 40
+  s = s & ERRS("PathRetime2") & KEYP69("cube.kine.pathcns.perc")
+  T = s & ERRS("end")
+End Function
+'=== a70.path.convert
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SaveKey "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.posz", 1
+  Translate o, 10, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  SaveKey "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.posz", 50
+  Translate o, 10, 5, 0, siAbsolute, siParent, siObj, siXYZ
+  SaveKey "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.posz", 100
+  ConvertPosAnimToPath "cube", "Path", 1, 100, 10
+  s = s & ERRS("Convert") & KEYP69("cube.kine.pathcns.perc") & KEYP69("cube.kine.local.posx")
+  s = s & CRV27(ActiveSceneRoot.FindChild("Path"))
+  s = s & AT69("cube.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.rotz", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.savekey
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SaveKeyOnPath "cube", 1, 0, 0, 0
+  s = s & ERRS("k1")
+  SaveKeyOnPath "cube", 50, 5, 5, 0
+  s = s & ERRS("k2")
+  SaveKeyOnPath "cube", 100, 10, 0, 0
+  s = s & ERRS("k3") & KIDS70() & KEYP69("cube.kine.pathcns.perc") & AT69("cube.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("cube.kine.global.rotz", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.plot
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  PlotCurve "cube", "Plot", 1, 20, 5
+  s = s & ERRS("PlotCurve") & KIDS70()
+  s = s & CRV27(ActiveSceneRoot.FindChild("Plot"))
+  T = s & ERRS("end")
+End Function
+'=== a70.path.trajectory
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set q = CreatePrim("Arc", "NurbsCurve")
+  s = s & ERRS("setup")
+  Set z = CreatePrim("Sphere", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  Set x = ApplyCns("Trajectory", "sphere", "arc")
+  s = s & ERRS("ApplyCns")
+  For Each y In z.Kinematics.Constraints
+    s = s & " cns:" & y.Name & "/" & y.Type & PARAMS(y)
+  Next
+  s = s & AT69("sphere.kine.global.posx", Array(1, 10, 25, 50, 75, 90, 100)) & AT69("sphere.kine.global.posy", Array(1, 10, 25, 50, 75, 90, 100))
+  T = s & ERRS("end")
+End Function
+'=== a70.shape.key.object
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SaveShapeKey "cube", , , 1, , , , , siShapeObjectReferenceMode
+  s = s & ERRS("key1")
+  SetValue "Context.constructionmode", siConstructionModePrimaryShape
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move")
+  SaveShapeKey "cube", , , 21, , , , , siShapeObjectReferenceMode
+  s = s & ERRS("key2") & SHP69(o) & CLIP69(ActiveSceneRoot) & PTSAT69(o, Array(1, 6, 11, 16, 21, 30), 8)
+  SetValue "Context.constructionmode", siConstructionModeModeling
+  T = s & ERRS("end")
+End Function
+'=== a70.shape.key.local
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SaveShapeKey "cube", , , 1, , , , , siShapeLocalReferenceMode
+  s = s & ERRS("key1")
+  SetValue "Context.constructionmode", siConstructionModePrimaryShape
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move")
+  SaveShapeKey "cube", , , 21, , , , , siShapeLocalReferenceMode
+  s = s & ERRS("key2") & SHP69(o) & CLIP69(ActiveSceneRoot) & PTSAT69(o, Array(1, 6, 11, 16, 21, 30), 8)
+  SetValue "Context.constructionmode", siConstructionModeModeling
+  T = s & ERRS("end")
+End Function
+'=== a70.shape.key.absolute
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SaveShapeKey "cube", , , 1, , , , , siShapeAbsoluteReferenceMode
+  s = s & ERRS("key1")
+  SetValue "Context.constructionmode", siConstructionModePrimaryShape
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("move")
+  SaveShapeKey "cube", , , 21, , , , , siShapeAbsoluteReferenceMode
+  s = s & ERRS("key2") & SHP69(o) & CLIP69(ActiveSceneRoot) & PTSAT69(o, Array(1, 6, 11, 16, 21, 30), 8)
+  SetValue "Context.constructionmode", siConstructionModeModeling
+  T = s & ERRS("end")
+End Function
+'=== a70.shape.store
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "Context.constructionmode", siConstructionModePrimaryShape
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  Set x = StoreShapeKey("cube", "Bump", siShapeObjectReferenceMode, , , , siShapeContentPrimaryShape)
+  s = s & ERRS("StoreShapeKey") & SHP69(o) & PTSAT69(o, Array(1), 8)
+  SetValue "Context.constructionmode", siConstructionModeModeling
+  s = s & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.shape.apply
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "Context.constructionmode", siConstructionModePrimaryShape
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  Set x = StoreShapeKey("cube", "Bump", siShapeObjectReferenceMode, , , , siShapeContentPrimaryShape)
+  SetValue "Context.constructionmode", siConstructionModeModeling
+  ApplyShapeKey x, , , 10, 20
+  s = s & ERRS("ApplyShapeKey") & CLIP69(ActiveSceneRoot) & PTSAT69(o, Array(1, 9, 10, 15, 25, 30, 40), 8)
+  T = s & ERRS("end")
+End Function
+'=== a70.shape.two
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetValue "Context.constructionmode", siConstructionModePrimaryShape
+  Translate "cube.pnt[7]", 0, 3, 0, siRelative, siGlobal, siObj, siXYZ
+  Set x = StoreShapeKey("cube", "A", siShapeObjectReferenceMode, , , , siShapeContentPrimaryShape)
+  s = s & ERRS("A")
+  Translate "cube.pnt[0]", 0, -2, 0, siRelative, siGlobal, siObj, siXYZ
+  Set y = StoreShapeKey("cube", "B", siShapeObjectReferenceMode, , , , siShapeContentPrimaryShape)
+  s = s & ERRS("B") & SHP69(o) & PTSAT69(o, Array(1), 8)
+  SetValue "Context.constructionmode", siConstructionModeModeling
+  T = s & ERRS("end")
+End Function
+'=== a70.env.cmds
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  s = s & CMDS16(Array("Reference Pose", "ReferencePose", "Envelope", "Weight"))
+  T = s & ERRS("end")
+End Function
+'=== a70.env.params
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null")
+  Translate x, -3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null")
+  Translate y, 3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;null,null1", False, 2
+  s = s & ERRS("setup")
+  For Each z In o.ActivePrimitive.ConstructionHistory
+    s = s & " op:" & z.Name & "/" & z.Type & PARAMS(z)
+    Err.Clear
+  Next
+  For Each z In o.ActivePrimitive.Geometry.Clusters
+    s = s & " cls:" & z.FullName & "/" & z.Type
+    For Each q In z.Properties
+      s = s & " prop:" & q.FullName & "/" & q.Type & PARAMS(q)
+      Err.Clear
+      For Each x In q.NestedObjects
+        s = s & " nest:" & x.Name & "/" & x.Type & PARAMS(x)
+        Err.Clear
+      Next
+    Next
+  Next
+  T = s & ERRS("end")
+End Function
+'=== a70.env.removedef
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null")
+  Translate x, -3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null")
+  Translate y, 3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;null,null1", False, 2
+  s = s & ERRS("setup")
+  RemoveFlexEnvDeformer "grid;null1", False
+  s = s & ERRS("RemoveFlexEnvDeformer") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.env.add.true
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null")
+  Translate x, -3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null")
+  Translate y, 3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;null,null1", False, 2
+  s = s & ERRS("setup")
+  Set z = GetPrim("Null")
+  Translate z, 0, 0, 3, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;null2", True, 2
+  s = s & ERRS("add") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.env.add.false
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null")
+  Translate x, -3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null")
+  Translate y, 3, 0, 0, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;null,null1", False, 2
+  s = s & ERRS("setup")
+  Set z = GetPrim("Null")
+  Translate z, 0, 0, 3, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;null2", False, 2
+  s = s & ERRS("add") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.env.bent
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Create2DSkeleton -4, -2, 0, 0, 0, 0, 0, 0, 0, 4, x, y
+  AppendBone "eff", 3, 2, 0
+  s = s & ERRS("setup")
+  ApplyFlexEnv "cylinder;root,bone,bone1,eff", False, 2
+  s = s & ERRS("ApplyFlexEnv") & BONES(ActiveSceneRoot.FindChild("root")) & ENV69(o) & PTS44(o)
+  Rotate "bone1", 0, 0, 45, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " bent:" & PTS44(o)
+  T = s & ERRS("end")
+End Function
+'=== a70.action.apply.plain
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", False, 1, 20)
+  SaveKey "cube.kine.local.posx", 40, 3
+  ApplyAction x
+  s = s & ERRS("ApplyAction") & KEYP69("cube.kine.local.posx") & KEYP69("cube.kine.local.rotz")
+  T = s & ERRS("end")
+End Function
+'=== a70.action.apply.time
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", False, 1, 20)
+  SaveKey "cube.kine.local.posx", 40, 3
+  ApplyAction x, , True
+  s = s & ERRS("ApplyAction") & KEYP69("cube.kine.local.posx") & KEYP69("cube.kine.local.rotz")
+  T = s & ERRS("end")
+End Function
+'=== a70.action.apply.time11
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", False, 1, 20)
+  SaveKey "cube.kine.local.posx", 40, 3
+  ApplyAction x, , True, 11
+  s = s & ERRS("ApplyAction") & KEYP69("cube.kine.local.posx") & KEYP69("cube.kine.local.rotz")
+  T = s & ERRS("end")
+End Function
+'=== a70.action.apply.range
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", False, 1, 20)
+  SaveKey "cube.kine.local.posx", 40, 3
+  ApplyAction x, , True, 11, 30
+  s = s & ERRS("ApplyAction") & KEYP69("cube.kine.local.posx") & KEYP69("cube.kine.local.rotz")
+  T = s & ERRS("end")
+End Function
+'=== a70.action.apply.ripple
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", False, 1, 20)
+  SaveKey "cube.kine.local.posx", 40, 3
+  ApplyAction x, , True, 11, 30, True
+  s = s & ERRS("ApplyAction") & KEYP69("cube.kine.local.posx") & KEYP69("cube.kine.local.rotz")
+  T = s & ERRS("end")
+End Function
+'=== a70.action.apply.norange
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", False, 1, 20)
+  SaveKey "cube.kine.local.posx", 40, 3
+  ApplyAction x, , False, 11, 30
+  s = s & ERRS("ApplyAction") & KEYP69("cube.kine.local.posx") & KEYP69("cube.kine.local.rotz")
+  T = s & ERRS("end")
+End Function
+'=== a70.action.marked.m1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  SelectObj "cube"
+  SetMarking "kine.local.pos"
+  Set x = StoreAction(, , 1, "Act", False)
+  s = s & ERRS("StoreAction") & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.action.marked.m2
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  SelectObj "cube"
+  SetMarking "kine.local.pos"
+  Set x = StoreAction(, , 2, "Act", False)
+  s = s & ERRS("StoreAction") & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.action.marked.m7
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  SelectObj "cube"
+  SetMarking "kine.local.pos"
+  Set x = StoreAction(, , 7, "Act", False)
+  s = s & ERRS("StoreAction") & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.action.marked.m8
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  SelectObj "cube"
+  SetMarking "kine.local.pos"
+  Set x = StoreAction(, , 8, "Act", False)
+  s = s & ERRS("StoreAction") & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.action.marked.m9
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  SelectObj "cube"
+  SetMarking "kine.local.pos"
+  Set x = StoreAction(, , 9, "Act", False)
+  s = s & ERRS("StoreAction") & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.action.marked.m10
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  SelectObj "cube"
+  SetMarking "kine.local.pos"
+  Set x = StoreAction(, , 10, "Act", False)
+  s = s & ERRS("StoreAction") & SRCS16()
+  T = s & ERRS("end")
+End Function
+'=== a70.plot.seg1
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sin(Fc*10)"
+  Set x = PlotToAction("Scene_Root", "cube.kine.local.posy", "plot", 1, 10, 1, 20, 1, False)
+  s = s & ERRS("PlotToAction") & SRCS16() & KEYP69("cube.kine.local.posy")
+  PlotAndApplyActions "cube.kine.local.posy", "plot", 1, 10, 3, 20, 1, False
+  s = s & ERRS("PlotAndApplyActions") & KEYP69("cube.kine.local.posy")
+  T = s & ERRS("end")
+End Function
+'=== a70.plot.seg2
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sin(Fc*10)"
+  Set x = PlotToAction("Scene_Root", "cube.kine.local.posy", "plot", 1, 10, 1, 20, 2, False)
+  s = s & ERRS("PlotToAction") & SRCS16() & KEYP69("cube.kine.local.posy")
+  PlotAndApplyActions "cube.kine.local.posy", "plot", 1, 10, 3, 20, 2, False
+  s = s & ERRS("PlotAndApplyActions") & KEYP69("cube.kine.local.posy")
+  T = s & ERRS("end")
+End Function
+'=== a70.plot.seg3
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sin(Fc*10)"
+  Set x = PlotToAction("Scene_Root", "cube.kine.local.posy", "plot", 1, 10, 1, 20, 3, False)
+  s = s & ERRS("PlotToAction") & SRCS16() & KEYP69("cube.kine.local.posy")
+  PlotAndApplyActions "cube.kine.local.posy", "plot", 1, 10, 3, 20, 3, False
+  s = s & ERRS("PlotAndApplyActions") & KEYP69("cube.kine.local.posy")
+  T = s & ERRS("end")
+End Function
+'=== a70.plot.seg4
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  SetExpr "cube.kine.local.posy", "sin(Fc*10)"
+  Set x = PlotToAction("Scene_Root", "cube.kine.local.posy", "plot", 1, 10, 1, 20, 4, False)
+  s = s & ERRS("PlotToAction") & SRCS16() & KEYP69("cube.kine.local.posy")
+  PlotAndApplyActions "cube.kine.local.posy", "plot", 1, 10, 3, 20, 4, False
+  s = s & ERRS("PlotAndApplyActions") & KEYP69("cube.kine.local.posy")
+  T = s & ERRS("end")
+End Function
+'=== a70.clip.two
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 1, 0
+  SaveKey "cube.kine.local.posx", 20, 10
+  SaveKey "cube.kine.local.rotz", 5, 0
+  SaveKey "cube.kine.local.rotz", 15, 90
+  s = s & ERRS("setup")
+  Set x = StoreAction(, "cube.kine.local.posx,cube.kine.local.rotz", 2, "Act", True, 1, 20)
+  Set y = AddClip("Scene_Root", x, , , 1, "C1")
+  s = s & ERRS("C1")
+  Set z = AddClip("Scene_Root", x, , , 11, "C2")
+  s = s & ERRS("C2") & CLIP69(ActiveSceneRoot) & AT69("cube.kine.local.posx", Array(1, 5, 10, 11, 15, 20, 25, 30, 40)) & AT69("cube.kine.local.rotz", Array(1, 5, 10, 11, 15, 20, 25, 30, 40))
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.default
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  s = s & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Pass", "Pass")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.rgba_matte_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("RGBA_Matte_Pass", "RGBA_Matte")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.white_matte_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("White_Matte_Pass", "White_Matte")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.isolate_matte_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Isolate_Matte_Pass", "Isolate_Matte")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.selective_shadow_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Selective_Shadow_Pass", "Selective_Shadow")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.ambient_diffuse_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Ambient_Diffuse_Pass", "Ambient_Diffuse")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.ambient_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Ambient_Pass", "Ambient")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.diffuse_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Diffuse_Pass", "Diffuse")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.lens_flare_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Lens_Flare_Pass", "Lens_Flare")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.volumic_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Volumic_Pass", "Volumic")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.toon
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Toon", "Toon")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.caustic_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Caustic_Pass", "Caustic")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.depth_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Depth_Pass", "Depth")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.global_illumination_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Global_Illumination_Pass", "Global_Illumination")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.glow_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Glow_Pass", "Glow")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.shadow_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Shadow_Pass", "Shadow")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.reflection_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Reflection_Pass", "Reflection")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.refraction_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Refraction_Pass", "Refraction")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.highlight_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Highlight_Pass", "Highlight")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.new.irradiance_pass
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Irradiance_Pass", "Irradiance")
+  s = s & ERRS("CreatePass") & PASS70() & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.partition
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Pass", "P2")
+  s = s & ERRS("CreatePass")
+  Set y = CreatePartition("Passes.P2", "Part1", "cube")
+  s = s & ERRS("CreatePartition") & PASS70()
+  Set z = CreatePrim("Sphere", "MeshSurface")
+  s = s & " newobj" & PASS70()
+  AddToPartition "Passes.P2.Part1", "sphere"
+  s = s & ERRS("AddToPartition") & PASS70()
+  RemoveFromPartition "Passes.P2.Part1", "cube"
+  s = s & ERRS("RemoveFromPartition") & PASS70()
+  DeleteObj "Passes.P2.Part1"
+  s = s & ERRS("Delete") & PASS70()
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.partname
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  CreatePartition "Passes.Default_Pass", , "cube"
+  CreatePartition "Passes.Default_Pass", , "light"
+  s = s & ERRS("CreatePartition") & PASS70()
+  CreateEmptyPartition "Passes.Default_Pass", "Empty1"
+  s = s & ERRS("CreateEmptyPartition") & PASS70()
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.current
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = CreatePass("Pass", "P2")
+  SetCurrentPass "Passes.Default_Pass"
+  s = s & ERRS("SetCurrentPass") & PASS70()
+  Set x = CreatePass("Pass", "")
+  s = s & ERRS("noname") & PASS70()
+  Set x = CreatePass("Pass", "P2")
+  s = s & ERRS("same name") & PASS70()
+  DeleteObj "Passes.P2"
+  s = s & ERRS("Delete") & PASS70()
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.withpartition
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  CreatePassWithPartition "Pass", "WP", , "cube"
+  s = s & ERRS("CreatePassWithPartition") & PASS70()
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.fromlayers
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  CreatePassFromLayers "FL"
+  s = s & ERRS("CreatePassFromLayers") & PASS70()
+  T = s & ERRS("end")
+End Function
+'=== a70.pass.framebuffer
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  For Each q In Array("Diffuse", "Depth", "Normal", "Motion", "Ambient", "Main")
+    CreateFramebuffer "Passes.Default_Pass", q
+    s = s & ERRS("CreateFramebuffer " & q)
+  Next
+  s = s & PSHD70(ActiveProject.ActiveScene.ActivePass)
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.ambientlightingproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Ambient Lighting Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.glowproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Glow Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.glowproperty.light
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Glow Property", "light")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("light"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.glow.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Glow", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.glow.light
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Glow", "light")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("light"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.lensflare.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("LensFlare", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.lensflare.light
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("LensFlare", "light")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("light"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.lens_flare.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Lens_Flare", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.lens_flare.light
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Lens_Flare", "light")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("light"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.motionblurproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Motion Blur Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.motionblur.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("MotionBlur", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.usermotionproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("User Motion Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.usermotion.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("UserMotion", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.usermotionvector.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("UserMotionVector", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.volumicproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Volumic Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.volumicproperty.light
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Volumic Property", "light")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("light"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.volumic.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Volumic", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.volumic.light
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Volumic", "light")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("light"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.rendermap.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("RenderMap", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.transformsetup.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Transform Setup", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.timecontrol.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("TimeControl", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.statickinematicstateproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Static Kinematic State Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.attributedisplay.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("AttributeDisplay", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.annotation.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Annotation", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.override.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Override", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.geomapprox.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("GeomApprox", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
+'=== a70.rprop.displayproperty.cube
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+  Set x = AddProp("Display Property", "cube")
+  s = s & ERRS("AddProp") & LPR70(ActiveSceneRoot.FindChild("cube"))
+  T = s & ERRS("end")
+End Function
