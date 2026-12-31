@@ -1,0 +1,1010 @@
+'=== edges.Cube
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Cube
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== edges.Grid
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Grid
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== edges.Sphere
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Sphere
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== edges.Cylinder
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Cylinder
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== edges.Cone
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Cone
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== edges.Torus
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Torus
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== edges.Disc
+Function T()
+  NewScene , False
+  Dim o, e, s
+  Set o = CreatePrim("Disc", "MeshSurface")
+  s = ""
+  For Each e In o.ActivePrimitive.Geometry.Edges
+    s = s & e.Points(0).Index & "-" & e.Points(1).Index & ","
+  Next
+  T = s
+End Function
+'=== genop.Disc
+Function T()
+  NewScene , False
+  Dim o, x, s
+  Set o = CreatePrim("Disc", "MeshSurface")
+  s = ""
+  For Each x In o.ActivePrimitive.ConstructionHistory
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== presets.Operators
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Operators"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Constraints
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Constraints"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Primitives
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Primitives"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Properties
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Properties"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Fx
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Fx"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Shaders
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Shaders"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Lights
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Lights"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.Cameras
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\Cameras"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== presets.root
+Function T()
+  Dim fso, f, s, p
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Application.InstallationPath(siFactoryPath) & "\Data\DSPresets\"
+  s = p & ": "
+  For Each f In fso.GetFolder(p).Files
+    s = s & f.Name & " "
+  Next
+  For Each f In fso.GetFolder(p).SubFolders
+    s = s & "[" & f.Name & "] "
+  Next
+  T = s
+End Function
+'=== commands.all
+Function T()
+  Dim c, s
+  s = ""
+  For Each c In Application.Commands
+    s = s & c.ScriptingName & "|" & c.Name & "|" & c.Category & ";"
+  Next
+  T = s
+End Function
+'=== defaults.Passes.RenderOptions
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Passes.RenderOptions")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Passes.Default_Pass
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Passes.Default_Pass")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Passes.mentalray
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Passes.mentalray")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.PlayControl
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("PlayControl")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Camera
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Camera")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Camera.camera
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Camera.camera")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.light
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("light")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.light.light
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("light.light")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Views.ViewA
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Views.ViewA")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Scene_Root
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Scene_Root")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Passes.Default_Pass.Main
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Passes.Default_Pass.Main")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Passes.HardwareRenderer
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Passes.HardwareRenderer")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.preferences.scripting
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("preferences.scripting")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.preferences.General
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("preferences.General")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.preferences.units
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("preferences.units")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Passes.Default_Pass.Environments
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Passes.Default_Pass.Environments")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.Sources.Materials.DefaultLib.Scene_Material
+Function T()
+  NewScene , False
+  Dim o, s, n, c
+  Set o = Dictionary.GetObject("Sources.Materials.DefaultLib.Scene_Material")
+  s = o.Type & PARAMS(o)
+  On Error Resume Next
+  For Each n In o.NestedObjects
+    s = s & " <" & n.Name & ":" & n.Type & ">"
+  Next
+  T = s
+End Function
+'=== defaults.camera.prim
+Function T()
+NewScene , False
+  T = POS(Dictionary.GetObject("Camera")) & PARAMS(Dictionary.GetObject("Camera").ActivePrimitive) & POS(Dictionary.GetObject("Camera_Interest")) & POS(Dictionary.GetObject("light")) & PARAMS(Dictionary.GetObject("light").ActivePrimitive)
+End Function
+'=== ik.2D.move0
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 6, 2, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move1
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 4, 4, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move2
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move3
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 5, 1, 3, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move4
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 12, 0, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move5
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 0, 6, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move6
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", -6, 1, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move7
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 7.9, 0, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.move8
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 3, -3, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move0
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 6, 2, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move1
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 4, 4, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move2
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 2, 0, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move3
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 5, 1, 3, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move4
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 12, 0, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move5
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 0, 6, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move6
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", -6, 1, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move7
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 7.9, 0, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.3D.move8
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create3DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  Translate "eff", 3, -3, 0, siAbsolute, siGlobal
+  s = TREE(r)
+  On Error Resume Next
+  s = s & PARAMS(Dictionary.GetObject("bone").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone1").ActivePrimitive) & PARAMS(Dictionary.GetObject("bone").Kinematics.Local)
+  T = s
+End Function
+'=== ik.2D.bent
+Function T()
+  NewScene , False
+  Dim r, s
+  Set r = Create2DSkeleton(0, 0, 0, 3, 2, 0, 0, 0, 1, 4)
+  AppendBone "eff", 6, 0, 0
+  AppendBone "eff", 9, 1, 0
+  s = TREE(r)
+  Translate "eff", 7, 3, 0, siAbsolute, siGlobal
+  T = s & " MOVED " & TREE(r)
+End Function
+'=== ik.params
+Function T()
+  NewScene , False
+  Dim r, s, x
+  Set r = Create2DSkeleton(0, 0, 0, 4, 0, 0, 0, 0, 1, 4)
+  AppendBone "eff", 8, 0, 0
+  s = ""
+  For Each x In Array("root", "bone", "bone1", "eff")
+    s = s & PARAMS(Dictionary.GetObject(x).ActivePrimitive)
+  Next
+  On Error Resume Next
+  For Each x In Dictionary.GetObject("bone").Properties
+    s = s & PARAMS(x)
+  Next
+  T = s
+End Function
+'=== opname.Wave
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Wave", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Vortex
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Vortex", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Spherify
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Spherify", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Inflate
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Inflate", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Bend
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Bend", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.ShapeJitter
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("ShapeJitter", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Lattice
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Lattice", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Cage
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Cage", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.DeformByCurve
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("DeformByCurve", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.CrvDeform
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("CrvDeform", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.SrfDeform
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("SrfDeform", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Spine
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Spine", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Volume
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Volume", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.VolumeDeform
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("VolumeDeform", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Envelope
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Envelope", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Offset
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Offset", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.MoveComponent
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("MoveComponent", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Proportional
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Proportional", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Center
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Center", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Weight
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Weight", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Cluster
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Cluster", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.ClusterCenter
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("ClusterCenter", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Heal
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Heal", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Spring
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Spring", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Push
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Push", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Shear
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Shear", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Relax
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Relax", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.QStretch
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("QStretch", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Smooth
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Smooth", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Noise
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Noise", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== opname.Turbulence
+Function T()
+  NewScene , False
+  Dim o, ops
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("Turbulence", o)
+  T = ops(0).Type & PARAMS(ops(0))
+End Function
+'=== fcurve.keys
+Function T()
+  NewScene , False
+  Dim o, fc, s, k
+  Set o = GetPrim("Null")
+  SaveKey "null.kine.local.posx", 1, 0
+  SaveKey "null.kine.local.posx", 10, 5
+  SaveKey "null.kine.local.posx", 20, -2
+  SaveKey "null.kine.local.posx", 30, 4
+  Set fc = o.Kinematics.Local.Parameters("posx").Source
+  s = "type=" & fc.Type & " interp=" & fc.Interpolation & " extrap=" & fc.Extrapolation & " "
+  For Each k In fc.Keys
+    s = s & "[" & k.Time & "," & R(k.Value) & " L" & R(k.LeftTanX) & "," & R(k.LeftTanY) & " R" & R(k.RightTanX) & "," & R(k.RightTanY) & " c" & k.Constraint(1) & k.Constraint(2) & k.Constraint(4) & "]"
+  Next
+  T = s
+End Function
+'=== anim.playcontrol
+Function T()
+NewScene , False
+  T = PARAMS(Dictionary.GetObject("PlayControl"))
+End Function

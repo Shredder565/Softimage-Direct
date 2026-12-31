@@ -1,0 +1,508 @@
+'=== k45.piv.setpos
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  s = s & ERRS("SetValue") & " " & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.setpos.rotated
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & " before " & POS(obj)
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  s = s & ERRS("SetValue") & " after " & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.rotate
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " local " & POS(obj) & LPOS(obj) & PIV45(obj)
+  Rotate obj, 0, 0, -90, siRelative, siGlobal, siObj, siXYZ
+  s = s & ERRS("Rotate2") & " global " & POS(obj) & LPOS(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.roll
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & " roll1 " & POS(obj) & PIV45(obj)
+  SetValue "cube.kine.local.pposy", 4
+  s = s & ERRS("SetValue") & " moved " & POS(obj) & LPOS(obj) & PIV45(obj)
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " roll2 " & POS(obj) & LPOS(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.scale
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  Scale obj, 2, 2, 2, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Scale") & " " & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.nocomp
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pivotcompactive", False
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  s = s & ERRS("SetValue") & " " & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.prot.nonuniform
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Scale obj, 2, 1, 1, siAbsolute, siLocal, siObj, siXYZ
+  SetValue "cube.kine.local.proty", 45
+  s = s & ERRS("SetValue") & " " & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.prot.rotate
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.protz", 45
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 30, 0, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " " & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.pscl
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.psclx", 2
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 0, 30, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " " & POS(obj) & LPOS(obj) & PIV45(obj) & MAT45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.active.off
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  s = s & " on " & POS(obj) & LPOS(obj)
+  SetValue "cube.kine.local.pivotactive", False
+  s = s & ERRS("SetValue") & " off " & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.translatepivot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Translate obj, 1, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Rotate obj, 0, 0, 90, siAbsolute, siParent, siObj, siXYZ
+  TranslatePivot "cube", 3, 2, 1
+  s = s & ERRS("TranslatePivot") & " " & POS(obj) & LPOS(obj) & PIV45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.piv.child
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  ParentObj obj, obj2
+  Translate obj2, 6, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  SetValue "cube.kine.local.pposx", 4
+  Rotate obj, 0, 90, 0, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("Rotate") & " " & POS(obj) & " " & POS(obj2) & LPOS(obj2)
+  T = s & ERRS("end")
+End Function
+'=== k45.pkey.pos
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 1
+  SetValue "cube.kine.local.protx", 10
+  SetValue "cube.kine.local.psclx", 2
+  SavePivotKey "cube", siTrn, 3
+  s = s & ERRS("SavePivotKey") & ANIM45(obj) & FCI45(obj, "pposx") & FCI45(obj, "pcposx")
+  T = s & ERRS("end")
+End Function
+'=== k45.pkey.rot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 1
+  SetValue "cube.kine.local.protx", 10
+  SetValue "cube.kine.local.psclx", 2
+  SavePivotKey "cube", siRot, 3
+  s = s & ERRS("SavePivotKey") & ANIM45(obj) & FCI45(obj, "protx") & FCI45(obj, "pcrotx")
+  T = s & ERRS("end")
+End Function
+'=== k45.pkey.scl
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 1
+  SetValue "cube.kine.local.protx", 10
+  SetValue "cube.kine.local.psclx", 2
+  SavePivotKey "cube", siScl, 3
+  s = s & ERRS("SavePivotKey") & ANIM45(obj) & FCI45(obj, "psclx") & FCI45(obj, "pcsclx")
+  T = s & ERRS("end")
+End Function
+'=== k45.pkey.srt
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 1
+  SetValue "cube.kine.local.protx", 10
+  SetValue "cube.kine.local.psclx", 2
+  SavePivotKey "cube", siSRT, 3
+  s = s & ERRS("SavePivotKey") & ANIM45(obj) & FCI45(obj, "pposx") & FCI45(obj, "pcposx")
+  T = s & ERRS("end")
+End Function
+'=== k45.pkey.noargs
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetValue "cube.kine.local.pposx", 1
+  SavePivotKey
+  s = s & ERRS("SavePivotKey") & ANIM45(obj) & FCI45(obj, "pposx")
+  T = s & ERRS("end")
+End Function
+'=== k45.pkey.play
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  s = s & ERRS("setup")
+
+  SetValue "cube.kine.local.pposx", 4
+  SetValue "cube.kine.local.pposy", -4
+  x = GO45(1)
+  SavePivotKey "cube", siTrn, 1
+  SaveKey "cube.kine.local.rotz", 1
+  x = GO45(10)
+  Rotate obj, 0, 0, -90, siRelative, siLocal, siObj, siXYZ
+  SaveKey "cube.kine.local.rotz", 10
+  SetValue "cube.kine.local.pposy", 4
+  SavePivotKey "cube", siTrn, 10
+  s = s & ERRS("keys") & " f10 " & POS(obj) & PIV45(obj)
+  x = GO45(5)
+  s = s & " f5 " & POS(obj) & LPOS(obj) & PIV45(obj)
+  x = GO45(1)
+  s = s & " f1 " & POS(obj) & PIV45(obj) & FCI45(obj, "pposy") & FCI45(obj, "pcposx")
+  T = s & ERRS("end")
+End Function
+'=== k45.xfo.pivot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  Set grp = CreateTransformGroup(, "cube,sphere")
+  s = s & ERRS("CreateTransformGroup") & " " & POS(grp) & PIV45(grp)
+  T = s & ERRS("end")
+End Function
+'=== k45.xfo.pivot.child
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  ParentObj obj, obj2
+  Translate obj2, 20, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Set grp = CreateTransformGroup(, "cube")
+  s = s & ERRS("CreateTransformGroup") & " " & POS(grp) & PIV45(grp)
+  T = s & ERRS("end")
+End Function
+'=== k45.xfo.pivot.nulls
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = GetPrim("Null")
+  Set obj2 = GetPrim("Null")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -4, 6, 2, siAbsolute, siParent, siObj, siXYZ
+  Set grp = CreateTransformGroup(, obj.Name & "," & obj2.Name)
+  s = s & ERRS("CreateTransformGroup") & " " & POS(grp) & PIV45(grp)
+  T = s & ERRS("end")
+End Function
+'=== k45.xfo.pivot.rotatedparent
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj3 = GetPrim("Null")
+  Rotate obj3, 0, 90, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj3, 0, 0, 5, siAbsolute, siParent, siObj, siXYZ
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  ParentObj obj3, obj
+  Translate obj, 3, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Set grp = CreateTransformGroup(, "cube")
+  s = s & ERRS("CreateTransformGroup") & " " & POS(grp) & LPOS(grp) & PIV45(grp)
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.create
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetMarking "kine.local.rotx,kine.local.roty,kine.local.rotz"
+  CreateMarkingSet "cube"
+  s = s & ERRS("CreateMarkingSet") & MARK45() & MSET45(obj) & MSET45(obj2)
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.replace
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetMarking "kine.local.rotx,kine.local.roty,kine.local.rotz"
+  CreateMarkingSet "cube"
+  SetMarking "kine.local.posx"
+  CreateMarkingSet "cube"
+  s = s & ERRS("CreateMarkingSet") & " reset " & MSET45(obj)
+  SetMarking "kine.local.sclx"
+  CreateMarkingSet "cube", False
+  s = s & ERRS("CreateMarkingSet2") & " append " & MSET45(obj)
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.activate
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetMarking "kine.local.rotx,kine.local.roty,kine.local.rotz"
+  CreateMarkingSet "cube"
+  SetMarking "kine.local.posx,kine.local.posy"
+  s = s & " before" & MARK45()
+  ActivateMarkingSet "cube"
+  s = s & ERRS("ActivateMarkingSet") & " after" & MARK45() & " sel=" & Selection.GetAsText()
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.activate.none
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj2
+  SetMarking "kine.local.posx,kine.local.posy"
+  ActivateMarkingSet "sphere"
+  s = s & ERRS("ActivateMarkingSet") & " after" & MARK45()
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.key.branch
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetMarking "kine.local.posx,kine.local.posy,kine.local.posz"
+  CreateMarkingSet "cube"
+  SelectObj obj2
+  SetMarking "kine.local.rotx,kine.local.roty,kine.local.rotz"
+  CreateMarkingSet "sphere"
+  SelectObj obj3
+  SetMarking "kine.local.sclx"
+  CreateMarkingSet "cone"
+  x = GO45(4)
+  SetKeyUsingMarkingSet "cube", True
+  s = s & ERRS("SetKeyUsingMarkingSet") & " cube" & ANIM45(obj) & " sphere" & ANIM45(obj2) & " cone" & ANIM45(obj3) & MARK45()
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.key.nobranch
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetMarking "kine.local.posx,kine.local.posy,kine.local.posz"
+  CreateMarkingSet "cube"
+  SelectObj obj2
+  SetMarking "kine.local.rotx,kine.local.roty,kine.local.rotz"
+  CreateMarkingSet "sphere"
+  SelectObj obj3
+  SetMarking "kine.local.sclx"
+  CreateMarkingSet "cone"
+  x = GO45(4)
+  SetKeyUsingMarkingSet "cube", False
+  s = s & ERRS("SetKeyUsingMarkingSet") & " cube" & ANIM45(obj) & " sphere" & ANIM45(obj2) & " cone" & ANIM45(obj3) & MARK45()
+  T = s & ERRS("end")
+End Function
+'=== k45.ms.savekey
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cone", "MeshSurface")
+  ParentObj obj, obj2
+  s = s & ERRS("setup")
+
+  SelectObj obj
+  SetMarking "kine.local.rotx,kine.local.roty,kine.local.rotz"
+  CreateMarkingSet "cube"
+  SetMarking "kine.local.posx"
+  ActivateMarkingSet "cube"
+  SaveKey
+  s = s & ERRS("SaveKey") & ANIM45(obj)
+  T = s & ERRS("end")
+End Function

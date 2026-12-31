@@ -1,0 +1,286 @@
+'=== m51.wave.opampl.half
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".ampl", 0.5
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 1
+  s = s & " frame1:" & PTS51(o)
+  SetValue "PlayControl.Current", 3
+  s = s & " frame3:" & PTS51(o)
+  SetValue "PlayControl.Current", 6
+  s = s & " frame6:" & PTS51(o)
+  SetValue "PlayControl.Current", 11
+  s = s & " frame11:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.wave.opampl.one.frames
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".ampl", 1
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 1
+  s = s & " frame1:" & PTS51(o)
+  SetValue "PlayControl.Current", 2
+  s = s & " frame2:" & PTS51(o)
+  SetValue "PlayControl.Current", 4
+  s = s & " frame4:" & PTS51(o)
+  SetValue "PlayControl.Current", 6
+  s = s & " frame6:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.wave.end.half
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".End", 1.6667
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 3
+  s = s & " frame3:" & PTS51(o)
+  SetValue "PlayControl.Current", 6
+  s = s & " frame6:" & PTS51(o)
+  SetValue "PlayControl.Current", 11
+  s = s & " frame11:" & PTS51(o)
+  SetValue "PlayControl.Current", 21
+  s = s & " frame21:" & PTS51(o)
+  SetValue "PlayControl.Current", 51
+  s = s & " frame51:" & PTS51(o)
+  SetValue "PlayControl.Current", 60
+  s = s & " frame60:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.wave.start.10
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  SetValue op.FullName & ".Startoffset", 0.3333
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 6
+  s = s & " frame6:" & PTS51(o)
+  SetValue "PlayControl.Current", 11
+  s = s & " frame11:" & PTS51(o)
+  SetValue "PlayControl.Current", 16
+  s = s & " frame16:" & PTS51(o)
+  SetValue "PlayControl.Current", 21
+  s = s & " frame21:" & PTS51(o)
+  SetValue "PlayControl.Current", 31
+  s = s & " frame31:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.wave.type1.scaledz
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  o2.ActivePrimitive.Parameters("type").Value = 1
+  Scale o2.Name, 1, 1, 2, siAbsolute, siLocal, siObj, siXYZ
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 11
+  s = s & " frame11:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.wave.late
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("Wave")
+  Set ops = ApplyOp("Wave", "grid;" & o2.Name, 3, siPersistentOperation)
+  Set op = OP46(o)
+  s = s & ERRS("setup") & PAR46(o)
+  SetValue "PlayControl.Current", 95
+  s = s & " frame95:" & PTS51(o)
+  SetValue "PlayControl.Current", 100
+  s = s & " frame100:" & PTS51(o)
+  SetValue "PlayControl.Current", 101
+  s = s & " frame101:" & PTS51(o)
+  SetValue "PlayControl.Current", 110
+  s = s & " frame110:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.vol.reach
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("SphereVolume")
+  Set ops = ApplyOp("PropVolume", "grid;" & o2.Name, 3, siPersistentOperation)
+  s = s & ERRS("apply") & PAR46(o) & " " & POS(o2)
+  Translate o2.Name, 0, 1, 0, siRelative, siView, siObj, siXYZ
+  s = s & ERRS("move") & " moved:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.vol.reach.scaled3
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set o2 = GetPrim("SphereVolume")
+  Scale o2.Name, 3, 3, 3, siAbsolute, siLocal, siObj, siXYZ
+  Set ops = ApplyOp("PropVolume", "grid;" & o2.Name, 3, siPersistentOperation)
+  s = s & ERRS("apply") & PAR46(o) & " " & POS(o2)
+  Translate o2.Name, 0, 1, 0, siRelative, siView, siObj, siXYZ
+  s = s & ERRS("move") & " moved:" & PTS51(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.crv.reparam.arc.points
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  Translate "arc.pnt[3,4,5]", 0, 2, 0, siRelative, siLocal, siObj, siXYZ
+  s = s & " before:" & GEO(o) & CRV27(o)
+  ApplyTopoOp "CrvReparam", "arc"
+  Set op = OP46(o)
+  op.Parameters("reparam").Value = 2
+  s = s & " <<reparam=2>>" & CRV27(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.srf.openclose.default.grid
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "NurbsSurface")
+  s = s & " before:" & SRF46(o)
+  ApplyTopoOp "SrfOpenClose", "grid"
+  s = s & ERRS("apply") & PAR46(o) & " after:" & SRF46(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.srf.openclose.default.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "NurbsSurface")
+  s = s & " before:" & SRF46(o)
+  ApplyTopoOp "SrfOpenClose", "cylinder"
+  s = s & ERRS("apply") & PAR46(o) & " after:" & SRF46(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.skel.storepose4.root
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 3, 4, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 6, 4, 0
+
+  Set src = Nothing
+  Set src = StoreAction(ActiveSceneRoot, "root", 4, "pose51", False)
+  s = s & ERRS("store") & " src=" & TypeName(src)
+  For Each x In ActiveSceneRoot.Sources
+    s = s & " " & x.Name & ":" & x.Type & " items=" & x.SourceItems.Count
+    For Each k In x.SourceItems
+      s = s & " " & k.Target
+    Next
+  Next
+  T = s & ERRS("end")
+End Function
+'=== m51.skel.storepose4.eff
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 3, 4, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 6, 4, 0
+
+  Set src = Nothing
+  Set src = StoreAction(ActiveSceneRoot, "eff", 4, "pose51", False)
+  s = s & ERRS("store") & " src=" & TypeName(src)
+  For Each x In ActiveSceneRoot.Sources
+    s = s & " " & x.Name & ":" & x.Type & " items=" & x.SourceItems.Count
+    For Each k In x.SourceItems
+      s = s & " " & k.Target
+    Next
+  Next
+  T = s & ERRS("end")
+End Function
+'=== m51.skel.storepose4.bones
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set rt = Create2DSkeleton(0, 0, 0, 3, 4, 0, 0, 0, 1, 0)
+  AppendBone rt.Effector, 6, 4, 0
+
+  Set src = Nothing
+  Set src = StoreAction(ActiveSceneRoot, "bone,bone1", 4, "pose51", False)
+  s = s & ERRS("store") & " src=" & TypeName(src)
+  For Each x In ActiveSceneRoot.Sources
+    s = s & " " & x.Name & ":" & x.Type & " items=" & x.SourceItems.Count
+    For Each k In x.SourceItems
+      s = s & " " & k.Target
+    Next
+  Next
+  T = s & ERRS("end")
+End Function
+'=== m51.prop.uniqueuv.quad
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.subdivu", 1
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & CLS10(o) & UV10(o)
+  T = s & ERRS("end")
+End Function
+'=== m51.prop.uniqueuv.strip2
+Function T()
+  NewScene , False
+  Dim o, o2, o3, ops, op, s, x, v, f, src, k, rt
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SetValue "grid.polymsh.geom.subdivu", 2
+  SetValue "grid.polymsh.geom.subdivv", 1
+  CreateProjection "grid", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("projection") & CLS10(o) & UV10(o)
+  T = s & ERRS("end")
+End Function

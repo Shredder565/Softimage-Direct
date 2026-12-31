@@ -1,0 +1,2694 @@
+'=== k31.cam.start
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+s = s & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.frameSelection
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  o.Kinematics.Local.Parameters("posx").Value = 5
+  SelectObj "cube"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM31()
+  CameraUndo
+  s = s & ERRS("CameraUndo") & " after CameraUndo:" & CAM31()
+  CameraRedo
+  s = s & ERRS("CameraRedo") & " after CameraRedo:" & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.frameSelection.point
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[2]"
+  FrameSelection
+  s = s & ERRS("FrameSelection") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.frameAll
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  o.Kinematics.Local.Parameters("posx").Value = 6
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  DeselectAll
+  FrameAll
+  s = s & ERRS("FrameAll") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.centerSelection
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  o.Kinematics.Local.Parameters("posx").Value = 5
+  SelectObj "cube"
+  CenterSelection
+  s = s & ERRS("CenterSelection") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.reset
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  SetValue "Camera.kine.global.posx", 7
+  SetValue "Camera_Interest.kine.global.posy", 3
+  s = s & " moved:" & CAM31()
+  CameraReset
+  s = s & ERRS("CameraReset") & " after CameraReset:" & CAM31()
+  ResetAllViews
+  s = s & ERRS("ResetAllViews") & " after ResetAllViews:" & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.nudgeLeft
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  ViewNudgeLeft
+  s = s & ERRS("ViewNudgeLeft") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.nudgeRight
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  ViewNudgeRight
+  s = s & ERRS("ViewNudgeRight") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.nudgeUp
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  ViewNudgeUp
+  s = s & ERRS("ViewNudgeUp") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.cam.nudgeDown
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  ViewNudgeDown
+  s = s & ERRS("ViewNudgeDown") & CAM31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Up.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Up.BRANCH.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigUp, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Up.NODE.add
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigUp, "NODE", True
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Up.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Down.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Down.BRANCH.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigDown, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Down.NODE.add
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigDown, "NODE", True
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Down.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Left.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.disc.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "disc"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Right.BRANCH.add
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigRight, "BRANCH", True
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.Left.NODE.add
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", True
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Left.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cone.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cone"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.First.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere.First.BRANCH.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  SelectNeighborObj Selection, siNavigFirst, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Last.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.Last.BRANCH.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cube"
+  SelectNeighborObj Selection, siNavigLast, "BRANCH", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere+cylinder.Up.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere,cylinder"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.sphere+cone.Right.NODE.set
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere,cone"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt7.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt7.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt7.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt7.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt7.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt7.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[7]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt0.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt0.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt0.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt0.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt0.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt0.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt1+4.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,4]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt1+4.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,4]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt1+4.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,4]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt1+4.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,4]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt1+4.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,4]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt1+4.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,4]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.edge5.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[5]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.edge5.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[5]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.edge5.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[5]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.edge5.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[5]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.edge5.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[5]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.edge5.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[5]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly2.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[2]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly2.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[2]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly2.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[2]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly2.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[2]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly2.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[2]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly2.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[2]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly5.Up
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  SelectNeighborObj Selection, siNavigUp, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly5.Down
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  SelectNeighborObj Selection, siNavigDown, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly5.Left
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  SelectNeighborObj Selection, siNavigLeft, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly5.Right
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly5.First
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  SelectNeighborObj Selection, siNavigFirst, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.poly5.Last
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[5]"
+  SelectNeighborObj Selection, siNavigLast, "NODE", False
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.nbr.cube.pnt3.Right.add
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[3]"
+  SelectNeighborObj Selection, siNavigRight, "NODE", True
+  s = s & ERRS("SelectNeighborObj") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.selectTree
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "cylinder"
+  SelectTree
+  s = s & ERRS("SelectTree") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.selectModel
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  CreateModel "cube"
+  SelectObj "sphere"
+  SelectModel
+  s = s & ERRS("SelectModel") & SEL31()
+  SelectObj "cone"
+  SelectModel
+  s = s & ERRS("SelectModel root") & " cone:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Grid.pnt40
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.pnt[40]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Grid.pnt0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.pnt[0]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Grid.edge60
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.edge[60]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Grid.poly27
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.poly[27]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Grid.poly0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.poly[0]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Grid.poly27+28
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.poly[27,28]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Cube.pnt0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[0]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Cube.edge0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.edge[0]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.grow.Cube.poly0
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[0]"
+  GrowSelection
+  s = s & ERRS("GrowSelection") & SEL31()
+  GrowSelection
+  s = s & ERRS("GrowSelection 2") & " again:" & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Grid.poly.32
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.poly[18,19,20,26,27,28,34,35,36]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Grid.poly.13
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.poly[0,1,8,9]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Grid.pnt.6
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.pnt[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Grid.edge.7
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.edge[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Grid.poly.7
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  SelectObj "grid.poly[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Cube.pnt.18
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[1,2,3,4,5,6,7]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Cube.poly.15
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[0,1,2,3,4]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.shrink.Cube.pnt.6
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.pnt[*]"
+  ShrinkSelection
+  s = s & ERRS("ShrinkSelection") & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.hide.polys
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube.poly[0,2]"
+  ToggleVisibility
+  s = s & ERRS("ToggleVisibility") & CLS31(o) & SEL31()
+  SelectObj "cube.poly[1]"
+  HideUnselected
+  s = s & ERRS("HideUnselected") & " after HideUnselected:" & CLS31(o) & SEL31()
+  UnhideAllPolygons
+  s = s & ERRS("UnhideAllPolygons") & " after UnhideAllPolygons:" & CLS31(o)
+  T = s & ERRS("end")
+End Function
+'=== k31.dup.prefs
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  s = s & PREF31(Array("History", "Hierarchy", "Grouping", "Properties", "Animation", "Constraints", "Selection", "Xform", "Transform.Sx", "Transform.Sy", "Transform.Sz", "Transform.Rx", "Transform.Ry", "Transform.Rz", "Transform.Tx", "Transform.Ty", "Transform.Tz", "trackxform", "texturesupports"))
+  T = s & ERRS("end")
+End Function
+'=== k31.dup.single
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  SelectObj "sphere"
+  Duplicate "sphere"
+  s = s & ERRS("Duplicate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.dup.multiple.T
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Duplicate "cube", 3, siDuplicateHistory, siSharedParent, siShareGrouping, siDuplicateProperties, siDuplicateAnimation, siDuplicateConstraints, siSetSelection, siApplyRepeatXForm, 1, 1, 1, 0, 10, 0, 2, 0, 0
+  s = s & ERRS("Duplicate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.dup.multiple.SRT.rotated
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  o.Kinematics.Local.Parameters("rotx").Value = 30
+  o.Kinematics.Local.Parameters("posy").Value = 1
+  Duplicate "cube", 2, siDuplicateHistory, siSharedParent, siShareGrouping, siDuplicateProperties, siDuplicateAnimation, siDuplicateConstraints, siSetSelection, siApplyRepeatXForm, 1.5, 1, 1, 0, 0, 20, 0, 3, 0
+  s = s & ERRS("Duplicate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.dup.multiple.child
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  Duplicate "sphere", 2, siDuplicateHistory, siSharedParent, siShareGrouping, siDuplicateProperties, siDuplicateAnimation, siDuplicateConstraints, siSetSelection, siApplyRepeatXForm, 1, 1, 1, 0, 0, 0, 1, 0, 0
+  s = s & ERRS("Duplicate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.inst.model
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateModel "cube"
+  Instantiate "Model", 1
+  s = s & ERRS("Instantiate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.inst.model.multiple
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateModel "cube"
+  Instantiate "Model", 2, siSharedParent, siShareGrouping, siSetSelection, siApplyRepeatXForm, 1, 1, 1, 0, 0, 0, 0, 0, 4
+  s = s & ERRS("Instantiate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.inst.notModel
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Instantiate "cube", 1
+  s = s & ERRS("Instantiate") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.removeGroup
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  CreateGroup "Group", "cube,sphere"
+  SelectObj "Group"
+  RemoveGroup
+  s = s & ERRS("RemoveGroup") & SEL31() & SCN31()
+  T = s & ERRS("end")
+End Function
+'=== k31.removeCluster
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateCluster "cube.pnt[0,1]"
+  CreateCluster "cube.poly[3]"
+  s = s & ERRS("CreateCluster") & CLS31(o)
+  SelectObj "cube.polymsh.cls.Point"
+  RemoveCluster
+  s = s & ERRS("RemoveCluster") & " after:" & CLS31(o) & SEL31()
+  T = s & ERRS("end")
+End Function
+'=== k31.reset.active.rot
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Translate "cube", 1, 2, 3, siAbsolute
+  Rotate "cube", 10, 20, 30, siAbsolute
+  Scale "cube", 2, 1, 1, siAbsolute
+  ResetTransform "cube", siObj, siRot, siXYZ
+  s = s & ERRS("ResetTransform rot") & POS(o) & LPOS(o)
+  ResetTransform "cube", siObj, siSRT, siXYZ
+  s = s & ERRS("ResetTransform SRT") & " SRT:" & POS(o) & LPOS(o)
+  T = s & ERRS("end")
+End Function
+'=== k31.reset.child
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  Set o3 = CreatePrim("Cylinder", "MeshSurface")
+  Set o4 = CreatePrim("Disc", "MeshSurface")
+  Set o5 = CreatePrim("Cone", "MeshSurface")
+  ParentObj "cube", "sphere,cylinder,disc"
+  s = s & ERRS("hierarchy") & KIDS31(o) & KIDS31(ActiveSceneRoot)
+
+  Rotate "cube", 0, 45, 0, siAbsolute
+  Translate "cube", 2, 0, 0, siAbsolute
+  Translate "sphere", 5, 1, 0, siAbsolute
+  ResetTransform "sphere", siObj, siSRT, siXYZ
+  s = s & ERRS("ResetTransform") & POS(o2) & LPOS(o2)
+  T = s & ERRS("end")
+End Function
+'=== k31.keys.firstLast
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SaveKey "cube.kine.local.posx", 10, 0
+  SaveKey "cube.kine.local.posx", 60, 5
+  SelectObj "cube"
+  SetValue "PlayControl.Current", 30
+  FirstKey
+  s = s & ERRS("FirstKey") & " first:" & FRAME31()
+  LastKey
+  s = s & ERRS("LastKey") & " last:" & FRAME31()
+  T = s & ERRS("end")
+End Function
+'=== k31.saveKey.pos
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube"
+  SetValue "PlayControl.Current", 7
+  SaveKey "cube.kine.local.posx,cube.kine.local.posy,cube.kine.local.posz", 7
+  s = s & ERRS("SaveKey") & ANIM31(o)
+  T = s & ERRS("end")
+End Function
+'=== k31.saveKey.rot
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube"
+  SetValue "PlayControl.Current", 7
+  SaveKey "cube.kine.local.rotx,cube.kine.local.roty,cube.kine.local.rotz", 7
+  s = s & ERRS("SaveKey") & ANIM31(o)
+  T = s & ERRS("end")
+End Function
+'=== k31.saveKey.scl
+Function T()
+  NewScene , False
+  Dim o, o2, o3, o4, o5, s, x, r
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  SelectObj "cube"
+  SetValue "PlayControl.Current", 7
+  SaveKey "cube.kine.local.sclx,cube.kine.local.scly,cube.kine.local.sclz", 7
+  s = s & ERRS("SaveKey") & ANIM31(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.edge.0_1.localsubdiv
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.edge[0,1]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.edge.0_1.meshsubdivide
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.edge[0,1]")
+  s = s & ERRS("mark")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshSubdivide", "MeshSurface", "cube", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("generate") & NEWGEN32(n0) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.edge.0_1_2.localsubdiv
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.edge[0,1,2]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.edge.0_1_2.meshsubdivide
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.edge[0,1,2]")
+  s = s & ERRS("mark")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshSubdivide", "MeshSurface", "cube", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("generate") & NEWGEN32(n0) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.pnt.0.localsubdiv
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.pnt[0]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.pnt.0.meshsubdivide
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.pnt[0]")
+  s = s & ERRS("mark")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshSubdivide", "MeshSurface", "cube", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("generate") & NEWGEN32(n0) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.pnt.0_1_2_3.localsubdiv
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.pnt[0,1,2,3]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.pnt.0_1_2_3.meshsubdivide
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "cube.pnt[0,1,2,3]")
+  s = s & ERRS("mark")
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("MeshSubdivide", "MeshSurface", "cube", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("generate") & NEWGEN32(n0) & PARAMS(ops(0))
+  T = s & ERRS("end")
+End Function
+'=== m32.hard.grid.edge.localsubdiv
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "grid.edge[20,21,22,23]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "grid.poly[0-63]")
+  s = s & ERRS("subdivide") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.crease.edge.0_1.v0p5.localsubdiv2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.edge[0,1]")
+  s = s & ERRS("crease") & PARAMS(ops(0)) & CREASESET32(ops(0), 0.5) & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide")
+  SetValue ops(0).FullName & ".subdivisionlevel", 2
+  s = s & ERRS("level2") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.crease.edge.0_1.v1.localsubdiv2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.edge[0,1]")
+  s = s & ERRS("crease") & PARAMS(ops(0)) & CREASESET32(ops(0), 1) & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide")
+  SetValue ops(0).FullName & ".subdivisionlevel", 2
+  s = s & ERRS("level2") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.crease.edge.0_1.v2.localsubdiv2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.edge[0,1]")
+  s = s & ERRS("crease") & PARAMS(ops(0)) & CREASESET32(ops(0), 2) & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide")
+  SetValue ops(0).FullName & ".subdivisionlevel", 2
+  s = s & ERRS("level2") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.crease.pnt.0.v0p5.localsubdiv2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.pnt[0]")
+  s = s & ERRS("crease") & PARAMS(ops(0)) & CREASESET32(ops(0), 0.5) & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide")
+  SetValue ops(0).FullName & ".subdivisionlevel", 2
+  s = s & ERRS("level2") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.crease.pnt.0.v1.localsubdiv2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.pnt[0]")
+  s = s & ERRS("crease") & PARAMS(ops(0)) & CREASESET32(ops(0), 1) & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide")
+  SetValue ops(0).FullName & ".subdivisionlevel", 2
+  s = s & ERRS("level2") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.crease.pnt.0.v2.localsubdiv2
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set ops = ApplyOp("SetEdgeCreaseValueOp", "cube.pnt[0]")
+  s = s & ERRS("crease") & PARAMS(ops(0)) & CREASESET32(ops(0), 2) & HARD32(o)
+  Set ops = ApplyTopoOp("MeshLocalSubdivision", "cube.poly[0-5]")
+  s = s & ERRS("subdivide")
+  SetValue ops(0).FullName & ".subdivisionlevel", 2
+  s = s & ERRS("level2") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.wmap.object
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateWeightMap "WeightMap", "cube", "Weight_Map", "Weight Map Property", False
+  s = s & ERRS("CreateWeightMap") & CLS32(o) & SEL32()
+  CreateWeightMap "WeightMap", "cube", "Weight_Map", "Weight Map Property", False
+  s = s & ERRS("again") & " again:" & CLS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.wmap.object.defaultname
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateWeightMap "WeightMap", "cube"
+  s = s & ERRS("CreateWeightMap") & CLS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.wmap.points
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateWeightMap "WeightMap", "cube.pnt[1,2]", "Weight_Map", "Weight Map Property", False
+  s = s & ERRS("CreateWeightMap") & CLS32(o) & SEL32()
+  CreateWeightMap "WeightMap", "cube.pnt[3]", "Weight_Map", "Weight Map Property", False
+  s = s & ERRS("again") & " again:" & CLS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.wmap.edges
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateWeightMap "WeightMap", "cube.edge[1,2]", "Weight_Map", "Weight Map Property", False
+  s = s & ERRS("CreateWeightMap") & CLS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.wmap.curve
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Circle", "NurbsCurve")
+  CreateWeightMap "WeightMap", "circle", "Weight_Map", "Weight Map Property", False
+  s = s & ERRS("CreateWeightMap") & CLS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.symmap.object
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set x = CreateSymmetryMap("SymmetryMap", "cube", "Symmetry Map", "Symmetry Map Property")
+  s = s & ERRS("CreateSymmetryMap") & CLS32(o) & SEL32()
+  For Each op In o.ActivePrimitive.ConstructionHistory
+    s = s & " op " & op.Type & PARAMS(op)
+  Next
+  T = s & ERRS("end")
+End Function
+'=== m32.symmap.points
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set x = CreateSymmetryMap("SymmetryMap", "cube.pnt[0,1]", "Symmetry Map", "Symmetry Map Property")
+  s = s & ERRS("CreateSymmetryMap") & CLS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.vcolor.object
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateVertexColorSupport , "Vertex_Color", "cube"
+  s = s & ERRS("CreateVertexColorSupport") & CLS32(o) & SEL32()
+  CreateVertexColorSupport , "Vertex_Color", "cube"
+  s = s & ERRS("again") & " again:" & CLS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.UV.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.UV.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarXY.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarXY.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtPlanarXY, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarXY.grid
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  CreateProjection "grid", siTxtPlanarXY, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarYZ.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarYZ, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarYZ.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtPlanarYZ, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarXZ.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarXZ, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarXZ.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtPlanarXZ, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.PlanarXZ.grid
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  CreateProjection "grid", siTxtPlanarXZ, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Cylindrical.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtCylindrical, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Cylindrical.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtCylindrical, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Spherical.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtSpherical, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Spherical.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtSpherical, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Spherical.grid
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  CreateProjection "grid", siTxtSpherical, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Spatial.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtSpatial, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Spatial.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtSpatial, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Cubic.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtCubic, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.Cubic.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtCubic, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.UniqueUV.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.UniqueUV.cylinder
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  Translate "cylinder.pnt[*]", 1, 2, 3, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cylinder", siTxtUniqueUV, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.twice.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  CreateProjection "cube", siTxtPlanarXZ, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & CLS32(o) & KIDS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.transformed.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Translate "cube", 5, 0, 0, siRelative, siView, siObj, siXYZ
+  Rotate "cube", 0, 30, 0, siRelative, siLocal, siObj, siXYZ
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & KIDS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.tmap.PlanarXY.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Create2DMapWithProjection "cube", siTxtPlanarXY
+  s = s & ERRS("Create2DMapWithProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.tmap.Cylindrical.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Create2DMapWithProjection "cube", siTxtCylindrical
+  s = s & ERRS("Create2DMapWithProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.tmap.UV.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Create2DMapWithProjection "cube", siTxtUV
+  s = s & ERRS("Create2DMapWithProjection") & CLS32(o) & KIDS32(o) & SEL32()
+  T = s & ERRS("end")
+End Function
+'=== m32.proj.bboxcns.cube
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & KIDS32(o)
+  Set ops = ApplyOp("BBoxCns", "Texture_Support;cube", 3, siPersistentOperation)
+  s = s & ERRS("BBoxCns") & KIDS32(o)
+  Scale "cube.pnt[*]", 2, 1, 1, siRelative, siLocal, siObj, siXYZ
+  s = s & ERRS("scale points") & " after:" & KIDS32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.quad.hardedge.preserveTrue
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "sphere.edge[1,84]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("Quadrangulate", "sphere")
+  s = s & ERRS("quadrangulate")
+  SetValue ops(0).FullName & ".preservehardedge", True
+  s = s & ERRS("set") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== m32.quad.hardedge.preserveFalse
+Function T()
+  NewScene , False
+  Dim o, o2, ops, op, s, n0, x
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set ops = ApplyOp("MarkHardEdgeVertex", "sphere.edge[1,84]")
+  s = s & ERRS("mark") & HARD32(o)
+  Set ops = ApplyTopoOp("Quadrangulate", "sphere")
+  s = s & ERRS("quadrangulate")
+  SetValue ops(0).FullName & ".preservehardedge", False
+  s = s & ERRS("set") & " result: " & GEO(o) & HARD32(o)
+  T = s & ERRS("end")
+End Function
+'=== cap33.deform.Bend
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Bend", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Bulge
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Bulge", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Twist
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Twist", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Taper
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Taper", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Shear
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Shear", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Fold
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Fold", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Randomize
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Randomize", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Smooth
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Smooth", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Relax
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Relax", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.QStretch
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("QStretch", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.ShapeJitter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("ShapeJitter", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Push
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Push", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.Wave
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("Wave", o)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.ClusterCenter
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("ClusterCenter", o & ".pnt[0,1]")
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.deform.CrvDeform
+Function T()
+  NewScene , False
+  Dim o, c, ops, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  Set c = CreatePrim("Circle", "NurbsCurve")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyOp("CrvDeform", o & ";" & c)
+  If Err.Number <> 0 Then s = s & " [ApplyOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.prim.Cone
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Cone", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Cube
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Cylinder
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Cylinder", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Disc
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Disc", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Grid
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Sphere
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Torus
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Torus", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Icosahedron
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Icosahedron", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Octahedron
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Octahedron", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Tetrahedron
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Tetrahedron", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.prim.Dodecahedron
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Dodecahedron", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.crv.Arc
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Arc", "NurbsCurve")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.crv.Circle
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Circle", "NurbsCurve")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.crv.Spiral
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Spiral", "NurbsCurve")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.crv.Square
+Function T()
+  NewScene , False
+  Dim o, n, s
+  Set o = CreatePrim("Square", "NurbsCurve")
+  s = ""
+  On Error Resume Next
+  For Each n In o.Primitives
+    s = s & PCAP33(n)
+  Next
+  For Each n In o.ActivePrimitive.ConstructionHistory
+    s = s & PCAP33(n)
+  Next
+  T = s
+End Function
+'=== cap33.kine
+Function T()
+  NewScene , False
+  Dim o, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  On Error Resume Next
+  s = PCAP33(o.Kinematics.Local) & PCAP33(o.Kinematics.Global)
+  T = s
+End Function
+'=== cap33.display
+Function T()
+  NewScene , False
+  Dim o, s, n
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  s = s & PCAP33(o.Properties("Display"))
+  If Err.Number <> 0 Then s = s & " [Display failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(o.Properties("Visibility"))
+  s = s & " props:"
+  For Each n In o.Properties
+    s = s & " " & n.Name & ":" & n.Type
+  Next
+  T = s
+End Function
+'=== cap33.topo.DeleteComponent
+Function T()
+  NewScene , False
+  Dim o, ops, s
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set ops = ApplyTopoOp("DeleteComponent", o & ".poly[0]")
+  If Err.Number <> 0 Then s = s & " [ApplyTopoOp failed: " & Err.Description & "]" : Err.Clear
+  s = s & PCAP33(ops(0))
+  T = s
+End Function
+'=== cap33.volumedeform
+Function T()
+  NewScene , False
+  Dim o, r, c, n, s
+  Set o = CreatePrim("Sphere", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  Set r = SIGetPrimVolumeDeform("VolumeDeform", "Volume_Deform", o)
+  If Err.Number <> 0 Then s = s & " [SIGetPrimVolumeDeform failed: " & Err.Description & "]" : Err.Clear
+  For Each c In ActiveSceneRoot.Children
+    s = s & " NEW " & c.Name & ":" & c.Type
+    For Each n In c.Properties
+      If n.Type <> "visibility" And n.Type <> "display" And n.Type <> "geomapprox" Then s = s & PCAP33(n)
+    Next
+    s = s & PCAP33(c.ActivePrimitive)
+    For Each n In c.ActivePrimitive.ConstructionHistory
+      s = s & PCAP33(n)
+    Next
+  Next
+  T = s
+End Function
+'=== cap33.footprints
+Function T()
+  NewScene , False
+  Dim o, t, n, s
+  Set o = CreatePrim("Grid", "MeshSurface")
+  s = ""
+  On Error Resume Next
+  ApplyICEOp "Footprints", o
+  If Err.Number <> 0 Then s = s & " [ApplyICEOp failed: " & Err.Description & "]" : Err.Clear
+  For Each t In o.ActivePrimitive.ICETrees
+    s = s & " TREE " & t.Name
+    For Each n In t.Nodes
+      s = s & " NODE " & n.Name & PCAP33(n)
+    Next
+  Next
+  T = s
+End Function

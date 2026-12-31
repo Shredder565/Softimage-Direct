@@ -1,0 +1,109 @@
+'=== k54.ogl.cube.two
+Function T()
+  NewScene , False
+  Dim o, o2, s
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  s = s & " none=" & CUV54(o)
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  s = s & " one=" & CUV54(o)
+  CreateProjection "cube", siTxtCylindrical, siTxtDefaultCylindrical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  s = s & " two=" & CUV54(o)
+
+  SelectObj "cube"
+  ShowNextOGLProjection
+  s = s & ERRS("next") & " next=" & CUV54(o)
+  ShowNextOGLProjection
+  s = s & ERRS("next2") & " next2=" & CUV54(o)
+  ShowPreviousOGLProjection
+  s = s & ERRS("prev") & " prev=" & CUV54(o)
+  T = s & ERRS("end")
+End Function
+'=== k54.ogl.cube.three
+Function T()
+  NewScene , False
+  Dim o, o2, s
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  CreateProjection "cube", siTxtCylindrical, siTxtDefaultCylindrical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  CreateProjection "cube", siTxtSpherical, siTxtDefaultSpherical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  s = s & " start=" & CUV54(o)
+
+  SelectObj "cube"
+  ShowNextOGLProjection
+  s = s & " n1=" & CUV54(o)
+  ShowNextOGLProjection
+  s = s & " n2=" & CUV54(o)
+  ShowNextOGLProjection
+  s = s & " n3=" & CUV54(o)
+  ShowPreviousOGLProjection
+  s = s & " p1=" & CUV54(o)
+  ShowPreviousOGLProjection
+  s = s & " p2=" & CUV54(o)
+  T = s & ERRS("end")
+End Function
+'=== k54.ogl.two.objects
+Function T()
+  NewScene , False
+  Dim o, o2, s
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  CreateProjection "cube", siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  CreateProjection "cube", siTxtCylindrical, siTxtDefaultCylindrical, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+  CreateProjection "sphere", siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection")
+
+  s = s & " cube=" & CUV54(o) & " sphere=" & CUV54(o2)
+  SelectObj "cube,sphere"
+  ShowNextOGLProjection
+  s = s & ERRS("next") & " next: cube=" & CUV54(o) & " sphere=" & CUV54(o2)
+  SelectObj "sphere"
+  ShowNextOGLProjection
+  s = s & " sphere only: cube=" & CUV54(o) & " sphere=" & CUV54(o2)
+  T = s & ERRS("end")
+End Function
+'=== k54.mat.lib.unassign
+Function T()
+  NewScene , False
+  Dim o, o2, s
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+
+  s = s & " start:" & LIB54()
+  SelectObj "cube"
+  ApplyShader "Material\Phong", "cube", , , siLetLocalMaterialsOverlap
+  s = s & ERRS("ApplyShader") & " applied:" & LIB54()
+  SIUnAssignMaterial "cube"
+  s = s & ERRS("SIUnAssignMaterial") & " unassigned:" & LIB54()
+  ApplyShader "Material\Lambert", "cube", , , siLetLocalMaterialsOverlap
+  s = s & ERRS("ApplyShader2") & " again:" & LIB54() & MAT10(o)
+  T = s & ERRS("end")
+End Function
+'=== k54.mat.rename
+Function T()
+  NewScene , False
+  Dim o, o2, s
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Cube", "MeshSurface")
+  Set o2 = CreatePrim("Sphere", "MeshSurface")
+  ApplyShader "Material\Phong", "cube", , , siLetLocalMaterialsOverlap
+  SIAssignMaterial "sphere", "Sources.Materials.DefaultLib.Material"
+  s = s & ERRS("assign") & " before:" & LIB54()
+  SetValue "Sources.Materials.DefaultLib.Material.Name", "Shiny"
+  s = s & ERRS("rename") & " after:" & LIB54() & MAT10(o) & MAT10(o2)
+  T = s & ERRS("end")
+End Function

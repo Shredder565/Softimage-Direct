@@ -1,0 +1,881 @@
+DIFF       bevel22.dtype0.cube16.r0.25
+            4 measured point(s) not found, e.g. [(0, (-8.0, -8.0, -7.5)), (2, (-7.5, 8.0, -8.0)), (8, (-7.5, -8.0, -8.0)), (9, (-8.0, 8.0, -7.5))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-7.2929, -8, -8]), (7, [-8, -8, -7.2929]), (8, [-7.2929, 8, -8]), (9, [-8, 8, -7.2929])]
+DIFF       bevel22.dtype0.cube16.r0.5
+            4 measured point(s) not found, e.g. [(0, (-8.0, -8.0, -7.0)), (2, (-7.0, 8.0, -8.0)), (8, (-7.0, -8.0, -8.0)), (9, (-8.0, 8.0, -7.0))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-6.5858, -8, -8]), (7, [-8, -8, -6.5858]), (8, [-6.5858, 8, -8]), (9, [-8, 8, -6.5858])]
+DIFF       bevel22.dtype0.cube16.r1
+            4 measured point(s) not found, e.g. [(0, (-8.0, -8.0, -6.0)), (2, (-6.0, 8.0, -8.0)), (8, (-6.0, -8.0, -8.0)), (9, (-8.0, 8.0, -6.0))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-5.1716, -8, -8]), (7, [-8, -8, -5.1716]), (8, [-5.1716, 8, -8]), (9, [-8, 8, -5.1716])]
+DIFF       bevel22.dtype0.cube4.r0.25
+            4 measured point(s) not found, e.g. [(0, (-2.0, -2.0, -1.875)), (2, (-1.875, 2.0, -2.0)), (8, (-1.875, -2.0, -2.0)), (9, (-2.0, 2.0, -1.875))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-1.8232, -2, -2]), (7, [-2, -2, -1.8232]), (8, [-1.8232, 2, -2]), (9, [-2, 2, -1.8232])]
+DIFF       bevel22.dtype0.cube4.r0.5
+            4 measured point(s) not found, e.g. [(0, (-2.0, -2.0, -1.75)), (2, (-1.75, 2.0, -2.0)), (8, (-1.75, -2.0, -2.0)), (9, (-2.0, 2.0, -1.75))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-1.6464, -2, -2]), (7, [-2, -2, -1.6464]), (8, [-1.6464, 2, -2]), (9, [-2, 2, -1.6464])]
+DIFF       bevel22.dtype0.cube4.r1
+            4 measured point(s) not found, e.g. [(0, (-2.0, -2.0, -1.5)), (2, (-1.5, 2.0, -2.0)), (8, (-1.5, -2.0, -2.0)), (9, (-2.0, 2.0, -1.5))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-1.2929, -2, -2]), (7, [-2, -2, -1.2929]), (8, [-1.2929, 2, -2]), (9, [-2, 2, -1.2929])]
+DIFF       bevel22.dtype0.cube8.r0.25
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.75)), (2, (-3.75, 4.0, -4.0)), (8, (-3.75, -4.0, -4.0)), (9, (-4.0, 4.0, -3.75))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-3.6464, -4, -4]), (7, [-4, -4, -3.6464]), (8, [-3.6464, 4, -4]), (9, [-4, 4, -3.6464])]
+DIFF       bevel22.dtype0.cube8.r0.5
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.5)), (2, (-3.5, 4.0, -4.0)), (8, (-3.5, -4.0, -4.0)), (9, (-4.0, 4.0, -3.5))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-3.2929, -4, -4]), (7, [-4, -4, -3.2929]), (8, [-3.2929, 4, -4]), (9, [-4, 4, -3.2929])]
+DIFF       bevel22.dtype0.cube8.r1
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.0)), (2, (-3.0, 4.0, -4.0)), (8, (-3.0, -4.0, -4.0)), (9, (-4.0, 4.0, -3.0))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-2.5858, -4, -4]), (7, [-4, -4, -2.5858]), (8, [-2.5858, 4, -4]), (9, [-4, 4, -2.5858])]
+MATCH      bevel22.dtype0.cyl.r0.25
+MATCH      bevel22.dtype0.cyl.r0.5
+MATCH      bevel22.dtype0.cyl.r1
+DIFF       bevel22.dtype0.grid16.r0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype0.grid16.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype0.grid16.r1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype0.grid8.r0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype0.grid8.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype0.grid8.r1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+MATCH      bevel22.dtype0.gridcell.r0.25
+MATCH      bevel22.dtype0.gridcell.r0.5
+MATCH      bevel22.dtype0.gridcell.r1
+DIFF       bevel22.dtype0.octa.r0.25
+            6 measured point(s) not found, e.g. [(0, (3.8557, 0.0, -0.1443)), (2, (0.0, 3.8557, 0.1443)), (6, (3.8557, 0.0, 0.1443)), (7, (3.8557, -0.1443, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(4, [3.8232, 0, 0.1768]), (5, [3.8232, 0, -0.1768]), (6, [3.8232, -0.1768, 0]), (7, [0, 3.8232, 0.1768])]
+DIFF       bevel22.dtype0.octa.r0.5
+            6 measured point(s) not found, e.g. [(0, (3.7113, 0.0, -0.2887)), (2, (0.0, 3.7113, 0.2887)), (6, (3.7113, 0.0, 0.2887)), (7, (3.7113, -0.2887, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(4, [3.6464, 0, 0.3536]), (5, [3.6464, 0, -0.3536]), (6, [3.6464, -0.3536, 0]), (7, [0, 3.6464, 0.3536])]
+DIFF       bevel22.dtype0.octa.r1
+            6 measured point(s) not found, e.g. [(0, (3.4226, 0.0, -0.5774)), (2, (0.0, 3.4226, 0.5774)), (6, (3.4226, 0.0, 0.5774)), (7, (3.4226, -0.5774, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(4, [3.2929, 0, 0.7071]), (5, [3.2929, 0, -0.7071]), (6, [3.2929, -0.7071, 0]), (7, [0, 3.2929, 0.7071])]
+DIFF       bevel22.dtype0.sphere.r0.25
+            1 measured point(s) not found, e.g. [(2, (-1.4856, -3.7045, 0.0))]
+            1 of our point(s) not in the measurement, e.g. [(59, [-1.4846, -3.7047, 0])]
+DIFF       bevel22.dtype0.sphere.r0.5
+            6 measured point(s) not found, e.g. [(2, (-1.4404, -3.7135, 0.0)), (9, (-1.1353, -3.6455, 1.1353)), (58, (-1.0185, -3.7135, 1.0185)), (59, (-0.9982, -3.6955, 1.1173))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-1.0171, -3.7139, 1.0171]), (57, [-1.1365, -3.6444, 1.1365]), (58, [-0.9964, -3.6955, 1.118]), (59, [-1.4384, -3.7139, 0])]
+DIFF       bevel22.dtype0.sphere.r1
+            6 measured point(s) not found, e.g. [(2, (-1.35, -3.7315, 0.0)), (9, (-1.1883, -3.5954, 1.1883)), (58, (-0.9546, -3.7315, 0.9546)), (59, (-0.9141, -3.6955, 1.1521))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-0.9518, -3.7322, 0.9518]), (57, [-1.1906, -3.5933, 1.1906]), (58, [-0.9104, -3.6955, 1.1536]), (59, [-1.3461, -3.7322, 0])]
+MATCH      bevel22.dtype1.cube16.r0.25
+MATCH      bevel22.dtype1.cube16.r0.5
+MATCH      bevel22.dtype1.cube16.r1
+MATCH      bevel22.dtype1.cube4.r0.25
+MATCH      bevel22.dtype1.cube4.r0.5
+MATCH      bevel22.dtype1.cube4.r1
+MATCH      bevel22.dtype1.cube8.r0.25
+MATCH      bevel22.dtype1.cube8.r0.5
+MATCH      bevel22.dtype1.cube8.r1
+MATCH      bevel22.dtype1.cyl.r0.25
+MATCH      bevel22.dtype1.cyl.r0.5
+MATCH      bevel22.dtype1.cyl.r1
+DIFF       bevel22.dtype1.grid16.r0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype1.grid16.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype1.grid16.r1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype1.grid8.r0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype1.grid8.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype1.grid8.r1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+MATCH      bevel22.dtype1.gridcell.r0.25
+MATCH      bevel22.dtype1.gridcell.r0.5
+MATCH      bevel22.dtype1.gridcell.r1
+MATCH      bevel22.dtype1.octa.r0.25
+MATCH      bevel22.dtype1.octa.r0.5
+MATCH      bevel22.dtype1.octa.r1
+MATCH      bevel22.dtype1.sphere.r0.25
+MATCH      bevel22.dtype1.sphere.r0.5
+MATCH      bevel22.dtype1.sphere.r1
+MATCH      bevel22.dtype2.cube16.r0.25
+DIFF       bevel22.dtype2.cube16.r0.5
+            4 measured point(s) not found, e.g. [(0, (-8.0, -8.0, -7.2929)), (2, (-7.2929, 8.0, -8.0)), (8, (-7.2929, -8.0, -8.0)), (9, (-8.0, 8.0, -7.2929))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-7, -8, -8]), (7, [-8, -8, -7]), (8, [-7, 8, -8]), (9, [-8, 8, -7])]
+DIFF       bevel22.dtype2.cube16.r1
+            4 measured point(s) not found, e.g. [(0, (-8.0, -8.0, -6.5858)), (2, (-6.5858, 8.0, -8.0)), (8, (-6.5858, -8.0, -8.0)), (9, (-8.0, 8.0, -6.5858))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-5.1716, -8, -8]), (7, [-8, -8, -5.1716]), (8, [-5.1716, 8, -8]), (9, [-8, 8, -5.1716])]
+DIFF       bevel22.dtype2.cube4.r0.25
+            4 measured point(s) not found, e.g. [(0, (-2.0, -2.0, -1.9116)), (2, (-1.9116, 2.0, -2.0)), (8, (-1.9116, -2.0, -2.0)), (9, (-2.0, 2.0, -1.9116))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-1.9558, -2, -2]), (7, [-2, -2, -1.9558]), (8, [-1.9558, 2, -2]), (9, [-2, 2, -1.9558])]
+DIFF       bevel22.dtype2.cube4.r0.5
+            4 measured point(s) not found, e.g. [(0, (-2.0, -2.0, -1.8232)), (2, (-1.8232, 2.0, -2.0)), (8, (-1.8232, -2.0, -2.0)), (9, (-2.0, 2.0, -1.8232))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-1.875, -2, -2]), (7, [-2, -2, -1.875]), (8, [-1.875, 2, -2]), (9, [-2, 2, -1.875])]
+MATCH      bevel22.dtype2.cube4.r1
+DIFF       bevel22.dtype2.cube8.r0.25
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.8232)), (2, (-3.8232, 4.0, -4.0)), (8, (-3.8232, -4.0, -4.0)), (9, (-4.0, 4.0, -3.8232))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-3.875, -4, -4]), (7, [-4, -4, -3.875]), (8, [-3.875, 4, -4]), (9, [-4, 4, -3.875])]
+MATCH      bevel22.dtype2.cube8.r0.5
+DIFF       bevel22.dtype2.cube8.r1
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 4.0, -4.0)), (8, (-3.2929, -4.0, -4.0)), (9, (-4.0, 4.0, -3.2929))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-3, -4, -4]), (7, [-4, -4, -3]), (8, [-3, 4, -4]), (9, [-4, 4, -3])]
+DIFF       bevel22.dtype2.cyl.r0.25
+            counts: measured 41 points 49 polygons, ours 46 / 51
+            1 measured point(s) not found, e.g. [(8, (0.0, -2.0, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(40, [-0.3523, -2, 0.3523]), (41, [-0.3548, -2, 0.3548]), (42, [-0.3519, -2, 0.3542]), (43, [-0.4982, -2, 0])]
+DIFF       bevel22.dtype2.cyl.r0.5
+            counts: measured 41 points 49 polygons, ours 46 / 51
+            1 measured point(s) not found, e.g. [(8, (0.0, -2.0, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(40, [-0.35, -2, 0.35]), (41, [-0.3571, -2, 0.3571]), (42, [-0.349, -2, 0.3555]), (43, [-0.495, -2, 0])]
+DIFF       bevel22.dtype2.cyl.r1
+            counts: measured 41 points 49 polygons, ours 46 / 51
+            1 measured point(s) not found, e.g. [(8, (0.0, -2.0, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(40, [-0.3436, -2, 0.3436]), (41, [-0.3635, -2, 0.3635]), (42, [-0.3406, -2, 0.3589]), (43, [-0.486, -2, 0])]
+DIFF       bevel22.dtype2.grid16.r0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype2.grid16.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype2.grid16.r1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype2.grid8.r0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype2.grid8.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype2.grid8.r1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.dtype2.gridcell.r0.25
+            8 measured point(s) not found, e.g. [(0, (-3.9922, 0.0, -3.9922)), (9, (-2.9922, 0.0, -4.0)), (10, (-2.9922, 0.0, -3.0)), (83, (-3.9922, 0.0, -3.0078))]
+            8 of our point(s) not in the measurement, e.g. [(80, [-3.9945, 0, -3.9945]), (81, [-3.9945, 0, -3.0055]), (82, [-4, 0, -2.9945]), (83, [-3.0055, 0, -3.0055])]
+MATCH      bevel22.dtype2.gridcell.r0.5
+DIFF       bevel22.dtype2.gridcell.r1
+            8 measured point(s) not found, e.g. [(0, (-3.9688, 0.0, -3.9688)), (9, (-2.9688, 0.0, -4.0)), (10, (-2.9688, 0.0, -3.0)), (83, (-3.9688, 0.0, -3.0312))]
+            8 of our point(s) not in the measurement, e.g. [(80, [-3.9558, 0, -3.9558]), (81, [-3.9558, 0, -3.0442]), (82, [-4, 0, -2.9558]), (83, [-3.0442, 0, -3.0442])]
+DIFF       bevel22.dtype2.octa.r0.25
+            6 measured point(s) not found, e.g. [(0, (3.875, 0.0, -0.125)), (2, (0.0, 3.875, 0.125)), (6, (3.875, 0.0, 0.125)), (7, (3.875, -0.125, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(4, [3.9393, 0, 0.0607]), (5, [3.9393, 0, -0.0607]), (6, [3.9393, -0.0607, 0]), (7, [0, 3.9393, 0.0607])]
+DIFF       bevel22.dtype2.octa.r0.5
+            6 measured point(s) not found, e.g. [(0, (3.75, 0.0, -0.25)), (2, (0.0, 3.75, 0.25)), (6, (3.75, 0.0, 0.25)), (7, (3.75, -0.25, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(4, [3.8284, 0, 0.1716]), (5, [3.8284, 0, -0.1716]), (6, [3.8284, -0.1716, 0]), (7, [0, 3.8284, 0.1716])]
+DIFF       bevel22.dtype2.octa.r1
+            6 measured point(s) not found, e.g. [(0, (3.5, 0.0, -0.5)), (2, (0.0, 3.5, 0.5)), (6, (3.5, 0.0, 0.5)), (7, (3.5, -0.5, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(4, [3.5145, 0, 0.4855]), (5, [3.5145, 0, -0.4855]), (6, [3.5145, -0.4855, 0]), (7, [0, 3.5145, 0.4855])]
+DIFF       bevel22.dtype2.sphere.r0.25
+            6 measured point(s) not found, e.g. [(2, (-1.4209, -3.7174, 0.0)), (9, (-1.1468, -3.6347, 1.1468)), (58, (-1.0047, -3.7174, 1.0047)), (59, (-0.98, -3.6955, 1.1248))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-1.0758, -3.6974, 1.0758]), (57, [-1.0879, -3.6903, 1.0879]), (58, [-1.0737, -3.6955, 1.086]), (59, [-1.5214, -3.6974, 0])]
+DIFF       bevel22.dtype2.sphere.r0.5
+            6 measured point(s) not found, e.g. [(2, (-1.311, -3.7392, 0.0)), (9, (-1.2112, -3.5738, 1.2112)), (58, (-0.927, -3.7392, 0.927)), (59, (-0.8777, -3.6955, 1.1672))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-1.0637, -3.7008, 1.0637]), (57, [-1.0979, -3.6809, 1.0979]), (58, [-1.0578, -3.6955, 1.0926]), (59, [-1.5043, -3.7008, 0])]
+DIFF       bevel22.dtype2.sphere.r1
+            6 measured point(s) not found, e.g. [(2, (-1.0912, -3.7829, 0.0)), (9, (-1.34, -3.4521, 1.34)), (58, (-0.7716, -3.7829, 0.7716)), (59, (-0.673, -3.6955, 1.252))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-1.0296, -3.7104, 1.0296]), (57, [-1.1262, -3.6542, 1.1262]), (58, [-1.0128, -3.6955, 1.1112]), (59, [-1.4561, -3.7104, 0])]
+DIFF       bevel22.junction.cell0.n1
+            counts: measured 101 points 81 polygons, ours 95 / 75
+            9 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (91, (-3.0437, 0.0, -3.0)), (92, (-3.9563, 0.0, -3.0)), (93, (-3.0, 0.0, -3.9563))]
+DIFF       bevel22.junction.cell0.n1.minangle90
+            counts: measured 101 points 81 polygons, ours 95 / 75
+            9 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (91, (-3.0437, 0.0, -3.0)), (92, (-3.9563, 0.0, -3.0)), (93, (-3.0, 0.0, -3.9563))]
+DIFF       bevel22.junction.cell0.n1.miter
+            counts: measured 97 points 78 polygons, ours 93 / 75
+            6 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (91, (-3.9563, 0.0, -3.0)), (92, (-3.0, 0.0, -3.9563)), (94, (-4.0, 0.0, -2.9812))]
+            2 of our point(s) not in the measurement, e.g. [(89, [-3.9688, 0, -3]), (91, [-3, 0, -3.9688])]
+DIFF       bevel22.junction.cell0.n1.notess
+            4 measured point(s) not found, e.g. [(91, (-3.0188, 0.0, -3.0)), (92, (-3.9812, 0.0, -3.0)), (93, (-3.0, 0.0, -3.9812)), (94, (-3.0, 0.0, -3.0188))]
+            4 of our point(s) not in the measurement, e.g. [(90, [-3.9688, 0, -3]), (91, [-3.0312, 0, -3]), (92, [-3, 0, -3.0312]), (93, [-3, 0, -3.9688])]
+DIFF       bevel22.junction.cell0.n1.param1
+            counts: measured 101 points 81 polygons, ours 95 / 75
+            9 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (91, (-3.0437, 0.0, -3.0)), (92, (-3.9563, 0.0, -3.0)), (93, (-3.0, 0.0, -3.9563))]
+DIFF       bevel22.junction.cell0.n2
+            counts: measured 117 points 97 polygons, ours 102 / 79
+            7 measured point(s) not found, e.g. [(93, (-3.0537, 0.0, -3.0227)), (94, (-3.0309, 0.0, -2.9773)), (95, (-3.9691, 0.0, -2.9773)), (96, (-3.9463, 0.0, -3.0227))]
+DIFF       bevel22.junction.cell10.n1
+            counts: measured 105 points 84 polygons, ours 97 / 76
+            11 measured point(s) not found, e.g. [(89, (-3.0, 0.0, -1.9563)), (90, (-3.0, 0.0, -1.0437)), (91, (-2.0437, 0.0, -1.0)), (92, (-2.9563, 0.0, -1.0))]
+DIFF       bevel22.junction.cell10.n1.minangle90
+            counts: measured 105 points 84 polygons, ours 97 / 76
+            11 measured point(s) not found, e.g. [(89, (-3.0, 0.0, -1.9563)), (90, (-3.0, 0.0, -1.0437)), (91, (-2.0437, 0.0, -1.0)), (92, (-2.9563, 0.0, -1.0))]
+DIFF       bevel22.junction.cell10.n1.miter
+            counts: measured 89 points 72 polygons, ours 89 / 76
+            polygons differ: measured-only [] ours-only [((-3.062, 0.0, -0.938), (-3.0, 0.0, -1.0), (-3.0, 0.0, -1.0), (-2.938, 0.0, -1.062)), ((-3.062, 0.0, -2.062), (-3.0, 0.0, -2.0), (-3.0, 0.0, -2.0), (-2.938, 0.0, -1.938))]
+DIFF       bevel22.junction.cell10.n1.notess
+            8 measured point(s) not found, e.g. [(89, (-3.0, 0.0, -1.9812)), (90, (-3.0, 0.0, -1.0188)), (91, (-2.0188, 0.0, -1.0)), (92, (-2.9812, 0.0, -1.0))]
+            8 of our point(s) not in the measurement, e.g. [(89, [-3, 0, -1.0312]), (90, [-3, 0, -1.9688]), (91, [-2.9688, 0, -2]), (92, [-2.0312, 0, -2])]
+DIFF       bevel22.junction.cell10.n1.param1
+            counts: measured 105 points 84 polygons, ours 97 / 76
+            11 measured point(s) not found, e.g. [(89, (-3.0, 0.0, -1.9563)), (90, (-3.0, 0.0, -1.0437)), (91, (-2.0437, 0.0, -1.0)), (92, (-2.9563, 0.0, -1.0))]
+DIFF       bevel22.junction.cell10.n2
+            counts: measured 125 points 104 polygons, ours 105 / 80
+            11 measured point(s) not found, e.g. [(89, (-3.0227, 0.0, -1.9691)), (90, (-2.9773, 0.0, -1.9463)), (91, (-2.9773, 0.0, -1.0537)), (92, (-3.0227, 0.0, -1.0309))]
+DIFF       bevel22.junction.cells01.n1
+            counts: measured 105 points 85 polygons, ours 99 / 79
+            5 measured point(s) not found, e.g. [(81, (-3.0093, 0.0, -2.0093)), (93, (-3.0, 0.0, -3.9563)), (97, (-3.0437, 0.0, -2.0)), (98, (-3.9563, 0.0, -2.0))]
+DIFF       bevel22.junction.cells01.n1.minangle90
+            counts: measured 105 points 85 polygons, ours 99 / 79
+            5 measured point(s) not found, e.g. [(81, (-3.0093, 0.0, -2.0093)), (93, (-3.0, 0.0, -3.9563)), (97, (-3.0437, 0.0, -2.0)), (98, (-3.9563, 0.0, -2.0))]
+DIFF       bevel22.junction.cells01.n1.miter
+            counts: measured 101 points 82 polygons, ours 97 / 79
+            5 measured point(s) not found, e.g. [(81, (-3.974, 0.0, -2.0052)), (92, (-3.0, 0.0, -3.9563)), (97, (-3.9563, 0.0, -2.0)), (98, (-2.9812, 0.0, -4.0))]
+DIFF       bevel22.junction.cells01.n1.notess
+            4 measured point(s) not found, e.g. [(81, (-3.0, 0.0, -2.0188)), (93, (-3.0, 0.0, -3.9812)), (97, (-3.0188, 0.0, -2.0)), (98, (-3.9812, 0.0, -2.0))]
+            4 of our point(s) not in the measurement, e.g. [(93, [-3, 0, -3.9688]), (96, [-3.9688, 0, -2]), (97, [-3.0312, 0, -2]), (98, [-3, 0, -2.0312])]
+DIFF       bevel22.junction.cells01.n1.param1
+            counts: measured 105 points 85 polygons, ours 99 / 79
+            5 measured point(s) not found, e.g. [(81, (-3.0093, 0.0, -2.0093)), (93, (-3.0, 0.0, -3.9563)), (97, (-3.0437, 0.0, -2.0)), (98, (-3.9563, 0.0, -2.0))]
+DIFF       bevel22.junction.cells01.n2
+            counts: measured 123 points 103 polygons, ours 108 / 85
+            5 measured point(s) not found, e.g. [(81, (-3.0026, 0.0, -1.98)), (95, (-3.0227, 0.0, -3.9463)), (96, (-2.9773, 0.0, -3.9691)), (97, (-3.0227, 0.0, -3.0))]
+DIFF       bevel22.junction.cellsL.n1
+            counts: measured 121 points 98 polygons, ours 109 / 86
+            4 measured point(s) not found, e.g. [(95, (-3.0, 0.0, -1.9563)), (97, (-2.0, 0.0, -1.9563)), (98, (-2.0, 0.0, -1.0437)), (99, (-2.0437, 0.0, -2.0))]
+DIFF       bevel22.junction.cellsL.n1.minangle90
+            counts: measured 121 points 98 polygons, ours 109 / 86
+            4 measured point(s) not found, e.g. [(95, (-3.0, 0.0, -1.9563)), (97, (-2.0, 0.0, -1.9563)), (98, (-2.0, 0.0, -1.0437)), (99, (-2.0437, 0.0, -2.0))]
+DIFF       bevel22.junction.cellsL.n1.miter
+            counts: measured 97 points 80 polygons, ours 97 / 86
+            polygons differ: measured-only [] ours-only [((-3.062, 0.0, -2.062), (-3.0, 0.0, -2.0), (-3.0, 0.0, -2.0), (-2.938, 0.0, -1.938)), ((-3.062, 0.0, 0.062), (-3.0, 0.0, 0.0), (-3.0, 0.0, 0.0), (-2.938, 0.0, -0.062))]
+DIFF       bevel22.junction.cellsL.n1.notess
+            4 measured point(s) not found, e.g. [(95, (-3.0, 0.0, -1.9812)), (97, (-2.0, 0.0, -1.9812)), (98, (-2.0, 0.0, -1.0188)), (99, (-2.0188, 0.0, -2.0))]
+DIFF       bevel22.junction.cellsL.n1.param1
+            counts: measured 121 points 98 polygons, ours 109 / 86
+            4 measured point(s) not found, e.g. [(95, (-3.0, 0.0, -1.9563)), (97, (-2.0, 0.0, -1.9563)), (98, (-2.0, 0.0, -1.0437)), (99, (-2.0437, 0.0, -2.0))]
+DIFF       bevel22.junction.cellsL.n2
+            counts: measured 153 points 130 polygons, ours 123 / 94
+            5 measured point(s) not found, e.g. [(95, (-3.0227, 0.0, -1.9691)), (96, (-2.9773, 0.0, -1.9463)), (97, (-3.0227, 0.0, -1.0)), (98, (-2.9773, 0.0, -1.0))]
+DIFF       bevel22.junction.cubeedges01.n1
+            counts: measured 14 points 10 polygons, ours 12 / 8
+            11 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 3.2929, -4.0)), (3, (4.0, 3.2929, -4.0)), (5, (4.0, -4.0, 4.0))]
+            9 of our point(s) not in the measurement, e.g. [(0, [-4, -4, -4]), (2, [-4, 4, -4]), (3, [4, 4, -4]), (6, [nan, nan, nan])]
+DIFF       bevel22.junction.cylpoly.n1
+            counts: measured 68 points 67 polygons, ours 58 / 57
+            16 measured point(s) not found, e.g. [(52, (-0.4915, -2.0, 0.0205)), (53, (-0.362, -2.0, 0.3331)), (54, (-0.0466, -2.0, 0.0)), (55, (-0.4705, -2.0, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(52, [-0.3596, -2, 0.3389]), (53, [-0.4939, -2, 0.0146]), (54, [-0.4721, -2, 0]), (55, [-0.0499, -2, 0])]
+DIFF       bevel22.junction.edges01.n1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.junction.edges01.n1.minangle90
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.junction.edges01.n1.miter
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.junction.edges01.n1.notess
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.junction.edges01.n1.param1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.junction.edges01.n2
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.junction.spherepoly.n1
+            counts: measured 84 points 83 polygons, ours 74 / 73
+            16 measured point(s) not found, e.g. [(68, (-1.4993, -3.685, 0.0639)), (69, (-1.1053, -3.685, 1.015)), (70, (-0.1448, -3.9667, 0.0)), (71, (-1.4394, -3.7092, 0.0001))]
+            6 of our point(s) not in the measurement, e.g. [(68, [-1.0901, -3.685, 1.0515]), (69, [-1.5144, -3.685, 0.0273]), (70, [-1.4785, -3.7014, 0.0]), (71, [-0.0933, -3.9769, 0.0])]
+MATCH      bevel22.miter.cell0
+MATCH      bevel22.miter.cell0.minangle90
+MATCH      bevel22.miter.cell10
+MATCH      bevel22.miter.cell10.minangle90
+MATCH      bevel22.miter.cells01
+MATCH      bevel22.miter.cells01.minangle90
+MATCH      bevel22.miter.cellsL
+MATCH      bevel22.miter.cellsL.minangle90
+DIFF       bevel22.miter.cubeedges01
+            counts: measured 11 points 8 polygons, ours 10 / 7
+            8 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 3.2929, -4.0)), (3, (4.0, 3.2929, -4.0)), (5, (4.0, -4.0, 4.0))]
+            7 of our point(s) not in the measurement, e.g. [(0, [-4, -4, -4]), (2, [-4, 4, -4]), (3, [4, 4, -4]), (6, [nan, nan, nan])]
+MATCH      bevel22.miter.cylpoly
+DIFF       bevel22.miter.edges01
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.miter.edges01.minangle90
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.miter.spherepoly
+            6 measured point(s) not found, e.g. [(0, (0.2208, -4.0364, -0.0915)), (2, (-1.6557, -3.6515, -0.0924)), (9, (-1.0507, -3.7151, 0.9209)), (58, (-1.1054, -3.6515, 1.2361))]
+            6 of our point(s) not in the measurement, e.g. [(55, [-1.0506, -3.715, 0.9222]), (56, [-1.1201, -3.6742, 1.2502]), (57, [-1.395, -3.715, 0.0908]), (58, [-1.6761, -3.6742, -0.092])]
+DIFF       bevel22.round.cubeedge.n1
+            counts: measured 12 points 8 polygons, ours 10 / 7
+            7 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 4.0, -4.0)), (6, (-4.0, 4.0, 4.0)), (8, (-3.2929, -4.0, -4.0))]
+            5 of our point(s) not in the measurement, e.g. [(0, [-4, -4, -4]), (2, [-4, 4, -4]), (7, [nan, nan, nan]), (8, [nan, nan, nan])]
+MATCH      bevel22.round.cubeedge.n1.center0.5
+MATCH      bevel22.round.cubeedge.n1.dtype2
+MATCH      bevel22.round.cubeedge.n1.ratio0.25
+DIFF       bevel22.round.cubeedge.n2
+            counts: measured 14 points 9 polygons, ours 10 / 7
+            9 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 4.0, -4.0)), (6, (-4.0, 4.0, 4.0)), (8, (-3.2929, -4.0, -4.0))]
+            5 of our point(s) not in the measurement, e.g. [(0, [-4, -4, -4]), (2, [-4, 4, -4]), (7, [nan, nan, nan]), (8, [nan, nan, nan])]
+DIFF       bevel22.round.cubeedge.n2.extra-1
+            4 measured point(s) not found, e.g. [(10, (-3.775, 4.0, -3.5179)), (11, (-3.5179, 4.0, -3.775)), (12, (-3.5179, -4.0, -3.775)), (13, (-3.775, -4.0, -3.5179))]
+            4 of our point(s) not in the measurement, e.g. [(10, [-3.6429, -4.0, -3.9]), (11, [-3.9, -4, -3.6429]), (12, [-3.6429, 4.0, -3.9]), (13, [-3.9, 4, -3.6429])]
+DIFF       bevel22.round.cubeedge.n2.extra0.5
+            4 measured point(s) not found, e.g. [(10, (-3.9625, 4.0, -3.7054)), (11, (-3.7054, 4.0, -3.9625)), (12, (-3.7054, -4.0, -3.9625)), (13, (-3.9625, -4.0, -3.7054))]
+            4 of our point(s) not in the measurement, e.g. [(10, [-3.6429, -4.0, -3.9]), (11, [-3.9, -4, -3.6429]), (12, [-3.6429, 4.0, -3.9]), (13, [-3.9, 4, -3.6429])]
+DIFF       bevel22.round.cubeedge.n2.extra0.5.tangent
+            counts: measured 14 points 9 polygons, ours 10 / 7
+            9 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 4.0, -4.0)), (6, (-4.0, 4.0, 4.0)), (8, (-3.2929, -4.0, -4.0))]
+            5 of our point(s) not in the measurement, e.g. [(0, [-4, -4, -4]), (2, [-4, 4, -4]), (7, [nan, nan, nan]), (8, [nan, nan, nan])]
+MATCH      bevel22.round.cubeedge.n2.sharp0
+MATCH      bevel22.round.cubeedge.n2.sharp0.5
+MATCH      bevel22.round.cubeedge.n2.sharp2
+DIFF       bevel22.round.cubeedge.n3
+            counts: measured 16 points 10 polygons, ours 10 / 7
+            11 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.2929)), (2, (-3.2929, 4.0, -4.0)), (6, (-4.0, 4.0, 4.0)), (8, (-3.2929, -4.0, -4.0))]
+            5 of our point(s) not in the measurement, e.g. [(0, [-4, -4, -4]), (2, [-4, 4, -4]), (7, [nan, nan, nan]), (8, [nan, nan, nan])]
+MATCH      bevel22.round.cubepoly.n1
+MATCH      bevel22.round.cubepoly.n1.center0.5
+MATCH      bevel22.round.cubepoly.n1.dtype2
+MATCH      bevel22.round.cubepoly.n1.ratio0.25
+MATCH      bevel22.round.cubepoly.n2
+DIFF       bevel22.round.cubepoly.n2.extra-1
+            8 measured point(s) not found, e.g. [(12, (-3.775, 3.775, -3.5179)), (13, (-3.5179, 3.5179, -3.775)), (14, (-3.5179, -3.5179, -3.775)), (15, (-3.775, -3.775, -3.5179))]
+            8 of our point(s) not in the measurement, e.g. [(12, [-3.6429, -3.6429, -3.9]), (13, [-3.9, -3.9, -3.6429]), (14, [-3.6429, 3.6429, -3.9]), (15, [-3.9, 3.9, -3.6429])]
+DIFF       bevel22.round.cubepoly.n2.extra0.5
+            8 measured point(s) not found, e.g. [(12, (-3.9625, 3.9625, -3.7054)), (13, (-3.7054, 3.7054, -3.9625)), (14, (-3.7054, -3.7054, -3.9625)), (15, (-3.9625, -3.9625, -3.7054))]
+            8 of our point(s) not in the measurement, e.g. [(12, [-3.6429, -3.6429, -3.9]), (13, [-3.9, -3.9, -3.6429]), (14, [-3.6429, 3.6429, -3.9]), (15, [-3.9, 3.9, -3.6429])]
+DIFF       bevel22.round.cubepoly.n2.extra0.5.tangent
+            8 measured point(s) not found, e.g. [(12, (-3.9521, 3.9521, -3.695)), (13, (-3.695, 3.695, -3.9521)), (14, (-3.695, -3.695, -3.9521)), (15, (-3.9521, -3.9521, -3.695))]
+            8 of our point(s) not in the measurement, e.g. [(12, [-3.6429, -3.6429, -3.9]), (13, [-3.9, -3.9, -3.6429]), (14, [-3.6429, 3.6429, -3.9]), (15, [-3.9, 3.9, -3.6429])]
+MATCH      bevel22.round.cubepoly.n2.sharp0
+MATCH      bevel22.round.cubepoly.n2.sharp0.5
+MATCH      bevel22.round.cubepoly.n2.sharp2
+MATCH      bevel22.round.cubepoly.n3
+DIFF       bevel22.round.cyledge.n1
+            counts: measured 48 points 52 polygons, ours 45 / 49
+            7 measured point(s) not found, e.g. [(2, (-0.4701, -2.0, 0.0)), (7, (-0.3747, -2.0, 0.3747)), (40, (-0.7071, 2.0, -0.7071)), (42, (-0.3324, -2.0, 0.3324))]
+            4 of our point(s) not in the measurement, e.g. [(41, [nan, nan, nan]), (42, [nan, nan, nan]), (43, [nan, nan, nan]), (44, [nan, nan, nan])]
+DIFF       bevel22.round.cyledge.n1.center0.5
+            2 measured point(s) not found, e.g. [(46, (-0.509, -2.0, 0.0)), (47, (-0.3599, -2.0, 0.3599))]
+            2 of our point(s) not in the measurement, e.g. [(46, [-0.3641, -2, 0.3641]), (47, [-0.5149, -2, 0])]
+DIFF       bevel22.round.cyledge.n1.dtype2
+            counts: measured 43 points 50 polygons, ours 48 / 52
+            1 measured point(s) not found, e.g. [(42, (0.0, -2.0, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(40, [-0.35, -2, 0.35]), (41, [-0.3571, -2, 0.3571]), (42, [-0.349, -2, 0.3555]), (43, [-0.495, -2, 0])]
+MATCH      bevel22.round.cyledge.n1.ratio0.25
+DIFF       bevel22.round.cyledge.n2
+            counts: measured 50 points 53 polygons, ours 45 / 49
+            11 measured point(s) not found, e.g. [(2, (-0.4701, -2.0, 0.0)), (7, (-0.3747, -2.0, 0.3747)), (40, (-0.7071, 2.0, -0.7071)), (42, (-0.3324, -2.0, 0.3324))]
+            6 of our point(s) not in the measurement, e.g. [(2, [-0.5, -2, 0]), (7, [-0.3536, -2, 0.3536]), (41, [nan, nan, nan]), (42, [nan, nan, nan])]
+MATCH      bevel22.round.cyledge.n2.extra-1
+MATCH      bevel22.round.cyledge.n2.extra0.5
+DIFF       bevel22.round.cyledge.n2.extra0.5.tangent
+            counts: measured 50 points 53 polygons, ours 45 / 49
+            11 measured point(s) not found, e.g. [(2, (-0.4701, -2.0, 0.0)), (7, (-0.3747, -2.0, 0.3747)), (40, (-0.7071, 2.0, -0.7071)), (42, (-0.3324, -2.0, 0.3324))]
+            6 of our point(s) not in the measurement, e.g. [(2, [-0.5, -2, 0]), (7, [-0.3536, -2, 0.3536]), (41, [nan, nan, nan]), (42, [nan, nan, nan])]
+DIFF       bevel22.round.cyledge.n2.sharp0
+            4 measured point(s) not found, e.g. [(46, (-0.4856, -2.0, 0.0)), (47, (-0.5144, -2.0, 0.0)), (48, (-0.3637, -2.0, 0.3637)), (49, (-0.3434, -2.0, 0.3434))]
+            4 of our point(s) not in the measurement, e.g. [(46, [-0.3465, -2, 0.3465]), (47, [-0.3606, -2, 0.3606]), (48, [-0.49, -2, 0]), (49, [-0.51, -2, 0])]
+DIFF       bevel22.round.cyledge.n2.sharp0.5
+            4 measured point(s) not found, e.g. [(46, (-0.4874, -2.0, 0.0)), (47, (-0.5126, -2.0, 0.0)), (48, (-0.3625, -2.0, 0.3625)), (49, (-0.3446, -2.0, 0.3446))]
+            4 of our point(s) not in the measurement, e.g. [(46, [-0.3465, -2, 0.3465]), (47, [-0.3606, -2, 0.3606]), (48, [-0.49, -2, 0]), (49, [-0.51, -2, 0])]
+DIFF       bevel22.round.cyledge.n2.sharp2
+            4 measured point(s) not found, e.g. [(46, (-0.4927, -2.0, 0.0)), (47, (-0.5073, -2.0, 0.0)), (48, (-0.3587, -2.0, 0.3587)), (49, (-0.3484, -2.0, 0.3484))]
+            4 of our point(s) not in the measurement, e.g. [(46, [-0.3465, -2, 0.3465]), (47, [-0.3606, -2, 0.3606]), (48, [-0.49, -2, 0]), (49, [-0.51, -2, 0])]
+DIFF       bevel22.round.cyledge.n3
+            counts: measured 52 points 54 polygons, ours 45 / 49
+            11 measured point(s) not found, e.g. [(2, (-0.4701, -2.0, 0.0)), (7, (-0.3747, -2.0, 0.3747)), (40, (-0.7071, 2.0, -0.7071)), (42, (-0.3324, -2.0, 0.3324))]
+            4 of our point(s) not in the measurement, e.g. [(41, [nan, nan, nan]), (42, [nan, nan, nan]), (43, [nan, nan, nan]), (44, [nan, nan, nan])]
+DIFF       bevel22.round.gridedge.n1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n1.center0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n1.dtype2
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n1.ratio0.25
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2.extra-1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2.extra0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2.extra0.5.tangent
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2.sharp0
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2.sharp0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n2.sharp2
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.gridedge.n3
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.round.octaedge.n1
+            counts: measured 12 points 12 polygons, ours 9 / 9
+            9 measured point(s) not found, e.g. [(0, (3.6464, 0.0, -0.3536)), (2, (0.0, 3.6464, 0.3536)), (4, (0.0, 0.0, 4.0)), (6, (3.6464, 0.0, 0.3536))]
+            6 of our point(s) not in the measurement, e.g. [(0, [4, 0, 0]), (2, [0, 4, 0]), (5, [nan, nan, nan]), (6, [nan, nan, nan])]
+MATCH      bevel22.round.octaedge.n1.center0.5
+DIFF       bevel22.round.octaedge.n1.dtype2
+            8 measured point(s) not found, e.g. [(0, (3.75, 0.0, -0.25)), (2, (0.0, 3.75, 0.25)), (6, (3.75, 0.0, 0.25)), (7, (3.75, -0.25, 0.0))]
+            8 of our point(s) not in the measurement, e.g. [(4, [3.8284, 0, 0.1716]), (5, [3.8284, 0, -0.1716]), (6, [3.8284, -0.1716, 0]), (7, [0, 3.8284, 0.1716])]
+MATCH      bevel22.round.octaedge.n1.ratio0.25
+DIFF       bevel22.round.octaedge.n2
+            counts: measured 14 points 13 polygons, ours 9 / 9
+            11 measured point(s) not found, e.g. [(0, (3.6464, 0.0, -0.3536)), (2, (0.0, 3.6464, 0.3536)), (4, (0.0, 0.0, 4.0)), (6, (3.6464, 0.0, 0.3536))]
+            6 of our point(s) not in the measurement, e.g. [(0, [4, 0, 0]), (2, [0, 4, 0]), (5, [nan, nan, nan]), (6, [nan, nan, nan])]
+DIFF       bevel22.round.octaedge.n2.extra-1
+            4 measured point(s) not found, e.g. [(10, (0.0, 3.6464, 0.1286)), (11, (0.0, 3.6464, -0.1286)), (12, (3.6464, 0.0, -0.1286)), (13, (3.6464, 0.0, 0.1286))]
+            4 of our point(s) not in the measurement, e.g. [(10, [3.7715, 0, 0.1286]), (11, [3.7715, 0, -0.1286]), (12, [0, 3.7715, 0.1286]), (13, [0, 3.7715, -0.1286])]
+DIFF       bevel22.round.octaedge.n2.extra0.5
+            4 measured point(s) not found, e.g. [(10, (0.0, 3.8339, 0.1286)), (11, (0.0, 3.8339, -0.1286)), (12, (3.8339, 0.0, -0.1286)), (13, (3.8339, 0.0, 0.1286))]
+            4 of our point(s) not in the measurement, e.g. [(10, [3.7715, 0, 0.1286]), (11, [3.7715, 0, -0.1286]), (12, [0, 3.7715, 0.1286]), (13, [0, 3.7715, -0.1286])]
+DIFF       bevel22.round.octaedge.n2.extra0.5.tangent
+            counts: measured 14 points 13 polygons, ours 9 / 9
+            11 measured point(s) not found, e.g. [(0, (3.6464, 0.0, -0.3536)), (2, (0.0, 3.6464, 0.3536)), (4, (0.0, 0.0, 4.0)), (6, (3.6464, 0.0, 0.3536))]
+            6 of our point(s) not in the measurement, e.g. [(0, [4, 0, 0]), (2, [0, 4, 0]), (5, [nan, nan, nan]), (6, [nan, nan, nan])]
+MATCH      bevel22.round.octaedge.n2.sharp0
+MATCH      bevel22.round.octaedge.n2.sharp0.5
+MATCH      bevel22.round.octaedge.n2.sharp2
+DIFF       bevel22.round.octaedge.n3
+            counts: measured 16 points 14 polygons, ours 9 / 9
+            13 measured point(s) not found, e.g. [(0, (3.6464, 0.0, -0.3536)), (2, (0.0, 3.6464, 0.3536)), (4, (0.0, 0.0, 4.0)), (6, (3.6464, 0.0, 0.3536))]
+            6 of our point(s) not in the measurement, e.g. [(0, [4, 0, 0]), (2, [0, 4, 0]), (5, [nan, nan, nan]), (6, [nan, nan, nan])]
+DIFF       bevel22.round.octapoly.n1
+            counts: measured 24 points 23 polygons, ours 18 / 17
+            12 measured point(s) not found, e.g. [(12, (0.2471, 3.54, 0.0)), (13, (3.54, 0.2471, 0.0)), (14, (0.0, 0.2471, 3.54)), (15, (0.0, 3.54, 0.2471))]
+            6 of our point(s) not in the measurement, e.g. [(12, [3.6806, 0.1065, 0]), (13, [0.1065, 3.6806, 0]), (14, [0, 3.6806, 0.1065]), (15, [0, 0.1065, 3.6806])]
+DIFF       bevel22.round.octapoly.n1.center0.5
+            counts: measured 24 points 23 polygons, ours 18 / 17
+            12 measured point(s) not found, e.g. [(12, (0.3494, 3.4498, 0.1004)), (13, (3.4498, 0.3494, 0.1004)), (14, (0.1004, 0.3494, 3.4498)), (15, (0.1004, 3.4498, 0.3494))]
+            6 of our point(s) not in the measurement, e.g. [(12, [3.6487, 0.1506, 0.1004]), (13, [0.1506, 3.6487, 0.1004]), (14, [0.1004, 3.6487, 0.1506]), (15, [0.1004, 0.1506, 3.6487])]
+DIFF       bevel22.round.octapoly.n1.dtype2
+            counts: measured 24 points 23 polygons, ours 18 / 17
+            21 measured point(s) not found, e.g. [(0, (3.5, 0.25, 0.25)), (2, (-0.25, 3.75, 0.0)), (4, (0.25, 0.25, 3.5)), (6, (3.75, 0.0, -0.25))]
+            15 of our point(s) not in the measurement, e.g. [(3, [3.6567, 0.1716, 0.1716]), (4, [3.8284, 0, -0.1716]), (5, [3.8284, -0.1716, 0]), (6, [0.1716, 3.6567, 0.1716])]
+DIFF       bevel22.round.octapoly.n1.ratio0.25
+            counts: measured 24 points 23 polygons, ours 18 / 17
+            12 measured point(s) not found, e.g. [(12, (0.1235, 3.77, 0.0)), (13, (3.77, 0.1235, 0.0)), (14, (0.0, 0.1235, 3.77)), (15, (0.0, 3.77, 0.1235))]
+            6 of our point(s) not in the measurement, e.g. [(12, [3.8403, 0.0532, 0]), (13, [0.0532, 3.8403, 0]), (14, [0, 3.8403, 0.0532]), (15, [0, 0.0532, 3.8403])]
+DIFF       bevel22.round.octapoly.n2
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3036, 3.4679, 0.1286)), (13, (0.175, 3.5965, -0.1286)), (14, (3.5965, 0.175, -0.1286)), (15, (3.4679, 0.3036, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.5929, 0.1785, 0.1286]), (13, [3.7215, 0.05, -0.1286]), (14, [0.1785, 3.5929, 0.1286]), (15, [0.05, 3.7215, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.extra-1
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.2411, 3.4054, 0.1286)), (13, (0.1125, 3.534, -0.1286)), (14, (3.534, 0.1125, -0.1286)), (15, (3.4054, 0.2411, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.5929, 0.1785, 0.1286]), (13, [3.7215, 0.05, -0.1286]), (14, [0.1785, 3.5929, 0.1286]), (15, [0.05, 3.7215, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.extra0.5
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3348, 3.4991, 0.1286)), (13, (0.2062, 3.6277, -0.1286)), (14, (3.6277, 0.2062, -0.1286)), (15, (3.4991, 0.3348, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.5929, 0.1785, 0.1286]), (13, [3.7215, 0.05, -0.1286]), (14, [0.1785, 3.5929, 0.1286]), (15, [0.05, 3.7215, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.extra0.5.tangent
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3296, 3.4939, 0.1286)), (13, (0.201, 3.6225, -0.1286)), (14, (3.6225, 0.201, -0.1286)), (15, (3.4939, 0.3296, 0.1286))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.5929, 0.1785, 0.1286]), (13, [3.7215, 0.05, -0.1286]), (14, [0.1785, 3.5929, 0.1286]), (15, [0.05, 3.7215, -0.1286])]
+DIFF       bevel22.round.octapoly.n2.sharp0
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            15 measured point(s) not found, e.g. [(24, (3.6464, -0.2619, -0.0917)), (25, (3.6464, -0.0917, -0.2619)), (26, (3.4568, 0.1174, 0.1174)), (27, (3.613, -0.1489, -0.017))]
+DIFF       bevel22.round.octapoly.n2.sharp0.5
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.2827, 3.4262, 0.1494)), (13, (0.1333, 3.5756, -0.1494)), (14, (3.5756, 0.1333, -0.1494)), (15, (3.4262, 0.2827, 0.1494))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.4887, 0.2202, 0.1494]), (13, [3.6381, 0.0708, -0.1494]), (14, [0.2202, 3.4887, 0.1494]), (15, [0.0708, 3.6381, -0.1494])]
+DIFF       bevel22.round.octapoly.n2.sharp2
+            counts: measured 39 points 38 polygons, ours 24 / 20
+            27 measured point(s) not found, e.g. [(12, (0.3452, 3.5512, 0.0869)), (13, (0.2583, 3.6381, -0.0869)), (14, (3.6381, 0.2583, -0.0869)), (15, (3.5512, 0.3452, 0.0869))]
+            12 of our point(s) not in the measurement, e.g. [(12, [3.8013, 0.0952, 0.0869]), (13, [3.8882, 0.0083, -0.0869]), (14, [0.0952, 3.8013, 0.0869]), (15, [0.0083, 3.8882, -0.0869])]
+DIFF       bevel22.round.octapoly.n3
+            counts: measured 60 points 56 polygons, ours 30 / 23
+            48 measured point(s) not found, e.g. [(12, (0.3247, 3.4272, 0.1903)), (13, (0.2471, 3.54, 0.0)), (14, (0.1343, 3.6176, -0.1903)), (15, (3.6176, 0.1343, -0.1903))]
+            18 of our point(s) not in the measurement, e.g. [(12, [3.5327, 0.2192, 0.1903]), (13, [3.6806, 0.1065, 0]), (14, [3.7231, 0.0289, -0.1903]), (15, [0.2192, 3.5327, 0.1903])]
+DIFF       bevel22.round.sphereedge.n1
+            counts: measured 64 points 68 polygons, ours 61 / 65
+            9 measured point(s) not found, e.g. [(2, (-1.4384, -3.7139, 0.0)), (9, (-1.1365, -3.6444, 1.1365)), (56, (-2.0, 2.8284, -2.0)), (58, (-1.0171, -3.7139, 1.0171))]
+            6 of our point(s) not in the measurement, e.g. [(2, [-1.5307, -3.6955, 0]), (9, [-1.0824, -3.6955, 1.0824]), (57, [nan, nan, nan]), (58, [nan, nan, nan])]
+MATCH      bevel22.round.sphereedge.n1.center0.5
+DIFF       bevel22.round.sphereedge.n1.dtype2
+            8 measured point(s) not found, e.g. [(2, (-1.311, -3.7392, 0.0)), (9, (-1.2112, -3.5738, 1.2112)), (58, (-0.927, -3.7392, 0.927)), (59, (-0.8777, -3.6955, 1.1672))]
+            8 of our point(s) not in the measurement, e.g. [(56, [-1.0637, -3.7008, 1.0637]), (57, [-1.0979, -3.6809, 1.0979]), (58, [-1.0578, -3.6955, 1.0926]), (59, [-1.5043, -3.7008, 0])]
+MATCH      bevel22.round.sphereedge.n1.ratio0.25
+DIFF       bevel22.round.sphereedge.n2
+            counts: measured 66 points 69 polygons, ours 61 / 65
+            11 measured point(s) not found, e.g. [(2, (-1.4384, -3.7139, 0.0)), (9, (-1.1365, -3.6444, 1.1365)), (56, (-2.0, 2.8284, -2.0)), (58, (-1.0171, -3.7139, 1.0171))]
+            6 of our point(s) not in the measurement, e.g. [(2, [-1.5307, -3.6955, 0]), (9, [-1.0824, -3.6955, 1.0824]), (57, [nan, nan, nan]), (58, [nan, nan, nan])]
+DIFF       bevel22.round.sphereedge.n2.extra-1
+            4 measured point(s) not found, e.g. [(62, (-1.4921, -3.6918, 0.0)), (63, (-1.5535, -3.6665, 0.0)), (64, (-1.0985, -3.6665, 1.0985)), (65, (-1.0551, -3.6918, 1.0551))]
+            4 of our point(s) not in the measurement, e.g. [(62, [-1.0571, -3.6976, 1.0571]), (63, [-1.1005, -3.6723, 1.1005]), (64, [-1.4949, -3.6976, 0]), (65, [-1.5563, -3.6723, 0])]
+DIFF       bevel22.round.sphereedge.n2.extra0.5
+            4 measured point(s) not found, e.g. [(62, (-1.4963, -3.7005, 0.0)), (63, (-1.5577, -3.6752, 0.0)), (64, (-1.1015, -3.6752, 1.1015)), (65, (-1.0581, -3.7005, 1.0581))]
+            4 of our point(s) not in the measurement, e.g. [(62, [-1.0571, -3.6976, 1.0571]), (63, [-1.1005, -3.6723, 1.1005]), (64, [-1.4949, -3.6976, 0]), (65, [-1.5563, -3.6723, 0])]
+DIFF       bevel22.round.sphereedge.n2.extra0.5.tangent
+            counts: measured 66 points 69 polygons, ours 61 / 65
+            11 measured point(s) not found, e.g. [(2, (-1.4384, -3.7139, 0.0)), (9, (-1.1365, -3.6444, 1.1365)), (56, (-2.0, 2.8284, -2.0)), (58, (-1.0171, -3.7139, 1.0171))]
+            6 of our point(s) not in the measurement, e.g. [(2, [-1.5307, -3.6955, 0]), (9, [-1.0824, -3.6955, 1.0824]), (57, [nan, nan, nan]), (58, [nan, nan, nan])]
+MATCH      bevel22.round.sphereedge.n2.sharp0
+MATCH      bevel22.round.sphereedge.n2.sharp0.5
+MATCH      bevel22.round.sphereedge.n2.sharp2
+DIFF       bevel22.round.sphereedge.n3
+            counts: measured 68 points 70 polygons, ours 61 / 65
+            13 measured point(s) not found, e.g. [(2, (-1.4384, -3.7139, 0.0)), (9, (-1.1365, -3.6444, 1.1365)), (56, (-2.0, 2.8284, -2.0)), (58, (-1.0171, -3.7139, 1.0171))]
+            6 of our point(s) not in the measurement, e.g. [(2, [-1.5307, -3.6955, 0]), (9, [-1.0824, -3.6955, 1.0824]), (57, [nan, nan, nan]), (58, [nan, nan, nan])]
+MATCH      bevel22.units0.cube4edge.r0.1
+MATCH      bevel22.units0.cube4edge.r0.5
+MATCH      bevel22.units0.cube4edge.r2
+MATCH      bevel22.units0.cube4pnt.r0.1
+MATCH      bevel22.units0.cube4pnt.r0.5
+DIFF       bevel22.units0.cube4pnt.r2
+            counts: measured 7 points 7 polygons, ours 10 / 7
+            3 of our point(s) not in the measurement, e.g. [(7, [6, -2, -2]), (8, [-2, 6, -2]), (9, [-2, -2, 6])]
+            polygons differ: measured-only [((-2.0, 2.0, -2.0), (2.0, -2.0, -2.0), (2.0, 2.0, -2.0)), ((-2.0, -2.0, 2.0), (2.0, -2.0, -2.0), (2.0, -2.0, 2.0))] ours-only []
+DIFF       bevel22.units0.cubeedge.r0.1
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.9293)), (2, (-3.9293, 4.0, -4.0)), (8, (-3.9293, -4.0, -4.0)), (9, (-4.0, 4.0, -3.9293))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-3.8586, -4, -4]), (7, [-4, -4, -3.8586]), (8, [-3.8586, 4, -4]), (9, [-4, 4, -3.8586])]
+DIFF       bevel22.units0.cubeedge.r0.5
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -3.6464)), (2, (-3.6464, 4.0, -4.0)), (8, (-3.6464, -4.0, -4.0)), (9, (-4.0, 4.0, -3.6464))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-3.2929, -4, -4]), (7, [-4, -4, -3.2929]), (8, [-3.2929, 4, -4]), (9, [-4, 4, -3.2929])]
+DIFF       bevel22.units0.cubeedge.r2
+            4 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -2.5858)), (2, (-2.5858, 4.0, -4.0)), (8, (-2.5858, -4.0, -4.0)), (9, (-4.0, 4.0, -2.5858))]
+            4 of our point(s) not in the measurement, e.g. [(6, [-1.1716, -4, -4]), (7, [-4, -4, -1.1716]), (8, [-1.1716, 4, -4]), (9, [-4, 4, -1.1716])]
+MATCH      bevel22.units0.cubepnt.r0.1
+MATCH      bevel22.units0.cubepnt.r0.5
+DIFF       bevel22.units0.cubepnt.r2
+            counts: measured 7 points 7 polygons, ours 10 / 7
+            3 of our point(s) not in the measurement, e.g. [(7, [12, -4, -4]), (8, [-4, 12, -4]), (9, [-4, -4, 12])]
+            polygons differ: measured-only [((-4.0, 4.0, -4.0), (4.0, -4.0, -4.0), (4.0, 4.0, -4.0)), ((-4.0, -4.0, 4.0), (4.0, -4.0, -4.0), (4.0, -4.0, 4.0))] ours-only []
+DIFF       bevel22.units0.cubepoly.r0.1
+            8 measured point(s) not found, e.g. [(0, (-3.9293, -3.9293, -4.0)), (1, (4.0, -4.0, -3.9293)), (2, (-4.0, 4.0, -3.9293)), (3, (4.0, 4.0, -3.9293))]
+            8 of our point(s) not in the measurement, e.g. [(4, [-3.8586, -3.8586, -4]), (5, [-4, -4, -3.8586]), (6, [-3.8586, 3.8586, -4]), (7, [-4, 4, -3.8586])]
+DIFF       bevel22.units0.cubepoly.r0.5
+            8 measured point(s) not found, e.g. [(0, (-3.6464, -3.6464, -4.0)), (1, (4.0, -4.0, -3.6464)), (2, (-4.0, 4.0, -3.6464)), (3, (4.0, 4.0, -3.6464))]
+            8 of our point(s) not in the measurement, e.g. [(4, [-3.2929, -3.2929, -4]), (5, [-4, -4, -3.2929]), (6, [-3.2929, 3.2929, -4]), (7, [-4, 4, -3.2929])]
+DIFF       bevel22.units0.cubepoly.r2
+            8 measured point(s) not found, e.g. [(0, (-2.5858, -2.5858, -4.0)), (1, (4.0, -4.0, -2.5858)), (2, (-4.0, 4.0, -2.5858)), (3, (4.0, 4.0, -2.5858))]
+            8 of our point(s) not in the measurement, e.g. [(4, [-1.1716, -1.1716, -4]), (5, [-4, -4, -1.1716]), (6, [-1.1716, 1.1716, -4]), (7, [-4, 4, -1.1716])]
+DIFF       bevel22.units0.gridedge.r0.1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.units0.gridedge.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.units0.gridedge.r2
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.units0.sphereedge.r0.1
+            6 measured point(s) not found, e.g. [(2, (-1.4767, -3.7063, 0.0)), (9, (-1.1141, -3.6656, 1.1141)), (58, (-1.0442, -3.7063, 1.0442)), (59, (-1.032, -3.6955, 1.1033))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-1.0693, -3.6992, 1.0693]), (57, [-1.0932, -3.6853, 1.0932]), (58, [-1.0652, -3.6955, 1.0895]), (59, [-1.5123, -3.6992, 0])]
+DIFF       bevel22.units0.sphereedge.r0.5
+            6 measured point(s) not found, e.g. [(2, (-1.2604, -3.7493, 0.0)), (9, (-1.2408, -3.5458, 1.2408)), (58, (-0.8913, -3.7493, 0.8913)), (59, (-0.8306, -3.6955, 1.1867))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-1.0171, -3.7139, 1.0171]), (57, [-1.1365, -3.6444, 1.1365]), (58, [-0.9964, -3.6955, 1.118]), (59, [-1.4384, -3.7139, 0])]
+DIFF       bevel22.units0.sphereedge.r2
+            6 measured point(s) not found, e.g. [(2, (-0.4495, -3.9106, 0.0)), (9, (-1.7161, -3.0967, 1.7161)), (58, (-0.3178, -3.9106, 0.3178)), (59, (-0.0752, -3.6955, 1.4996))]
+            6 of our point(s) not in the measurement, e.g. [(56, [-0.8213, -3.769, 0.8213]), (57, [-1.2988, -3.491, 1.2988]), (58, [-0.7384, -3.6955, 1.2249]), (59, [-1.1615, -3.769, 0])]
+MATCH      bevel22.units0.spherepnt.r0.1
+MATCH      bevel22.units0.spherepnt.r0.5
+DIFF       bevel22.units0.spherepnt.r2
+            counts: measured 57 points 57 polygons, ours 65 / 65
+            8 of our point(s) not in the measurement, e.g. [(57, [-3.0615, -3.391, 0]), (58, [-2.1648, -3.391, 2.1648]), (59, [-0.0, -3.391, 3.0615]), (60, [2.1648, -3.391, 2.1648])]
+            polygons differ: measured-only [((-1.531, -3.696, 0.0), (-1.082, -3.696, -1.082), (-1.082, -3.696, 1.082), (0.0, -3.696, -1.531), (0.0, -3.696, 1.531), (1.082, -3.696, -1.082), (1.082, -3.696, 1.082), (1.531, -3.696, 0.0))] ours-only []
+MATCH      bevel22.units1.cube4edge.r0.1
+MATCH      bevel22.units1.cube4edge.r0.5
+MATCH      bevel22.units1.cube4edge.r2
+MATCH      bevel22.units1.cube4pnt.r0.1
+MATCH      bevel22.units1.cube4pnt.r0.5
+DIFF       bevel22.units1.cube4pnt.r2
+            counts: measured 7 points 7 polygons, ours 10 / 7
+            3 of our point(s) not in the measurement, e.g. [(7, [6, -2, -2]), (8, [-2, 6, -2]), (9, [-2, -2, 6])]
+            polygons differ: measured-only [((-2.0, 2.0, -2.0), (2.0, -2.0, -2.0), (2.0, 2.0, -2.0)), ((-2.0, -2.0, 2.0), (2.0, -2.0, -2.0), (2.0, -2.0, 2.0))] ours-only []
+MATCH      bevel22.units1.cubeedge.r0.1
+MATCH      bevel22.units1.cubeedge.r0.5
+MATCH      bevel22.units1.cubeedge.r2
+MATCH      bevel22.units1.cubepnt.r0.1
+MATCH      bevel22.units1.cubepnt.r0.5
+DIFF       bevel22.units1.cubepnt.r2
+            counts: measured 7 points 7 polygons, ours 10 / 7
+            3 of our point(s) not in the measurement, e.g. [(7, [12, -4, -4]), (8, [-4, 12, -4]), (9, [-4, -4, 12])]
+            polygons differ: measured-only [((-4.0, 4.0, -4.0), (4.0, -4.0, -4.0), (4.0, 4.0, -4.0)), ((-4.0, -4.0, 4.0), (4.0, -4.0, -4.0), (4.0, -4.0, 4.0))] ours-only []
+MATCH      bevel22.units1.cubepoly.r0.1
+MATCH      bevel22.units1.cubepoly.r0.5
+MATCH      bevel22.units1.cubepoly.r2
+DIFF       bevel22.units1.gridedge.r0.1
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.units1.gridedge.r0.5
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+DIFF       bevel22.units1.gridedge.r2
+            exception Page.evaluate: TypeError: Cannot read properties of undefined (reading 'concat')
+MATCH      bevel22.units1.sphereedge.r0.1
+MATCH      bevel22.units1.sphereedge.r0.5
+MATCH      bevel22.units1.sphereedge.r2
+MATCH      bevel22.units1.spherepnt.r0.1
+MATCH      bevel22.units1.spherepnt.r0.5
+DIFF       bevel22.units1.spherepnt.r2
+            counts: measured 57 points 57 polygons, ours 65 / 65
+            8 of our point(s) not in the measurement, e.g. [(57, [-3.0615, -3.391, 0]), (58, [-2.1648, -3.391, 2.1648]), (59, [-0.0, -3.391, 3.0615]), (60, [2.1648, -3.391, 2.1648])]
+            polygons differ: measured-only [((-1.531, -3.696, 0.0), (-1.082, -3.696, -1.082), (-1.082, -3.696, 1.082), (0.0, -3.696, -1.531), (0.0, -3.696, 1.531), (1.082, -3.696, -1.082), (1.082, -3.696, 1.082), (1.531, -3.696, 0.0))] ours-only []
+MATCH      bevel22.units2.cube4edge.r0.1
+MATCH      bevel22.units2.cube4edge.r0.5
+MATCH      bevel22.units2.cube4edge.r2
+MATCH      bevel22.units2.cube4edge.type2
+MATCH      bevel22.units2.cube4pnt.r0.1
+MATCH      bevel22.units2.cube4pnt.r0.5
+DIFF       bevel22.units2.cube4pnt.r2
+            3 measured point(s) not found, e.g. [(0, (-2.0, -2.0, 0.0)), (8, (-2.0, 0.0, -2.0)), (9, (0.0, -2.0, -2.0))]
+            3 of our point(s) not in the measurement, e.g. [(0, [2, -2, -2]), (1, [-2, 2, -2]), (3, [-2, -2, 2])]
+MATCH      bevel22.units2.cube4pnt.type2
+MATCH      bevel22.units2.cubeedge.r0.1
+MATCH      bevel22.units2.cubeedge.r0.5
+MATCH      bevel22.units2.cubeedge.r2
+MATCH      bevel22.units2.cubeedge.type2
+MATCH      bevel22.units2.cubepnt.r0.1
+MATCH      bevel22.units2.cubepnt.r0.5
+DIFF       bevel22.units2.cubepnt.r2
+            3 measured point(s) not found, e.g. [(0, (-4.0, -4.0, 0.0)), (8, (-4.0, 0.0, -4.0)), (9, (0.0, -4.0, -4.0))]
+            3 of our point(s) not in the measurement, e.g. [(0, [4, -4, -4]), (1, [-4, 4, -4]), (3, [-4, -4, 4])]
+MATCH      bevel22.units2.cubepnt.type2
+MATCH      bevel22.units2.cubepoly.r0.1
+MATCH      bevel22.units2.cubepoly.r0.5
+MATCH      bevel22.units2.cubepoly.r2
+MATCH      bevel22.units2.cubepoly.type2
+MATCH      bevel22.units2.gridedge.r0.1
+MATCH      bevel22.units2.gridedge.r0.5
+MATCH      bevel22.units2.gridedge.r2
+MATCH      bevel22.units2.gridedge.type2
+MATCH      bevel22.units2.sphereedge.r0.1
+MATCH      bevel22.units2.sphereedge.r0.5
+MATCH      bevel22.units2.sphereedge.r2
+MATCH      bevel22.units2.sphereedge.type2
+MATCH      bevel22.units2.spherepnt.r0.1
+MATCH      bevel22.units2.spherepnt.r0.5
+DIFF       bevel22.units2.spherepnt.r2
+            8 measured point(s) not found, e.g. [(0, (-0.7654, -3.8478, 0.0)), (58, (-0.5412, -3.8478, -0.5412)), (59, (0.0, -3.8478, -0.7654)), (60, (0.5412, -3.8478, -0.5412))]
+            8 of our point(s) not in the measurement, e.g. [(1, [-1.5307, -3.6955, 0]), (8, [-1.0824, -3.6955, 1.0824]), (15, [-0.0, -3.6955, 1.5307]), (22, [1.0824, -3.6955, 1.0824])]
+MATCH      bevel22.units2.spherepnt.type2
+DIFF       dice22.cubeobj.g1.5.then.gridlike
+            counts: measured 128 points 126 polygons, ours 72 / 70
+            92 measured point(s) not found, e.g. [(8, (-3.75, -4.0, 4.0)), (9, (-3.75, 4.0, 4.0)), (10, (-3.75, 4.0, -4.0)), (11, (-3.75, -4.0, -4.0))]
+MATCH      dice22.cubeobj.gridlike.g0.5
+MATCH      dice22.cubeobj.gridlike.g0.8
+MATCH      dice22.cubeobj.gridlike.g1
+DIFF       dice22.cubeobj.gridlike.g1.5
+            counts: measured 128 points 126 polygons, ours 72 / 70
+            92 measured point(s) not found, e.g. [(8, (-3.75, -4.0, 4.0)), (9, (-3.75, 4.0, 4.0)), (10, (-3.75, 4.0, -4.0)), (11, (-3.75, -4.0, -4.0))]
+DIFF       dice22.cubeobj.gridlike.g1.5.disconnect
+            counts: measured 392 points 126 polygons, ours 200 / 70
+            92 measured point(s) not found, e.g. [(8, (-3.75, -4.0, 4.0)), (9, (-3.75, 4.0, 4.0)), (10, (-3.75, 4.0, -4.0)), (11, (-3.75, -4.0, -4.0))]
+MATCH      dice22.cubeobj.gridlike.g2
+DIFF       dice22.cubeobj.gridlike.g3
+            counts: measured 50 points 48 polygons, ours 32 / 30
+            42 measured point(s) not found, e.g. [(8, (-3.0, -4.0, 4.0)), (9, (-3.0, 4.0, 4.0)), (10, (-3.0, 4.0, -4.0)), (11, (-3.0, -4.0, -4.0))]
+            24 of our point(s) not in the measurement, e.g. [(8, [-1.3333, 4, -4]), (9, [-1.3333, -4, -4]), (10, [-1.3333, -4, 4]), (11, [-1.3333, 4, 4])]
+MATCH      dice22.cubeobj.gridsize1.5.only
+DIFF       dice22.cubeobj.sweepreplay #1 back gridlike=False
+            counts: measured 162 points 160 polygons, ours 18 / 16
+            86 measured point(s) not found, e.g. [(8, (-3.0, -4.0, 4.0)), (9, (-3.0, 4.0, 4.0)), (10, (-3.0, 4.0, -4.0)), (11, (-3.0, -4.0, -4.0))]
+DIFF       dice22.cubeobj.sweepreplay #2 gridsize=1.5
+            counts: measured 242 points 240 polygons, ours 18 / 16
+            88 measured point(s) not found, e.g. [(8, (-3.2, -4.0, 4.0)), (9, (-3.2, 4.0, 4.0)), (10, (-3.2, 4.0, -4.0)), (11, (-3.2, -4.0, -4.0))]
+DIFF       dice22.cubeobj.sweepreplay #3 back gridsize=1
+            counts: measured 242 points 240 polygons, ours 18 / 16
+            88 measured point(s) not found, e.g. [(8, (-3.2, -4.0, 4.0)), (9, (-3.2, 4.0, 4.0)), (10, (-3.2, 4.0, -4.0)), (11, (-3.2, -4.0, -4.0))]
+DIFF       dice22.cubepoly.g1.5.then.gridlike
+            counts: measured 68 points 54 polygons, ours 40 / 30
+            60 measured point(s) not found, e.g. [(8, (-4.0, -3.75, -4.0)), (9, (4.0, -3.75, -4.0)), (10, (-4.0, -2.25, -4.0)), (11, (4.0, -2.25, -4.0))]
+            32 of our point(s) not in the measurement, e.g. [(8, [-4, -2.4, -4]), (9, [4, -2.4, -4]), (10, [-4, -0.8, -4]), (11, [4, -0.8, -4])]
+MATCH      dice22.cubepoly.gridlike.g0.5
+MATCH      dice22.cubepoly.gridlike.g0.8
+MATCH      dice22.cubepoly.gridlike.g1
+DIFF       dice22.cubepoly.gridlike.g1.5
+            counts: measured 68 points 54 polygons, ours 40 / 30
+            60 measured point(s) not found, e.g. [(8, (-4.0, -3.75, -4.0)), (9, (4.0, -3.75, -4.0)), (10, (-4.0, -2.25, -4.0)), (11, (4.0, -2.25, -4.0))]
+            32 of our point(s) not in the measurement, e.g. [(8, [-4, -2.4, -4]), (9, [4, -2.4, -4]), (10, [-4, -0.8, -4]), (11, [4, -0.8, -4])]
+DIFF       dice22.cubepoly.gridlike.g1.5.disconnect
+            counts: measured 176 points 54 polygons, ours 88 / 30
+            92 measured point(s) not found, e.g. [(8, (-4.0, -3.75, -4.0)), (9, (4.0, -3.75, -4.0)), (10, (-4.0, -2.25, -4.0)), (11, (4.0, -2.25, -4.0))]
+MATCH      dice22.cubepoly.gridlike.g2
+DIFF       dice22.cubepoly.gridlike.g3
+            counts: measured 29 points 21 polygons, ours 20 / 14
+            21 measured point(s) not found, e.g. [(8, (-4.0, -3.0, -4.0)), (9, (4.0, -3.0, -4.0)), (10, (-4.0, 0.0, -4.0)), (11, (4.0, 0.0, -4.0))]
+            12 of our point(s) not in the measurement, e.g. [(8, [-4, -1.3333, -4]), (9, [4, -1.3333, -4]), (10, [-4, 1.3333, -4]), (11, [4, 1.3333, -4])]
+MATCH      dice22.cubepoly.gridsize1.5.only
+DIFF       dice22.cubepoly.sweepreplay #1 back gridlike=False
+            counts: measured 85 points 69 polygons, ours 13 / 9
+            72 measured point(s) not found, e.g. [(8, (-4.0, -3.0, -4.0)), (9, (4.0, -3.0, -4.0)), (10, (-4.0, -2.0, -4.0)), (11, (4.0, -2.0, -4.0))]
+DIFF       dice22.cubepoly.sweepreplay #2 gridsize=1.5
+            counts: measured 125 points 105 polygons, ours 13 / 9
+            87 measured point(s) not found, e.g. [(8, (-4.0, -3.2, -4.0)), (9, (4.0, -3.2, -4.0)), (10, (-4.0, -2.4, -4.0)), (11, (4.0, -2.4, -4.0))]
+DIFF       dice22.cubepoly.sweepreplay #3 back gridsize=1
+            counts: measured 125 points 105 polygons, ours 13 / 9
+            87 measured point(s) not found, e.g. [(8, (-4.0, -3.2, -4.0)), (9, (4.0, -3.2, -4.0)), (10, (-4.0, -2.4, -4.0)), (11, (4.0, -2.4, -4.0))]
+DIFF       dice22.gridobj.g1.5.then.gridlike
+            counts: measured 225 points 196 polygons, ours 169 / 144
+            19 measured point(s) not found, e.g. [(81, (-3.75, 0.0, 4.0)), (82, (-3.75, 0.0, 3.0)), (83, (-3.75, 0.0, 2.0)), (84, (-3.75, 0.0, 1.0))]
+MATCH      dice22.gridobj.gridlike.g0.5
+MATCH      dice22.gridobj.gridlike.g0.8
+MATCH      dice22.gridobj.gridlike.g1
+DIFF       dice22.gridobj.gridlike.g1.5
+            counts: measured 225 points 196 polygons, ours 169 / 144
+            19 measured point(s) not found, e.g. [(81, (-3.75, 0.0, 4.0)), (82, (-3.75, 0.0, 3.0)), (83, (-3.75, 0.0, 2.0)), (84, (-3.75, 0.0, 1.0))]
+DIFF       dice22.gridobj.gridlike.g1.5.disconnect
+            counts: measured 441 points 196 polygons, ours 289 / 144
+            19 measured point(s) not found, e.g. [(81, (-3.75, 0.0, 4.0)), (82, (-3.75, 0.0, 3.0)), (83, (-3.75, 0.0, 2.0)), (84, (-3.75, 0.0, 1.0))]
+MATCH      dice22.gridobj.gridlike.g2
+DIFF       dice22.gridobj.gridlike.g3
+            counts: measured 81 points 64 polygons, ours 121 / 100
+            40 of our point(s) not in the measurement, e.g. [(81, [-1.3333, 0, -3]), (82, [-1.3333, 0, -4]), (83, [-1.3333, 0, -2]), (84, [-1.3333, 0, -1])]
+            polygons differ: measured-only [((-4.0, 0.0, -2.0), (-4.0, 0.0, -1.0), (-3.0, 0.0, -2.0), (-3.0, 0.0, -1.0)), ((-4.0, 0.0, 1.0), (-4.0, 0.0, 2.0), (-3.0, 0.0, 1.0), (-3.0, 0.0, 2.0))] ours-only []
+MATCH      dice22.gridobj.gridsize1.5.only
+MATCH      dice22.gridobj.sweepreplay #1 back gridlike=False
+DIFF       dice22.gridobj.sweepreplay #2 gridsize=1.5
+            counts: measured 289 points 256 polygons, ours 81 / 64
+            19 measured point(s) not found, e.g. [(81, (-3.2, 0.0, 4.0)), (82, (-3.2, 0.0, 3.0)), (83, (-3.2, 0.0, 2.0)), (84, (-3.2, 0.0, 1.0))]
+DIFF       dice22.gridobj.sweepreplay #3 back gridsize=1
+            counts: measured 289 points 256 polygons, ours 81 / 64
+            19 measured point(s) not found, e.g. [(81, (-3.2, 0.0, 4.0)), (82, (-3.2, 0.0, 3.0)), (83, (-3.2, 0.0, 2.0)), (84, (-3.2, 0.0, 1.0))]
+MATCH      reduce22.Cube.cache.history #0 start
+MATCH      reduce22.Cube.cache.history #1 cachetype=2
+MATCH      reduce22.Cube.cache.history #2 back cachetype=1
+DIFF       reduce22.Cube.cache.history #3 ratio=25
+            counts: measured 6 points 5 polygons, ours 0 / 0
+            6 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (4.0, 4.0, 4.0)), (2, (-4.0, 4.0, 4.0)), (3, (4.0, 0.0, -4.0))]
+DIFF       reduce22.Cube.cache.history #4 ratio=50
+            counts: measured 4 points 4 polygons, ours 0 / 0
+            4 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (0.0, 4.0, 4.0)), (2, (0.0, -4.0, 4.0)), (3, (4.0, 0.0, -4.0))]
+DIFF       reduce22.Cube.cache.history #5 uselod=True
+            counts: measured 8 points 6 polygons, ours 4 / 4
+            8 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -4.0)), (1, (4.0, -4.0, -4.0)), (2, (-4.0, 4.0, -4.0)), (3, (4.0, 4.0, -4.0))]
+            4 of our point(s) not in the measurement, e.g. [(0, [-4, 0, -4]), (1, [0, 4, 4]), (2, [0, -4, 4]), (3, [4, 0, -4])]
+DIFF       reduce22.Cube.cache.history #6 uselod=False
+            counts: measured 4 points 4 polygons, ours 0 / 0
+            4 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (0.0, 4.0, 4.0)), (2, (0.0, -4.0, 4.0)), (3, (4.0, 0.0, -4.0))]
+DIFF       reduce22.Cube.cache.history #7 cachetype=0
+            counts: measured 4 points 4 polygons, ours 0 / 0
+            4 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (0.0, 4.0, 4.0)), (2, (0.0, -4.0, 4.0)), (3, (4.0, 0.0, -4.0))]
+DIFF       reduce22.Cube.cache.history #8 cachetype=1 again
+            counts: measured 4 points 4 polygons, ours 0 / 0
+            4 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (0.0, 4.0, 4.0)), (2, (0.0, -4.0, 4.0)), (3, (4.0, 0.0, -4.0))]
+DIFF       reduce22.Cube.cache.history #9 preserveboundaries=False
+            counts: measured 4 points 4 polygons, ours 0 / 0
+            4 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (0.0, 4.0, 4.0)), (2, (0.0, -4.0, 4.0)), (3, (4.0, 0.0, -4.0))]
+MATCH      reduce22.Cube.cachetype0.r0
+MATCH      reduce22.Cube.cachetype0.r50
+MATCH      reduce22.Cube.cachetype1.r0
+MATCH      reduce22.Cube.cachetype1.r50
+MATCH      reduce22.Cube.cachetype2.r0
+MATCH      reduce22.Cube.cachetype2.r50
+DIFF       reduce22.Cube.uselod.cachetype2
+            counts: measured 8 points 6 polygons, ours 4 / 4
+            8 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -4.0)), (1, (4.0, -4.0, -4.0)), (2, (-4.0, 4.0, -4.0)), (3, (4.0, 4.0, -4.0))]
+            4 of our point(s) not in the measurement, e.g. [(0, [-4, 0, -4]), (1, [0, 4, 4]), (2, [0, -4, 4]), (3, [4, 0, -4])]
+DIFF       reduce22.Cube.uselod.lodratio25.min90
+            counts: measured 6 points 5 polygons, ours 4 / 4
+            4 measured point(s) not found, e.g. [(1, (4.0, 4.0, 4.0)), (2, (-4.0, 4.0, 4.0)), (4, (-4.0, -4.0, 4.0)), (5, (4.0, -4.0, 4.0))]
+            2 of our point(s) not in the measurement, e.g. [(1, [0, 4, 4]), (2, [0, -4, 4])]
+DIFF       reduce22.Cube.uselod.lodratio50.min60
+            counts: measured 8 points 6 polygons, ours 4 / 4
+            8 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -4.0)), (1, (4.0, -4.0, -4.0)), (2, (-4.0, 4.0, -4.0)), (3, (4.0, 4.0, -4.0))]
+            4 of our point(s) not in the measurement, e.g. [(0, [-4, 0, -4]), (1, [0, 4, 4]), (2, [0, -4, 4]), (3, [4, 0, -4])]
+DIFF       reduce22.Cube.uselod.lodratio50.min90
+            counts: measured 8 points 6 polygons, ours 4 / 4
+            8 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -4.0)), (1, (4.0, -4.0, -4.0)), (2, (-4.0, 4.0, -4.0)), (3, (4.0, 4.0, -4.0))]
+            4 of our point(s) not in the measurement, e.g. [(0, [-4, 0, -4]), (1, [0, 4, 4]), (2, [0, -4, 4]), (3, [4, 0, -4])]
+DIFF       reduce22.Cube.uselod.lodratio75.min90
+            counts: measured 8 points 6 polygons, ours 4 / 4
+            8 measured point(s) not found, e.g. [(0, (-4.0, -4.0, -4.0)), (1, (4.0, -4.0, -4.0)), (2, (-4.0, 4.0, -4.0)), (3, (4.0, 4.0, -4.0))]
+            4 of our point(s) not in the measurement, e.g. [(0, [-4, 0, -4]), (1, [0, 4, 4]), (2, [0, -4, 4]), (3, [4, 0, -4])]
+MATCH      reduce22.Grid.cache.history #0 start
+MATCH      reduce22.Grid.cache.history #1 cachetype=2
+MATCH      reduce22.Grid.cache.history #2 back cachetype=1
+DIFF       reduce22.Grid.cache.history #3 ratio=25
+            counts: measured 61 points 62 polygons, ours 0 / 0
+            61 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (-4.0, 0.0, -1.75)), (2, (4.0, 0.0, 4.0)), (3, (4.0, 0.0, 2.5))]
+DIFF       reduce22.Grid.cache.history #4 ratio=50
+            counts: measured 41 points 45 polygons, ours 0 / 0
+            41 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (-4.0, 0.0, -1.75)), (2, (4.0, 0.0, 4.0)), (3, (4.0, 0.0, 2.5))]
+DIFF       reduce22.Grid.cache.history #5 uselod=True
+            counts: measured 81 points 64 polygons, ours 8 / 4
+            77 measured point(s) not found, e.g. [(1, (-4.0, 0.0, -3.0)), (2, (-4.0, 0.0, -2.0)), (3, (-4.0, 0.0, -1.0)), (4, (-4.0, 0.0, 0.0))]
+            4 of our point(s) not in the measurement, e.g. [(2, [4, 0, 0.9375]), (4, [0.1875, 0, -4]), (5, [-0.125, 0, 4]), (6, [0.4609, 0, 0.3594])]
+DIFF       reduce22.Grid.cache.history #6 uselod=False
+            counts: measured 41 points 45 polygons, ours 0 / 0
+            41 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (-4.0, 0.0, -1.75)), (2, (4.0, 0.0, 4.0)), (3, (4.0, 0.0, 2.5))]
+DIFF       reduce22.Grid.cache.history #7 cachetype=0
+            counts: measured 41 points 45 polygons, ours 0 / 0
+            41 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (-4.0, 0.0, -1.75)), (2, (4.0, 0.0, 4.0)), (3, (4.0, 0.0, 2.5))]
+DIFF       reduce22.Grid.cache.history #8 cachetype=1 again
+            counts: measured 41 points 45 polygons, ours 0 / 0
+            41 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -4.0)), (1, (-4.0, 0.0, -1.75)), (2, (4.0, 0.0, 4.0)), (3, (4.0, 0.0, 2.5))]
+DIFF       reduce22.Grid.cache.history #9 preserveboundaries=False
+            counts: measured 41 points 46 polygons, ours 0 / 0
+            41 measured point(s) not found, e.g. [(0, (-4.0, 0.0, -1.625)), (1, (4.0, 0.0, 1.75)), (2, (4.0, 0.0, -1.25)), (3, (4.0, 0.0, -3.5))]
+MATCH      reduce22.Grid.cachetype0.r0
+MATCH      reduce22.Grid.cachetype0.r50
+MATCH      reduce22.Grid.cachetype1.r0
+MATCH      reduce22.Grid.cachetype1.r50
+MATCH      reduce22.Grid.cachetype2.r0
+MATCH      reduce22.Grid.cachetype2.r50
+DIFF       reduce22.Grid.uselod.cachetype2
+            counts: measured 81 points 64 polygons, ours 8 / 4
+            77 measured point(s) not found, e.g. [(1, (-4.0, 0.0, -3.0)), (2, (-4.0, 0.0, -2.0)), (3, (-4.0, 0.0, -1.0)), (4, (-4.0, 0.0, 0.0))]
+            4 of our point(s) not in the measurement, e.g. [(2, [4, 0, 0.9375]), (4, [0.1875, 0, -4]), (5, [-0.125, 0, 4]), (6, [0.4609, 0, 0.3594])]
+DIFF       reduce22.Grid.uselod.lodratio25.min90
+            counts: measured 45 points 48 polygons, ours 8 / 4
+            41 measured point(s) not found, e.g. [(1, (-4.0, 0.0, -1.75)), (3, (4.0, 0.0, 2.5)), (4, (-4.0, 0.0, 0.5)), (5, (4.0, 0.0, -0.625))]
+            4 of our point(s) not in the measurement, e.g. [(2, [4, 0, 0.9375]), (4, [0.1875, 0, -4]), (5, [-0.125, 0, 4]), (6, [0.4609, 0, 0.3594])]
+DIFF       reduce22.Grid.uselod.lodratio50.min60
+            counts: measured 81 points 64 polygons, ours 33 / 36
+            72 measured point(s) not found, e.g. [(1, (-4.0, 0.0, -3.0)), (2, (-4.0, 0.0, -2.0)), (3, (-4.0, 0.0, -1.0)), (4, (-4.0, 0.0, 0.0))]
+            24 of our point(s) not in the measurement, e.g. [(1, [-4, 0, -1.75]), (3, [4, 0, 2.5]), (4, [-4, 0, 1.5]), (5, [4, 0, -0.625])]
+DIFF       reduce22.Grid.uselod.lodratio50.min90
+            counts: measured 81 points 64 polygons, ours 8 / 4
+            77 measured point(s) not found, e.g. [(1, (-4.0, 0.0, -3.0)), (2, (-4.0, 0.0, -2.0)), (3, (-4.0, 0.0, -1.0)), (4, (-4.0, 0.0, 0.0))]
+            4 of our point(s) not in the measurement, e.g. [(2, [4, 0, 0.9375]), (4, [0.1875, 0, -4]), (5, [-0.125, 0, 4]), (6, [0.4609, 0, 0.3594])]
+DIFF       reduce22.Grid.uselod.lodratio75.min90
+            counts: measured 81 points 64 polygons, ours 8 / 4
+            77 measured point(s) not found, e.g. [(1, (-4.0, 0.0, -3.0)), (2, (-4.0, 0.0, -2.0)), (3, (-4.0, 0.0, -1.0)), (4, (-4.0, 0.0, 0.0))]
+            4 of our point(s) not in the measurement, e.g. [(2, [4, 0, 0.9375]), (4, [0.1875, 0, -4]), (5, [-0.125, 0, 4]), (6, [0.4609, 0, 0.3594])]
+DIFF       reduce22.Sphere.cache.history #0 start
+            counts: measured 29 points 43 polygons, ours 30 / 42
+            25 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+            26 of our point(s) not in the measurement, e.g. [(0, [0.6533, -3.8478, 0.2706]), (1, [-2.3066, 2.1796, -2.3066]), (2, [-1.3066, -3.6955, -0.5412]), (3, [-2.7208, -0.7654, -2.7208])]
+MATCH      reduce22.Sphere.cache.history #1 cachetype=2
+MATCH      reduce22.Sphere.cache.history #2 back cachetype=1
+DIFF       reduce22.Sphere.cache.history #3 ratio=25
+            counts: measured 44 points 57 polygons, ours 0 / 0
+            44 measured point(s) not found, e.g. [(0, (0.0, -4.0, 0.0)), (1, (0.0, 4.0, 0.0)), (2, (-0.5412, 3.6955, -1.3066)), (3, (-2.8284, -2.8284, 0.0))]
+DIFF       reduce22.Sphere.cache.history #4 ratio=50
+            counts: measured 29 points 43 polygons, ours 0 / 0
+            29 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+DIFF       reduce22.Sphere.cache.history #5 uselod=True
+            counts: measured 58 points 64 polygons, ours 6 / 8
+            58 measured point(s) not found, e.g. [(0, (0.0, -4.0, 0.0)), (1, (0.0, 4.0, 0.0)), (2, (-1.5307, -3.6955, 0.0)), (3, (-2.8284, -2.8284, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [-0.3087, -3.5549, 0.9619]), (1, [-2.187, 2.7208, -1.2886]), (2, [-0.0359, -1.7431, -2.7356]), (3, [0.6353, 2.7208, -2.4576])]
+DIFF       reduce22.Sphere.cache.history #6 uselod=False
+            counts: measured 29 points 43 polygons, ours 0 / 0
+            29 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+DIFF       reduce22.Sphere.cache.history #7 cachetype=0
+            counts: measured 29 points 43 polygons, ours 0 / 0
+            29 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+DIFF       reduce22.Sphere.cache.history #8 cachetype=1 again
+            counts: measured 29 points 43 polygons, ours 0 / 0
+            29 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+DIFF       reduce22.Sphere.cache.history #9 preserveboundaries=False
+            counts: measured 29 points 43 polygons, ours 0 / 0
+            29 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+MATCH      reduce22.Sphere.cachetype0.r0
+DIFF       reduce22.Sphere.cachetype0.r50
+            counts: measured 29 points 43 polygons, ours 30 / 42
+            25 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+            26 of our point(s) not in the measurement, e.g. [(0, [0.6533, -3.8478, 0.2706]), (1, [-2.3066, 2.1796, -2.3066]), (2, [-1.3066, -3.6955, -0.5412]), (3, [-2.7208, -0.7654, -2.7208])]
+MATCH      reduce22.Sphere.cachetype1.r0
+DIFF       reduce22.Sphere.cachetype1.r50
+            counts: measured 29 points 43 polygons, ours 30 / 42
+            25 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-1.2706, 3.262, -1.6533)), (3, (-2.7208, 0.7654, -2.7208))]
+            26 of our point(s) not in the measurement, e.g. [(0, [0.6533, -3.8478, 0.2706]), (1, [-2.3066, 2.1796, -2.3066]), (2, [-1.3066, -3.6955, -0.5412]), (3, [-2.7208, -0.7654, -2.7208])]
+MATCH      reduce22.Sphere.cachetype2.r0
+MATCH      reduce22.Sphere.cachetype2.r50
+DIFF       reduce22.Sphere.uselod.cachetype2
+            counts: measured 58 points 64 polygons, ours 6 / 8
+            58 measured point(s) not found, e.g. [(0, (0.0, -4.0, 0.0)), (1, (0.0, 4.0, 0.0)), (2, (-1.5307, -3.6955, 0.0)), (3, (-2.8284, -2.8284, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [-0.3087, -3.5549, 0.9619]), (1, [-2.187, 2.7208, -1.2886]), (2, [-0.0359, -1.7431, -2.7356]), (3, [0.6353, 2.7208, -2.4576])]
+DIFF       reduce22.Sphere.uselod.lodratio25.min90
+            counts: measured 33 points 49 polygons, ours 6 / 8
+            33 measured point(s) not found, e.g. [(0, (0.2706, -3.8478, -0.6533)), (1, (0.0, 4.0, 0.0)), (2, (-0.5412, 3.6955, -1.3066)), (3, (-2.0, 2.8284, -2.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [-0.3087, -3.5549, 0.9619]), (1, [-2.187, 2.7208, -1.2886]), (2, [-0.0359, -1.7431, -2.7356]), (3, [0.6353, 2.7208, -2.4576])]
+DIFF       reduce22.Sphere.uselod.lodratio50.min60
+            counts: measured 58 points 64 polygons, ours 24 / 36
+            57 measured point(s) not found, e.g. [(0, (0.0, -4.0, 0.0)), (1, (0.0, 4.0, 0.0)), (2, (-1.5307, -3.6955, 0.0)), (3, (-2.8284, -2.8284, 0.0))]
+            23 of our point(s) not in the measurement, e.g. [(0, [0.6533, -3.8478, 0.2706]), (1, [-2.3066, 2.1796, -2.3066]), (2, [-1.6533, -3.262, -1.2706]), (3, [-2.7208, -0.7654, -2.7208])]
+DIFF       reduce22.Sphere.uselod.lodratio50.min90
+            counts: measured 58 points 64 polygons, ours 6 / 8
+            58 measured point(s) not found, e.g. [(0, (0.0, -4.0, 0.0)), (1, (0.0, 4.0, 0.0)), (2, (-1.5307, -3.6955, 0.0)), (3, (-2.8284, -2.8284, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [-0.3087, -3.5549, 0.9619]), (1, [-2.187, 2.7208, -1.2886]), (2, [-0.0359, -1.7431, -2.7356]), (3, [0.6353, 2.7208, -2.4576])]
+DIFF       reduce22.Sphere.uselod.lodratio75.min90
+            counts: measured 58 points 64 polygons, ours 6 / 8
+            58 measured point(s) not found, e.g. [(0, (0.0, -4.0, 0.0)), (1, (0.0, 4.0, 0.0)), (2, (-1.5307, -3.6955, 0.0)), (3, (-2.8284, -2.8284, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [-0.3087, -3.5549, 0.9619]), (1, [-2.187, 2.7208, -1.2886]), (2, [-0.0359, -1.7431, -2.7356]), (3, [0.6353, 2.7208, -2.4576])]
+bevel22.dtype0               6/27 cube16.r0.25 cube16.r0.5 cube16.r1 cube4.r0.25 cube4.r0.5 cube4.r1 cube8.r0.25 cube8.r0.5 cube8.r1 grid16.r0.25 grid16.r0.5 grid16.r1 grid8.r0.25 grid8.r0.5 grid8.r1 octa.r0.25 octa.r0.5 octa.r1 sphere.r0.25 sphere.r0.5 sphere.r1
+bevel22.dtype1               21/27 grid16.r0.25 grid16.r0.5 grid16.r1 grid8.r0.25 grid8.r0.5 grid8.r1
+bevel22.dtype2               4/27 cube16.r0.5 cube16.r1 cube4.r0.25 cube4.r0.5 cube8.r0.25 cube8.r1 cyl.r0.25 cyl.r0.5 cyl.r1 grid16.r0.25 grid16.r0.5 grid16.r1 grid8.r0.25 grid8.r0.5 grid8.r1 gridcell.r0.25 gridcell.r1 octa.r0.25 octa.r0.5 octa.r1 sphere.r0.25 sphere.r0.5 sphere.r1
+bevel22.junction             0/33 cell0.n1 cell0.n1.minangle90 cell0.n1.miter cell0.n1.notess cell0.n1.param1 cell0.n2 cell10.n1 cell10.n1.minangle90 cell10.n1.miter cell10.n1.notess cell10.n1.param1 cell10.n2 cells01.n1 cells01.n1.minangle90 cells01.n1.miter cells01.n1.notess cells01.n1.param1 cells01.n2 cellsL.n1 cellsL.n1.minangle90 cellsL.n1.miter cellsL.n1.notess cellsL.n1.param1 cellsL.n2 cubeedges01.n1 cylpoly.n1 edges01.n1
+bevel22.miter                9/13 cubeedges01 edges01 edges01.minangle90 spherepoly
+bevel22.round                28/84 cubeedge.n1 cubeedge.n2 cubeedge.n2.extra-1 cubeedge.n2.extra0.5 cubeedge.n2.extra0.5.tangent cubeedge.n3 cubepoly.n2.extra-1 cubepoly.n2.extra0.5 cubepoly.n2.extra0.5.tangent cyledge.n1 cyledge.n1.center0.5 cyledge.n1.dtype2 cyledge.n2 cyledge.n2.extra0.5.tangent cyledge.n2.sharp0 cyledge.n2.sharp0.5 cyledge.n2.sharp2 cyledge.n3 gridedge.n1 gridedge.n1.center0.5 gridedge.n1.dtype2 gridedge.n1.rat
+bevel22.units0               9/24 cube4pnt.r2 cubeedge.r0.1 cubeedge.r0.5 cubeedge.r2 cubepnt.r2 cubepoly.r0.1 cubepoly.r0.5 cubepoly.r2 gridedge.r0.1 gridedge.r0.5 gridedge.r2 sphereedge.r0.1 sphereedge.r0.5 sphereedge.r2 spherepnt.r2
+bevel22.units1               18/24 cube4pnt.r2 cubepnt.r2 gridedge.r0.1 gridedge.r0.5 gridedge.r2 spherepnt.r2
+bevel22.units2               29/32 cube4pnt.r2 cubepnt.r2 spherepnt.r2
+dice22.cubeobj               5/12 g1.5.then.gridlike gridlike.g1.5 gridlike.g1.5.disconnect gridlike.g3 sweepreplay#1 sweepreplay#2 sweepreplay#3
+dice22.cubepoly              5/12 g1.5.then.gridlike gridlike.g1.5 gridlike.g1.5.disconnect gridlike.g3 sweepreplay#1 sweepreplay#2 sweepreplay#3
+dice22.gridobj               6/12 g1.5.then.gridlike gridlike.g1.5 gridlike.g1.5.disconnect gridlike.g3 sweepreplay#2 sweepreplay#3
+reduce22.Cube                9/21 cache.history#3 cache.history#4 cache.history#5 cache.history#6 cache.history#7 cache.history#8 cache.history#9 uselod.cachetype2 uselod.lodratio25.min90 uselod.lodratio50.min60 uselod.lodratio50.min90 uselod.lodratio75.min90
+reduce22.Grid                9/21 cache.history#3 cache.history#4 cache.history#5 cache.history#6 cache.history#7 cache.history#8 cache.history#9 uselod.cachetype2 uselod.lodratio25.min90 uselod.lodratio50.min60 uselod.lodratio50.min90 uselod.lodratio75.min90
+reduce22.Sphere              6/21 cache.history#0 cache.history#3 cache.history#4 cache.history#5 cache.history#6 cache.history#7 cache.history#8 cache.history#9 cachetype0.r50 cachetype1.r50 uselod.cachetype2 uselod.lodratio25.min90 uselod.lodratio50.min60 uselod.lodratio50.min90 uselod.lodratio75.min90
+part 3 (results4: fresh operators): 164/390   page errors: []

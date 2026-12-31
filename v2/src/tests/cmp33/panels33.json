@@ -1,0 +1,2634 @@
+{
+ "generated_by": "tools30/extract30.py",
+ "install": "/mnt/user-data/uploads/Softimage 2015 SP2/Application/",
+ "panels": {
+  "MCP.Select": {
+   "source": "mcp.dll dialog 9200 + DLGINIT (regions, captions, tooltips), bitmap SELEC1U, menus 201/353/356/470, XSIMCP.dict",
+   "controls": [
+    {
+     "name": "Select",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 0; menu 201",
+     "menu": [
+      [
+       "Tools",
+       [
+        "Rectangle",
+        "Lasso",
+        "Freeform",
+        "Raycast",
+        "Rectangle Raycast",
+        "Paint (Points, Edges, Polygons)"
+       ]
+      ],
+      [
+       "Modes",
+       [
+        "Object",
+        "Object (Extended)",
+        0,
+        "Point",
+        "Point (Extended)",
+        0,
+        "Edge",
+        "Edge (Extended)",
+        "Raycast Edge",
+        "Raycast Edge (Extended)",
+        0,
+        "Polygon",
+        "Polygon (Extended)",
+        "Raycast Polygon",
+        "Raycast Polygon (Extended)"
+       ]
+      ],
+      0,
+      "Grow Selection",
+      "Shrink Selection",
+      "Select Polygon Outlines",
+      "Island From Selection",
+      [
+       "Select Adjacent",
+       [
+        "Points",
+        "Edges",
+        "Polygons"
+       ]
+      ],
+      [
+       "Select Loops",
+       [
+        "Loops From Selection",
+        "Loops From Selection (around corners)",
+        "Grow Loops",
+        "Shrink Loops",
+        0,
+        "Select Edge Loop (no corners)",
+        "Select Edge Loop (around corners)",
+        "Select Parallel Edge Loop"
+       ]
+      ],
+      [
+       "Select n-Sided Polygons",
+       [
+        "Triangles",
+        "Quads",
+        "Five Sides or more"
+       ]
+      ],
+      0,
+      "Select All Objects",
+      "Select Branch",
+      "Select Tree",
+      "Select Model",
+      "Select Chain",
+      "Select Child Nodes",
+      "Select Members/Components",
+      0,
+      "Select All Using Filter",
+      "Invert Using Filter",
+      0,
+      "Deselect All",
+      "Deselect All Using Filter",
+      0,
+      [
+       "Selectability",
+       [
+        "Toggle Selected Objects",
+        "Make All Selectable",
+        "Make All Unselectable"
+       ]
+      ],
+      0,
+      "Surround Edges",
+      "Surround Polygons",
+      "Raycast in Shaded Mode",
+      "Select Single Object in Region",
+      "SI|3D Selection Model",
+      "Extended Component Selection",
+      0,
+      "Selection Preferences..."
+     ],
+     "note": "panel title; clicking it opens the Select menu (mcp.dll menu 201 \"Select\")"
+    },
+    {
+     "name": "Select Tool",
+     "kind": "tool",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 1",
+     "tooltip": "Select Tool",
+     "label": "(arrow icon)"
+    },
+    {
+     "name": "Group",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 2",
+     "caption": "Group",
+     "tooltip": "Group or Cluster Selection Filter"
+    },
+    {
+     "name": "Center",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 8",
+     "caption": "Center",
+     "tooltip": "Center Selection Filter"
+    },
+    {
+     "name": "Object",
+     "kind": "filter",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 3",
+     "caption": "Object",
+     "tooltip": "Object Selection Filter"
+    },
+    {
+     "name": "Point",
+     "kind": "filter",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 4",
+     "caption": "Point",
+     "tooltip": "Point Selection Filter",
+     "note": "caption is drawn at run time; the dictionary names this button \"Point Selection Filter\""
+    },
+    {
+     "name": "Edge",
+     "kind": "filter",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 16",
+     "caption": "Edge",
+     "tooltip": "Component Selection Filter",
+     "note": "caption drawn at run time (component filter); not in the files"
+    },
+    {
+     "name": "Polygon",
+     "kind": "filter",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 5",
+     "caption": "Polygon",
+     "tooltip": "Component Selection Filter",
+     "note": "caption drawn at run time (component filter); not in the files"
+    },
+    {
+     "name": "Additional Component or Object Filter",
+     "kind": "filter",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 6",
+     "tooltip": "Additional Component or Object Filter",
+     "note": "caption is the chosen filter, drawn at run time"
+    },
+    {
+     "name": "Click to select additional filter",
+     "kind": "menu",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 7; menu 356",
+     "tooltip": "Click to select additional filter",
+     "menu": [
+      "Edge",
+      "Polynode",
+      "Domainpoint",
+      "Surfacecurve",
+      "Trimboundary"
+     ]
+    },
+    {
+     "name": "Object Selection",
+     "kind": "field",
+     "src": "mcp.dll dialog 9200 EDIT 267; XSIMCP.dict 267",
+     "tooltip": "Object Selection"
+    },
+    {
+     "name": "Sub-object Selection",
+     "kind": "field",
+     "src": "mcp.dll dialog 9200 EDIT 269; XSIMCP.dict 269",
+     "tooltip": "Sub-object Selection"
+    },
+    {
+     "name": "Select Parent",
+     "kind": "button",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 12; XSIMCP.dict 5014",
+     "tooltip": "Select Parent"
+    },
+    {
+     "name": "Select Previous Sibling",
+     "kind": "button",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 13; XSIMCP.dict 5015; right-click menu 470",
+     "tooltip": "Select Previous Sibling. Right-click to popup menu.",
+     "menu": [
+      "Select First Sibling",
+      "Select Last Sibling",
+      0,
+      "Same Type of Objects",
+      "Same Type of Clusters",
+      0,
+      "Loop"
+     ]
+    },
+    {
+     "name": "Select Next Sibling",
+     "kind": "button",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 14; XSIMCP.dict 5016; right-click menu 470",
+     "tooltip": "Select Next Sibling. Right-click to popup menu.",
+     "menu": [
+      "Select First Sibling",
+      "Select Last Sibling",
+      0,
+      "Same Type of Objects",
+      "Same Type of Clusters",
+      0,
+      "Loop"
+     ]
+    },
+    {
+     "name": "Explore",
+     "kind": "menu",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 9; menu 353",
+     "caption": "Explore",
+     "tooltip": "Pre-filtered Transient Explorer Views",
+     "menu": [
+      "TITLE:Application",
+      "Application",
+      "Preferences",
+      "TITLE:Scene",
+      "Layers",
+      "Passes",
+      "Environments",
+      0,
+      "Lights",
+      "Cameras",
+      "Groups",
+      0,
+      "Operators",
+      "Property Maps",
+      "Constraints",
+      "Shaders",
+      "Mixers",
+      "Texture Projections",
+      "Custom/Proxy Parameter Sets",
+      "TITLE:Current",
+      "Current Layer",
+      "Current Pass",
+      "Current Environment",
+      "TITLE:Sources/Clips",
+      "Sources/Clips",
+      "Animation",
+      "Audio",
+      "Images",
+      "Materials"
+     ]
+    },
+    {
+     "name": "Scene",
+     "kind": "button",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 10",
+     "caption": "Scene",
+     "tooltip": "Scene Explorer"
+    },
+    {
+     "name": "Selection",
+     "kind": "button",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 15",
+     "caption": "Selection",
+     "tooltip": "Current Selection Explorer.  Right-click to popup menu."
+    },
+    {
+     "name": "Clusters",
+     "kind": "button",
+     "src": "mcp.dll dialog 9200 (Selection Panel) DLGINIT region 11",
+     "caption": "Clusters",
+     "tooltip": "Cluster Explorer of Current Selection"
+    }
+   ]
+  },
+  "MCP.Transform": {
+   "source": "mcp.dll dialog 9400 + DLGINIT, bitmap SRTU, menus 204/482/483, XSIMCP.dict 5017-5037",
+   "controls": [
+    {
+     "name": "Transform",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 0; menu 204",
+     "menu": [
+      "Reset All Transforms",
+      "Reset Scaling",
+      "Reset Rotation",
+      "Reset Translation",
+      "Reset Active Transform",
+      0,
+      "Freeze All Transforms",
+      "Freeze Scaling",
+      "Freeze Rotation",
+      "Freeze Translation",
+      0,
+      "Set Neutral Pose",
+      "Set Neutral Scaling",
+      "Set Neutral Rotation",
+      "Set Neutral Translation",
+      "Remove Neutral Pose",
+      0,
+      "Match All Transforms",
+      "Match Scaling",
+      "Match Rotation",
+      "Match Translation",
+      0,
+      "Move Center to Vertices",
+      "Move Center to Bounding Box",
+      "Align Objects",
+      0,
+      [
+       "Reference Planes",
+       [
+        "Create Reference Plane",
+        "Create Transient Plane",
+        0,
+        "Pick Object Reference",
+        "Pick Point Reference",
+        "Pick Edge Reference",
+        "Pick Polygon Reference",
+        0,
+        0,
+        "Current Reference Properties..."
+       ]
+      ],
+      0,
+      "Enable Transform Manipulators",
+      "Show Axes of Active Transform",
+      "Enable Transform Setups",
+      "Modify Object Pivot",
+      "Transform Hidden Objects",
+      "Transform Components Independently in Local Mode",
+      "Collapse Points For Snapping/Absolute Translation",
+      0,
+      "Kinematics...",
+      "Transform Preferences...",
+      0,
+      "Automark Active Transform Axes",
+      "Automark Global Transforms",
+      "Display Global Coordinates in View Mode"
+     ]
+    },
+    {
+     "name": "Scale X",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x",
+     "note": "value field left of the axis button"
+    },
+    {
+     "name": "Scale Tool with the X-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 4; XSIMCP.dict",
+     "label": "x"
+    },
+    {
+     "name": "Scale Tool",
+     "kind": "tool",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 1; XSIMCP.dict",
+     "label": "s"
+    },
+    {
+     "name": "Scale Y",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x"
+    },
+    {
+     "name": "Scale Tool with the Y-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 5",
+     "label": "y"
+    },
+    {
+     "name": "Scale Tool with the 3 Axes",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 7",
+     "label": "(3-axis icon)"
+    },
+    {
+     "name": "Scale Z",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x"
+    },
+    {
+     "name": "Scale Tool with the Z-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 6",
+     "label": "z"
+    },
+    {
+     "name": "Rotation X",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x",
+     "note": "value field left of the axis button"
+    },
+    {
+     "name": "Rotate Tool with the X-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 15; XSIMCP.dict",
+     "label": "x"
+    },
+    {
+     "name": "Rotate Tool",
+     "kind": "tool",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 2; XSIMCP.dict",
+     "label": "r"
+    },
+    {
+     "name": "Rotation Y",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x"
+    },
+    {
+     "name": "Rotate Tool with the Y-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 16",
+     "label": "y"
+    },
+    {
+     "name": "Rotate Tool with the 3 Axes",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 21",
+     "label": "(3-axis icon)"
+    },
+    {
+     "name": "Rotation Z",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x"
+    },
+    {
+     "name": "Rotate Tool with the Z-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 17",
+     "label": "z"
+    },
+    {
+     "name": "Translation X",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x",
+     "note": "value field left of the axis button"
+    },
+    {
+     "name": "Translate Tool with the X-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 18; XSIMCP.dict",
+     "label": "x"
+    },
+    {
+     "name": "Translate Tool",
+     "kind": "tool",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 3; XSIMCP.dict",
+     "label": "t"
+    },
+    {
+     "name": "Translation Y",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x"
+    },
+    {
+     "name": "Translate Tool with the Y-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 19",
+     "label": "y"
+    },
+    {
+     "name": "Translate Tool with the 3 Axes",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 22",
+     "label": "(3-axis icon)"
+    },
+    {
+     "name": "Translation Z",
+     "kind": "field",
+     "src": "mcp.dll dialog 9400 EDIT 60x"
+    },
+    {
+     "name": "Translate Tool with the Z-axis",
+     "kind": "axis",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 20",
+     "label": "z"
+    },
+    {
+     "name": "Global",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 8; tooltip XSIMCP.dict",
+     "caption": "Global",
+     "tooltip": "To World Axis"
+    },
+    {
+     "name": "Local",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 9; tooltip XSIMCP.dict",
+     "caption": "Local",
+     "tooltip": "To Local"
+    },
+    {
+     "name": "View",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 11; tooltip XSIMCP.dict",
+     "caption": "View",
+     "tooltip": "To View"
+    },
+    {
+     "name": "Par",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 10; tooltip XSIMCP.dict",
+     "caption": "Par",
+     "tooltip": "Parent / Object"
+    },
+    {
+     "name": "Ref",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 12; tooltip XSIMCP.dict; right-click menu 482",
+     "caption": "Ref",
+     "tooltip": "To Other Reference. Right-click to popup menu.",
+     "menu": [
+      "Use Current Reference",
+      "Pick New Reference",
+      0,
+      "Pick Object Reference",
+      "Pick Point Reference",
+      "Pick Edge Reference",
+      "Pick Polygon Reference",
+      0,
+      0,
+      "Current Reference Properties..."
+     ]
+    },
+    {
+     "name": "Plane",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 13; tooltip XSIMCP.dict; right-click menu 482",
+     "caption": "Plane",
+     "tooltip": "To Current Reference Plane. Right-click to popup menu.",
+     "menu": [
+      "Use Current Reference",
+      "Pick New Reference",
+      0,
+      "Pick Object Reference",
+      "Pick Point Reference",
+      "Pick Edge Reference",
+      "Pick Polygon Reference",
+      0,
+      0,
+      "Current Reference Properties..."
+     ]
+    },
+    {
+     "name": "COG",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 14; tooltip XSIMCP.dict",
+     "caption": "COG",
+     "tooltip": "Center Of Geometry"
+    },
+    {
+     "name": "Prop",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 26; tooltip XSIMCP.dict",
+     "caption": "Prop",
+     "tooltip": "Proportional Modeling"
+    },
+    {
+     "name": "Sym",
+     "kind": "mode",
+     "src": "mcp.dll dialog 9400 (Transformation Panel) DLGINIT region 27; tooltip XSIMCP.dict; right-click menu 483",
+     "caption": "Sym",
+     "tooltip": "Symmetry Mode. Right-click to popup menu.",
+     "menu": [
+      "YZ",
+      "XZ",
+      "XY",
+      0,
+      "Symmetry Properties..."
+     ]
+    }
+   ],
+   "disabled_in_original": [
+    "This is the reset xfo button - it will be enabled one day.",
+    "This is the reset xfo button - it will be enabled one day."
+   ],
+   "note": "Regions 23-25 are 6x6 \"reset xfo\" spots whose tooltip says they are not enabled; left out. Field/axis/tool order is the panel read row by row."
+  },
+  "MCP.Snap": {
+   "source": "mcp.dll dialog 10000 + DLGINIT, bitmap SNAPU, menus 10002/10004-10006",
+   "controls": [
+    {
+     "name": "Snap",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 10000 (Snap Panel) DLGINIT region 0; menu 10002",
+     "menu": [
+      "Enable Snapping",
+      0,
+      [
+       "Target Points",
+       [
+        "Points",
+        "Knots",
+        "Centers",
+        "Midpoints"
+       ]
+      ],
+      [
+       "Target Segments",
+       [
+        "Edges",
+        "Curves",
+        "U Knot Curves",
+        "V Knot Curves",
+        "Boundaries"
+       ]
+      ],
+      [
+       "Target Facets",
+       [
+        "Faces",
+        "Surfaces"
+       ]
+      ],
+      0,
+      "All Objects",
+      "Nulls/Chains",
+      "Polygon Meshes",
+      "NURBS Curves",
+      "NURBS Surfaces",
+      "Lattices",
+      "Particles",
+      "Hair",
+      0,
+      "Use 2D Snapping in Orthographic Views",
+      "Snap to Closest Segments/Midpoints Only",
+      "Snap to Visible Grid in Camera Views",
+      [
+       "Snap Region Size",
+       [
+        "None",
+        0,
+        "10",
+        "25",
+        "50",
+        "75",
+        "100",
+        "125",
+        "150"
+       ]
+      ],
+      0,
+      "Snap Options..."
+     ]
+    },
+    {
+     "name": "Enable Snapping (Ctrl modifier)",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 10000 (Snap Panel) DLGINIT region 1",
+     "label": "ON"
+    },
+    {
+     "name": "Snap to Points",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 10000 (Snap Panel) DLGINIT region 2; right-click menu 10004",
+     "label": "(points icon)",
+     "menu": [
+      "Points",
+      "Knots",
+      "Centers",
+      "Midpoints"
+     ]
+    },
+    {
+     "name": "Snap to Segments",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 10000 (Snap Panel) DLGINIT region 3; right-click menu 10005",
+     "label": "(segments icon)",
+     "menu": [
+      "Edges",
+      "Curves",
+      "U Knot Curves",
+      "V Knot Curves",
+      "Boundaries"
+     ]
+    },
+    {
+     "name": "Snap to Facets",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 10000 (Snap Panel) DLGINIT region 4; right-click menu 10006",
+     "label": "(facets icon)",
+     "menu": [
+      "Faces",
+      "Surfaces"
+     ]
+    },
+    {
+     "name": "Snap to Reference Plane",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 10000 (Snap Panel) DLGINIT region 5",
+     "label": "(grid icon)"
+    }
+   ]
+  },
+  "MCP.Constrain": {
+   "source": "mcp.dll dialog 9500 + DLGINIT, bitmap CONSTU, menu 293, XSIMCP.dict 5004/5005",
+   "controls": [
+    {
+     "name": "Constrain",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 9500 (Constraint Panel) DLGINIT region 0; menu 293",
+     "menu": [
+      "Position",
+      "Orientation",
+      "Direction",
+      0,
+      "Pose",
+      "Distance",
+      "Scaling",
+      "Symmetry",
+      0,
+      "Curve (Path)",
+      "Curve (Param)",
+      "Surface (Param)",
+      0,
+      "2 Points",
+      "3 Points",
+      "N Points",
+      0,
+      "Object to Cluster",
+      0,
+      "Pin Object into Position (Toggle)",
+      0,
+      "Up-Vector",
+      "Chain Up Vector",
+      "Chain Preferred Axis",
+      0,
+      "Bounding Volume",
+      "Bounding Plane",
+      0,
+      "Remove Constraint",
+      "Remove All Constraints",
+      0,
+      "Constraint Compensation",
+      "Child Transform Compensation",
+      0,
+      "Select Constraining Objects",
+      "Select Objects Constrained"
+     ]
+    },
+    {
+     "name": "Parent",
+     "kind": "tool",
+     "src": "mcp.dll dialog 9500 (Constraint Panel) DLGINIT region 1",
+     "caption": "Parent",
+     "tooltip": "Create Hierarchical Link (Parent Tool)"
+    },
+    {
+     "name": "Cut",
+     "kind": "button",
+     "src": "mcp.dll dialog 9500 (Constraint Panel) DLGINIT region 2",
+     "caption": "Cut",
+     "tooltip": "Cut Hierarchical Link"
+    },
+    {
+     "name": "CnsComp",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9500 (Constraint Panel) DLGINIT region 3",
+     "caption": "CnsComp",
+     "tooltip": "Constraint Compensation"
+    },
+    {
+     "name": "ChldComp",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9500 (Constraint Panel) DLGINIT region 4",
+     "caption": "ChldComp",
+     "tooltip": "Child Transform Compensation"
+    }
+   ]
+  },
+  "MCP.Edit": {
+   "source": "mcp.dll dialog 346 + DLGINIT, bitmap EDITU, menu 203, XSIMCP.dict 201/202/10004/10005",
+   "controls": [
+    {
+     "name": "Edit",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 0; menu 203",
+     "menu": [
+      [
+       "Duplicate/Instantiate",
+       [
+        "Duplicate Tool",
+        0,
+        "Duplicate Single",
+        "Duplicate Single without Options",
+        "Duplicate Multiple",
+        0,
+        "Clone Single",
+        "Clone Single without Options",
+        "Clone Multiple",
+        0,
+        "Instantiate Single (Models only)",
+        "Instantiate Single without Options (Models only)",
+        "Instantiate Multiple (Models only)",
+        0,
+        "Duplicate/Instantiate from Animation",
+        "Duplicate/Instantiate Options...",
+        0,
+        "Duplicate Symmetry",
+        "Duplicate Using Geometry Approx. (Poly. Mesh only)"
+       ]
+      ],
+      "Duplicate/Instantiate Options...",
+      0,
+      "Create Transform Group",
+      "Remove Transform Group",
+      0,
+      "Create Group",
+      "Add to Group",
+      "Remove from Group",
+      "Remove Group",
+      0,
+      "Create Cluster",
+      "Create Cluster with Center",
+      "Create Non-Overlapping Cluster",
+      "Add to Cluster",
+      "Remove Cluster",
+      "Remove from Cluster",
+      0,
+      [
+       "Model",
+       [
+        "New Model",
+        "New Referenced Model",
+        "New Empty Referenced Model",
+        0,
+        "Convert to Reference",
+        0,
+        "Update Referenced Model",
+        [
+         "Set Resolution",
+         [
+          "OffLoaded",
+          "First Resolution",
+          "Second Resolution",
+          "Third Resolution"
+         ]
+        ],
+        "Make Referenced Model Local",
+        [
+         "Advanced",
+         [
+          "Commit to Reference"
+         ]
+        ],
+        0,
+        "Add Empty Delta",
+        "Import Delta",
+        "Export Delta"
+       ]
+      ],
+      [
+       "Operator",
+       [
+        "Add Input (Loft and Curves-to-Mesh only)",
+        "Remove Input (Loft and Curves-to-Mesh only)",
+        "Select Generator Inputs",
+        "Hide/Unhide Generator Inputs",
+        "Freeze Generator & Delete Inputs",
+        0,
+        "Substitute Input",
+        0,
+        "Freeze Modeling",
+        "Freeze Selected",
+        "Collapse Operators"
+       ]
+      ],
+      0,
+      "Delete All",
+      "Delete Selected",
+      "Delete Selected Permanent",
+      0,
+      "Info Scene...",
+      "Info Selection...",
+      "Info Geometry...",
+      0,
+      [
+       "Properties",
+       [
+        "Kinematics...",
+        "Inspect Material...",
+        "Last Operator in Stack...",
+        0,
+        "General Properties...",
+        "Modeling Properties...",
+        "Animation Properties...",
+        "Rendering Properties...",
+        "Simulation Properties...",
+        "Viewing Properties...",
+        "Custom Properties...",
+        0,
+        "All Properties..."
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Freeze",
+     "kind": "button",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 1",
+     "caption": "Freeze",
+     "tooltip": "Freeze Selected"
+    },
+    {
+     "name": "Group",
+     "kind": "button",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 2",
+     "alt": [
+      "Cluster"
+     ],
+     "caption": "Group",
+     "resource_caption": "Cluster",
+     "tooltip": "Create Cluster or Group",
+     "note": "resource caption is \"Cluster\"; the dictionary holds Group/Cluster/Ungroup/Uncluster for the run-time caption, which follows the selection (objects: Group)"
+    },
+    {
+     "name": "Add to Cluster or Group",
+     "kind": "button",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 3",
+     "label": "+"
+    },
+    {
+     "name": "Remove from Group or Cluster",
+     "kind": "button",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 4",
+     "label": "-"
+    },
+    {
+     "name": "Freeze M",
+     "kind": "button",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 5",
+     "caption": "Freeze M",
+     "tooltip": "Freeze Modeling"
+    },
+    {
+     "name": "Immed",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 346 (Edit Panel) DLGINIT region 6",
+     "caption": "Immed",
+     "tooltip": "Immediate Mode"
+    }
+   ]
+  },
+  "MCP.Tabs": {
+   "source": "layouts/default.xsily: tray switcher \"mcp\" children displaynames",
+   "controls": [
+    {
+     "name": "MCP",
+     "kind": "tab",
+     "src": "default.xsily switcher mcp, child 1 displayname"
+    },
+    {
+     "name": "KP/L",
+     "kind": "tab",
+     "src": "default.xsily child 2 displayname"
+    },
+    {
+     "name": "PPG",
+     "kind": "tab",
+     "src": "default.xsily child 3 displayname"
+    }
+   ]
+  },
+  "Toolbar.Model": {
+   "source": "toolbarobj.dll menu 204; layouts/default.xsily frame toolbar_panel (Toolbar Panel)",
+   "controls": [
+    {
+     "name": "Model",
+     "kind": "module",
+     "src": "toolbarobj.dll menu 204 is the Model toolbar; module menus 204/237/234/205/297/303",
+     "note": "module name shown at the top of the toolbar"
+    },
+    {
+     "name": "Get",
+     "kind": "section",
+     "src": "toolbarobj.dll menu 204 top item"
+    },
+    {
+     "name": "Primitive",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Get",
+     "section": "Get",
+     "menu": [
+      "Null",
+      [
+       "Curve",
+       [
+        "Arc",
+        "Circle",
+        "Spiral",
+        "Square"
+       ]
+      ],
+      [
+       "Polygon Mesh",
+       [
+        "Cone",
+        "Cube",
+        "Cylinder",
+        "Disc",
+        "Grid",
+        "Sphere",
+        "Torus",
+        0,
+        "Dodecahedron",
+        "Icosahedron",
+        "Octahedron",
+        "Tetrahedron",
+        "Rhombicosidodecahedron",
+        0,
+        "Soccer Ball",
+        0,
+        "Empty"
+       ]
+      ],
+      [
+       "Surface",
+       [
+        "Cone",
+        "Cube",
+        "Cylinder",
+        "Disc",
+        "Grid",
+        "Sphere",
+        "Torus"
+       ]
+      ],
+      [
+       "Point Cloud",
+       [
+        "Cone",
+        "Cube",
+        "Cylinder",
+        "Disc",
+        "Grid",
+        "Sphere",
+        "Torus",
+        0,
+        "Empty"
+       ]
+      ],
+      [
+       "Implicit",
+       [
+        "Arc",
+        "Circle",
+        "Spiral",
+        "Square",
+        0,
+        "Bone",
+        "Cone",
+        "Cube",
+        "Cylinder",
+        "Disc",
+        "Grid",
+        "Sphere",
+        "Torus"
+       ]
+      ],
+      [
+       "Control Object",
+       [
+        "Wave",
+        "Volume Deform",
+        0,
+        "Attractor",
+        "Drag",
+        "Eddy",
+        "Fan",
+        "Gravity",
+        "Toric",
+        "Turbulence",
+        "Vortex",
+        "Wind"
+       ]
+      ],
+      "Lattice",
+      "Stand-in",
+      "Geometry Shader Primitive",
+      "Annotation",
+      0,
+      [
+       "Camera",
+       [
+        "Perspective",
+        0,
+        "Telephoto",
+        "Wide Angle",
+        "Orthographic",
+        0,
+        "More..."
+       ]
+      ],
+      [
+       "Light",
+       [
+        "Infinite",
+        "Light Box",
+        "Neon",
+        "Point",
+        "Spot",
+        "Flat",
+        0,
+        "More...",
+        0,
+        "Associate Light",
+        "Light Rig from Image"
+       ]
+      ],
+      0,
+      [
+       "Model",
+       [
+        "Skeleton - Man - Basic",
+        "Skeleton - Man - Complete",
+        0,
+        "Skeleton - Woman - Basic",
+        "Skeleton - Woman - Complete",
+        0,
+        "Biped - Box",
+        "Biped - SI|3D Skeleton",
+        "Biped - Skeleton",
+        "Biped - Rig",
+        "Quadruped - Rig",
+        0,
+        "Body - Man",
+        "Body - Woman",
+        0,
+        "Face - Man",
+        "Face - Woman",
+        0,
+        "Character - Man",
+        0,
+        "Mesh - Bull",
+        "Mesh - Car",
+        "Mesh - Fish",
+        "Mesh - Horse",
+        "Mesh - Lizard",
+        "Mesh - Male",
+        "Mesh - T.rex"
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Material",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Get",
+     "section": "Get",
+     "menu": [
+      "Assign Material",
+      "UnAssign Material",
+      "Make Material Local",
+      0,
+      "Phong",
+      "Lambert",
+      "Blinn",
+      "Cook-Torrance",
+      "Strauss",
+      "Anisotropic",
+      "Constant",
+      0,
+      "ICE Particle Volume",
+      0,
+      "Ambient Occlusion",
+      "Architectural",
+      "Car Paint",
+      0,
+      "Toon Host",
+      "Toon Paint",
+      "Toon Paint Ambient",
+      "Toon Paint and Host",
+      "Toon Paint Highlight",
+      "Toon Paint Rimlight",
+      "Toon Paint Rounded",
+      0,
+      "More..."
+     ]
+    },
+    {
+     "name": "Property",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Get",
+     "section": "Get",
+     "menu": [
+      [
+       "Texture Projection",
+       [
+        "Create New Projection...",
+        "UV",
+        "Planar XY",
+        "Planar YZ",
+        "Planar XZ",
+        "Cylindrical",
+        "Spherical",
+        "Spatial",
+        "Cubic",
+        "Camera Projection",
+        "Unique UVs (polymesh)",
+        "Contour Stretch UVs",
+        0,
+        "Connect to Projection",
+        "Connect to Support",
+        "Constrain Support to Bounding Box"
+       ]
+      ],
+      [
+       "Texture Map",
+       [
+        "Texture Map",
+        "UV",
+        "XY",
+        "YZ",
+        "XZ",
+        "Cylindrical",
+        "Spherical",
+        "Camera",
+        "Cubic",
+        "Spatial"
+       ]
+      ],
+      0,
+      "Color At Vertices Map",
+      "Render Map",
+      "Symmetry Map",
+      [
+       "User Data Map",
+       [
+        "New Template",
+        "New Template Parameter",
+        0,
+        "New Templated Data Map",
+        0,
+        "Set User Data Value",
+        "Edit User Data Value"
+       ]
+      ],
+      "Weight Map",
+      0,
+      "GATOR",
+      0,
+      [
+       "Map Paint Tools",
+       [
+        "Paint Tool",
+        "Paint Push Tool",
+        "Paint Vertex Color Tool",
+        "Brush Properties..."
+       ]
+      ],
+      0,
+      "Annotation",
+      "Attribute Display",
+      "Display",
+      "Polygon Cluster Visibility",
+      "Geometry Approximation",
+      "Static KineState",
+      "Synoptic",
+      "Transform Setup",
+      0,
+      "Override",
+      [
+       "Store in Override",
+       [
+        "Materials",
+        "Visibility",
+        "Geometry Approximation",
+        "Selected Properties"
+       ]
+      ],
+      "Delete Override"
+     ]
+    },
+    {
+     "name": "Create",
+     "kind": "section",
+     "src": "toolbarobj.dll menu 204 top item"
+    },
+    {
+     "name": "Curve",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Create",
+     "section": "Create",
+     "menu": [
+      "Draw Cubic by CVs",
+      "Draw Cubic by Bezier-Knot Points",
+      "Draw Cubic by Knot Points",
+      "Draw Linear",
+      "Sketch",
+      0,
+      "Extract Segment",
+      "Extract from Edges",
+      "Extract from Surface",
+      "Extract from Subcurves",
+      "Fit on Curve",
+      0,
+      "Blend",
+      "Fillet Intersection",
+      "Intersect Surfaces",
+      "Merge"
+     ]
+    },
+    {
+     "name": "Surf. Mesh",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Create",
+     "section": "Create",
+     "menu": [
+      "Birail",
+      "Curve Net",
+      "Extrusion Along Axis",
+      "Extrusion Along Curve",
+      "Extrusion - 2 Profiles",
+      "Four-Sided",
+      "Loft",
+      "Revolution Around Axis",
+      "Revolution Around Curve",
+      0,
+      "Blend",
+      "Fit",
+      "Fillet Intersection",
+      "Merge",
+      0,
+      "Assemble",
+      "Continuity Manager",
+      "Snap Boundary"
+     ]
+    },
+    {
+     "name": "Poly. Mesh",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Create",
+     "section": "Create",
+     "menu": [
+      "Birail",
+      "Curve Net",
+      "Extrusion Along Axis",
+      "Extrusion Along Curve",
+      "Extrusion - 2 Profiles",
+      "Four-Sided",
+      "Loft",
+      "Revolution Around Axis",
+      "Revolution Around Curve",
+      0,
+      "Blend",
+      [
+       "Boolean",
+       [
+        "Difference",
+        "Intersect",
+        "Union"
+       ]
+      ],
+      "Extract Polygons (delete)",
+      "Extract Polygons (keep)",
+      "Merge",
+      "Subdivision",
+      0,
+      "Curves To Mesh",
+      "Nurbs To Mesh"
+     ]
+    },
+    {
+     "name": "Skeleton",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Create",
+     "section": "Create",
+     "menu": [
+      "2D Chain",
+      "3D Chain",
+      0,
+      "Inspect Chain Properties...",
+      0,
+      "Chain Up-Vector",
+      "Chain Preferred Axis",
+      0,
+      "Add Bone to Chain",
+      "Break Chain at Bone",
+      "Move Joint/Branch",
+      0,
+      "Set Minimum Rotation Limit",
+      "Set Maximum Rotation Limit",
+      "Reset Bone to Preferred Rotation",
+      "Align Root to First Bone",
+      "Key All Bone Rotations",
+      0,
+      "Create Chain from Curve",
+      "Create Spine",
+      "Create Tail",
+      "Create Control Splines",
+      0,
+      "Duplicate Symmetry",
+      0,
+      "Store Skeleton Pose",
+      "Apply Skeleton Pose",
+      0,
+      "Set Neutral Pose",
+      "Remove Neutral Pose",
+      0,
+      "SI|3D Skeleton Drawing",
+      "Align Root to First Bone When Drawing"
+     ]
+    },
+    {
+     "name": "Model",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Create",
+     "section": "Create",
+     "menu": [
+      "New Model",
+      0,
+      "New Referenced Model",
+      "New Empty Referenced Model"
+     ]
+    },
+    {
+     "name": "Text",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Create",
+     "section": "Create",
+     "menu": [
+      "Curves",
+      "Planar Mesh",
+      "Solid Mesh"
+     ]
+    },
+    {
+     "name": "Modify",
+     "kind": "section",
+     "src": "toolbarobj.dll menu 204 top item"
+    },
+    {
+     "name": "Component",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Modify",
+     "section": "Modify",
+     "menu": [
+      "Move Point Tool",
+      "Tweak Component Tool",
+      0,
+      "Tweak User Normals Tool",
+      [
+       "Set User Normals",
+       [
+        "Average",
+        "Vertex",
+        "Polygon",
+        "Invert",
+        "Normalize",
+        "Set Value...",
+        0,
+        "Copy",
+        "Paste",
+        0,
+        "Reset",
+        "User",
+        "Auto",
+        0,
+        "Settings..."
+       ]
+      ],
+      0,
+      "View Plane Proportional Transform Tool",
+      "View Plane Pivot Transform Tool",
+      0,
+      "Relative Mode",
+      "Proportional",
+      "Proportional Setup...",
+      0,
+      "Attach/Detach Volume Deform",
+      "Inspect Volume Deform...",
+      "Volume Deform Setup...",
+      0,
+      "Mark Hard Edge/Vertex",
+      "Set Edge/Vertex Crease Value"
+     ]
+    },
+    {
+     "name": "Curve",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Modify",
+     "section": "Modify",
+     "menu": [
+      "Tweak Curve",
+      0,
+      "Add-Point Tool by CVs",
+      "Add-Point Tool by Bezier-Knot Points",
+      "Add-Point Tool by Knot Points",
+      0,
+      "Delete Point Tool",
+      "Remove Knots",
+      0,
+      "Align Bezier Handles",
+      "Align Bezier Handles Back to Forward",
+      "Align Bezier Handles Forward to Back",
+      0,
+      "Make Knots Bezier",
+      "Make Bezier-Knots Corners",
+      "Make Knot Segments Linear",
+      "Make Knots Non-Bezier",
+      0,
+      "Insert Bezier-Knot",
+      "Insert Knot",
+      0,
+      "Inverse",
+      "Open/Close",
+      "Shift U",
+      0,
+      "Clean",
+      "Raise Degree",
+      "Reparameterize",
+      "Set Knots Multiplicity",
+      "Stitch"
+     ]
+    },
+    {
+     "name": "Surf. Mesh",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Modify",
+     "section": "Modify",
+     "menu": [
+      "Insert Knot Curve",
+      "Remove Knot",
+      0,
+      "Invert Normals",
+      "Open/Close",
+      "Shift UV",
+      "Swap UV",
+      0,
+      "Clean",
+      "Reparameterize",
+      0,
+      "Extend to Curve",
+      "Stitch",
+      "Snip",
+      0,
+      "Trim by Projection",
+      "Delete Trim"
+     ]
+    },
+    {
+     "name": "Poly. Mesh",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Modify",
+     "section": "Modify",
+     "menu": [
+      "Add/Edit Polygon Tool",
+      "Add Edge Tool",
+      "Add Smooth Edge Loop Tool",
+      "Add Vertex Tool",
+      "Knife Tool",
+      "Split Edge Tool",
+      "Split Polygon Tool",
+      "Weld Point Tool",
+      0,
+      "Bevel Components",
+      "Collapse Components",
+      "Delete Components",
+      "Disconnect Components",
+      "Dissolve Components",
+      "Dissolve and Clean Adjacent Vertices",
+      0,
+      "Duplicate Polygons",
+      "Duplicate Polygons Along Curve",
+      "Extrude Along Normal",
+      "Extrude Along Axis",
+      "Extrude Along Curve",
+      "Inset Polygons",
+      "Offset Polygons Contour",
+      "Apply Thickness",
+      "Apply Slice Between Two Vertices",
+      "Cap Hole",
+      0,
+      "Split Edges (with split control)",
+      "Subdivide Polygons/Edges",
+      "Local Subdivision Refinement",
+      "Bridge Polygons",
+      "Dice Polygons",
+      "Invert Polygons",
+      "Slice Polygons",
+      "Symmetrize Polygons",
+      "Spin Edges",
+      "Turn Polygon Internal Edges",
+      0,
+      [
+       "Boolean",
+       [
+        "Difference",
+        "Intersect",
+        "Union"
+       ]
+      ],
+      0,
+      "Filter Edges",
+      "Filter Points",
+      "Filter Polygons",
+      "Polygon Reduction",
+      "Quadrangulate",
+      "Triangulate",
+      "Weld Points To Target",
+      "Weld Boundary Points/Edges",
+      "Bridge Boundary Points/Edges"
+     ]
+    },
+    {
+     "name": "Deform",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Modify",
+     "section": "Modify",
+     "menu": [
+      "by Curve",
+      "by Cage",
+      "by Lattice",
+      "by Spine",
+      "by Surface",
+      "by Volume",
+      0,
+      "Bend",
+      "Bulge",
+      "Shear",
+      "Taper",
+      "Twist",
+      "Fold",
+      "Footprints  (ice)",
+      0,
+      "Push",
+      "Relax",
+      "Smooth",
+      "Shrink Wrap",
+      0,
+      "Quick Stretch",
+      "Wave",
+      0,
+      "Randomize",
+      "Shape Jitter",
+      0,
+      "Cluster Center"
+     ]
+    },
+    {
+     "name": "Model",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 204 > Modify",
+     "section": "Modify",
+     "menu": [
+      "Convert To Reference...",
+      0,
+      "Update Referenced Model",
+      [
+       "Set Resolution",
+       [
+        "OffLoaded",
+        "First Resolution",
+        "Second Resolution",
+        "Third Resolution"
+       ]
+      ],
+      "Make Referenced Model Local",
+      [
+       "Advanced",
+       [
+        "Commit To Reference"
+       ]
+      ],
+      0,
+      "Add Empty Delta",
+      "Import Delta",
+      "Export Delta"
+     ]
+    }
+   ]
+  },
+  "Bottom.Timeline": {
+   "source": "layouts/default.xsily frame \"timeline\" (type Timeline, dopesheet=true) under the viewers; views/timeline.xsivw has no content",
+   "controls": [
+    {
+     "name": "Timeline",
+     "kind": "timeline",
+     "src": "default.xsily frame timeline"
+    }
+   ]
+  },
+  "Bottom.Timerange": {
+   "source": "layouts/default.xsily frame \"timerange\"; views/timerange.xsivw has no content",
+   "controls": [
+    {
+     "name": "Timerange",
+     "kind": "timerange",
+     "src": "default.xsily frame timerange",
+     "note": "inner controls (start/end fields, range bar) are not in the files"
+    }
+   ]
+  },
+  "Bottom.PanelSwitcher": {
+   "source": "toolbars/PanelSwitcher.xsitb; default.xsily frame panel_switcher (260 px, bottom left)",
+   "controls": [
+    {
+     "name": "Menu",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "Toggle Module Menu",
+     "script": "ToggleOptionalPanel \"Module Menu\""
+    },
+    {
+     "name": "Shelf",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "Toggle Main Shelf",
+     "script": "ToggleOptionalPanel \"Main Shelf\""
+    },
+    {
+     "name": "Range",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "Toggle TimeRange",
+     "script": "on error resume next Set oView = Desktop.ActiveLayout.Views (\"lower_panel\") if oView = \"\" then ToggleOptionalPanel \"Timerange\" Else ShowOptionalPanel \"View Manager\" ToggleOptionalPanel \"Lower Panel\" E"
+    },
+    {
+     "name": "MCP",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "Toggle Main Control Panel",
+     "script": "ToggleOptionalPanel \"MCP\""
+    },
+    {
+     "name": "Reset",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "Reset View Manager",
+     "script": "set vw = Desktop.ActiveLayout.Views.Find( \"View Manager\" ) vw.setattributevalue \"suspenddrawing\",\"true\" vw.setattributevalue \"layout\",\"standard\" vw.setattributevalue \"layout\",\"reset\" vw.setattributeva"
+    },
+    {
+     "name": "Alternate",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "1UP3DOWN View Manager",
+     "script": "set vw = Desktop.ActiveLayout.Views.Find( \"View Manager\" ) vw.setattributevalue \"suspenddrawing\",\"true\" vw.setattributevalue \"layout\",\"alternate\" vw.setattributevalue \"layout\",\"reset\" vw.setattributev"
+    },
+    {
+     "name": "Exp",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "Explorer, ViewB and User",
+     "script": "set vw = Desktop.ActiveLayout.Views.Find( \"View Manager\" ) vw.setattributevalue \"suspenddrawing\",\"true\" vw.setattributevalue \"layout\",\"standard\" vw.setattributevalue \"viewport:a\",\"explorer\" vw.setattr"
+    },
+    {
+     "name": "Tree",
+     "kind": "button",
+     "src": "toolbars/PanelSwitcher.xsitb",
+     "tooltip": "ICE Tree, Render Tree, Animation Editor",
+     "script": "on error resume next 'find the view manager set vw = Desktop.ActiveLayout.Views.Find( \"View Manager\" ) vw.setattributevalue \"suspenddrawing\",\"true\" vw.setattributevalue \"layout\",\"standard\" vw.setattri"
+    }
+   ]
+  },
+  "Bottom.CommandLine": {
+   "source": "default.xsily frame command_line (type Command Line); views/commandline.xsivw has no content",
+   "controls": [
+    {
+     "name": "Command Line",
+     "kind": "field",
+     "src": "default.xsily frame command_line",
+     "note": "inner layout not in the files"
+    }
+   ],
+   "note": "the status / mouse-hint line is drawn by the main window; no file describes it"
+  },
+  "Bottom.Playback": {
+   "source": "mcp.dll dialog 9700 + DLGINIT, bitmap PLAYU, menu 219, XSIMCP.dict 5006-5011",
+   "controls": [
+    {
+     "name": "Playback",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 0; menu 219",
+     "menu": [
+      "Play All Frames",
+      "Real-Time Playback",
+      "Real-Time Playback (75%)",
+      "Real-Time Playback (50%)",
+      "Real-Time Playback (25%)",
+      "Playback Options...",
+      "Playback/Audio Preferences...",
+      [
+       "Playback View",
+       [
+        "All Views",
+        "Active View",
+        "View A",
+        "View B",
+        "View C",
+        "View D"
+       ]
+      ],
+      [
+       "Playback Update Mode",
+       [
+        "Update All",
+        "Selected",
+        "Selected + Unselected SRT",
+        0,
+        "SRT",
+        "Geometry",
+        0,
+        "Selected SRT",
+        "Selected Geometry",
+        0,
+        "Custom..."
+       ]
+      ],
+      0,
+      "First Frame",
+      "Last Frame",
+      "Previous Frame",
+      "Next Frame",
+      0,
+      "Flipbook..."
+     ]
+    },
+    {
+     "name": "Previous Frame",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 1; XSIMCP.dict 5009",
+     "note": "name given to this icon by its shape (bitmap PLAYU); the files hold the tooltips but not which icon carries which"
+    },
+    {
+     "name": "Next Frame",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 2; XSIMCP.dict 5008",
+     "note": "name given to this icon by its shape (bitmap PLAYU); the files hold the tooltips but not which icon carries which"
+    },
+    {
+     "name": "First Frame",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 3; XSIMCP.dict 5006",
+     "note": "name given to this icon by its shape (bitmap PLAYU); the files hold the tooltips but not which icon carries which"
+    },
+    {
+     "name": "Play Backwards from the End Frame",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 8; XSIMCP.dict 5010",
+     "note": "name given to this icon by its shape (bitmap PLAYU); the files hold the tooltips but not which icon carries which"
+    },
+    {
+     "name": "Stop",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 4",
+     "note": "square icon; no tooltip in the files"
+    },
+    {
+     "name": "Play Forwards from the Start Frame",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 10; XSIMCP.dict 5011",
+     "note": "name given to this icon by its shape (bitmap PLAYU); the files hold the tooltips but not which icon carries which"
+    },
+    {
+     "name": "Last Frame",
+     "kind": "button",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 5; XSIMCP.dict 5007",
+     "note": "name given to this icon by its shape (bitmap PLAYU); the files hold the tooltips but not which icon carries which"
+    },
+    {
+     "name": "Loop",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 6"
+    },
+    {
+     "name": "Audio Mute",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 9"
+    },
+    {
+     "name": "Current Frame",
+     "kind": "field",
+     "src": "mcp.dll dialog 9700 EDIT 264 (x=235 dlu); XSIMCP.dict 264"
+    },
+    {
+     "name": "Play All Frames VS. Real-Time Playback",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9700 (Playback Panel) DLGINIT region 7"
+    }
+   ],
+   "note": "\"Play All Frames VS. Real-Time Playback\" caption is drawn at run time (dictionary 10006-10008: All, RT, RT%)"
+  },
+  "Bottom.Animation": {
+   "source": "mcp.dll dialog 9800 + DLGINIT, bitmap 522/465 (Animation panel), menu 202, XSIMCP.dict",
+   "order": "column by column (left, then top): the panel is a horizontal strip two rows high",
+   "controls": [
+    {
+     "name": "Animation",
+     "kind": "header-menu",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 0 (0,0); menu 202",
+     "menu": [
+      [
+       "Parameters",
+       [
+        "Create Marking Set",
+        "Activate Marking Set",
+        "Delete Marking Set",
+        "Add to Marking Set",
+        "Remove from Marking Set",
+        0,
+        "Unmark All Parameters",
+        0,
+        "New Custom Parameter Set",
+        "Edit Custom Parameter Sets..",
+        0,
+        "New Custom Parameter",
+        "Remove Custom Parameter",
+        "Edit Parameter Definition",
+        0,
+        "New Proxy Parameter",
+        "Remove Proxy Parameter"
+       ]
+      ],
+      0,
+      "Set Key",
+      "Set Zero Key",
+      "Remove Key",
+      "Set Key at Multiple Frames...",
+      "Set Key Using Marking Set",
+      "Set Branch Key",
+      [
+       "Character Key Sets",
+       [
+        "Create Character Key Set",
+        "Create Sub-Character Key Sets",
+        "Delete Character Key Set",
+        0,
+        "Add Marked Parameters",
+        "Remove Marked Parameters",
+        0,
+        "Inspect...",
+        "Animation Editor...",
+        "Select Character Key Set",
+        "Select Objects From Key Set",
+        0,
+        "Set Keys",
+        "Set Zero Keys",
+        "Remove Keys",
+        0,
+        [
+         "Set Current",
+         []
+        ]
+       ]
+      ],
+      0,
+      [
+       "Save Key Command Mapping",
+       [
+        "Key Marked Parameters",
+        "Key All Keyable",
+        "Key Marked Keyable",
+        "Key Character Key Set"
+       ]
+      ],
+      "Key Modified Parameters Only",
+      0,
+      "Set Expression...",
+      "Set Scripted Operator...",
+      0,
+      [
+       "Copy Animation",
+       [
+        "from Marked Parameters",
+        0,
+        "from Transforms",
+        "from Scaling",
+        "from Rotation",
+        "from Translation",
+        0,
+        "from All Parameters, Any Animation Type",
+        0,
+        "from All Parameters, Expressions",
+        "from All Parameters, Fcurves",
+        "from All Parameters, Layer Animation"
+       ]
+      ],
+      [
+       "Paste Animation",
+       [
+        "to Marked Parameters",
+        "to All Parameters"
+       ]
+      ],
+      [
+       "Remove Animation",
+       [
+        "from Marked Parameters",
+        0,
+        "from Transforms",
+        "from Scaling",
+        "from Rotation",
+        "from Translation",
+        0,
+        "from All Parameters, Any Animation Type",
+        0,
+        "from Objects, Constraints",
+        "from All Parameters, Expressions",
+        "from All Parameters, Fcurves",
+        "from All Parameters, Static Fcurves",
+        "from All Parameters, Scripted Operators",
+        "from All Parameters, Layer Animation"
+       ]
+      ],
+      [
+       "Sequence Animation",
+       [
+        "Marked Parameters",
+        "All Parameters on Selection",
+        "All Scene"
+       ]
+      ],
+      0,
+      [
+       "Link With",
+       [
+        "Link With...",
+        "Link With Multi...",
+        "Link With Orientation...",
+        "Set Relative Values"
+       ]
+      ],
+      0,
+      [
+       "Go To Key",
+       [
+        "First Key",
+        "Last Key",
+        "Previous Key",
+        "Next Key"
+       ]
+      ],
+      0,
+      "Convert Euler Rotation to Quaternion",
+      "Convert Quaternion Rotation to Euler",
+      "Make Rotation Keys Continuous",
+      0,
+      "Animation Editor...",
+      "Expression Editor...",
+      "Parameter Connection  Editor..."
+     ]
+    },
+    {
+     "name": "Set Keys When Changing Values (Autokey)",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 2 (0,25)",
+     "label": "Auto"
+    },
+    {
+     "name": "Previous Key",
+     "kind": "button",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 1 (36,25); XSIMCP.dict 5000"
+    },
+    {
+     "name": "Next Key",
+     "kind": "button",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 4 (54,25); XSIMCP.dict 5001"
+    },
+    {
+     "name": "Set Key",
+     "kind": "button",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 3 (72,4); XSIMCP.dict 5002/5040/5041 (key icon)",
+     "alt": [
+      "Set Key on Keyable Parameters",
+      "Set Key on Marked Parameters",
+      "Set Key on Marked Keyable Parameters"
+     ],
+     "note": "tooltip depends on the key mode (marked / keyable / marked keyable)"
+    },
+    {
+     "name": "Character Key Set",
+     "kind": "field",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 8 (107,0)",
+     "note": "caption \"Need To Set This Text\" in the resource; XSIMCP.dict 10011 \"(No Character Key Sets Found)\""
+    },
+    {
+     "name": "Marked Parameter",
+     "kind": "field",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 6 (107,23); XSIMCP.dict 285",
+     "tooltip": "Popup Animatable Parameters Tree"
+    },
+    {
+     "name": "Character Key Sets",
+     "kind": "menu",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 9 (264,0)"
+    },
+    {
+     "name": "Animation Layers",
+     "kind": "menu",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 10 (335,0)",
+     "note": "not drawn in the bitmap; shown when layers exist"
+    },
+    {
+     "name": "Clear Marking",
+     "kind": "button",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 7 (336,23); XSIMCP.dict 5003",
+     "note": "icon \"C\" in the bitmap; the resource puts the tooltip \"Lock/Unlock Marking\" on this region and none on the lock icon, so which of the two carries which name is inferred"
+    },
+    {
+     "name": "Current Animation Layer",
+     "kind": "field",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 11 (360,0)"
+    },
+    {
+     "name": "Lock/Unlock Marking",
+     "kind": "toggle",
+     "src": "mcp.dll dialog 9800 (Animation Panel) DLGINIT region 5 (360,23)"
+    }
+   ]
+  },
+  "Viewport.Header": {
+   "source": "vm.dll menus 202/272/290, viewcontrol.dll menus 101/102/128, objectview.dll menu 202 (display modes, Object View copy), XSIVIEWCONTROL.dict 10-12, XSIVM.dict",
+   "controls": [
+    {
+     "name": "View letter",
+     "kind": "menu",
+     "src": "vm.dll menu 272 (RESIZE); XSIVM.dict 312",
+     "menu": [
+      "Maximize",
+      "Restore",
+      0,
+      "Horizontal",
+      "Vertical",
+      0,
+      "Reset Size",
+      "Reset All"
+     ],
+     "label": "A/B/C/D"
+    },
+    {
+     "name": "Camera menu",
+     "kind": "menu",
+     "src": "viewcontrol.dll menu 101 (bottom part); camera list is built at run time (XSIVM.dict 306-311, 319-321)",
+     "menu": [
+      "Undo",
+      "Redo",
+      0,
+      "Select Camera",
+      "Select Interest",
+      "Properties...",
+      0,
+      [
+       "New Camera",
+       [
+        "Perspective",
+        0,
+        "Telephoto",
+        "Wide Angle",
+        "Orthographic",
+        0,
+        "More..."
+       ]
+      ],
+      0,
+      "Start Capture",
+      0,
+      "Isolate Selection",
+      "Update Isolated",
+      "Add Selected",
+      "Remove Selected",
+      0,
+      "Frame Selection",
+      "Center Selection",
+      "Frame All",
+      "Reset",
+      0,
+      "Set Background to Black",
+      "Set Background to Grey",
+      "Scene Colors...",
+      0,
+      "Navigation Tool",
+      "Pan & Zoom Tool",
+      "Rectangular Zoom Tool",
+      "Orbit Tool",
+      "Dolly Tool",
+      "Track Tool",
+      "Roll Tool",
+      "Zoom Tool",
+      "Pivot Tool",
+      "Fly Tool",
+      "Walk Tool",
+      "Drive Tool",
+      0,
+      "Mute",
+      "Solo"
+     ],
+     "note": "the list of cameras/views above these entries is made at run time and is not in the files"
+    },
+    {
+     "name": "MemoCam",
+     "kind": "button",
+     "src": "XSIVM.dict 315-317 (MemoCam messages)",
+     "note": "count (4) and look not in the files"
+    },
+    {
+     "name": "LMB: Right view, MMB: Left view (hold Shift to frame)",
+     "kind": "button",
+     "src": "XSIVIEWCONTROL.dict 10",
+     "label": "x"
+    },
+    {
+     "name": "LMB: Top view, MMB: Bottom view (hold Shift to frame)",
+     "kind": "button",
+     "src": "XSIVIEWCONTROL.dict 11",
+     "label": "y"
+    },
+    {
+     "name": "LMB: Front view, MMB: Back view (hold Shift to frame)",
+     "kind": "button",
+     "src": "XSIVIEWCONTROL.dict 12",
+     "label": "z"
+    },
+    {
+     "name": "Show menu",
+     "kind": "menu",
+     "src": "viewcontrol.dll menu 102 (visibility / eye menu)",
+     "menu": [
+      "Manipulate Tool",
+      0,
+      "Grid",
+      "Frame Rate",
+      "Selection Info",
+      0,
+      "Lights",
+      "Cameras",
+      "3D Geometry",
+      "Implicit Geometry",
+      "Curves",
+      "Point Clouds",
+      "Hair",
+      "Nulls",
+      "Transform Groups",
+      "Chains",
+      "Lattices",
+      "Texture Controls",
+      "Control Objects",
+      "Instances",
+      "Annotation Objects",
+      "Environment",
+      0,
+      "Check All Objects",
+      "Uncheck All Objects",
+      0,
+      "Invisible Components",
+      "Name",
+      "Attachments (Annotation and Synoptic)",
+      "User Keywords",
+      "Unselected Clusters (except Sample)",
+      "PolyMesh Boundaries and Hard Edges",
+      "PolyMesh Hulls",
+      "PolyMesh Internal Edges",
+      "Subdivision Surfaces",
+      "NURBS Boundaries",
+      "NURBS Hulls",
+      "Points",
+      "Knots",
+      "Sampled Points",
+      "Centers",
+      "Normals",
+      "Polygon Normals",
+      "Cones",
+      "Relations",
+      "Animation Cues",
+      "Weight Points",
+      "Weight Maps",
+      "Unselected Tag Points",
+      "Distance to Output Camera",
+      "Display/ICE Attributes",
+      "XRay Surfaces",
+      0,
+      "Check All",
+      "Uncheck All",
+      0,
+      "Visibility Options..."
+     ]
+    },
+    {
+     "name": "Display mode menu",
+     "kind": "menu",
+     "src": "objectview.dll menu 202 (the Object View copy of the display menu; the main viewer builds its own at run time)",
+     "menu": [
+      "Override Object Properties",
+      0,
+      "Fast Manipulation",
+      "Fast Playback (2D|3D Wireframe)",
+      "Mixer Ghosting",
+      "Animation Ghosting",
+      "Skeleton FK/IK Ghosting",
+      0,
+      [
+       "Construction Mode Display",
+       [
+        "Result (top)",
+        "Sync with current mode"
+       ]
+      ],
+      "Headlight",
+      "Wireframe On Shaded",
+      "XRay",
+      0,
+      "Bounding Box",
+      "Wireframe",
+      "Depth Cue",
+      "Hidden Line Removal",
+      "Constant",
+      "Shaded",
+      "Textured",
+      "Textured Decal",
+      "High Quality",
+      [
+       "Realtime Shaders",
+       [
+        "OpenGL",
+        0
+       ]
+      ],
+      0,
+      "Display Options..."
+     ],
+     "note": "proxy source"
+    },
+    {
+     "name": "Mute/Solo",
+     "kind": "menu",
+     "src": "vm.dll menu 290 (\"Mute/Solo menu\": &Mute, &Solo); XSIVM.dict 110 \"Toggle Mute/Solo Pane Task\"; command ToggleMuteSolo (\"Toggle Mute State\", commands.all)",
+     "menu": [
+      "Mute",
+      "Solo"
+     ],
+     "note": "vm.dll bitmaps 299/300 are a 20x12 orange / grey toggle, and 280-287 the view letters A-D in green and orange (253-256 grey): the states of muted / soloed views. Which control carries the menu (a small toggle, or the letter itself) and which colour means Mute or Solo are not in the files"
+    },
+    {
+     "name": "Maximize",
+     "kind": "button",
+     "src": "vm.dll bitmaps 225/226 (23x24 title-bar icon, up and down states: a window in a frame)",
+     "note": "present in the files as an icon only; its tooltip is not in the files. vm.dll menu 272 (RESIZE: Maximize, Restore, Horizontal, Vertical, Reset Size, Reset All) may be this icon's menu rather than the letter's (round 30 put it on the letter): to check on the screen"
+    }
+   ],
+   "default_views": {
+    "A": "Top",
+    "B": "Camera",
+    "C": "Front",
+    "D": "Right"
+   },
+   "default_views_note": "vm.dll menu 202 lists Top, Right, Perspective, Front; which pane holds which is not in the files",
+   "note": "The order of the header controls is not in the files; the order here is AfterImage's and is not compared."
+  },
+  "MenuBar": {
+   "source": "XSI.exe menu 128 (File, Edit, View, Display, Window, Help); XSI.exe menu 344 (the full File menu that replaces 128's)",
+   "controls": [
+    {
+     "name": "File",
+     "kind": "menu",
+     "src": "XSI.exe menu 344",
+     "menu": [
+      "New Scene",
+      "Open...",
+      "Merge...",
+      "Save",
+      "Save As...",
+      "Save Backup",
+      0,
+      "New Project...",
+      "Project Manager...",
+      0,
+      "External Files...",
+      0,
+      [
+       "Import",
+       [
+        "Model...",
+        "Referenced Model...",
+        0,
+        "dotXSI...",
+        0,
+        "IGES File...",
+        "EPS File...",
+        0,
+        "Obj File...",
+        0,
+        "Biovision File...",
+        "Acclaim File..."
+       ]
+      ],
+      [
+       "Export",
+       [
+        "Model...",
+        0,
+        "dotXSI...",
+        0,
+        "IGES File...",
+        0,
+        "Obj File..."
+       ]
+      ],
+      [
+       "Alembic",
+       [
+        "Import Alembic...",
+        "Export Alembic..."
+       ]
+      ],
+      [
+       "Crosswalk",
+       [
+        "Crosswalk Insertion Point"
+       ]
+      ],
+      [
+       "Send to 3ds Max",
+       [
+        "Update current 3ds Max scene"
+       ]
+      ],
+      [
+       "Send to Maya",
+       [
+        "Send as new Maya scene",
+        "Update current Maya scene",
+        "Add to current Maya scene",
+        "Select previously sent objects",
+        0,
+        "Preferences..."
+       ]
+      ],
+      [
+       "Send to Mudbox",
+       [
+        "Send as new Mudbox scene",
+        "Update current Mudbox scene",
+        "Add to current Mudbox scene",
+        "Select previously sent objects"
+       ]
+      ],
+      0,
+      [
+       "Add-On",
+       [
+        "Install ...",
+        "UnInstall ...",
+        0,
+        "Package Location...",
+        "Package...",
+        "Edit..."
+       ]
+      ],
+      "Plug-in Manager...",
+      0,
+      "Preferences...",
+      "Keyboard Mapping...",
+      "Interaction Mode...",
+      "Migrate Preferences...",
+      0,
+      "Recent Scenes",
+      "Recent Models",
+      0,
+      "Exit"
+     ]
+    },
+    {
+     "name": "Edit",
+     "kind": "menu",
+     "src": "XSI.exe menu 128 > Edit",
+     "menu": [
+      "Undo",
+      "Redo",
+      "Repeat",
+      0,
+      "Cut",
+      "Copy",
+      "Paste",
+      "Delete Selected",
+      0,
+      "Select All",
+      "Edit Insertion Point"
+     ],
+     "note": "\"Edit Insertion Point\" is filled at run time"
+    },
+    {
+     "name": "View",
+     "kind": "menu",
+     "src": "XSI.exe menu 128 > View",
+     "menu": [
+      "View insertion point",
+      0,
+      "New Custom Relational View",
+      0,
+      "New Custom Shelf...",
+      "New Custom Toolbar...",
+      "Customize Toolbars...",
+      0,
+      [
+       "Optional Panels",
+       [
+        "Restore Default",
+        "Show All",
+        "Hide All"
+       ]
+      ],
+      0,
+      [
+       "Layouts",
+       [
+        "Layout Insertion Point",
+        0,
+        [
+         "New Blank Layout",
+         [
+          "Single Screen",
+          "Dual Screen"
+         ]
+        ],
+        [
+         "New Layout From",
+         [
+          "None"
+         ]
+        ],
+        "Edit Current Layout",
+        "Exit Layout Editing",
+        0,
+        "Save Layouts"
+       ]
+      ],
+      0,
+      "Manage..."
+     ],
+     "note": "\"View insertion point\" is filled at run time (the views list)"
+    },
+    {
+     "name": "Display",
+     "kind": "menu",
+     "src": "XSI.exe menu 128 > Display",
+     "menu": [
+      "Display Insertion Point"
+     ],
+     "note": "only an insertion point in the files"
+    },
+    {
+     "name": "Window",
+     "kind": "menu",
+     "src": "XSI.exe menu 128 > Window",
+     "menu": [
+      "Minimize All",
+      "Restore All",
+      "Close All",
+      0
+     ]
+    },
+    {
+     "name": "Help",
+     "kind": "menu",
+     "src": "XSI.exe menu 128 > Help",
+     "menu": [
+      "Softimage Help",
+      "What's New",
+      0,
+      "Softimage Learning Channel",
+      "1-Minute Startup Movies",
+      0,
+      "Learning Path",
+      "Softimage Wiki",
+      0,
+      "Services and Support",
+      0,
+      [
+       "Communities",
+       [
+        "AREA Product Community",
+        "AREA Discussion Forums",
+        "Facebook"
+       ]
+      ],
+      0,
+      "Customer Involvement Program...",
+      "Desktop Analytics...",
+      0,
+      [
+       "Resources and Tools",
+       [
+        "Mental Ray Help",
+        "Syflex Help"
+       ]
+      ],
+      0,
+      "Softimage SDK Help",
+      0,
+      "Softimage Home Page",
+      "Try Other Autodesk Products",
+      0,
+      "About Softimage"
+     ]
+    },
+    {
+     "name": "Construction Mode",
+     "kind": "menu",
+     "src": "toolbarobj.dll menu 291; XSITOOLBAROBJ.dict 40811-40814",
+     "menu": [
+      "Modeling Construction Mode",
+      "Shape Modeling Mode",
+      "Animation Construction Mode",
+      "Secondary Shape Mode"
+     ],
+     "note": "entries as XSITOOLBAROBJ.dict 40811-40814; toolbarobj.dll menu 291 \"Construction Mode\" has Secondary Shape Modeling, Animation, Shape Modeling, Modeling (ids 41372/41373/41375/41371), shorter and in another order: which text the list shows is to check on the screen"
+    }
+   ]
+  }
+ },
+ "round33": [
+  "Viewport.Header: Maximize added (vm.dll bitmaps 225/226); Mute/Solo sources and states noted",
+  "MenuBar: Construction Mode note (dictionary vs menu 291)"
+ ]
+}

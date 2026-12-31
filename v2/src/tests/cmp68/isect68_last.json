@@ -1,0 +1,100 @@
+{
+"m27.crv.IntersectSurfaces": [
+"MATCH",
+4,
+4,
+3.333333333355171e-05,
+9.622503407857863e-06
+],
+"m10.intersect.sphere.gridy1": [
+"DIFF",
+11,
+11,
+0.019685160693541093,
+0.011505942974174578
+],
+"m10.intersect.sphere.gridvertical": [
+"DIFF",
+20,
+20,
+7.999999999999764,
+0.0071197839398939615
+],
+"m10.intersect.sphere.grid45": [
+"DIFF",
+18,
+16,
+null,
+0.010027371014498666
+],
+"m10.intersect.cylinder.grid": [
+"DIFF",
+11,
+11,
+0.0026070473978012654,
+0.00086364968890814
+],
+"m10.intersect.sphere.sphere": [
+"DIFF",
+27,
+20,
+null,
+0.017487924585568925
+],
+"m10.intersect.torus.grid": [
+"DIFF",
+22,
+22,
+0.017749145797028465,
+0.008444393451802158
+],
+"m10.intersect.grid.sphere.order": [
+"DIFF",
+11,
+20,
+null,
+0.006084480296325613
+],
+"m62.intersect.sphere4.grid": [
+"DIFF",
+18,
+19,
+null,
+0.014014037152980706
+],
+"m62.intersect.sphere12.grid": [
+"DIFF",
+15,
+15,
+0.006480992632378779,
+0.004193780514258507
+],
+"m62.intersect.sphere.gridy0": [
+"DIFF",
+23,
+23,
+0.02921930488325831,
+0.016153271687136112
+],
+"m62.intersect.grid2.sphere": [
+"DIFF",
+15,
+13,
+null,
+0.0061860638962673966
+],
+"m62.intersect.cylinder4.grid": [
+"DIFF",
+13,
+7,
+null,
+0.00943520401588257
+],
+"m62.intersect.sphere.rot.grid": [
+"DIFF",
+11,
+11,
+0.02529279538011575,
+0.01000221754070505
+]
+}

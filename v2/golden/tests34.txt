@@ -1,0 +1,132 @@
+'=== a75.mir.names_off
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null", "Larm")
+  Translate x, 3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null", "Rarm")
+  Translate y, -3, 0, -2, siAbsolute, siGlobal, siObj, siXYZ
+  Set z = GetPrim("Null", "spine")
+  Translate z, 0, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;Larm,Rarm,spine", False, 2
+  SelectObj "grid"
+  s = s & ERRS("setup")
+  Set q = CreateSymmetryMappingTemplate("grid", True, 0, True)
+  s = s & ERRS("template") & ENV69(o)
+  SymEnvWeight "grid.polymsh.cls.EnvelopWeightCls.Envelope_Weights", "grid.pnt[8,17,26]", q
+  s = s & ERRS("sym") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a75.mir.nonames_sym
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null", "foo")
+  Translate x, 3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null", "bar")
+  Translate y, -3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set z = GetPrim("Null", "spine")
+  Translate z, 0, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;foo,bar,spine", False, 2
+  SelectObj "grid"
+  s = s & ERRS("setup")
+  Set q = CreateSymmetryMappingTemplate("grid", True, 0, True)
+  s = s & ERRS("template") & ENV69(o)
+  SymEnvWeight "grid.polymsh.cls.EnvelopWeightCls.Envelope_Weights", "grid.pnt[8,17,26]", q
+  s = s & ERRS("sym") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a75.mir.nonames_off
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null", "foo")
+  Translate x, 3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null", "bar")
+  Translate y, -3, 0, -2, siAbsolute, siGlobal, siObj, siXYZ
+  Set z = GetPrim("Null", "spine")
+  Translate z, 0, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;foo,bar,spine", False, 2
+  SelectObj "grid"
+  s = s & ERRS("setup")
+  Set q = CreateSymmetryMappingTemplate("grid", True, 0, True)
+  s = s & ERRS("template") & ENV69(o)
+  SymEnvWeight "grid.polymsh.cls.EnvelopWeightCls.Envelope_Weights", "grid.pnt[8,17,26]", q
+  s = s & ERRS("sym") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a75.mir.under
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null", "L_arm")
+  Translate x, 3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null", "R_arm")
+  Translate y, -3, 0, -2, siAbsolute, siGlobal, siObj, siXYZ
+  Set z = GetPrim("Null", "spine")
+  Translate z, 0, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;L_arm,R_arm,spine", False, 2
+  SelectObj "grid"
+  s = s & ERRS("setup")
+  Set q = CreateSymmetryMappingTemplate("grid", True, 0, True)
+  s = s & ERRS("template") & ENV69(o)
+  SymEnvWeight "grid.polymsh.cls.EnvelopWeightCls.Envelope_Weights", "grid.pnt[8,17,26]", q
+  s = s & ERRS("sym") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a75.mir.suffix
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null", "arm_L")
+  Translate x, 3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null", "arm_R")
+  Translate y, -3, 0, -2, siAbsolute, siGlobal, siObj, siXYZ
+  Set z = GetPrim("Null", "spine")
+  Translate z, 0, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;arm_L,arm_R,spine", False, 2
+  SelectObj "grid"
+  s = s & ERRS("setup")
+  Set q = CreateSymmetryMappingTemplate("grid", True, 0, True)
+  s = s & ERRS("template") & ENV69(o)
+  SymEnvWeight "grid.polymsh.cls.EnvelopWeightCls.Envelope_Weights", "grid.pnt[8,17,26]", q
+  s = s & ERRS("sym") & ENV69(o)
+  T = s & ERRS("end")
+End Function
+'=== a75.mir.left
+Function T()
+  NewScene , False
+  Dim s, o, q, x, y, z
+  On Error Resume Next
+  s = ""
+  Set o = CreatePrim("Grid", "MeshSurface")
+  Set x = GetPrim("Null", "LeftArm")
+  Translate x, 3, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  Set y = GetPrim("Null", "RightArm")
+  Translate y, -3, 0, -2, siAbsolute, siGlobal, siObj, siXYZ
+  Set z = GetPrim("Null", "spine")
+  Translate z, 0, 0, 1, siAbsolute, siGlobal, siObj, siXYZ
+  ApplyFlexEnv "grid;LeftArm,RightArm,spine", False, 2
+  SelectObj "grid"
+  s = s & ERRS("setup")
+  Set q = CreateSymmetryMappingTemplate("grid", True, 0, True)
+  s = s & ERRS("template") & ENV69(o)
+  SymEnvWeight "grid.polymsh.cls.EnvelopWeightCls.Envelope_Weights", "grid.pnt[8,17,26]", q
+  s = s & ERRS("sym") & ENV69(o)
+  T = s & ERRS("end")
+End Function

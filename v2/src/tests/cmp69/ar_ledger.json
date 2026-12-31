@@ -1,0 +1,912 @@
+[
+ {
+  "entry": "Create > Parameter > Set Expression...",
+  "status": "PARTLY",
+  "evidence": "a70.fn.* and a69.expr.*: 67 function tests and 11 of 12 expression tests match; an expression that measures the distance of the object it drives differs"
+ },
+ {
+  "entry": "Create > Parameter > Edit Expression...",
+  "status": "PARTLY",
+  "evidence": "a70.fn.* and a69.expr.*: 67 function tests and 11 of 12 expression tests match; an expression that measures the distance of the object it drives differs"
+ },
+ {
+  "entry": "Create > Parameter > Randomize Marked Parameters > 10% Relative",
+  "status": "MATCHED",
+  "evidence": "a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone"
+ },
+ {
+  "entry": "Create > Parameter > Randomize Marked Parameters > 25% Relative",
+  "status": "MATCHED",
+  "evidence": "a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone"
+ },
+ {
+  "entry": "Create > Parameter > Randomize Marked Parameters > 50% Relative",
+  "status": "MATCHED",
+  "evidence": "a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone"
+ },
+ {
+  "entry": "Create > Parameter > Randomize Marked Parameters > 75% Absolute",
+  "status": "MATCHED",
+  "evidence": "a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone"
+ },
+ {
+  "entry": "Create > Parameter > Randomize Marked Parameters > 100% Absolute",
+  "status": "MATCHED",
+  "evidence": "a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone"
+ },
+ {
+  "entry": "Create > Parameter > New Custom Parameter Set",
+  "status": "MATCHED",
+  "evidence": "a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage's own"
+ },
+ {
+  "entry": "Create > Parameter > Edit Custom Parameter Sets...",
+  "status": "BUILT",
+  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+ },
+ {
+  "entry": "Create > Parameter > New Custom Parameter",
+  "status": "MATCHED",
+  "evidence": "a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage's own"
+ },
+ {
+  "entry": "Create > Parameter > Remove Custom Parameter",
+  "status": "MATCHED",
+  "evidence": "a72.cust.remove"
+ },
+ {
+  "entry": "Create > Parameter > Edit Parameter Definition...",
+  "status": "MATCHED",
+  "evidence": "a72.cust.edit"
+ },
+ {
+  "entry": "Create > Parameter > New Proxy Parameter",
+  "status": "MATCHED",
+  "evidence": "a71.cust.proxynames"
+ },
+ {
+  "entry": "Create > Parameter > Remove Proxy Parameter",
+  "status": "BUILT",
+  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+ },
+ {
+  "entry": "Create > Parameter > New DisplayInfo from Marked Parameters",
+  "status": "MATCHED",
+  "evidence": "a72.displayinfo: the set it makes; how it is shown in a view was not compared"
+ },
+ {
+  "entry": "Create > Parameter > Sample/Bracket Parameter Values...",
+  "status": "BUILT",
+  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+ },
+ {
+  "entry": "Create > Path > Set Path",
+  "status": "MATCHED",
+  "evidence": "a70.path.plain/linear/tangent/five"
+ },
+ {
+  "entry": "Create > Path > Save Key on Path",
+  "status": "MATCHED",
+  "evidence": "a70.path.savekey"
+ },
+ {
+  "entry": "Create > Path > Convert Position Fcurves to Path",
+  "status": "MATCHED",
+  "evidence": "a70.path.convert, percentages within 0.01"
+ },
+ {
+  "entry": "Create > Path > Set Trajectory",
+  "status": "MATCHED",
+  "evidence": "a71.traj0 to 2"
+ },
+ {
+  "entry": "Create > Path > Path Retime",
+  "status": "BUILT",
+  "evidence": "the measured command failed in a script, so this is a guess"
+ },
+ {
+  "entry": "Create > Path > Save Locked Key on Path",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Create > Character > Biped Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Biped Dog Leg Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Quadruped Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Rig from Biped Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Rig from Biped Dog Leg Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Rig from Quadruped Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Hierarchy from Guide",
+  "status": "BUILT",
+  "evidence": "own simple version, not compared"
+ },
+ {
+  "entry": "Create > Character > Biped Tags > Center of Gravity",
+  "status": "MATCHED",
+  "evidence": "a72.tag"
+ },
+ {
+  "entry": "Create > Character > Biped Tags > Left Foot",
+  "status": "MATCHED",
+  "evidence": "a72.tag"
+ },
+ {
+  "entry": "Create > Character > Biped Tags > Right Foot",
+  "status": "MATCHED",
+  "evidence": "a72.tag"
+ },
+ {
+  "entry": "Create > Character > Biped - Define Step Marks",
+  "status": "BUILT",
+  "evidence": "own version; the original opens a Test Step Detection form (Start 1, End 100, Velocity Threshold 0.2), its result was not measured"
+ },
+ {
+  "entry": "Create > Character > Constraints Outside Model Boundaries > Select",
+  "status": "PARTLY",
+  "evidence": "a72.extcns: finds the same constraints, but selects the constrained object instead of the constraint"
+ },
+ {
+  "entry": "Create > Character > Constraints Outside Model Boundaries > Activate",
+  "status": "MATCHED",
+  "evidence": "a73.ec.*: the constraint is switched off and on again"
+ },
+ {
+  "entry": "Create > Character > Constraints Outside Model Boundaries > Deactivate",
+  "status": "MATCHED",
+  "evidence": "a73.ec.*: the constraint is switched off and on again"
+ },
+ {
+  "entry": "Create > Character > Constraints Outside Model Boundaries > Remove",
+  "status": "BUILT",
+  "evidence": "the measured command ran, but its result could not be read back"
+ },
+ {
+  "entry": "Create > Character > Biped - Deform Motion",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Deform > Shape > Convert Shape Reference Mode...",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Deform > Shape > Store and Apply Shape Key",
+  "status": "MATCHED",
+  "evidence": "a70.shape.key.*: the points between two keyed shapes"
+ },
+ {
+  "entry": "Deform > Shape > Store Shape Key",
+  "status": "MATCHED",
+  "evidence": "a70.shape.store"
+ },
+ {
+  "entry": "Deform > Shape > Shape Manager...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Select Shape Key",
+  "status": "MATCHED",
+  "evidence": "a71.shape.select.object (object reference mode)"
+ },
+ {
+  "entry": "Deform > Shape > Replace Shape Key",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Apply Shape Key",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Modulate Shape Key with Weight Map",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Deform Keys > Link Deform with...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Deform Keys > Link Deform with Orientation...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Deform Keys > Save Deform Key",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Deform Keys > Apply Deform Key",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Shape > Preferences...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Envelope > Set Envelope",
+  "status": "MATCHED",
+  "evidence": "a69.env.*, a70.env.*: weights and moved points on a grid with nulls and a cylinder with bones"
+ },
+ {
+  "entry": "Deform > Envelope > Reset Actor",
+  "status": "MATCHED",
+  "evidence": "a69.env.setref"
+ },
+ {
+  "entry": "Deform > Envelope > Remove Deformers",
+  "status": "MATCHED",
+  "evidence": "a70.env.removedef (two deformers)"
+ },
+ {
+  "entry": "Deform > Envelope > Remove Envelope",
+  "status": "MATCHED",
+  "evidence": "a69.env.remove"
+ },
+ {
+  "entry": "Deform > Envelope > Set Reference Poses",
+  "status": "MATCHED",
+  "evidence": "a72.refposes, a73.refposes.w"
+ },
+ {
+  "entry": "Deform > Envelope > Reassign Locally",
+  "status": "MATCHED",
+  "evidence": "a73.la.env, with the deformers named; the menu entry uses all of them"
+ },
+ {
+  "entry": "Deform > Envelope > Assign to No Deformer",
+  "status": "MATCHED",
+  "evidence": "a73.la.reset"
+ },
+ {
+  "entry": "Deform > Envelope > Edit Weights...",
+  "status": "PARTLY",
+  "evidence": "a72.modify.*: the arithmetic of setting, adding and scaling weights matches as a script command; the window is AfterImage's own"
+ },
+ {
+  "entry": "Deform > Envelope > Smooth Envelope Weights",
+  "status": "MATCHED",
+  "evidence": "a73.smooth.*, a74.smooth.*: exact on grids; on the sphere 3 points tied between two deformers differ"
+ },
+ {
+  "entry": "Deform > Envelope > Mirror Weights",
+  "status": "MATCHED",
+  "evidence": "a75.mir.* (six arrangements; hand-edited weights are treated differently)"
+ },
+ {
+  "entry": "Deform > Envelope > Create Symmetry Mapping Template",
+  "status": "MATCHED",
+  "evidence": "a75.mir.* (six arrangements; hand-edited weights are treated differently)"
+ },
+ {
+  "entry": "Deform > Envelope > Lock Weights",
+  "status": "MATCHED",
+  "evidence": "a72.lockpts"
+ },
+ {
+  "entry": "Deform > Envelope > Unlock Weights",
+  "status": "MATCHED",
+  "evidence": "a72.lockpts"
+ },
+ {
+  "entry": "Deform > Envelope > Clear Weight Locks",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Envelope > Select Deformer from Envelope",
+  "status": "MATCHED",
+  "evidence": "a71.env.select"
+ },
+ {
+  "entry": "Deform > Envelope > Create Bounding Volume > Box",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Envelope > Create Bounding Volume > Sphere",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Envelope > Associate Bounding Volume > Inclusive",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Envelope > Associate Bounding Volume > Exclusive",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Deform > Envelope > Associate Bounding Volume > Limit",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Actions > Store > Transformations - Current Values",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Marked Parameters - Current Values",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Transformations - Fcurves",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Marked Parameters - Fcurves",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Animated Parameters - Fcurves",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Local Transformations - Animation or Current Values",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Marked Parameters - Animation or Current Values",
+  "status": "MATCHED",
+  "evidence": "a69.action.store.*, a70.action.marked.*: which parameters are stored"
+ },
+ {
+  "entry": "Actions > Store > Keyable Parameters - Current Values",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Character Key Set - Current Values",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Keyable Parameters - Fcurves",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Character Key Set - Fcurves",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Transformations - All Sources",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Marked Parameters - All Sources",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Animated Parameters - Fcurves & Expressions",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Keyable Parameters - All Sources",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Keyable Parameters - Animation or Current Values",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Store > Character Key Set - Animation or Current Values",
+  "status": "BUILT",
+  "evidence": "own version, not compared (keyable parameters and character key sets stored nothing in the measurement, because none were set up)"
+ },
+ {
+  "entry": "Actions > Apply > Action",
+  "status": "MATCHED",
+  "evidence": "a70.action.apply.*"
+ },
+ {
+  "entry": "Actions > Apply > Paste Action...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Actions > Apply > Reconnect Animation Mixer",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Actions > Templates > Create Empty Cnx Template",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Actions > Templates > Create Empty Value Template",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Actions > Templates > Create Connection Template",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Actions > Templates > Create Value Template",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Tools > Plot > All Transformations",
+  "status": "MATCHED",
+  "evidence": "a69.plot.expr, a70.plot.seg3: the keys made (the menu entry plots its own channels the same way)"
+ },
+ {
+  "entry": "Tools > Plot > Rotations",
+  "status": "MATCHED",
+  "evidence": "a69.plot.expr, a70.plot.seg3: the keys made (the menu entry plots its own channels the same way)"
+ },
+ {
+  "entry": "Tools > Plot > Positions",
+  "status": "MATCHED",
+  "evidence": "a69.plot.expr, a70.plot.seg3: the keys made (the menu entry plots its own channels the same way)"
+ },
+ {
+  "entry": "Tools > Plot > Marked Parameters",
+  "status": "MATCHED",
+  "evidence": "a69.plot.expr, a70.plot.seg3: the keys made (the menu entry plots its own channels the same way)"
+ },
+ {
+  "entry": "Tools > Plot > Shearing and SRT",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Tools > Plot > Keyable Parameters",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Tools > Plot > Constrained Transforms",
+  "status": "PARTLY",
+  "evidence": "a72.plot.cns: stores the same three channels and keeps the constraint; the values were not compared"
+ },
+ {
+  "entry": "Tools > Plot > Shape",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Tools > Plot > Curve",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Tools > Devices > Manage Device Drivers",
+  "status": "BUILT",
+  "evidence": "no input devices in a browser; only messages"
+ },
+ {
+  "entry": "Tools > Devices > Start Capture",
+  "status": "BUILT",
+  "evidence": "no input devices in a browser; only messages"
+ },
+ {
+  "entry": "Tools > Devices > Stop Capture",
+  "status": "BUILT",
+  "evidence": "no input devices in a browser; only messages"
+ },
+ {
+  "entry": "Tools > Devices > Enable All Devices",
+  "status": "BUILT",
+  "evidence": "no input devices in a browser; only messages"
+ },
+ {
+  "entry": "Tools > Devices > Disable All Devices",
+  "status": "BUILT",
+  "evidence": "no input devices in a browser; only messages"
+ },
+ {
+  "entry": "Tools > Import/Export > Import Mixer (replace)",
+  "status": "BUILT",
+  "evidence": "own file format, cannot read Softimage files"
+ },
+ {
+  "entry": "Tools > Import/Export > Import Action",
+  "status": "BUILT",
+  "evidence": "own file format, cannot read Softimage files"
+ },
+ {
+  "entry": "Tools > Import/Export > Import Referenced Action",
+  "status": "BUILT",
+  "evidence": "own file format, cannot read Softimage files"
+ },
+ {
+  "entry": "Tools > Import/Export > Export Mixer",
+  "status": "BUILT",
+  "evidence": "own file format, cannot read Softimage files"
+ },
+ {
+  "entry": "Tools > Import/Export > Export Action",
+  "status": "BUILT",
+  "evidence": "own file format, cannot read Softimage files"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Empty",
+  "status": "MATCHED",
+  "evidence": "a70.pass.new.pass"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Isolate Matte",
+  "status": "MATCHED",
+  "evidence": "a70.pass.new.isolate_matte_pass"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > RGBA Matte",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.rgba_matte_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > White Matte",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.white_matte_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Depth",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.depth_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Shadow",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.shadow_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Selective Shadow",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.selective_shadow_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Reflection",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.reflection_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Refraction",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.refraction_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Ambient",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.ambient_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Ambient/Diffuse",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.ambient_diffuse_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Diffuse",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.diffuse_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Highlight",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.highlight_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Caustics",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.caustic_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Global Illumination",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.global_illumination_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Glow",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.glow_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Lens Flare",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.lens_flare_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Volumic",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.volumic_pass: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Toon",
+  "status": "STRUCTURE",
+  "evidence": "a70.pass.new.toon: partitions, members and overrides; the picture was not compared"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Based on Layers",
+  "status": "MATCHED",
+  "evidence": "a70.pass.fromlayers"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > Image Based Lighting",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Pass > Edit > New Pass > More...",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Pass > Partition > New Partition",
+  "status": "MATCHED",
+  "evidence": "a70.pass.partition, partname"
+ },
+ {
+  "entry": "Pass > Partition > Add to Partition",
+  "status": "MATCHED",
+  "evidence": "a70.pass.partition, partname"
+ },
+ {
+  "entry": "Pass > Partition > Remove from Partition",
+  "status": "MATCHED",
+  "evidence": "a70.pass.partition, partname"
+ },
+ {
+  "entry": "Pass > RenderPass",
+  "status": "MATCHED",
+  "evidence": "a70.pass.current"
+ },
+ {
+  "entry": "Pass > Edit > Delete Current Pass",
+  "status": "MATCHED",
+  "evidence": "a70.pass.current"
+ },
+ {
+  "entry": "Pass > Edit > Edit Current Pass",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Pass > Edit > Duplicate Current Pass",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Materials",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Shader",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Texture",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Projection > Inspect Current UV",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Projection > Inspect All UVs",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Projection > Reproject",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Projection > Edit Projection Tool",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Region Tool",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Save Region Image As...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Refresh",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Hide/Unhide",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Track Selection",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Refresh Mode > Interactive",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Refresh Mode > Manual",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Display > Alpha-Blended RGB",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Display > RGB Only",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Display > Alpha",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Display > Red",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Display > Green",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Regions > Display > Blue",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Render > Current Pass",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Render > Selected Passes",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Render > All Passes",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Render > Current Frame",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Render > Current Frame (All Passes)",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Render > Pass Options...",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Export > Current Pass",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Export > Selected Passes",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Export > All Passes",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Render > Preview",
+  "status": "BUILT",
+  "evidence": "own version, not compared"
+ },
+ {
+  "entry": "Modify > Projection > Swim",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Modify > Projection > Stick",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Modify > Ambience",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Render > Regions > Refresh Mode > Camera, Time and Region State",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Render > Regions > All Options...",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Render > Regions > Active Viewport Options...",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Render > Render > Scene Options...",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Render > Render > Renderer Options...",
+  "status": "NONE",
+  "evidence": "not available"
+ },
+ {
+  "entry": "Render > Export > Selected Object...",
+  "status": "NONE",
+  "evidence": "not available"
+ }
+]

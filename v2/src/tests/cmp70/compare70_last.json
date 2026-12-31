@@ -1,0 +1,314 @@
+{
+ "a71.omit.translate.absolute.parent.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.global.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.parent.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.global.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.parent.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.global.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.parent.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.absolute.global.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.parent.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.global.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.parent.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.global.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.parent.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.global.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.parent.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.translate.relative.global.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.absolute.parent.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.absolute.parent.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.absolute.parent.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.absolute.parent.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.relative.parent.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.relative.parent.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.relative.parent.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.rotate.relative.parent.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.absolute.parent.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.absolute.parent.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.absolute.parent.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.absolute.parent.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.relative.parent.0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.relative.parent.1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.relative.parent.2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.scale.relative.parent.3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.omit.xonly": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.cust.dup": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.cust.types": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.cust.setname": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.cust.delete": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.cust.proxynames": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.cust.expr": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.cust.remove": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.cust.edit": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.cust.proxyremove": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.smooth.pts": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.smooth.a": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.smooth.b": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.smooth.c": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.smooth.d": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.smooth.e": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.smooth.sphere": {
+  "ok": false,
+  "why": "(3, [(1, [36.7866, 36.4798, 26.7336], [39.4852, 36.4798, 24.035]), (40, [0.0, 96.4692, 3.5308], [3.5308, 96.4692, 0])])"
+ },
+ "a74.smooth.len16": {
+  "ok": true,
+  "why": ""
+ },
+ "a74.smooth.len4": {
+  "ok": true,
+  "why": ""
+ },
+ "a74.smooth.u16": {
+  "ok": true,
+  "why": ""
+ },
+ "a74.smooth.div4": {
+  "ok": true,
+  "why": ""
+ },
+ "a74.smooth.scl2": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.modify.m0": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.modify.m1": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.modify.m2": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.la.env": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.la.reset": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.refposes.w": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.refposes": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.resetparam": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.lockpts": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.env.select": {
+  "ok": true,
+  "why": ""
+ },
+ "a75.mir.names_off": {
+  "ok": true,
+  "why": ""
+ },
+ "a75.mir.nonames_sym": {
+  "ok": true,
+  "why": ""
+ },
+ "a75.mir.nonames_off": {
+  "ok": true,
+  "why": ""
+ },
+ "a75.mir.under": {
+  "ok": true,
+  "why": ""
+ },
+ "a75.mir.suffix": {
+  "ok": true,
+  "why": ""
+ },
+ "a75.mir.left": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.tag": {
+  "ok": true,
+  "why": ""
+ },
+ "a72.displayinfo": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.traj0": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.traj1": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.traj2": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.shape.key3": {
+  "ok": true,
+  "why": ""
+ },
+ "a71.shape.select.object": {
+  "ok": true,
+  "why": ""
+ },
+ "a73.ec.deactivate": {
+  "ok": true,
+  "why": ""
+ }
+}

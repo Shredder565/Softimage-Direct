@@ -1,0 +1,324 @@
+'=== k40.xfo.two
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  Set grp = CreateTransformGroup(, "cube,sphere")
+  s = s & ERRS("CreateTransformGroup") & " grp=" & grp.Name & " parent=" & grp.Parent.Name & " " & POS(grp) & KIDS40(grp)
+  s = s & " " & POS(obj) & LPOS(obj) & " " & POS(obj2) & LPOS(obj2)
+  T = s & ERRS("end")
+End Function
+'=== k40.xfo.sharedparent
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  Set obj3 = GetPrim("Null")
+  Translate obj3, 0, 5, 0, siAbsolute, siParent, siObj, siXYZ
+  ParentObj obj3, "cube,sphere"
+  Set grp = CreateTransformGroup(, "cube,sphere")
+  s = s & ERRS("CreateTransformGroup") & " grp=" & grp.Name & " parent=" & grp.Parent.Name & " " & POS(grp) & LPOS(grp) & KIDS40(grp)
+  T = s & ERRS("end")
+End Function
+'=== k40.xfo.mixedparents
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  Set obj3 = GetPrim("Null")
+  ParentObj obj3, "sphere"
+  Set grp = CreateTransformGroup(, "cube,sphere")
+  s = s & ERRS("CreateTransformGroup") & " grp=" & grp.Name & " parent=" & grp.Parent.Name & " " & POS(grp) & KIDS40(grp) & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.xfo.secondname
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  Set grp = CreateTransformGroup(, "cube")
+  Set obj3 = CreateTransformGroup(, "sphere")
+  s = s & ERRS("CreateTransformGroup") & " first=" & grp.Name & " second=" & obj3.Name & " " & POS(obj3)
+  T = s & ERRS("end")
+End Function
+'=== k40.xfo.selected
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  SelectObj "cube,sphere"
+  Set grp = CreateTransformGroup()
+  s = s & ERRS("CreateTransformGroup") & " grp=" & grp.Name & " sel=" & Selection.GetAsText()
+  T = s & ERRS("end")
+End Function
+'=== k40.xfo.remove
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Translate obj, 2, 0, 0, siAbsolute, siParent, siObj, siXYZ
+  Translate obj2, -2, 1, 4, siAbsolute, siParent, siObj, siXYZ
+  Scale obj2, 0.5, 0.5, 0.5, siAbsolute, siParent, siObj, siXYZ
+  s = s & ERRS("setup")
+
+  Set grp = CreateTransformGroup(, "cube,sphere")
+  Translate grp, 0, 3, 0, siRelative, siParent, siObj, siXYZ
+  Rotate grp, 0, 30, 0, siRelative, siParent, siObj, siXYZ
+  s = s & " before " & POS(obj) & " " & POS(obj2)
+  RemoveTransformGroup grp
+  s = s & ERRS("RemoveTransformGroup") & " after " & POS(obj) & LPOS(obj) & " " & POS(obj2) & LPOS(obj2) & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.texsup.toggle
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  CreateProjection obj, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  CreateProjection obj2, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & " before" & SUPVIS40()
+  SelectObj obj
+  ToggleVisibilityOfTextureUVDomains
+  s = s & ERRS("ToggleVisibilityOfTextureUVDomains") & " after" & SUPVIS40()
+  T = s & ERRS("end")
+End Function
+'=== k40.texsup.hide
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  CreateProjection obj, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  CreateProjection obj2, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & " before" & SUPVIS40()
+  SelectObj obj
+  HideTextureUVDomains
+  s = s & ERRS("HideTextureUVDomains") & " after" & SUPVIS40()
+  T = s & ERRS("end")
+End Function
+'=== k40.texsup.toggle2
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  CreateProjection obj, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  CreateProjection obj2, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & " before" & SUPVIS40()
+  SelectObj obj
+  ToggleVisibilityOfTextureUVDomains
+  ToggleVisibilityOfTextureUVDomains
+  s = s & ERRS("ToggleVisibilityOfTextureUVDomains") & " after" & SUPVIS40()
+  T = s & ERRS("end")
+End Function
+'=== k40.texsup.hide.unhide
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  CreateProjection obj, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  CreateProjection obj2, siTxtPlanarXY, siTxtDefaultPlanarXY, "Texture_Support", "Texture_Projection"
+  s = s & ERRS("CreateProjection") & " before" & SUPVIS40()
+  SelectObj obj
+  HideTextureUVDomains
+  UnhideTextureUVDomains
+  s = s & ERRS("HideTextureUVDomains") & " after" & SUPVIS40()
+  T = s & ERRS("end")
+End Function
+'=== k40.seq.first
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  SetValue "PlayControl.Current", 50
+  s = s & " before" & FRAME40()
+  FirstFrame 1
+  s = s & ERRS("FirstFrame 1") & " after" & FRAME40()
+  T = s & ERRS("end")
+End Function
+'=== k40.seq.last
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  SetValue "PlayControl.Current", 50
+  s = s & " before" & FRAME40()
+  LastFrame 1
+  s = s & ERRS("LastFrame 1") & " after" & FRAME40()
+  T = s & ERRS("end")
+End Function
+'=== k40.seq.next
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  SetValue "PlayControl.Current", 50
+  s = s & " before" & FRAME40()
+  NextFrame 1
+  s = s & ERRS("NextFrame 1") & " after" & FRAME40()
+  T = s & ERRS("end")
+End Function
+'=== k40.seq.prev
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  SetValue "PlayControl.Current", 50
+  s = s & " before" & FRAME40()
+  PrevFrame 1
+  s = s & ERRS("PrevFrame 1") & " after" & FRAME40()
+  T = s & ERRS("end")
+End Function
+'=== k40.seq.first0
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  SetValue "PlayControl.Current", 50
+  s = s & " before" & FRAME40()
+  FirstFrame 0
+  s = s & ERRS("FirstFrame 0") & " after" & FRAME40()
+  T = s & ERRS("end")
+End Function
+'=== k40.rename.used
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cone", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  ParentObj obj2, obj3
+  SetValue "sphere.Name", "cone"
+  s = s & ERRS("SetValue Name") & " name=" & obj2.Name & " child parent=" & obj3.Parent.Name & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.rename.used2
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cone", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  ParentObj obj2, obj3
+  SetValue "sphere.Name", "cone1"
+  s = s & ERRS("SetValue Name") & " name=" & obj2.Name & " child parent=" & obj3.Parent.Name & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.rename.space
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cone", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  ParentObj obj2, obj3
+  SetValue "sphere.Name", "my box"
+  s = s & ERRS("SetValue Name") & " name=" & obj2.Name & " child parent=" & obj3.Parent.Name & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.rename.dot
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cone", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  ParentObj obj2, obj3
+  SetValue "sphere.Name", "a.b"
+  s = s & ERRS("SetValue Name") & " name=" & obj2.Name & " child parent=" & obj3.Parent.Name & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.rename.digits
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cone", "MeshSurface")
+  Set obj2 = CreatePrim("Sphere", "MeshSurface")
+  Set obj3 = CreatePrim("Cylinder", "MeshSurface")
+  ParentObj obj2, obj3
+  SetValue "sphere.Name", "cone7"
+  s = s & ERRS("SetValue Name") & " name=" & obj2.Name & " child parent=" & obj3.Parent.Name & NAMES40()
+  T = s & ERRS("end")
+End Function
+'=== k40.mark.pos
+Function T()
+  NewScene , False
+  Dim obj, obj2, obj3, grp, s, x, nm
+  On Error Resume Next
+  s = ""
+  Set obj = CreatePrim("Cube", "MeshSurface")
+  SelectObj obj
+  SetMarking "kine.local.posx,kine.local.posy,kine.local.posz"
+  s = s & ERRS("SetMarking") & " marked=" & CStr(GetMarking())
+  AddToMarking "kine.local.rotx"
+  s = s & ERRS("AddToMarking") & " marked2=" & CStr(GetMarking())
+  T = s & ERRS("end")
+End Function

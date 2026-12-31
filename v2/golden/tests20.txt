@@ -1,0 +1,78 @@
+'=== m52.loft.cubic4.scaled
+Function T()
+  NewScene , False
+  Dim o, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  POLY7 "a", 3, Array(Array(0, 0, 0), Array(1, 2, 0), Array(3, 2, 0), Array(4, 0, 0))
+  POLY7 "b", 3, Array(Array(0, 0, 3), Array(2, 4, 3), Array(6, 4, 3), Array(8, 0, 3))
+  s = s & CRV27(Dictionary.GetObject("a"))
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0) & SRF46(o)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m52.loft.cubic7.scaled
+Function T()
+  NewScene , False
+  Dim o, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  POLY7 "a", 3, Array(Array(0, 0, 0), Array(1, 1, 0), Array(2, 0, 0), Array(3, 1, 0), Array(4, 0, 0), Array(5, 1, 0), Array(6, 0, 0))
+  POLY7 "b", 3, Array(Array(0, 0, 3), Array(2, 2, 3), Array(4, 0, 3), Array(6, 2, 3), Array(8, 0, 3), Array(10, 2, 3), Array(12, 0, 3))
+  s = s & CRV27(Dictionary.GetObject("a"))
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "a,b", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0) & SRF46(o)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m52.loft.circle.flat.r3
+Function T()
+  NewScene , False
+  Dim o, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  SetValue "circle.circle.radius", 1
+  SetValue "circle1.circle.radius", 3
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle,circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0) & SRF46(o)
+  End If
+  T = s & ERRS("end")
+End Function
+'=== m52.loft.circle.flat.r2
+Function T()
+  NewScene , False
+  Dim o, ops, s, n0
+  On Error Resume Next
+  s = ""
+
+  CreatePrim "Circle", "NurbsCurve"
+  CreatePrim "Circle", "NurbsCurve"
+  SetValue "circle.circle.radius", 1
+  SetValue "circle1.circle.radius", 2
+  n0 = ActiveSceneRoot.Children.Count
+  Set ops = ApplyGenOp("Loft", "NurbsSurface", "circle,circle1", 3, siPersistentOperation, siKeepGenOpInputs)
+  s = s & ERRS("apply")
+  If ActiveSceneRoot.Children.Count > n0 Then
+    Set o = LASTOBJ()
+    s = s & NEWGEO27(n0) & SRF46(o)
+  End If
+  T = s & ERRS("end")
+End Function

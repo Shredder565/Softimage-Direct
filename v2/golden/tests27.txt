@@ -1,0 +1,64 @@
+'=== a69.cmd.param
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("AddExpr","SetExpr","AddProxyParam","SIAddProxyParameter","SIAddCustomParameter","AddCustomParam","RemoveAnimation","RemoveAllAnimation","Randomize Marked Parameters","RandomizeMarkedParameters","RandomizeParameters","SIAddCustomParameterSet","CopyAnimation","PasteAnimation","DeleteCustomParam","SIRemoveCustomParameter","DisplayInfo"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.path
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("ApplyPath","SaveKeyOnPath","SavePathKey","SaveKey","ConvertPosAnimToPath","PathRetime","ApplyTrajectory","ApplyCns","SetTrajectory","ApplyTrajectoryCns","SavePositionKeyOnPath"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.shape
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("StoreShapeKey","StoreAndApplyShapeKey","SaveShapeKey","ApplyShapeKey","SelectShapeKey","ReplaceShapeKey","ConvertShapeReferenceMode","CopyShape","PasteShape","ApplyDeformKey","SaveDeformKey","LinkDeformWithMarking","LinkDeformWithOrientation","RemoveShapeKey","ConnectWeightMap"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.env
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("ApplyFlexEnv","ApplyRigidEnv","SetEnvelope","RemoveFlexEnvDeformer","RemoveFlexEnv","SetDefaultEnvelope","ReassignEnvelopeWeights","ResetActor","SetReferencePose","SetReferencePoses","SmoothEnvelopeWeights","MirrorEnvelopeWeights","CreateSymmetryMappingTemplate","LockEnvelopeWeights","UnlockEnvelopeWeights","ClearEnvelopeWeightLocks","AssociateEnvelopeBoundingVolume","ReassignLocally","NormalizeEnvelopeWeights","FreezeInitialEnvelopeWeights","SelectDeformersFromEnvelope"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.action
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("StoreAction","ApplyAction","AddClip","AddTrack","PlotToAction","PlotAndApplyActions","PlotSingularParameterToAction","PlotConstrainedTransformsToAction","PlotShapeToAction","PlotCurve","ImportAction","ExportAction","ImportMixer","ExportMixer","CreateConnectionMap","CreateEmptyValueMap","AddMappingRule","CreateValueMap","FreezeClip","RestoreAnimation","AddPoseActionItems","DisconnectMixer"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.char
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("CreateCharacterKeySet","CreateHierarchyFromBiped","MakeBipedGuide","MakeQuadrupedGuide","MakeBiped","MakeQuadruped","CreateBipedGuide","CreateBipedRig","ApplyTagsToRig","MakeBipedDogLegGuide","MakeBipedDogLeg","BipedGuide","QuadrupedGuide"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.pass
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("CreatePass","CreatePassWithPartition","CreatePassFromLayers","DuplicatePass","DeletePass","SetCurrentPass","CreatePartition","CreateEmptyPartition","AddToPartition","RemoveFromPartition","CreateFramebuffer","CopyPartition","CreateImageBasedLightingPass","RenderPasses","RenderAllPasses","PreviewRenderPasses","PreviewCurrentRenderPass","RenderCurrentPass","RenderRegion"))
+  T = s & ERRS("end")
+End Function
+'=== a69.cmd.rprop
+Function T()
+  NewScene , False
+  Dim s
+  On Error Resume Next
+  s = CMDS16(Array("AddProp","ApplyShader","ApplyTexture","AddImageClip","CreateImageClip","CreateImageClip2","SIConnectShaderToCnxPoint","SIApplyShaderToCnxPoint","CreateShaderFromProgID","CreateShaderFromPreset","BlendClipsInTextureLayers","AddTextureLayer","InspectUV","FreezeProjection","StickProjection","SwimProjection","ReprojectUV"))
+  T = s & ERRS("end")
+End Function

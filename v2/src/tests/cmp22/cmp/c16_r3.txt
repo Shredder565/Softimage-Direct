@@ -1,0 +1,1128 @@
+MATCH      toposweep.BevelComponent.Cube.poly0 <<ratio=0.75>>
+MATCH      toposweep.BevelComponent.Cube.poly0 <<units=2>>
+MATCH      toposweep.BevelComponent.Cube.poly0 <<distancetype=2>>
+MATCH      toposweep.BevelComponent.Cube.poly0 <<center=0.5>>
+MATCH      toposweep.BevelComponent.Cube.poly0 <<miter=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<managecollisions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<nbsubdivs=1>>
+MATCH      toposweep.BevelComponent.Cube.poly0 <<tesselatejunctions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<junctionparaterization=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<roundingextrapolation=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<tangentroundingextrapolation=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<tesselatesharpness=1.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<markcontourshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.poly0 <<markjunctionshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<ratio=0.75>>
+MATCH      toposweep.BevelComponent.Cube.edge0 <<units=2>>
+MATCH      toposweep.BevelComponent.Cube.edge0 <<distancetype=2>>
+MATCH      toposweep.BevelComponent.Cube.edge0 <<center=0.5>>
+MATCH      toposweep.BevelComponent.Cube.edge0 <<miter=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<managecollisions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<nbsubdivs=1>>
+MATCH      toposweep.BevelComponent.Cube.edge0 <<tesselatejunctions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<junctionparaterization=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<roundingextrapolation=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<tangentroundingextrapolation=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<tesselatesharpness=1.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<markcontourshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.edge0 <<markjunctionshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<ratio=0.75>>
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<units=2>>
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<distancetype=2>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<center=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<miter=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<managecollisions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<nbsubdivs=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<tesselatejunctions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<junctionparaterization=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<roundingextrapolation=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<tangentroundingextrapolation=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<tesselatesharpness=1.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<markcontourshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Cube.pnt0 <<markjunctionshard=True>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.obj <<merge=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.obj <<style=3>>
+MATCH      toposweep.DicePolygons.Cube.obj <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.obj <<nbslicesx=2>>
+MATCH      toposweep.DicePolygons.Cube.obj <<nbslicesy=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.obj <<nbslicesz=2>>
+MATCH      toposweep.DicePolygons.Cube.obj <<gridlike=True>>
+DIFF       toposweep.DicePolygons.Cube.obj <<gridsize=1.5>>
+            counts: measured 242 points 240 polygons, ours 18 / 16
+            88 measured point(s) not found, e.g. [(8, (-3.2, -4.0, 4.0)), (9, (-3.2, 4.0, 4.0)), (10, (-3.2, 4.0, -4.0)), (11, (-3.2, -4.0, -4.0))]
+DIFF       toposweep.DicePolygons.Cube.obj <<disconnectedges=True>>
+            counts: measured 800 points 240 polygons, ours 32 / 16
+            88 measured point(s) not found, e.g. [(8, (-3.2, -4.0, 4.0)), (9, (-3.2, 4.0, 4.0)), (10, (-3.2, 4.0, -4.0)), (11, (-3.2, -4.0, -4.0))]
+MATCH      toposweep.DicePolygons.Cube.poly0 <<merge=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.poly0 <<style=3>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.poly0 <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.poly0 <<nbslicesx=2>>
+MATCH      toposweep.DicePolygons.Cube.poly0 <<nbslicesy=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Cube.poly0 <<nbslicesz=2>>
+MATCH      toposweep.DicePolygons.Cube.poly0 <<gridlike=True>>
+DIFF       toposweep.DicePolygons.Cube.poly0 <<gridsize=1.5>>
+            counts: measured 125 points 105 polygons, ours 13 / 9
+            87 measured point(s) not found, e.g. [(8, (-4.0, -3.2, -4.0)), (9, (4.0, -3.2, -4.0)), (10, (-4.0, -2.4, -4.0)), (11, (4.0, -2.4, -4.0))]
+DIFF       toposweep.DicePolygons.Cube.poly0 <<disconnectedges=True>>
+            counts: measured 368 points 105 polygons, ours 16 / 9
+            87 measured point(s) not found, e.g. [(8, (-4.0, -3.2, -4.0)), (9, (4.0, -3.2, -4.0)), (10, (-4.0, -2.4, -4.0)), (11, (4.0, -2.4, -4.0))]
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<duplicate=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<inset=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<insetlocked=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<x=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<y=False>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<z=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<skirtingratio=0.375>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<sx=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<sz=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<rx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<ry=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<rz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<tx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<ty=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<tz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.poly0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<x=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<y=False>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<z=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<skirtingratio=0.375>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<sx=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<sz=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<rx=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<ry=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<rz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<tx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<ty=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<tz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.edge0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<x=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<y=False>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<z=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<skirtingratio=0.375>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<sx=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<sy=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<sz=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<rx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<ry=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<rz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<tx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<ty=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<tz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Cube.pnt0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<duplicate=True>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<inset=0.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<insetlocked=True>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<skirtingratio=0.375>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.poly0 <<alongvertex=True>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<skirtingratio=0.375>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.edge0 <<alongvertex=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<skirtingratio=0.375>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Cube.pnt0 <<alongvertex=True>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.obj <<EdgeAngleThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.obj <<EdgeLengthThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.obj <<FilterEdgeAngles=1>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.obj <<ExcludeBorderEdge=True>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.obj <<nbpoints=9>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.obj <<nbedges=13>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.edge0 <<EdgeAngleThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.edge0 <<EdgeLengthThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.edge0 <<FilterEdgeAngles=1>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.edge0 <<ExcludeBorderEdge=True>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.edge0 <<nbpoints=9>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Cube.edge0 <<nbedges=13>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<maxnormalangledifference=135>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<usemaxnormalangledifference=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<autogrouptype=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<deletedoublepolygons=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<borderpointsonly=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<usertargetcluster=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.obj <<nbpoints=9>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<maxnormalangledifference=135>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<usemaxnormalangledifference=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<autogrouptype=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<deletedoublepolygons=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<borderpointsonly=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<usertargetcluster=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Cube.pnt0 <<nbpoints=9>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<polygonareathreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<polygonanglethreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<filterpolygonareas=1>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<collapsecomponents=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<nbpoints=9>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<nbpolygons=7>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<dissolvebypair=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.obj <<collapsesplitedges=False>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<polygonareathreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<polygonanglethreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<filterpolygonareas=1>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<collapsecomponents=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<nbpoints=9>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<nbpolygons=7>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<dissolvebypair=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Cube.poly0 <<collapsesplitedges=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<duplicate=True>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<length=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<inset=0.3>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<insetlocked=True>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<x=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<y=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<z=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<skirtingratio=0.375>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<subdivs=1>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<sx=1.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<sz=1.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<rx=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<ry=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<rz=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<tx=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<ty=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<tz=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.poly0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<length=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<inset=0.3>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<x=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<y=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<z=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<skirtingratio=0.375>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<subdivs=1>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<sx=1.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<sz=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<rx=0.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<ry=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<rz=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<tx=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<ty=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<tz=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.edge0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<length=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<inset=0.3>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<x=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<y=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<z=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<skirtingratio=0.375>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<subdivs=1>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<sx=1.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<sy=1.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<sz=1.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<rx=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<ry=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<rz=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<tx=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<ty=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<tz=0.5>>
+MATCH      toposweep.InsetPolygons.Cube.pnt0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.MeshLocalSubdivision.Cube.poly0 <<subdivisionlevel=2>>
+MATCH      toposweep.MeshLocalSubdivision.Cube.poly0 <<subdivisionrule=1>>
+MATCH      toposweep.OffsetPolygons.Cube.poly0 <<offset=0.3>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<ratiomethod=1>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<ratio=0.5>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<nbtris=13>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<nbpts=9>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<wmapmultiplicator=1.5>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<metric=1>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<geomorph=True>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<quadlineweight=0.5>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<enforcesymmetry=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<symmetrytolerancelevel=7>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<usesymmetrymap=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<fullquadloopcollapse=True>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preserveboundaries=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preserveclusterboundaries=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preservehardedges=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preservecreases=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preservematerialboundaries=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preservescalarattributes=False>>
+MATCH      toposweep.PolygonReduction.Cube.obj <<preservevertexcluster=False>>
+EMPTY      toposweep.PolygonReduction.Cube.obj <<cachetype=2>> measured an empty mesh (0 points): not reproduced, see report
+MATCH      toposweep.PolygonReduction.Cube.obj <<uselod=True>> (measured = starting result)
+EMPTY      toposweep.PolygonReduction.Cube.obj <<lodratio=75>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<lodviewstage=True>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<lodstagenumber=1>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<sharpnessratio=0.75>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<preservevolumeamount=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<boundariesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<hardedgesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<creasesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<materialboundariesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<scalarattributesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<uvweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<colorweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<weightmapweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<usernormalsweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<invertweightmap=False>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Cube.obj <<useexistingvertexposition=True>> measured an empty mesh (0 points): not reproduced, see report
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<ratiomethod=1>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<ratio=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<nbtris=3>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<nbpts=5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<wmapmultiplicator=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<metric=1>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<geomorph=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<quadlineweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<enforcesymmetry=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<symmetrytolerancelevel=7>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<usesymmetrymap=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<fullquadloopcollapse=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preserveboundaries=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preserveclusterboundaries=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preservehardedges=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preservecreases=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preservematerialboundaries=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preservescalarattributes=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preservevertexcluster=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<cachetype=2>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<uselod=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<lodratio=75>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<lodviewstage=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<lodstagenumber=1>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<sharpnessratio=0.75>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<preservevolumeamount=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<boundariesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<hardedgesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<creasesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<materialboundariesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<scalarattributesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<uvweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<colorweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<weightmapweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<usernormalsweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<invertweightmap=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Cube.poly0 <<useexistingvertexposition=True>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<polygonanglethreshold=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<testcornerangle=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<maxcornerrightangledeviation=67.5>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<testquadalignment=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<maxalignmentangle=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<preservehardedge=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<preserveproperties=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.obj <<nbpolygons=7>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<polygonanglethreshold=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<testcornerangle=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<maxcornerrightangledeviation=67.5>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<testquadalignment=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<maxalignmentangle=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<preservehardedge=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<preserveproperties=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Cube.poly0 <<nbpolygons=7>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeref=1>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<syncwithtransfo=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<sliceplane=1>>
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeoffset=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeoffsetbboxpercentage=75>>
+MATCH      toposweep.SlicePolygons.Cube.obj <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<nbslices=2>>
+MATCH      toposweep.SlicePolygons.Cube.obj <<slicespacing=0.75>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<slicescoverbbox=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<usebbox=False>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<planenormal=2>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.obj <<sliceaction=1>>
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeref=1>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<syncwithtransfo=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<sliceplane=1>>
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeoffset=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeoffsetbboxpercentage=75>>
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<nbslices=2>>
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<slicespacing=0.75>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<slicescoverbbox=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<usebbox=False>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<planenormal=2>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Cube.poly0 <<sliceaction=1>> (measured = starting result)
+MATCH      toposweep.SpinEdge.Cube.edge0 <<spin=1>>
+MATCH      toposweep.SplitEdge.Cube.edge0 <<ratioedge=75>>
+MATCH      toposweep.SplitEdge.Cube.edge0 <<paralleledgeloop=True>>
+MATCH      toposweep.SplitEdge.Cube.edge0 <<connect=False>> (measured = starting result)
+MATCH      toposweep.SplitEdge.Cube.edge0 <<continuity=0.5>> (measured = starting result)
+MATCH      toposweep.SplitPolygon.Cube.poly0 <<tanx=0.5>>
+MATCH      toposweep.SplitPolygon.Cube.poly0 <<tany=0.5>>
+MATCH      toposweep.SplitPolygon.Cube.poly0 <<tanz=0.5>>
+MATCH      toposweep.SplitPolygon.Cube.poly0 <<splittype=1>>
+MATCH      toposweep.SubdivideEdge.Cube.edge0 <<subdivisions=3>>
+MATCH      toposweep.SubdivideEdge.Cube.edge0 <<paralleledgeloop=True>>
+MATCH      toposweep.SubdivideEdge.Cube.edge0 <<connect=False>> (measured = starting result)
+MATCH      toposweep.SubdivideEdge.Cube.edge0 <<continuity=0.5>> (measured = starting result)
+MATCH      toposweep.SubdividePolygon.Cube.obj <<subdivisions=2>>
+MATCH      toposweep.SubdividePolygon.Cube.obj <<subdivtype=1>>
+MATCH      toposweep.SubdividePolygon.Cube.obj <<tile=False>> (measured = starting result)
+MATCH      toposweep.SubdividePolygon.Cube.poly0 <<subdivisions=2>>
+MATCH      toposweep.SubdividePolygon.Cube.poly0 <<subdivtype=1>>
+MATCH      toposweep.SubdividePolygon.Cube.poly0 <<tile=False>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<symmetryreference=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<symmetryplane=1>>
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planeoffset=0.5>>
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<planenormal=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<weld=False>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<weldonlysym=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<weldbridge=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<welddo90degreescheck=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.obj <<weldtolerance=0.15>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<symmetryreference=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<symmetryplane=1>>
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planeoffset=0.5>>
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<planenormal=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<weld=False>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<weldonlysym=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<weldbridge=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<welddo90degreescheck=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Cube.poly0 <<weldtolerance=0.15>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.obj <<distance=1.5>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.obj <<target=1>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.obj <<oppositedirection=False>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.obj <<growselection=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.obj <<bridge=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt0 <<distance=1.5>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt0 <<target=1>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt0 <<oppositedirection=False>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt0 <<growselection=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt0 <<bridge=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt01 <<distance=1.5>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt01 <<target=1>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt01 <<oppositedirection=False>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt01 <<growselection=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Cube.pnt01 <<bridge=True>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Cube.pnt0 <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Cube.pnt0 <<usedistance=True>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Cube.pnt0 <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Cube.pnt01 <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Cube.pnt01 <<usedistance=True>>
+MATCH      toposweep.WeldPoints.Cube.pnt01 <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.AddEdge.Cube.pnt0 <<ratioedge=75>> (measured = starting result)
+MATCH      toposweep.AddEdge.Cube.pnt01 <<ratioedge=75>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<ratio=0.75>>
+MATCH      toposweep.BevelComponent.Grid.poly0 <<units=2>>
+MATCH      toposweep.BevelComponent.Grid.poly0 <<distancetype=2>>
+MATCH      toposweep.BevelComponent.Grid.poly0 <<center=0.5>>
+MATCH      toposweep.BevelComponent.Grid.poly0 <<miter=True>>
+MATCH      toposweep.BevelComponent.Grid.poly0 <<managecollisions=False>> (measured = starting result)
+DIFF       toposweep.BevelComponent.Grid.poly0 <<nbsubdivs=1>>
+            2 measured point(s) not found, e.g. [(81, (-3.0052, 0.0, -3.974)), (97, (-3.974, 0.0, -3.0052))]
+MATCH      toposweep.BevelComponent.Grid.poly0 <<tesselatejunctions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<junctionparaterization=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<roundingextrapolation=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<tangentroundingextrapolation=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<tesselatesharpness=1.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<markcontourshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.poly0 <<markjunctionshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<ratio=0.75>>
+MATCH      toposweep.BevelComponent.Grid.edge0 <<units=2>>
+MATCH      toposweep.BevelComponent.Grid.edge0 <<distancetype=2>>
+MATCH      toposweep.BevelComponent.Grid.edge0 <<center=0.5>>
+MATCH      toposweep.BevelComponent.Grid.edge0 <<miter=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<managecollisions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<nbsubdivs=1>>
+MATCH      toposweep.BevelComponent.Grid.edge0 <<tesselatejunctions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<junctionparaterization=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<roundingextrapolation=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<tangentroundingextrapolation=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<tesselatesharpness=1.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<markcontourshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.edge0 <<markjunctionshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<ratio=0.75>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<units=2>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<distancetype=2>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<center=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<miter=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<managecollisions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<nbsubdivs=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<tesselatejunctions=False>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<junctionparaterization=1>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<roundingextrapolation=0.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<tangentroundingextrapolation=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<tesselatesharpness=1.5>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<markcontourshard=True>> (measured = starting result)
+MATCH      toposweep.BevelComponent.Grid.pnt0 <<markjunctionshard=True>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.obj <<merge=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.obj <<style=3>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.obj <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.obj <<nbslicesx=2>>
+MATCH      toposweep.DicePolygons.Grid.obj <<nbslicesy=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.obj <<nbslicesz=2>>
+MATCH      toposweep.DicePolygons.Grid.obj <<gridlike=True>> (measured = starting result)
+DIFF       toposweep.DicePolygons.Grid.obj <<gridsize=1.5>>
+            counts: measured 289 points 256 polygons, ours 81 / 64
+            19 measured point(s) not found, e.g. [(81, (-3.2, 0.0, 4.0)), (82, (-3.2, 0.0, 3.0)), (83, (-3.2, 0.0, 2.0)), (84, (-3.2, 0.0, 1.0))]
+DIFF       toposweep.DicePolygons.Grid.obj <<disconnectedges=True>>
+            counts: measured 676 points 256 polygons, ours 100 / 64
+            19 measured point(s) not found, e.g. [(81, (-3.2, 0.0, 4.0)), (82, (-3.2, 0.0, 3.0)), (83, (-3.2, 0.0, 2.0)), (84, (-3.2, 0.0, 1.0))]
+MATCH      toposweep.DicePolygons.Grid.poly0 <<merge=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.poly0 <<style=3>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.poly0 <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.poly0 <<nbslicesx=2>>
+MATCH      toposweep.DicePolygons.Grid.poly0 <<nbslicesy=2>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.poly0 <<nbslicesz=2>>
+MATCH      toposweep.DicePolygons.Grid.poly0 <<gridlike=True>>
+MATCH      toposweep.DicePolygons.Grid.poly0 <<gridsize=1.5>> (measured = starting result)
+MATCH      toposweep.DicePolygons.Grid.poly0 <<disconnectedges=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<duplicate=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<inset=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<insetlocked=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<x=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<y=False>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<z=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<skirtingratio=0.375>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<sx=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<sz=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<rx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<ry=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<rz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<tx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<ty=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<tz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.poly0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<x=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<y=False>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<z=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<skirtingratio=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<sx=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<sz=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<rx=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<ry=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<rz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<tx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<ty=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<tz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.edge0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<x=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<y=False>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<z=True>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<skirtingratio=0.375>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<sx=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<sz=1.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<rx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<ry=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<rz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<tx=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<ty=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<tz=0.5>>
+MATCH      toposweep.ExtrudeComponentAxis.Grid.pnt0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<duplicate=True>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<inset=0.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<insetlocked=True>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<skirtingratio=0.375>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.poly0 <<alongvertex=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<skirtingratio=0.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.edge0 <<alongvertex=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<length=1.5>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<inset=0.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<skirtingratio=0.375>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<subdivs=1>>
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.ExtrudeComponentNormal.Grid.pnt0 <<alongvertex=True>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.obj <<EdgeAngleThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.obj <<EdgeLengthThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.obj <<FilterEdgeAngles=1>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.obj <<ExcludeBorderEdge=True>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.obj <<nbpoints=82>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.obj <<nbedges=145>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.edge0 <<EdgeAngleThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.edge0 <<EdgeLengthThreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.edge0 <<FilterEdgeAngles=1>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.edge0 <<ExcludeBorderEdge=True>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.edge0 <<nbpoints=82>> (measured = starting result)
+MATCH      toposweep.FilterEdge.Grid.edge0 <<nbedges=145>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<maxnormalangledifference=135>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<usemaxnormalangledifference=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<autogrouptype=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<deletedoublepolygons=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<borderpointsonly=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<usertargetcluster=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.obj <<nbpoints=82>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<maxnormalangledifference=135>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<usemaxnormalangledifference=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<autogrouptype=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<deletedoublepolygons=False>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<borderpointsonly=True>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<usertargetcluster=1>> (measured = starting result)
+MATCH      toposweep.FilterPoints.Grid.pnt0 <<nbpoints=82>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.obj <<polygonareathreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.obj <<polygonanglethreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.obj <<filterpolygonareas=1>>
+MATCH      toposweep.FilterPolygon.Grid.obj <<collapsecomponents=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.obj <<nbpoints=5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.obj <<nbpolygons=2>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.obj <<dissolvebypair=True>>
+MATCH      toposweep.FilterPolygon.Grid.obj <<collapsesplitedges=False>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<polygonareathreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<polygonanglethreshold=0.5>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<filterpolygonareas=1>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<collapsecomponents=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<nbpoints=82>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<nbpolygons=65>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<dissolvebypair=True>> (measured = starting result)
+MATCH      toposweep.FilterPolygon.Grid.poly0 <<collapsesplitedges=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<duplicate=True>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<length=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<inset=0.3>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<insetlocked=True>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<x=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<y=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<z=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<skirtingratio=0.375>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<subdivs=1>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<sx=1.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<sz=1.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<rx=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<ry=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<rz=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<tx=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<ty=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<tz=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.poly0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<length=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<inset=0.3>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<x=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<y=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<z=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<skirtingratio=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<subdivs=1>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<sx=1.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<sz=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<rx=0.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<ry=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<rz=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<tx=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<ty=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<tz=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.edge0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<duplicate=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<length=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<inset=0.3>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<insetlocked=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<insetangle=67.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<x=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<y=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<z=True>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<merge=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<skirtingratio=0.375>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<subdivs=1>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<persubdiv=False>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<sx=1.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<sy=1.5>> (measured = starting result)
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<sz=1.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<rx=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<ry=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<rz=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<tx=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<ty=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<tz=0.5>>
+MATCH      toposweep.InsetPolygons.Grid.pnt0 <<orthogonal=False>> (measured = starting result)
+MATCH      toposweep.MeshLocalSubdivision.Grid.poly0 <<subdivisionlevel=2>>
+MATCH      toposweep.MeshLocalSubdivision.Grid.poly0 <<subdivisionrule=1>>
+MATCH      toposweep.OffsetPolygons.Grid.poly0 <<offset=0.3>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<ratiomethod=1>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<ratio=0.5>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<nbtris=129>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<nbpts=82>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<wmapmultiplicator=1.5>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<metric=1>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<geomorph=True>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<quadlineweight=0.5>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<enforcesymmetry=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<symmetrytolerancelevel=7>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<usesymmetrymap=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<fullquadloopcollapse=True>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preserveboundaries=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preserveclusterboundaries=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preservehardedges=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preservecreases=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preservematerialboundaries=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preservescalarattributes=False>>
+MATCH      toposweep.PolygonReduction.Grid.obj <<preservevertexcluster=False>>
+EMPTY      toposweep.PolygonReduction.Grid.obj <<cachetype=2>> measured an empty mesh (0 points): not reproduced, see report
+MATCH      toposweep.PolygonReduction.Grid.obj <<uselod=True>>
+EMPTY      toposweep.PolygonReduction.Grid.obj <<lodratio=75>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<lodviewstage=True>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<lodstagenumber=1>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<sharpnessratio=0.75>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<preservevolumeamount=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<boundariesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<hardedgesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<creasesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<materialboundariesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<scalarattributesweight=1.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<uvweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<colorweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<weightmapweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<usernormalsweight=0.5>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<invertweightmap=False>> measured an empty mesh (0 points): not reproduced, see report
+EMPTY      toposweep.PolygonReduction.Grid.obj <<useexistingvertexposition=True>> measured an empty mesh (0 points): not reproduced, see report
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<ratiomethod=1>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<ratio=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<nbtris=3>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<nbpts=5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<wmapmultiplicator=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<metric=1>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<geomorph=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<quadlineweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<enforcesymmetry=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<symmetrytolerancelevel=7>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<usesymmetrymap=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<fullquadloopcollapse=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preserveboundaries=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preserveclusterboundaries=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preservehardedges=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preservecreases=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preservematerialboundaries=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preservescalarattributes=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preservevertexcluster=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<cachetype=2>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<uselod=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<lodratio=75>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<lodviewstage=True>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<lodstagenumber=1>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<sharpnessratio=0.75>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<preservevolumeamount=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<boundariesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<hardedgesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<creasesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<materialboundariesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<scalarattributesweight=1.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<uvweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<colorweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<weightmapweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<usernormalsweight=0.5>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<invertweightmap=False>> (measured = starting result)
+MATCH      toposweep.PolygonReduction.Grid.poly0 <<useexistingvertexposition=True>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<polygonanglethreshold=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<testcornerangle=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<maxcornerrightangledeviation=67.5>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<testquadalignment=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<maxalignmentangle=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<preservehardedge=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<preserveproperties=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.obj <<nbpolygons=65>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<polygonanglethreshold=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<testcornerangle=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<maxcornerrightangledeviation=67.5>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<testquadalignment=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<maxalignmentangle=45>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<preservehardedge=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<preserveproperties=False>> (measured = starting result)
+MATCH      toposweep.Quadrangulate.Grid.poly0 <<nbpolygons=65>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeref=1>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<syncwithtransfo=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<sliceplane=1>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeoffset=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeoffsetbboxpercentage=75>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<nbslices=2>>
+MATCH      toposweep.SlicePolygons.Grid.obj <<slicespacing=0.75>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<slicescoverbbox=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<usebbox=False>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<planenormal=2>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.obj <<sliceaction=1>>
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeref=1>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<syncwithtransfo=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<sliceplane=1>>
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeoffset=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeoffsetbboxpercentage=75>>
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<tolerance=0.0015>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<nbslices=2>>
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<slicespacing=0.75>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<slicescoverbbox=True>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<usebbox=False>>
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<planenormal=2>> (measured = starting result)
+MATCH      toposweep.SlicePolygons.Grid.poly0 <<sliceaction=1>>
+MATCH      toposweep.SpinEdge.Grid.edge0 <<spin=1>> (measured = starting result)
+MATCH      toposweep.SplitEdge.Grid.edge0 <<ratioedge=75>>
+MATCH      toposweep.SplitEdge.Grid.edge0 <<paralleledgeloop=True>>
+MATCH      toposweep.SplitEdge.Grid.edge0 <<connect=False>> (measured = starting result)
+MATCH      toposweep.SplitEdge.Grid.edge0 <<continuity=0.5>> (measured = starting result)
+MATCH      toposweep.SplitPolygon.Grid.poly0 <<tanx=0.5>>
+MATCH      toposweep.SplitPolygon.Grid.poly0 <<tany=0.5>>
+MATCH      toposweep.SplitPolygon.Grid.poly0 <<tanz=0.5>>
+MATCH      toposweep.SplitPolygon.Grid.poly0 <<splittype=1>>
+MATCH      toposweep.SubdivideEdge.Grid.edge0 <<subdivisions=3>>
+MATCH      toposweep.SubdivideEdge.Grid.edge0 <<paralleledgeloop=True>>
+MATCH      toposweep.SubdivideEdge.Grid.edge0 <<connect=False>> (measured = starting result)
+MATCH      toposweep.SubdivideEdge.Grid.edge0 <<continuity=0.5>> (measured = starting result)
+MATCH      toposweep.SubdividePolygon.Grid.obj <<subdivisions=2>>
+MATCH      toposweep.SubdividePolygon.Grid.obj <<subdivtype=1>>
+MATCH      toposweep.SubdividePolygon.Grid.obj <<tile=False>> (measured = starting result)
+MATCH      toposweep.SubdividePolygon.Grid.poly0 <<subdivisions=2>>
+MATCH      toposweep.SubdividePolygon.Grid.poly0 <<subdivtype=1>>
+MATCH      toposweep.SubdividePolygon.Grid.poly0 <<tile=False>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<symmetryreference=1>> (measured = starting result)
+MATCH(set) toposweep.SymmetrizePolygon.Grid.obj <<symmetryplane=1>>
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planeoffset=0.5>>
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<planenormal=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<weld=False>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<weldonlysym=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<weldbridge=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<welddo90degreescheck=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.obj <<weldtolerance=0.15>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<symmetryreference=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<symmetryplane=1>>
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planeoffset=0.5>>
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planeposx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planeposy=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planeposz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planerotx=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planeroty=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planerotz=0.5>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<planenormal=1>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<weld=False>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<weldonlysym=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<weldbridge=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<welddo90degreescheck=True>> (measured = starting result)
+MATCH      toposweep.SymmetrizePolygon.Grid.poly0 <<weldtolerance=0.15>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.obj <<distance=1.5>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.obj <<target=1>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.obj <<oppositedirection=False>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.obj <<growselection=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.obj <<bridge=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.pnt0 <<distance=1.5>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.pnt0 <<target=1>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.pnt0 <<oppositedirection=False>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.pnt0 <<growselection=True>> (measured = starting result)
+MATCH      toposweep.WeldEdges.Grid.pnt0 <<bridge=True>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Grid.pnt0 <<distance=0.015>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Grid.pnt0 <<usedistance=True>> (measured = starting result)
+MATCH      toposweep.WeldPoints.Grid.pnt0 <<collapsedoubleedges=False>> (measured = starting result)
+MATCH      toposweep.AddEdge.Grid.pnt0 <<ratioedge=75>> (measured = starting result)
+MATCH      reduce.steps.Cube <<keep7>>
+MATCH      reduce.steps.Cube <<keep6>>
+MATCH      reduce.steps.Cube <<keep5>>
+MATCH      reduce.steps.Cube <<keep4>>
+MATCH      reduce.steps.Octahedron <<keep5>>
+MATCH      reduce.steps.Octahedron <<keep4>>
+DIFF       reduce.steps.Icosahedron <<keep11>>
+            counts: measured 12 points 20 polygons, ours 11 / 18
+            2 measured point(s) not found, e.g. [(1, (-3.4027, 1.7889, 1.1056)), (6, (-2.103, -1.7889, 2.8945))]
+            1 of our point(s) not in the measurement, e.g. [(1, [-2.7528, 0, 2])]
+DIFF       reduce.steps.Icosahedron <<keep10>>
+            counts: measured 10 points 16 polygons, ours 11 / 18
+            3 measured point(s) not found, e.g. [(1, (-3.4027, 0.0, 0.0)), (2, (3.4027, 0.0, 0.0)), (6, (-2.103, -1.7889, 2.8945))]
+            4 of our point(s) not in the measurement, e.g. [(0, [3.4026, 1.7889, 1.1056]), (1, [-2.7528, 0, 2]), (2, [3.4026, -1.7889, -1.1056]), (3, [-3.4026, -1.7889, -1.1056])]
+DIFF       reduce.steps.Icosahedron <<keep9>>
+            counts: measured 10 points 16 polygons, ours 9 / 14
+            5 measured point(s) not found, e.g. [(1, (-3.4027, 0.0, 0.0)), (2, (3.4027, 0.0, 0.0)), (3, (0.0, 4.0001, 0.0)), (4, (2.103, -1.7889, 2.8945))]
+            4 of our point(s) not in the measurement, e.g. [(1, [-2.7528, 0, 2]), (2, [2.7528, -1.7889, 0.8944]), (3, [-3.4026, -1.7889, -1.1056]), (4, [1.7013, 2.8944, 0.5528])]
+DIFF       reduce.steps.Icosahedron <<keep8>>
+            6 measured point(s) not found, e.g. [(0, (0.0, -1.7889, -3.5778)), (1, (-3.4027, 0.0, 0.0)), (2, (3.4027, 0.0, 0.0)), (3, (0.0, 4.0001, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [1.0515, 0, -3.2361]), (1, [-2.7528, 0, 2]), (2, [2.7528, -1.7889, 0.8944]), (3, [-3.4026, -1.7889, -1.1056])]
+DIFF       reduce.steps.Icosahedron <<keep7>>
+            6 measured point(s) not found, e.g. [(0, (0.0, -1.7889, -3.5778)), (1, (-3.4027, 0.0, 0.0)), (2, (3.4027, 0.0, 0.0)), (3, (0.0, 4.0001, 0.0))]
+            6 of our point(s) not in the measurement, e.g. [(0, [1.0515, 0, -3.2361]), (1, [-2.7528, 0, 2]), (2, [2.7528, -1.7889, 0.8944]), (3, [-3.4026, -1.7889, -1.1056])]
+DIFF       reduce.steps.Icosahedron <<keep6>>
+            6 measured point(s) not found, e.g. [(0, (0.0, 2.8945, 1.7889)), (1, (-3.4027, 0.0, 0.0)), (2, (3.4027, 0.0, 0.0)), (3, (0.0, -2.8945, -1.7889))]
+            6 of our point(s) not in the measurement, e.g. [(0, [1.0515, 0, -3.2361]), (1, [-2.7528, 0, 2]), (2, [2.7528, -1.7889, 0.8944]), (3, [-3.4026, -1.7889, -1.1056])]
+DIFF       reduce.steps.Icosahedron <<keep5>>
+            counts: measured 5 points 6 polygons, ours 6 / 8
+            5 measured point(s) not found, e.g. [(0, (0.0, -2.8945, -1.7889)), (1, (-3.4027, 0.0, 0.0)), (2, (1.7013, 1.4472, 0.8944)), (3, (0.0, -1.7889, 2.8945))]
+            6 of our point(s) not in the measurement, e.g. [(0, [1.0515, 0, -3.2361]), (1, [-2.7528, 0, 2]), (2, [2.7528, -1.7889, 0.8944]), (3, [-3.4026, -1.7889, -1.1056])]
+DIFF       reduce.steps.Icosahedron <<keep4>>
+            4 measured point(s) not found, e.g. [(0, (0.0, -2.8945, -1.7889)), (1, (0.0, -1.7889, 2.8945)), (2, (1.7013, 1.4472, 0.8944)), (3, (-1.7013, 0.8944, -1.4472))]
+            4 of our point(s) not in the measurement, e.g. [(0, [1.0515, 0, -3.2361]), (1, [0, 1.7889, 3.5777]), (2, [2.7528, -1.7889, 0.8944]), (3, [-3.4026, -1.7889, -1.1056])]
+MATCH      reduce.steps.Sphere <<keep57>>
+MATCH      reduce.steps.Sphere <<keep56>>
+MATCH      reduce.steps.Sphere <<keep55>>
+MATCH      reduce.steps.Sphere <<keep54>>
+MATCH      reduce.steps.Sphere <<keep53>>
+MATCH      reduce.steps.Sphere <<keep52>>
+MATCH      reduce.steps.Sphere <<keep51>>
+MATCH      reduce.steps.Sphere <<keep50>>
+MATCH      reduce.steps.Sphere <<keep49>>
+MATCH      reduce.steps.Sphere <<keep48>>
+MATCH      reduce.steps.Sphere <<keep47>>
+MATCH      reduce.steps.Sphere <<keep46>>
+MATCH      reduce.steps.Sphere <<keep45>>
+MATCH      reduce.steps.Sphere <<keep44>>
+MATCH      reduce.steps.Sphere <<keep43>>
+MATCH      reduce.steps.Sphere <<keep42>>
+MATCH      reduce.steps.Sphere <<keep41>>
+MATCH      reduce.steps.Sphere <<keep40>>
+MATCH      reduce.steps.Sphere <<keep39>>
+MATCH      reduce.steps.Sphere <<keep38>>
+MATCH      reduce.steps.Sphere <<keep37>>
+MATCH      reduce.steps.Sphere <<keep36>>
+MATCH      reduce.steps.Sphere <<keep35>>
+MATCH      reduce.steps.Sphere <<keep34>>
+MATCH      reduce.steps.Sphere <<keep33>>
+MATCH      reduce.steps.Sphere <<keep32>>
+MATCH      reduce.steps.Sphere <<keep31>>
+MATCH      reduce.steps.Sphere <<keep30>>
+MATCH      reduce.steps.Grid <<keep80>>
+MATCH      reduce.steps.Grid <<keep79>>
+MATCH      reduce.steps.Grid <<keep78>>
+MATCH      reduce.steps.Grid <<keep77>>
+MATCH      reduce.steps.Grid <<keep76>>
+MATCH      reduce.steps.Grid <<keep75>>
+MATCH      reduce.steps.Grid <<keep74>>
+MATCH      reduce.steps.Grid <<keep73>>
+MATCH      reduce.steps.Grid <<keep72>>
+MATCH      reduce.steps.Grid <<keep71>>
+MATCH      reduce.steps.Grid <<keep70>>
+MATCH      reduce.steps.Grid <<keep69>>
+MATCH      reduce.steps.Grid <<keep68>>
+MATCH      reduce.steps.Grid <<keep67>>
+MATCH      reduce.steps.Grid <<keep66>>
+MATCH      reduce.steps.Grid <<keep65>>
+MATCH      reduce.steps.Grid <<keep64>>
+MATCH      reduce.steps.Grid <<keep63>>
+MATCH      reduce.steps.Grid <<keep62>>
+MATCH      reduce.steps.Grid <<keep61>>
+MATCH      reduce.steps.Torus <<keep63>>
+MATCH      reduce.steps.Torus <<keep62>>
+MATCH      reduce.steps.Torus <<keep61>>
+MATCH      reduce.steps.Torus <<keep60>>
+MATCH      reduce.steps.Torus <<keep59>>
+MATCH      reduce.steps.Torus <<keep58>>
+MATCH      reduce.steps.Torus <<keep57>>
+MATCH      reduce.steps.Torus <<keep56>>
+MATCH      reduce.steps.Torus <<keep55>>
+MATCH      reduce.steps.Torus <<keep54>>
+MATCH      reduce.steps.Torus <<keep53>>
+MATCH      reduce.steps.Torus <<keep52>>
+MATCH      reduce.steps.Torus <<keep51>>
+MATCH      reduce.steps.Torus <<keep50>>
+MATCH      reduce.steps.Torus <<keep49>>
+MATCH      reduce.steps.Torus <<keep48>>
+
+== summary ==
+BevelComponent.Cube.poly0                14/14 miter managecollisions tesselatejunctions junctionparaterization roundingextrapolation tangentroundingextrapolation tesselatesharpness markcontourshard markjunctionshard
+BevelComponent.Cube.edge0                14/14 miter managecollisions tesselatejunctions junctionparaterization roundingextrapolation tangentroundingextrapolation tesselatesharpness markcontourshard markjunctionshard
+BevelComponent.Cube.pnt0                 14/14 distancetype center miter managecollisions nbsubdivs tesselatejunctions junctionparaterization roundingextrapolation tangentroundingextrapolation tesselatesharpness markcontourshard markjunctionshard
+DicePolygons.Cube.obj                    7/9 merge tolerance nbslicesy
+DicePolygons.Cube.poly0                  7/9 merge style tolerance nbslicesy
+ExtrudeComponentAxis.Cube.poly0          22/22 insetangle merge skirtingratio persubdiv sy orthogonal
+ExtrudeComponentAxis.Cube.edge0          22/22 duplicate inset insetlocked insetangle merge persubdiv sy sz rx orthogonal
+ExtrudeComponentAxis.Cube.pnt0           22/22 duplicate inset insetlocked insetangle merge persubdiv orthogonal
+ExtrudeComponentNormal.Cube.poly0        9/9 insetangle skirtingratio orthogonal
+ExtrudeComponentNormal.Cube.edge0        9/9 duplicate inset insetlocked insetangle orthogonal alongvertex
+ExtrudeComponentNormal.Cube.pnt0         9/9 duplicate inset insetlocked insetangle orthogonal alongvertex
+FilterEdge.Cube.obj                      6/6 EdgeAngleThreshold EdgeLengthThreshold FilterEdgeAngles ExcludeBorderEdge nbpoints nbedges
+FilterEdge.Cube.edge0                    6/6 EdgeAngleThreshold EdgeLengthThreshold FilterEdgeAngles ExcludeBorderEdge nbpoints nbedges
+FilterPoints.Cube.obj                    9/9 distance maxnormalangledifference usemaxnormalangledifference autogrouptype collapsedoubleedges deletedoublepolygons borderpointsonly usertargetcluster nbpoints
+FilterPoints.Cube.pnt0                   9/9 distance maxnormalangledifference usemaxnormalangledifference autogrouptype collapsedoubleedges deletedoublepolygons borderpointsonly usertargetcluster nbpoints
+FilterPolygon.Cube.obj                   8/8 polygonareathreshold polygonanglethreshold filterpolygonareas collapsecomponents nbpoints nbpolygons dissolvebypair collapsesplitedges
+FilterPolygon.Cube.poly0                 8/8 polygonareathreshold polygonanglethreshold filterpolygonareas collapsecomponents nbpoints nbpolygons dissolvebypair collapsesplitedges
+InsetPolygons.Cube.poly0                 22/22 insetangle x y z merge skirtingratio persubdiv sy orthogonal
+InsetPolygons.Cube.edge0                 22/22 duplicate inset insetlocked insetangle x y z merge persubdiv sy sz rx orthogonal
+InsetPolygons.Cube.pnt0                  22/22 duplicate inset insetlocked insetangle x y z merge persubdiv orthogonal
+MeshLocalSubdivision.Cube.poly0          2/2 
+OffsetPolygons.Cube.poly0                1/1 
+PolygonReduction.Cube.obj                20/37 cachetype(empty) uselod lodratio(empty) lodviewstage(empty) lodstagenumber(empty) sharpnessratio(empty) preservevolumeamount(empty) boundariesweight(empty) hardedgesweight(empty) creasesweight(empty) materialboundariesweight(empty) scalarattributesweight(empty) uvweight(empty) colorweight(empty) weightmapweight(empty) usernormalsweight(empty) invertweightmap(empty) useexistingvertexposition(empty)
+PolygonReduction.Cube.poly0              37/37 ratiomethod ratio nbtris nbpts wmapmultiplicator metric geomorph quadlineweight enforcesymmetry symmetrytolerancelevel usesymmetrymap fullquadloopcollapse preserveboundaries preserveclusterboundaries preservehardedges preservecreases preservematerialboundaries preservescalarattributes preservevertexcluster cachetype uselod lodratio lodviewstage lodstagenumber sharpnessratio preservevolumeamount boundariesweight hardedgesweight creasesweight materialboundariesweight scalarattributesweight uvweight colorweight weightmapweight usernormalsweight invertweightmap useexistingvertexposition
+Quadrangulate.Cube.obj                   8/8 polygonanglethreshold testcornerangle maxcornerrightangledeviation testquadalignment maxalignmentangle preservehardedge preserveproperties nbpolygons
+Quadrangulate.Cube.poly0                 8/8 polygonanglethreshold testcornerangle maxcornerrightangledeviation testquadalignment maxalignmentangle preservehardedge preserveproperties nbpolygons
+SlicePolygons.Cube.obj                   18/18 planeref syncwithtransfo planeoffset tolerance slicespacing slicescoverbbox usebbox planeposx planeposy planeposz planerotx planeroty planerotz planenormal
+SlicePolygons.Cube.poly0                 18/18 planeref syncwithtransfo planeoffset tolerance slicespacing slicescoverbbox usebbox planeposx planeposy planeposz planerotx planeroty planerotz planenormal sliceaction
+SpinEdge.Cube.edge0                      1/1 
+SplitEdge.Cube.edge0                     4/4 connect continuity
+SplitPolygon.Cube.poly0                  4/4 
+SubdivideEdge.Cube.edge0                 4/4 connect continuity
+SubdividePolygon.Cube.obj                3/3 tile
+SubdividePolygon.Cube.poly0              3/3 tile
+SymmetrizePolygon.Cube.obj               15/15 symmetryreference planeposx planeposy planeposz planerotx planeroty planerotz planenormal weld weldonlysym weldbridge welddo90degreescheck weldtolerance
+SymmetrizePolygon.Cube.poly0             15/15 symmetryreference planeposx planeposy planeposz planerotx planeroty planerotz planenormal weld weldonlysym weldbridge welddo90degreescheck weldtolerance
+WeldEdges.Cube.obj                       5/5 distance target oppositedirection growselection bridge
+WeldEdges.Cube.pnt0                      5/5 distance target oppositedirection growselection bridge
+WeldEdges.Cube.pnt01                     5/5 distance target oppositedirection growselection bridge
+WeldPoints.Cube.pnt0                     3/3 distance usedistance collapsedoubleedges
+WeldPoints.Cube.pnt01                    3/3 distance collapsedoubleedges
+AddEdge.Cube.pnt0                        1/1 ratioedge
+AddEdge.Cube.pnt01                       1/1 ratioedge
+BevelComponent.Grid.poly0                13/14 managecollisions tesselatejunctions junctionparaterization roundingextrapolation tangentroundingextrapolation tesselatesharpness markcontourshard markjunctionshard
+BevelComponent.Grid.edge0                14/14 miter managecollisions tesselatejunctions junctionparaterization roundingextrapolation tangentroundingextrapolation tesselatesharpness markcontourshard markjunctionshard
+BevelComponent.Grid.pnt0                 14/14 ratio units distancetype center miter managecollisions nbsubdivs tesselatejunctions junctionparaterization roundingextrapolation tangentroundingextrapolation tesselatesharpness markcontourshard markjunctionshard
+DicePolygons.Grid.obj                    7/9 merge style tolerance nbslicesy gridlike
+DicePolygons.Grid.poly0                  9/9 merge style tolerance nbslicesy gridsize
+ExtrudeComponentAxis.Grid.poly0          22/22 insetangle merge skirtingratio persubdiv sy orthogonal
+ExtrudeComponentAxis.Grid.edge0          22/22 duplicate inset insetlocked insetangle merge persubdiv sy sz rx orthogonal
+ExtrudeComponentAxis.Grid.pnt0           22/22 duplicate inset insetlocked insetangle merge persubdiv sy orthogonal
+ExtrudeComponentNormal.Grid.poly0        9/9 insetangle skirtingratio orthogonal alongvertex
+ExtrudeComponentNormal.Grid.edge0        9/9 duplicate inset insetlocked insetangle orthogonal alongvertex
+ExtrudeComponentNormal.Grid.pnt0         9/9 duplicate inset insetlocked insetangle orthogonal alongvertex
+FilterEdge.Grid.obj                      6/6 EdgeAngleThreshold EdgeLengthThreshold FilterEdgeAngles ExcludeBorderEdge nbpoints nbedges
+FilterEdge.Grid.edge0                    6/6 EdgeAngleThreshold EdgeLengthThreshold FilterEdgeAngles ExcludeBorderEdge nbpoints nbedges
+FilterPoints.Grid.obj                    9/9 distance maxnormalangledifference usemaxnormalangledifference autogrouptype collapsedoubleedges deletedoublepolygons borderpointsonly usertargetcluster nbpoints
+FilterPoints.Grid.pnt0                   9/9 distance maxnormalangledifference usemaxnormalangledifference autogrouptype collapsedoubleedges deletedoublepolygons borderpointsonly usertargetcluster nbpoints
+FilterPolygon.Grid.obj                   8/8 polygonareathreshold polygonanglethreshold collapsecomponents nbpoints nbpolygons collapsesplitedges
+FilterPolygon.Grid.poly0                 8/8 polygonareathreshold polygonanglethreshold filterpolygonareas collapsecomponents nbpoints nbpolygons dissolvebypair collapsesplitedges
+InsetPolygons.Grid.poly0                 22/22 insetangle x y z merge skirtingratio persubdiv sy orthogonal
+InsetPolygons.Grid.edge0                 22/22 duplicate inset insetlocked insetangle x y z merge persubdiv sy sz rx orthogonal
+InsetPolygons.Grid.pnt0                  22/22 duplicate inset insetlocked insetangle x y z merge persubdiv sy orthogonal
+MeshLocalSubdivision.Grid.poly0          2/2 
+OffsetPolygons.Grid.poly0                1/1 
+PolygonReduction.Grid.obj                20/37 cachetype(empty) lodratio(empty) lodviewstage(empty) lodstagenumber(empty) sharpnessratio(empty) preservevolumeamount(empty) boundariesweight(empty) hardedgesweight(empty) creasesweight(empty) materialboundariesweight(empty) scalarattributesweight(empty) uvweight(empty) colorweight(empty) weightmapweight(empty) usernormalsweight(empty) invertweightmap(empty) useexistingvertexposition(empty)
+PolygonReduction.Grid.poly0              37/37 ratiomethod ratio nbtris nbpts wmapmultiplicator metric geomorph quadlineweight enforcesymmetry symmetrytolerancelevel usesymmetrymap fullquadloopcollapse preserveboundaries preserveclusterboundaries preservehardedges preservecreases preservematerialboundaries preservescalarattributes preservevertexcluster cachetype uselod lodratio lodviewstage lodstagenumber sharpnessratio preservevolumeamount boundariesweight hardedgesweight creasesweight materialboundariesweight scalarattributesweight uvweight colorweight weightmapweight usernormalsweight invertweightmap useexistingvertexposition
+Quadrangulate.Grid.obj                   8/8 polygonanglethreshold testcornerangle maxcornerrightangledeviation testquadalignment maxalignmentangle preservehardedge preserveproperties nbpolygons
+Quadrangulate.Grid.poly0                 8/8 polygonanglethreshold testcornerangle maxcornerrightangledeviation testquadalignment maxalignmentangle preservehardedge preserveproperties nbpolygons
+SlicePolygons.Grid.obj                   18/18 planeref syncwithtransfo sliceplane planeoffset planeoffsetbboxpercentage tolerance slicespacing slicescoverbbox usebbox planeposx planeposy planeposz planerotx planeroty planerotz planenormal
+SlicePolygons.Grid.poly0                 18/18 planeref syncwithtransfo planeoffset tolerance slicespacing slicescoverbbox planeposx planeposy planeposz planerotx planeroty planerotz planenormal
+SpinEdge.Grid.edge0                      1/1 spin
+SplitEdge.Grid.edge0                     4/4 connect continuity
+SplitPolygon.Grid.poly0                  4/4 
+SubdivideEdge.Grid.edge0                 4/4 connect continuity
+SubdividePolygon.Grid.obj                3/3 tile
+SubdividePolygon.Grid.poly0              3/3 tile
+SymmetrizePolygon.Grid.obj               15/15 symmetryreference planeposx planeposy planeposz planerotx planeroty planerotz planenormal weld weldonlysym weldbridge welddo90degreescheck weldtolerance
+SymmetrizePolygon.Grid.poly0             15/15 symmetryreference planeposx planeposy planeposz planerotx planeroty planerotz planenormal weld weldonlysym weldbridge welddo90degreescheck weldtolerance
+WeldEdges.Grid.obj                       5/5 distance target oppositedirection growselection bridge
+WeldEdges.Grid.pnt0                      5/5 distance target oppositedirection growselection bridge
+WeldPoints.Grid.pnt0                     3/3 distance usedistance collapsedoubleedges
+AddEdge.Grid.pnt0                        1/1 ratioedge
+reduce.Cube                              4/4 keep7 keep6 keep5 keep4
+reduce.Octahedron                        2/2 keep5 keep4
+reduce.Icosahedron                       0/8 keep11 keep10 keep9 keep8 keep7 keep6 keep5 keep4
+reduce.Sphere                            28/28 keep57 keep56 keep55 keep54 keep53 keep52 keep51 keep50 keep49 keep48 keep47 keep46 keep45 keep44 keep43 keep42 keep41 keep40 keep39 keep38 keep37 keep36 keep35 keep34 keep33 keep32 keep31 keep30
+reduce.Grid                              20/20 keep80 keep79 keep78 keep77 keep76 keep75 keep74 keep73 keep72 keep71 keep70 keep69 keep68 keep67 keep66 keep65 keep64 keep63 keep62 keep61
+reduce.Torus                             16/16 keep63 keep62 keep61 keep60 keep59 keep58 keep57 keep56 keep55 keep54 keep53 keep52 keep51 keep50 keep49 keep48
+TOTAL 952/1001
+toposweep settings whose measured result differs from the starting result: 305 of 312 matched
+page errors: []
