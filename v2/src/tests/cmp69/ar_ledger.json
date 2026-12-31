@@ -36,8 +36,8 @@
  },
  {
   "entry": "Create > Parameter > New Custom Parameter Set",
-  "status": "BUILT",
-  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+  "status": "MATCHED",
+  "evidence": "a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage's own"
  },
  {
   "entry": "Create > Parameter > Edit Custom Parameter Sets...",
@@ -46,23 +46,23 @@
  },
  {
   "entry": "Create > Parameter > New Custom Parameter",
-  "status": "BUILT",
-  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+  "status": "MATCHED",
+  "evidence": "a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage's own"
  },
  {
   "entry": "Create > Parameter > Remove Custom Parameter",
-  "status": "BUILT",
-  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+  "status": "MATCHED",
+  "evidence": "a72.cust.remove"
  },
  {
   "entry": "Create > Parameter > Edit Parameter Definition...",
-  "status": "BUILT",
-  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+  "status": "MATCHED",
+  "evidence": "a72.cust.edit"
  },
  {
   "entry": "Create > Parameter > New Proxy Parameter",
-  "status": "BUILT",
-  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+  "status": "MATCHED",
+  "evidence": "a71.cust.proxynames"
  },
  {
   "entry": "Create > Parameter > Remove Proxy Parameter",
@@ -71,8 +71,8 @@
  },
  {
   "entry": "Create > Parameter > New DisplayInfo from Marked Parameters",
-  "status": "BUILT",
-  "evidence": "own version, not compared (batch 28/29 measured names and limits of parameters, not yet used)"
+  "status": "MATCHED",
+  "evidence": "a72.displayinfo: the set it makes; how it is shown in a view was not compared"
  },
  {
   "entry": "Create > Parameter > Sample/Bracket Parameter Values...",
@@ -96,8 +96,8 @@
  },
  {
   "entry": "Create > Path > Set Trajectory",
-  "status": "DIFFERENT",
-  "evidence": "measured (a70.path.trajectory): the object runs along by frame; AfterImage uses the Set Path timing"
+  "status": "MATCHED",
+  "evidence": "a71.traj0 to 2"
  },
  {
   "entry": "Create > Path > Path Retime",
@@ -146,43 +146,43 @@
  },
  {
   "entry": "Create > Character > Biped Tags > Center of Gravity",
-  "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "status": "MATCHED",
+  "evidence": "a72.tag"
  },
  {
   "entry": "Create > Character > Biped Tags > Left Foot",
-  "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "status": "MATCHED",
+  "evidence": "a72.tag"
  },
  {
   "entry": "Create > Character > Biped Tags > Right Foot",
-  "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "status": "MATCHED",
+  "evidence": "a72.tag"
  },
  {
   "entry": "Create > Character > Biped - Define Step Marks",
   "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "evidence": "own version; the original opens a Test Step Detection form (Start 1, End 100, Velocity Threshold 0.2), its result was not measured"
  },
  {
   "entry": "Create > Character > Constraints Outside Model Boundaries > Select",
-  "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "status": "PARTLY",
+  "evidence": "a72.extcns: finds the same constraints, but selects the constrained object instead of the constraint"
  },
  {
   "entry": "Create > Character > Constraints Outside Model Boundaries > Activate",
-  "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "status": "MATCHED",
+  "evidence": "a73.ec.*: the constraint is switched off and on again"
  },
  {
   "entry": "Create > Character > Constraints Outside Model Boundaries > Deactivate",
-  "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "status": "MATCHED",
+  "evidence": "a73.ec.*: the constraint is switched off and on again"
  },
  {
   "entry": "Create > Character > Constraints Outside Model Boundaries > Remove",
   "status": "BUILT",
-  "evidence": "own simple version, not compared"
+  "evidence": "the measured command ran, but its result could not be read back"
  },
  {
   "entry": "Create > Character > Biped - Deform Motion",
@@ -211,8 +211,8 @@
  },
  {
   "entry": "Deform > Shape > Select Shape Key",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a71.shape.select.object (object reference mode)"
  },
  {
   "entry": "Deform > Shape > Replace Shape Key",
@@ -276,48 +276,48 @@
  },
  {
   "entry": "Deform > Envelope > Set Reference Poses",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a72.refposes, a73.refposes.w"
  },
  {
   "entry": "Deform > Envelope > Reassign Locally",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a73.la.env, with the deformers named; the menu entry uses all of them"
  },
  {
   "entry": "Deform > Envelope > Assign to No Deformer",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a73.la.reset"
  },
  {
   "entry": "Deform > Envelope > Edit Weights...",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "PARTLY",
+  "evidence": "a72.modify.*: the arithmetic of setting, adding and scaling weights matches as a script command; the window is AfterImage's own"
  },
  {
   "entry": "Deform > Envelope > Smooth Envelope Weights",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a73.smooth.*, a74.smooth.*: exact on grids; on the sphere 3 points tied between two deformers differ"
  },
  {
   "entry": "Deform > Envelope > Mirror Weights",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a75.mir.* (six arrangements; hand-edited weights are treated differently)"
  },
  {
   "entry": "Deform > Envelope > Create Symmetry Mapping Template",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a75.mir.* (six arrangements; hand-edited weights are treated differently)"
  },
  {
   "entry": "Deform > Envelope > Lock Weights",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a72.lockpts"
  },
  {
   "entry": "Deform > Envelope > Unlock Weights",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a72.lockpts"
  },
  {
   "entry": "Deform > Envelope > Clear Weight Locks",
@@ -326,8 +326,8 @@
  },
  {
   "entry": "Deform > Envelope > Select Deformer from Envelope",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "MATCHED",
+  "evidence": "a71.env.select"
  },
  {
   "entry": "Deform > Envelope > Create Bounding Volume > Box",
@@ -506,8 +506,8 @@
  },
  {
   "entry": "Tools > Plot > Constrained Transforms",
-  "status": "BUILT",
-  "evidence": "own version, not compared"
+  "status": "PARTLY",
+  "evidence": "a72.plot.cns: stores the same three channels and keeps the constraint; the values were not compared"
  },
  {
   "entry": "Tools > Plot > Shape",

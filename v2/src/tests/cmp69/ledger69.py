@@ -6,7 +6,7 @@ BUILT = AfterImage does something of its own, never compared; PARTLY = part of i
 import json,collections,os
 H=os.path.dirname(os.path.abspath(__file__)); L=[]
 r=lambda st,ev,*e:[L.append(dict(entry=x,status=st,evidence=ev)) for x in e]
-last=json.load(open(H+'/compare69_last.json')); ok=lambda *p:all(v['ok'] for k,v in last.items() if any(k.startswith(q) for q in p)) and any(k.startswith(p[0]) for k in last)
+last=json.load(open(H+'/compare69_last.json')); last.update(json.load(open(H+'/../cmp70/compare70_last.json'))); ok=lambda *p:all(v['ok'] for k,v in last.items() if any(k.startswith(q) for q in p)) and any(k.startswith(p[0]) for k in last)
 def m(ev,pre,*e): r('MATCHED' if ok(*pre) else 'DIFFERENT',ev,*e)
 P='Create > Parameter > '
 r('PARTLY','a70.fn.* and a69.expr.*: 67 function tests and 11 of 12 expression tests match; an expression that measures the distance of the object it drives differs',P+'Set Expression...',P+'Edit Expression...')
@@ -37,6 +37,24 @@ m('a70.pass.fromlayers',['a70.pass.fromlayers'],P+'Based on Layers'); r('NONE','
 m('a70.pass.partition, partname',['a70.pass.partition','a70.pass.partname'],'Pass > Partition > New Partition','Pass > Partition > Add to Partition','Pass > Partition > Remove from Partition'); m('a70.pass.current',['a70.pass.current'],'Pass > RenderPass','Pass > Edit > Delete Current Pass')
 r('BUILT','own version, not compared','Pass > Edit > Edit Current Pass','Pass > Edit > Duplicate Current Pass','Modify > Materials','Modify > Shader','Modify > Texture',*['Modify > Projection > '+x for x in('Inspect Current UV','Inspect All UVs','Reproject','Edit Projection Tool')],*['Render > Regions > '+x for x in('Region Tool','Save Region Image As...','Refresh','Hide/Unhide','Track Selection','Refresh Mode > Interactive','Refresh Mode > Manual','Display > Alpha-Blended RGB','Display > RGB Only','Display > Alpha','Display > Red','Display > Green','Display > Blue')],*['Render > Render > '+x for x in('Current Pass','Selected Passes','All Passes','Current Frame','Current Frame (All Passes)','Pass Options...')],*['Render > Export > '+x for x in('Current Pass','Selected Passes','All Passes')],'Render > Preview')
 r('NONE','not available','Modify > Projection > Swim','Modify > Projection > Stick','Modify > Ambience','Render > Regions > Refresh Mode > Camera, Time and Region State','Render > Regions > All Options...','Render > Regions > Active Viewport Options...','Render > Render > Scene Options...','Render > Render > Renderer Options...','Render > Export > Selected Object...')
+# ---- round 70: entries measured in batches 30 to 34 replace their earlier line
+def up(st,ev,*e):
+    for x in e:
+        q=[y for y in L if y['entry']==x]; assert len(q)==1,x; q[0].update(status=st,evidence=ev)
+def um(ev,pre,*e): up('MATCHED' if ok(*pre) else 'DIFFERENT',ev,*e)
+P='Create > Parameter > '
+um('a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage\'s own',['a71.cust.dup','a71.cust.types','a71.cust.setname'],P+'New Custom Parameter Set',P+'New Custom Parameter'); um('a72.cust.edit',['a72.cust.edit'],P+'Edit Parameter Definition...'); um('a72.cust.remove',['a72.cust.remove'],P+'Remove Custom Parameter'); um('a71.cust.proxynames',['a71.cust.proxynames'],P+'New Proxy Parameter')
+um('a72.displayinfo: the set it makes; how it is shown in a view was not compared',['a72.displayinfo'],P+'New DisplayInfo from Marked Parameters')
+um('a71.traj0 to 2',['a71.traj'],'Create > Path > Set Trajectory')
+P='Create > Character > '; um('a72.tag',['a72.tag'],P+'Biped Tags > Center of Gravity',P+'Biped Tags > Left Foot',P+'Biped Tags > Right Foot')
+X=P+'Constraints Outside Model Boundaries > '; um('a73.ec.*: the constraint is switched off and on again',['a73.ec.'],X+'Activate',X+'Deactivate'); up('PARTLY','a72.extcns: finds the same constraints, but selects the constrained object instead of the constraint',X+'Select'); up('BUILT','the measured command ran, but its result could not be read back',X+'Remove')
+up('BUILT','own version; the original opens a Test Step Detection form (Start 1, End 100, Velocity Threshold 0.2), its result was not measured',P+'Biped - Define Step Marks')
+P='Deform > Envelope > '; um('a72.refposes, a73.refposes.w',['a72.refposes','a73.refposes.w'],P+'Set Reference Poses')
+um('a73.la.env, with the deformers named; the menu entry uses all of them',['a73.la.env'],P+'Reassign Locally'); um('a73.la.reset',['a73.la.reset'],P+'Assign to No Deformer')
+up('MATCHED' if ok('a73.smooth.a','a73.smooth.b','a74.smooth.','a72.smooth.pts') else 'DIFFERENT','a73.smooth.*, a74.smooth.*: exact on grids; on the sphere 3 points tied between two deformers differ',P+'Smooth Envelope Weights')
+um('a75.mir.* (six arrangements; hand-edited weights are treated differently)',['a75.mir.'],P+'Mirror Weights',P+'Create Symmetry Mapping Template'); um('a72.lockpts',['a72.lockpts'],P+'Lock Weights',P+'Unlock Weights'); um('a71.env.select',['a71.env.select'],P+'Select Deformer from Envelope'); up('PARTLY','a72.modify.*: the arithmetic of setting, adding and scaling weights matches as a script command; the window is AfterImage\'s own',P+'Edit Weights...')
+um('a71.shape.select.object (object reference mode)',['a71.shape.select.object'],'Deform > Shape > Select Shape Key')
+up('PARTLY','a72.plot.cns: stores the same three channels and keeps the constraint; the values were not compared','Tools > Plot > Constrained Transforms')
 A=[x for x in L if not x['entry'].startswith(('Pass','Modify','Render'))]; R=[x for x in L if x not in A]
 json.dump(L,open(H+'/ar_ledger.json','w'),indent=1); O=['# Animate and Render ledger','',__doc__.strip(),'']
 for n,S in(('Animate',A),('Render',R)):

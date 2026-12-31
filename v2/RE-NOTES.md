@@ -312,7 +312,7 @@ Slices = floor(size/Grid Size)+1), Cache Type 2 (writes Ratio 100), Polygon Redu
 construction, minimum 3 points, constraint Pose stretch order, Surface tangent from the NURBS control net, Direction reference rotation.
 Not built and not settled: Birail and Curve Fillet (the batch-4 inputs were evidently not connected), Use LOD stage choice, quad-loop weights,
 preserve volume (partial), IK solver=1, rounded bevel junctions.
-Softimage's Translate treats an omitted value as 0; AfterImage's keeps the current value (not changed yet).
+Softimage's Translate treats an omitted value as 0; AfterImage does the same since engine 70 (see round 70).
 
 
 ## Engines 27–38 and batches 5–9 (16–21 December)
@@ -371,3 +371,12 @@ Ledger: 278 matched, 34 best guess, 15 different, 44 built but unmeasured, 7 rec
 - Envelope rule found: two nearest deformers, weight proportional to 1/distance^4, distance to a bone measured to its whole segment, complete transforms blended.
 - Pass presets match in structure only; Shadow, Reflection, Caustics and similar passes still draw like an ordinary pass.
 - `cmp69/ar_ledger.md` lists all 182 Animate/Render entries that are not in the Model ledger: 34 matched, 2 partly, 17 structure only, 115 built but never compared, 13 not available, 1 different.
+
+## Round 70 (31 Dec): left-out values, envelope tools, custom parameters
+- Batches 30 to 34 on Softimage 2015 SP2 (212 tests). `engine70.js`; `cmp70/compare70.py` 77 of 78. The one that differs: 3 sphere points that are equally far from two deformers.
+- Translate/Rotate/Scale with `siAbsolute`: a left-out position or rotation is 0, a left-out scale is 1, unless the call names single axes (`siX`, `siY`, `siZ`). With `siRelative` it changes nothing. The two older chain comparisons used a left-out value to mean one axis; they now say `siX` and so on.
+- Smooth Envelope Weights: average with the edge neighbours, each counting 1-3t^2+2t^3 with t = distance / 4 (a fixed 4 units in the object's own space).
+- Set Reference Poses acts on deformers and assigns the weights again. Mirror Weights pairs each deformer with the one nearest to its mirrored position; names make no difference.
+- Custom parameter sets, limits, proxies, tags, trajectory, constraints that leave a model: measured and rebuilt.
+- Not solved: storing actions of keyable parameters or a character key set by script always gave an empty action.
+- Animate ledger (114 entries): 48 matched, 5 partly, 59 built but never compared, 2 not available. Render (68) unchanged.

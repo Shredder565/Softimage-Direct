@@ -5,7 +5,7 @@ MATCHED = the command's effect was replayed against a Softimage measurement by c
 STRUCTURE = names, partitions and overrides match the measurement, but the picture it should give is not reproduced;
 BUILT = AfterImage does something of its own, never compared; PARTLY = part of it matches, the note says what does not; NONE = does nothing or is not available.
 
-## Animate: 114 entries, 83 BUILT, 26 MATCHED, 2 PARTLY, 2 NONE, 1 DIFFERENT
+## Animate: 114 entries, 59 BUILT, 48 MATCHED, 5 PARTLY, 2 NONE
 
 | Entry | Status | Evidence |
 |---|---|---|
@@ -16,19 +16,19 @@ BUILT = AfterImage does something of its own, never compared; PARTLY = part of i
 | Create > Parameter > Randomize Marked Parameters > 50% Relative | MATCHED | a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone |
 | Create > Parameter > Randomize Marked Parameters > 75% Absolute | MATCHED | a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone |
 | Create > Parameter > Randomize Marked Parameters > 100% Absolute | MATCHED | a70.rand.*: the range of the new values matches for positions and rotations; scaling is left alone |
-| Create > Parameter > New Custom Parameter Set | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
+| Create > Parameter > New Custom Parameter Set | MATCHED | a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage's own |
 | Create > Parameter > Edit Custom Parameter Sets... | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
-| Create > Parameter > New Custom Parameter | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
-| Create > Parameter > Remove Custom Parameter | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
-| Create > Parameter > Edit Parameter Definition... | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
-| Create > Parameter > New Proxy Parameter | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
+| Create > Parameter > New Custom Parameter | MATCHED | a71.cust.*, a69.custom.*: names and limits; the form that asks for them is AfterImage's own |
+| Create > Parameter > Remove Custom Parameter | MATCHED | a72.cust.remove |
+| Create > Parameter > Edit Parameter Definition... | MATCHED | a72.cust.edit |
+| Create > Parameter > New Proxy Parameter | MATCHED | a71.cust.proxynames |
 | Create > Parameter > Remove Proxy Parameter | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
-| Create > Parameter > New DisplayInfo from Marked Parameters | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
+| Create > Parameter > New DisplayInfo from Marked Parameters | MATCHED | a72.displayinfo: the set it makes; how it is shown in a view was not compared |
 | Create > Parameter > Sample/Bracket Parameter Values... | BUILT | own version, not compared (batch 28/29 measured names and limits of parameters, not yet used) |
 | Create > Path > Set Path | MATCHED | a70.path.plain/linear/tangent/five |
 | Create > Path > Save Key on Path | MATCHED | a70.path.savekey |
 | Create > Path > Convert Position Fcurves to Path | MATCHED | a70.path.convert, percentages within 0.01 |
-| Create > Path > Set Trajectory | DIFFERENT | measured (a70.path.trajectory): the object runs along by frame; AfterImage uses the Set Path timing |
+| Create > Path > Set Trajectory | MATCHED | a71.traj0 to 2 |
 | Create > Path > Path Retime | BUILT | the measured command failed in a script, so this is a guess |
 | Create > Path > Save Locked Key on Path | BUILT | own version, not compared |
 | Create > Character > Biped Guide | BUILT | own simple version, not compared |
@@ -38,20 +38,20 @@ BUILT = AfterImage does something of its own, never compared; PARTLY = part of i
 | Create > Character > Rig from Biped Dog Leg Guide | BUILT | own simple version, not compared |
 | Create > Character > Rig from Quadruped Guide | BUILT | own simple version, not compared |
 | Create > Character > Hierarchy from Guide | BUILT | own simple version, not compared |
-| Create > Character > Biped Tags > Center of Gravity | BUILT | own simple version, not compared |
-| Create > Character > Biped Tags > Left Foot | BUILT | own simple version, not compared |
-| Create > Character > Biped Tags > Right Foot | BUILT | own simple version, not compared |
-| Create > Character > Biped - Define Step Marks | BUILT | own simple version, not compared |
-| Create > Character > Constraints Outside Model Boundaries > Select | BUILT | own simple version, not compared |
-| Create > Character > Constraints Outside Model Boundaries > Activate | BUILT | own simple version, not compared |
-| Create > Character > Constraints Outside Model Boundaries > Deactivate | BUILT | own simple version, not compared |
-| Create > Character > Constraints Outside Model Boundaries > Remove | BUILT | own simple version, not compared |
+| Create > Character > Biped Tags > Center of Gravity | MATCHED | a72.tag |
+| Create > Character > Biped Tags > Left Foot | MATCHED | a72.tag |
+| Create > Character > Biped Tags > Right Foot | MATCHED | a72.tag |
+| Create > Character > Biped - Define Step Marks | BUILT | own version; the original opens a Test Step Detection form (Start 1, End 100, Velocity Threshold 0.2), its result was not measured |
+| Create > Character > Constraints Outside Model Boundaries > Select | PARTLY | a72.extcns: finds the same constraints, but selects the constrained object instead of the constraint |
+| Create > Character > Constraints Outside Model Boundaries > Activate | MATCHED | a73.ec.*: the constraint is switched off and on again |
+| Create > Character > Constraints Outside Model Boundaries > Deactivate | MATCHED | a73.ec.*: the constraint is switched off and on again |
+| Create > Character > Constraints Outside Model Boundaries > Remove | BUILT | the measured command ran, but its result could not be read back |
 | Create > Character > Biped - Deform Motion | NONE | not available |
 | Deform > Shape > Convert Shape Reference Mode... | NONE | not available |
 | Deform > Shape > Store and Apply Shape Key | MATCHED | a70.shape.key.*: the points between two keyed shapes |
 | Deform > Shape > Store Shape Key | MATCHED | a70.shape.store |
 | Deform > Shape > Shape Manager... | BUILT | own version, not compared |
-| Deform > Shape > Select Shape Key | BUILT | own version, not compared |
+| Deform > Shape > Select Shape Key | MATCHED | a71.shape.select.object (object reference mode) |
 | Deform > Shape > Replace Shape Key | BUILT | own version, not compared |
 | Deform > Shape > Apply Shape Key | BUILT | own version, not compared |
 | Deform > Shape > Modulate Shape Key with Weight Map | BUILT | own version, not compared |
@@ -64,17 +64,17 @@ BUILT = AfterImage does something of its own, never compared; PARTLY = part of i
 | Deform > Envelope > Reset Actor | MATCHED | a69.env.setref |
 | Deform > Envelope > Remove Deformers | MATCHED | a70.env.removedef (two deformers) |
 | Deform > Envelope > Remove Envelope | MATCHED | a69.env.remove |
-| Deform > Envelope > Set Reference Poses | BUILT | own version, not compared |
-| Deform > Envelope > Reassign Locally | BUILT | own version, not compared |
-| Deform > Envelope > Assign to No Deformer | BUILT | own version, not compared |
-| Deform > Envelope > Edit Weights... | BUILT | own version, not compared |
-| Deform > Envelope > Smooth Envelope Weights | BUILT | own version, not compared |
-| Deform > Envelope > Mirror Weights | BUILT | own version, not compared |
-| Deform > Envelope > Create Symmetry Mapping Template | BUILT | own version, not compared |
-| Deform > Envelope > Lock Weights | BUILT | own version, not compared |
-| Deform > Envelope > Unlock Weights | BUILT | own version, not compared |
+| Deform > Envelope > Set Reference Poses | MATCHED | a72.refposes, a73.refposes.w |
+| Deform > Envelope > Reassign Locally | MATCHED | a73.la.env, with the deformers named; the menu entry uses all of them |
+| Deform > Envelope > Assign to No Deformer | MATCHED | a73.la.reset |
+| Deform > Envelope > Edit Weights... | PARTLY | a72.modify.*: the arithmetic of setting, adding and scaling weights matches as a script command; the window is AfterImage's own |
+| Deform > Envelope > Smooth Envelope Weights | MATCHED | a73.smooth.*, a74.smooth.*: exact on grids; on the sphere 3 points tied between two deformers differ |
+| Deform > Envelope > Mirror Weights | MATCHED | a75.mir.* (six arrangements; hand-edited weights are treated differently) |
+| Deform > Envelope > Create Symmetry Mapping Template | MATCHED | a75.mir.* (six arrangements; hand-edited weights are treated differently) |
+| Deform > Envelope > Lock Weights | MATCHED | a72.lockpts |
+| Deform > Envelope > Unlock Weights | MATCHED | a72.lockpts |
 | Deform > Envelope > Clear Weight Locks | BUILT | own version, not compared |
-| Deform > Envelope > Select Deformer from Envelope | BUILT | own version, not compared |
+| Deform > Envelope > Select Deformer from Envelope | MATCHED | a71.env.select |
 | Deform > Envelope > Create Bounding Volume > Box | BUILT | own version, not compared |
 | Deform > Envelope > Create Bounding Volume > Sphere | BUILT | own version, not compared |
 | Deform > Envelope > Associate Bounding Volume > Inclusive | BUILT | own version, not compared |
@@ -110,7 +110,7 @@ BUILT = AfterImage does something of its own, never compared; PARTLY = part of i
 | Tools > Plot > Marked Parameters | MATCHED | a69.plot.expr, a70.plot.seg3: the keys made (the menu entry plots its own channels the same way) |
 | Tools > Plot > Shearing and SRT | BUILT | own version, not compared |
 | Tools > Plot > Keyable Parameters | BUILT | own version, not compared |
-| Tools > Plot > Constrained Transforms | BUILT | own version, not compared |
+| Tools > Plot > Constrained Transforms | PARTLY | a72.plot.cns: stores the same three channels and keeps the constraint; the values were not compared |
 | Tools > Plot > Shape | BUILT | own version, not compared |
 | Tools > Plot > Curve | BUILT | own version, not compared |
 | Tools > Devices > Manage Device Drivers | BUILT | no input devices in a browser; only messages |

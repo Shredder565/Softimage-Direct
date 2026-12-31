@@ -36,7 +36,6 @@ const remDef=(o,rm)=>{const e=o.env,keep=e.refs.map((n,j)=>rm.includes(n)?-1:j).
  e.w=e.w.map(w=>{const q=w.filter(([j])=>ix.has(j)).map(([j,x])=>[ix.get(j),x]),s=q.reduce((a,[,x])=>a+x,0);return s>1e-12?q.map(([j,x])=>[j,x/s]):[]});if(!e.refs.length)o.env=null;else if(e.w.some(w=>!w.length)){const W=reassign69(o);e.w=e.w.map((w,i)=>w.length?w:W[i])}dirty(o)}; // a point that hung only on a removed deformer goes to the ones that stay (measured)
 unv69('envelope order','the envelope is applied after all of the object\'s other operators, as Softimage lists it above Modeling and Shape Modeling; a deformer added in the Secondary Shape or Animation region above the envelope is not separated here');
 unv69('Remove Deformers with several left','measured with one deformer left; with more, the remaining weights are scaled back to 100');
-unv69('Set Reference Poses, Smooth Envelope Weights, Mirror Weights, Reassign Locally','not measured: the first and third behave as before, smoothing averages each point with its edge neighbours, Reassign Locally repeats the measured assignment on the chosen points');
 
 // ================================================================ keys per channel
 const nK=o=>Object.keys(o.keys||{}).map(Number).sort((a,b)=>a-b);
@@ -59,7 +58,7 @@ function parse(src){const T=[];let s=String(src),m;while((s=s.replace(/^\s+/,'')
  let i=0;const is=o=>T[i]&&T[i].o===o,eat=o=>{if(!is(o))throw Error('"'+o+'" expected');i++};
  const bin=l=>{if(l===PREC.length)return un();let a=bin(l+1);while(T[i]&&PREC[l].includes(T[i].o)){const o=T[i++].o,b=bin(l+1);a={k:'bin',o,a,b,s:a.s+' '+o+' '+b.s}}return a};
  const un=()=>{if(is('-')){i++;const a=un();return{k:'neg',a,s:'-'+a.s}}if(is('+')){i++;return un()}return prim1()};
- const par=id=>{const q=id.match(/^(\w+)\.kine\.(local|global)\.(pos|rot|scl)([xyz])$/i);if(!q||!byName(q[1]))throw Error('no parameter "'+id+'"');return{k:'ref',n:q[1],sp:q[2].toLowerCase(),ch:(q[3]+q[4]).toLowerCase(),s:id}};
+ const par=id=>{const cu=typeof A70==='object'&&A70.lookup(id);if(cu)return{k:'cu',n:cu.o.name,id,s:id};const q=id.match(/^(\w+)\.kine\.(local|global)\.(pos|rot|scl)([xyz])$/i);if(!q||!byName(q[1]))throw Error('no parameter "'+id+'"');return{k:'ref',n:q[1],sp:q[2].toLowerCase(),ch:(q[3]+q[4]).toLowerCase(),s:id}};
  const args=n=>{const L=[];eat('(');if(!is(')'))for(;;){L.push(bin(0));if(is(',')){i++;continue}break}eat(')');if(L.length!==n)throw Error('wrong number of arguments');return L};
  const objArg=()=>{const t=T[i++];if(!t||!t.id||!t.id.endsWith('.')||!byName(t.id.slice(0,-1)))throw Error('an object followed by a point is expected');return t.id};
  const prim1=()=>{const t=T[i++];if(!t)throw Error('the expression stops too early');if('n'in t)return{k:'num',v:t.n,s:t.s};if(t.o==='('){const a=bin(0);eat(')');return{...a,s:'( '+a.s+' )'}}if(!t.id)throw Error('unexpected "'+t.o+'"');
@@ -72,7 +71,7 @@ function parse(src){const T=[];let s=String(src),m;while((s=s.replace(/^\s+/,'')
 let depth=0;
 function refVal(q,f){const o=byName(q.n);if(!o)return 0;if(q.sp==='local'){if(o.expr&&o.expr[q.ch]&&depth<8){depth++;try{const x=parse(o.expr[q.ch]);if(!x.err)return val(x,f)}finally{depth--}}return f===frame&&!chF(o,q.ch).length?chGet(o,q.ch):chAt(o,q.ch,f)}
  const G=gx20(o),k='xyz'.indexOf(q.ch[3]);return q.ch.startsWith('pos')?G.pos[k]:q.ch.startsWith('scl')?G.scl[k]:eul20(G.M,o.rot)[k]}
-function val(x,f){const z=v=>isFinite(v)?v:0;switch(x.k){case'num':return x.v;case'fc':return f;case't':return f/30;case'pi':return Math.PI;case'neg':return-val(x.a,f);case'ref':return refVal(x,f);
+function val(x,f){const z=v=>isFinite(v)?v:0;switch(x.k){case'num':return x.v;case'fc':return f;case't':return f/30;case'pi':return Math.PI;case'neg':return-val(x.a,f);case'ref':return refVal(x,f);case'cu':{const q=A70.lookup(x.id);return q?+A70.get(q.p)||0:0}
   case'fn':return z(x.f(...x.a.map(a=>val(a,f))));case'cond':return val(x.a[0],f)?val(x.a[1],f):val(x.a[2],f);case'at_frame':return x.a[1].k==='ref'?val(x.a[1],val(x.a[0],f)):0;case'at_time':return x.a[1].k==='ref'?val(x.a[1],val(x.a[0],f)*30):0; // measured: 0 when the second argument is not a parameter
   case'dist':{const a=byName(x.a),b=byName(x.b);return a&&b?Math.hypot(...sub(world(a)([0,0,0]),world(b)([0,0,0]))):0}
   case'bin':{const a=val(x.a,f),b=val(x.b,f);switch(x.o){case'+':return a+b;case'-':return a-b;case'*':return a*b;case'/':return b?a/b:0;case'%':return b?a%b:0;case'==':return+(a===b);case'!=':return+(a!==b);case'<':return+(a<b);case'>':return+(a>b);case'<=':return+(a<=b);case'>=':return+(a>=b);case'&&':return+!!(a&&b);case'||':return+!!(a||b)}}}return 0}
@@ -97,7 +96,6 @@ function toPath(o,a,b,st){const f0=frame,Q=[],F=[],P=o.parent?byName(o.parent):n
  const k=crvObj('Path',Q),u=uChord(Q),M={};['posx','posy','posz'].forEach(c=>M[c]=[]);setCh(o,M);o.cns=(o.cns||[]).filter(c=>c.t!=='Curve (Path)');const c={t:'Curve (Path)',refs:[k.name],perc:0,tangent:false,pk69:F.map((f,i)=>[f,u[i]])};o.cns.push(c);applyAnim();return c}
 function plotCurve(o,name,a,b,st){const f0=frame,Q=[];for(let f=a;f<=b;f+=st){if(!(f===f0&&!Q.length)){frame=f;applyAnim()}Q.push(world(o)([0,0,0]))}frame=f0;applyAnim();return Q.length>1?crvObj(name,Q):null}
 unv69('Path Retime','the measured command failed in a script, so the retiming here (keys mapped linearly into the new range) is a guess');
-unv69('Set Trajectory','measured on a quarter circle: the object runs along the curve by the frame (about a frame per curve step) and stops at its end; AfterImage still gives it the Set Path timing');
 
 // ================================================================ randomize
 // Measured ranges: not relative = a new value within the middle part of the parameter's usual range (positions -50 to 50, rotations -180 to 180), that part

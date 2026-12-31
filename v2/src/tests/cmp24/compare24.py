@@ -28,7 +28,7 @@ def steps(name):
         m=re.match(r'MOVEEFF r, (.*)$',l)
         if m:
             v=[x.strip() for x in m[1].split(',')]
-            for k in range(3): out.append(('cmd','Translate "eff", '+', '.join(v[k] if j==k else '' for j in range(3))+', siAbsolute, siGlobal'))
+            for k in range(3): out.append(('cmd','Translate "eff", '+', '.join(v[k] if j==k else '' for j in range(3))+', siAbsolute, siGlobal, siObj, si'+'XYZ'[k]))
         if re.match(r'(Translate|Rotate|Scale) "',l): out.append(('cmd',l))
         m=re.match(r'Set j = PROP\(Dictionary\.GetObject\("(\w+)"\), "Kinematic (Joint|Chain)"\)',l)
         if m: prop=(m[1],m[2].lower())

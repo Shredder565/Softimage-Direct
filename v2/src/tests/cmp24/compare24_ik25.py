@@ -36,10 +36,10 @@ def steps(name):
         m=re.match(r'MOVEEFF r, (.*)$',l)
         if m:
             v=[x.strip() for x in m[1].split(',')]
-            for k in range(3): out.append(('cmd','Translate "eff", '+', '.join(v[k] if j==k else '' for j in range(3))+', siAbsolute, siGlobal'))
+            for k in range(3): out.append(('cmd','Translate "eff", '+', '.join(v[k] if j==k else '' for j in range(3))+', siAbsolute, siGlobal, siObj, si'+'XYZ'[k]))
         mg=re.match(r'Dictionary\.GetObject\("(\w+)"\)\.Kinematics\.Global\.Parameters\("pos([xyz])"\)\.Value = (\S+)$',l)
         if mg:
-            k='xyz'.index(mg[2]);out.append(('cmd','Translate "%s", '%mg[1]+', '.join(mg[3] if j==k else '' for j in range(3))+', siAbsolute, siGlobal'))
+            k='xyz'.index(mg[2]);out.append(('cmd','Translate "%s", '%mg[1]+', '.join(mg[3] if j==k else '' for j in range(3))+', siAbsolute, siGlobal, siObj, si'+'XYZ'[k]))
         if re.match(r'(Translate|Rotate|Scale) "',l):
             # VBScript passes an omitted argument as Empty, which Softimage's Translate takes as 0 (measured: ik24.3d.axisbyaxis, effpos after
             # 'Translate "eff", , 1, , siAbsolute' is (0, 0.9908, 0)); AfterImage's command keeps omitted axes, so the harness writes the 0 out
