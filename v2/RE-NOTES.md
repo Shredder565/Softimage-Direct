@@ -363,3 +363,11 @@ Fitted constants and heuristics are allowed here, and each ledger entry's eviden
 - The agent's fitted Soccer Ball was left out because it was derived from listed points of the original mesh; engine 67's own ball is used.
 
 Ledger: 278 matched, 34 best guess, 15 different, 44 built but unmeasured, 7 recorded only, 21 not applicable (399).
+
+## Round 69 (31 Dec): Animate and Render commands
+- Batches 27, 28 and 29 on Softimage 2015 SP2 (245 tests): the argument lists of the Animate/Render commands, then their behaviour. All ran without a crash.
+- `engine69.js` rebuilds from those numbers: envelopes, expressions, path constraints with keyed percentage, randomize, shape keys, action store/apply, plotting, mixer clips, and pass presets with their partitions.
+- `cmp69/compare69.py` replays 148 of the tests: 147 match. The one that does not is an expression measuring the distance of the very object it drives (a dependency cycle).
+- Envelope rule found: two nearest deformers, weight proportional to 1/distance^4, distance to a bone measured to its whole segment, complete transforms blended.
+- Pass presets match in structure only; Shadow, Reflection, Caustics and similar passes still draw like an ordinary pass.
+- `cmp69/ar_ledger.md` lists all 182 Animate/Render entries that are not in the Model ledger: 34 matched, 2 partly, 17 structure only, 115 built but never compared, 13 not available, 1 different.
